@@ -306,6 +306,9 @@ function enrichSeoPortsForDirectoryIndex(
       verifiedBySlug
     );
     const ownerEntry = port?.slug ? ownerEntries[port.slug] : null;
+    if (ownerEntry?.locationCaption && port.directoryImageUrl === ownerEntry.directoryImageUrl) {
+      port.directoryImageAlt = ownerEntry.depictedDestination;
+    }
     const focal = ownerEntry?.cropFocal?.directory;
     const objectPosition = parseFocalPercent(focal);
     if (objectPosition) port.directoryImageObjectPosition = objectPosition;

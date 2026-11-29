@@ -549,7 +549,7 @@ function buildPortCardsHtml(directoryPorts, repoRoot) {
         meta: displayRegionLineForPort(port),
         hint: 'Open Port Guide →',
         imgUrl,
-        alt: `${port.displayName}, ${port.country}`,
+        alt: port.directoryImageAlt || `${port.displayName}, ${port.country}`,
         objectPosition: port.directoryImageObjectPosition,
         blurbHtml,
         bookableHtml,
