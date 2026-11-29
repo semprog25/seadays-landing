@@ -225,14 +225,19 @@ function buildHumanApprovedHeroCaption(approved) {
   const licenseTerms = String(approved.licenseTerms || '').trim();
   const licenseUrl = String(approved.licenseUrl || '').trim();
   const sourcePageUrl = String(approved.sourcePageUrl || '').trim();
-  const sourceLabel = inferStockSourceLabel(approved);
+  const reviewed = approved.verificationStatus === 'VERIFIED_PORT_PHOTO';
+  const sourceLabel = reviewed && approved.provider === 'Wikimedia Commons'
+    ? approved.providerImageId
+    : inferStockSourceLabel(approved);
 
   const modNote = String(approved.creditModifications || '').trim();
 
   if (photographer && licenseUrl) {
-    const authorHtml = escapeHtml(photographer);
+    const authorHtml = reviewed && approved.photographerUrl?.startsWith('https://')
+      ? `<a href="${escapeHtml(approved.photographerUrl)}">${escapeHtml(photographer)}</a>`
+      : escapeHtml(photographer);
     const licenseHtml = `<a href="${escapeHtml(licenseUrl)}">${escapeHtml(
-      shortPublicLicenseLinkLabel(licenseTerms, licenseUrl)
+      reviewed ? licenseTerms : shortPublicLicenseLinkLabel(licenseTerms, licenseUrl)
     )}</a>`;
     const sourceHtml =
       sourcePageUrl && sourceLabel
@@ -1635,7 +1640,8 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   const licensedHero = humanApproved ? { html: '', url: '' } : buildLicensedHero(guide, h1);
   const ownerEntry = port?.slug ? loadDestinationOwnerPortEntryBySlug(repoRoot)[port.slug] : null;
   let ownerHeroUrl = String(ownerEntry?.heroImageUrl || ownerEntry?.directoryImageUrl || '').trim();
-  if (humanApproved) ownerHeroUrl = '';
+  const reviewedPhoto = ownerEntry?.verificationStatus === 'VERIFIED_PORT_PHOTO' ? ownerEntry : null;
+  if (humanApproved || reviewedPhoto) ownerHeroUrl = '';
   const ownerHero =
     ownerHeroUrl && isApprovedDestinationPhotographyUrl(ownerHeroUrl) ? ownerHeroUrl : '';
   const portImageCandidate =
@@ -1737,7 +1743,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   let heroImg = '';
   if (licensedHero.html) {
     heroImg = licensedHero.html;
-  } else if (displayImageUrl) {
+  } else if (displayImageUrl || reviewedPhoto) {
     const focal =
       heroSource === 'human'
         ? humanApproved?.cropFocal?.hero ||
@@ -1750,12 +1756,13 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
         : heroSource === 'owner_candidate'
           ? ownerEntry?.heroFocal || ownerEntry?.directoryImageFocal || null
           : null;
-    const figcaption = heroSource === 'human' ? buildHumanApprovedHeroCaption(humanApproved) : '';
+    const creditedPhoto = displayImageUrl ? (heroSource === 'human' ? humanApproved : null) : reviewedPhoto;
+    const figcaption = buildHumanApprovedHeroCaption(creditedPhoto);
     heroImg = buildPortDestinationHeroHtml({
-      url: displayImageUrl,
+      url: displayImageUrl || reviewedPhoto.heroImageUrl,
       alt: h1,
       loading: 'eager',
-      ownerFocal: focal,
+      ownerFocal: focal || (!displayImageUrl && reviewedPhoto?.cropFocal?.hero),
       figcaptionHtml: figcaption,
     });
   }
