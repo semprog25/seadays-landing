@@ -91,6 +91,20 @@ function readDestinationOwnerPayload(repoRoot) {
   }
 }
 
+// These local files have a source and a visual review under the delegated photo programme.
+function isReviewedPortPhoto(slug, entry, repoRoot) {
+  if (entry?.verificationStatus !== 'VERIFIED_PORT_PHOTO') return false;
+  if (slug === 'nice-france' || isExcludedFromPublicDirectoryRender(slug)) return false;
+  const url = entry.directoryImageUrl;
+  return entry.productionLicenseVerified === true && entry.productionGeoVerified === true &&
+    ['FROZEN_OWNER', 'DELEGATED_CODEX'].includes(entry.visualApproval?.authority) &&
+    Boolean(entry.sourcePageUrl && entry.photographer && entry.licenseTerms && entry.licenseUrl) &&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) &&
+    url === `/assets/img/ports-directory/ports/${slug}/reviewed-destination.webp` &&
+    isApprovedDestinationPhotographyUrl(url) && url === entry.heroImageUrl &&
+    fs.existsSync(path.join(repoRoot, url.slice(1)));
+}
+
 function loadDestinationOwnerPortEntryBySlug(repoRoot) {
   if (destinationOwnerPortEntriesCache) return destinationOwnerPortEntriesCache;
   const map = Object.create(null);
@@ -99,6 +113,7 @@ function loadDestinationOwnerPortEntryBySlug(repoRoot) {
     payload?.ports && typeof payload.ports === 'object' ? payload.ports : {};
   for (const [slug, entry] of Object.entries(ports)) {
     if (!entry || typeof entry !== 'object') continue;
+    if (entry.verificationStatus === 'VERIFIED_PORT_PHOTO' && !isReviewedPortPhoto(slug, entry, repoRoot)) continue;
     map[slug] = entry;
   }
   destinationOwnerPortEntriesCache = map;
@@ -110,7 +125,7 @@ function loadDestinationOwnerCandidatesBySlug(repoRoot) {
   const map = Object.create(null);
   const ports = loadDestinationOwnerPortEntryBySlug(repoRoot);
   for (const [slug, entry] of Object.entries(ports)) {
-    if (String(entry.verificationStatus || '') !== 'NEEDS_REVIEW') continue;
+    if (!['NEEDS_REVIEW', 'VERIFIED_PORT_PHOTO'].includes(entry.verificationStatus)) continue;
     const url = String(entry.directoryImageUrl || '').trim();
     if (!url.startsWith('/assets/') && !url.startsWith('https://')) continue;
     map[slug] = url;
