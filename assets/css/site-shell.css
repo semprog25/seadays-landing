@@ -574,3 +574,8 @@ main > .seadays-contextual-cta a:focus-visible {
   color: var(--seadays-editorial-link-hover, #a8e8ff);
   text-decoration: underline;
 }
+
+/* Keep the image height cap while allowing its licence and credit to wrap below. */
+.seo-hero.seo-hero--destination:has(> figcaption) {
+  max-height: none;
+}

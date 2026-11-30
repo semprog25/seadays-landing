@@ -244,7 +244,8 @@ function buildHumanApprovedHeroCaption(approved) {
         ? `<a href="${escapeHtml(sourcePageUrl)}">${escapeHtml(sourceLabel)}</a>`
         : '';
     const tail = modNote ? ` — ${escapeHtml(modNote)}` : '';
-    const caption = [`Photo: ${authorHtml}`, sourceHtml, licenseHtml].filter(Boolean).join(' — ') + tail;
+    const place = reviewed && approved.locationCaption ? escapeHtml(approved.locationCaption) + ' ' : '';
+    const caption = place + [`Photo: ${authorHtml}`, sourceHtml, licenseHtml].filter(Boolean).join(' — ') + tail;
     return sanitizePublicHeroCaptionHtml(caption);
   }
 
@@ -1760,7 +1761,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
     const figcaption = buildHumanApprovedHeroCaption(creditedPhoto);
     heroImg = buildPortDestinationHeroHtml({
       url: displayImageUrl || reviewedPhoto.heroImageUrl,
-      alt: h1,
+      alt: creditedPhoto?.locationCaption ? creditedPhoto.depictedDestination : h1,
       loading: 'eager',
       ownerFocal: focal || (!displayImageUrl && reviewedPhoto?.cropFocal?.hero),
       figcaptionHtml: figcaption,
