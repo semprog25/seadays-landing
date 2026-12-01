@@ -225,11 +225,9 @@ function loadVerifiedPortDestinationUrlBySlug(repoRoot) {
 function resolveDirectoryImageUrl(port, portGuide, repoRoot, verifiedBySlug) {
   const slug = port?.slug ? String(port.slug).trim() : '';
   const review = loadReviewState(repoRoot);
-  if (slug && review.humanApproved?.[slug]) {
-    const approved = review.humanApproved[slug];
-    if (approved.excludedFromPublicDirectoryRender || isExcludedFromPublicDirectoryRender(slug)) {
-      return '';
-    }
+  const approved = review.humanApproved?.[slug];
+  if (isExcludedFromPublicDirectoryRender(slug, approved)) return '';
+  if (approved) {
     const approvedUrl = String(approved.url || '').trim();
     if (approvedUrl) {
       const approvedQuality = assessPortDirectoryThumbnail(approvedUrl, { slug }, repoRoot);
@@ -237,6 +235,8 @@ function resolveDirectoryImageUrl(port, portGuide, repoRoot, verifiedBySlug) {
     }
   }
 
+  // A cleared replacement can only be used through its verified approval above.
+  if (isExcludedFromPublicDirectoryRender(slug)) return '';
   const ownerCandidates = loadDestinationOwnerCandidatesBySlug(repoRoot);
   const ownerPreview =
     slug && ownerCandidates[slug] ? String(ownerCandidates[slug]).trim() : '';
@@ -282,6 +282,8 @@ function resolveApprovedPortDestinationDisplayUrl({ slug, repoRoot, portGuide, p
     verifiedBySlug
   );
   if (url) return url;
+  if (isExcludedFromPublicDirectoryRender(slug) ||
+      isExcludedFromPublicDirectoryRender(slug, loadReviewState(repoRoot).humanApproved?.[slug])) return '';
   const fromPort = String(portImageUrl || '').trim();
   if (fromPort && isApprovedDestinationPhotographyUrl(fromPort)) {
     const q = assessPortDirectoryThumbnail(fromPort, { slug }, repoRoot);
@@ -306,6 +308,10 @@ function enrichSeoPortsForDirectoryIndex(
       repoRoot,
       verifiedBySlug
     );
+    if (!port.directoryImageUrl && (isExcludedFromPublicDirectoryRender(port.slug) ||
+        isExcludedFromPublicDirectoryRender(port.slug, loadReviewState(repoRoot).humanApproved?.[port.slug]))) {
+      port.directoryImageUrl = SEADAYS_NO_PHOTO_WEBP_PATH;
+    }
     const ownerEntry = port?.slug ? ownerEntries[port.slug] : null;
     if (ownerEntry?.locationCaption && port.directoryImageUrl === ownerEntry.directoryImageUrl) {
       port.directoryImageAlt = ownerEntry.depictedDestination;

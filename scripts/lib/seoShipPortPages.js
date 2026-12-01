@@ -30,6 +30,7 @@ const {
 } = require('./portGuideSections');
 const { usesPassengerEditorialLead, preparePassengerGuideText } = require('./publicGuideCopySanitize');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
+const { isExcludedFromPublicDirectoryRender } = require('./destinationPhotoBatch02GeoPolicy');
 const { loadDestinationOwnerPortEntryBySlug } = require('./portsDirectoryImageResolve');
 const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 const {
@@ -171,8 +172,7 @@ function resolveRepoAssetPath(repoRoot, sitePath) {
 function pickHumanApprovedDestinationHero(portSlug, humanBySlug, repoRoot) {
   const approved = humanBySlug && portSlug ? humanBySlug[portSlug] : null;
   if (!approved || typeof approved !== 'object') return null;
-  const hasOwnerDownloadsApply = Boolean(approved.ownerDownloadsApply && typeof approved.ownerDownloadsApply === 'object');
-  if (approved.excludedFromPublicDirectoryRender === true && !hasOwnerDownloadsApply) return null;
+  if (isExcludedFromPublicDirectoryRender(portSlug, approved)) return null;
   const url = String(approved.url || '').trim();
   if (!url || !isApprovedDestinationPhotographyUrl(url)) return null;
   if (url.startsWith('/')) {
@@ -1653,15 +1653,17 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   const repoRoot = opts.repoRoot || path.join(__dirname, '..', '..');
   const humanBySlug = loadPortsDirectoryHumanApprovedBySlug(repoRoot);
   const humanApproved = pickHumanApprovedDestinationHero(port.slug, humanBySlug, repoRoot);
-  const licensedHero = humanApproved ? { html: '', url: '' } : buildLicensedHero(guide, h1);
-  const ownerEntry = port?.slug ? loadDestinationOwnerPortEntryBySlug(repoRoot)[port.slug] : null;
+  const photoWithheld = isExcludedFromPublicDirectoryRender(port.slug, humanBySlug[port.slug]) ||
+    (!humanApproved && isExcludedFromPublicDirectoryRender(port.slug));
+  const licensedHero = humanApproved || photoWithheld ? { html: '', url: '' } : buildLicensedHero(guide, h1);
+  const ownerEntry = port?.slug && !photoWithheld ? loadDestinationOwnerPortEntryBySlug(repoRoot)[port.slug] : null;
   let ownerHeroUrl = String(ownerEntry?.heroImageUrl || ownerEntry?.directoryImageUrl || '').trim();
   const reviewedPhoto = ownerEntry?.verificationStatus === 'VERIFIED_PORT_PHOTO' ? ownerEntry : null;
   if (humanApproved || reviewedPhoto) ownerHeroUrl = '';
   const ownerHero =
     ownerHeroUrl && isApprovedDestinationPhotographyUrl(ownerHeroUrl) ? ownerHeroUrl : '';
   const portImageCandidate =
-    port.image_url && !articleImages.has(port.image_url) ? String(port.image_url).trim() : '';
+    !photoWithheld && port.image_url && !articleImages.has(port.image_url) ? String(port.image_url).trim() : '';
   const approvedPortImage =
     portImageCandidate && isApprovedDestinationPhotographyUrl(portImageCandidate)
       ? portImageCandidate

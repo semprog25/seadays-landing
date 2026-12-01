@@ -43,7 +43,8 @@ function readIndexMarkers(html) {
     imgTags: (html.match(/<img/g) || []).length,
     wikimedia: html.includes('upload.wikimedia.org') ? 1 : 0,
     regionImages: (html.match(/region-card-image/g) || []).length,
-    curacaoNeutral: hasNeutralDirectoryCard(html, 'curacao-willemstad-curacao'),
+    curacaoRestored: slugCardSnippet(html, 'curacao-willemstad-curacao').includes('data-verified-photo="1"') &&
+      slugCardSnippet(html, 'curacao-willemstad-curacao').includes('destination-owner-downloads-53-curacao-willemstad-curacao.webp'),
     costaMayaNeutral: hasNeutralDirectoryCard(html, 'costa-maya-mexico'),
   };
 }
@@ -56,7 +57,7 @@ function assertProductionIndexMarkers(html, label) {
   assert(m.imgTags >= 50, `${label}: directory img tags (got ${m.imgTags})`);
   assert(m.wikimedia === 0, `${label}: no Wikimedia destination URLs`);
   assert(m.regionImages >= 10, `${label}: region card images (got ${m.regionImages})`);
-  assert(m.curacaoNeutral, `${label}: Curaçao neutral card`);
+  assert(m.curacaoRestored, `${label}: exact verified Curaçao owner replacement`);
   assert(m.costaMayaNeutral, `${label}: Costa Maya neutral card`);
   assert(!/owner-review|reject13-debug|image-review-label/i.test(html), `${label}: no debug labels`);
 
@@ -69,7 +70,10 @@ function assertProductionIndexMarkers(html, label) {
       const ha = JSON.parse(
         fs.readFileSync(path.join(repoRoot, 'data', 'ports-directory-image-review-state.json'), 'utf8')
       ).humanApproved?.[row.portSlug];
-      if (ha?.url) assert(!html.includes(ha.url), `${label}: excluded tile absent ${row.portSlug}`);
+      if (ha?.url && isExcludedFromPublicDirectoryRender(row.portSlug, ha)) {
+        assert(!html.includes(ha.url), `${label}: excluded tile absent ${row.portSlug}`);
+      }
+      assert(!html.includes(row.localAssetPath), `${label}: superseded geography-held photo absent ${row.portSlug}`);
     }
   }
   assert(eligible === 23, `${label}: 23 eligible batch02 public photos`);
