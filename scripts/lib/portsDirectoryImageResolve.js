@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { assessPortDirectoryThumbnail, loadReviewState } = require('./directoryThumbnailQuality');
+const { assessPortDirectoryThumbnail, loadReviewState, ownerPortsDirectoryAssetExists } = require('./directoryThumbnailQuality');
 const {
   isApprovedDestinationPhotographyUrl,
   isCatalogRecordApprovedForDestinationDisplay,
@@ -222,18 +222,20 @@ function loadVerifiedPortDestinationUrlBySlug(repoRoot) {
   return map;
 }
 
+function resolveOwnerApprovedPortPhotoUrl(slug, approved, repoRoot) {
+  if (isExcludedFromPublicDirectoryRender(slug, approved)) return '';
+  const url = String(approved?.url || '').trim();
+  if (!isApprovedDestinationPhotographyUrl(url)) return '';
+  if (url.startsWith('/') && !ownerPortsDirectoryAssetExists(url, repoRoot)) return '';
+  return url;
+}
+
 function resolveDirectoryImageUrl(port, portGuide, repoRoot, verifiedBySlug) {
   const slug = port?.slug ? String(port.slug).trim() : '';
   const review = loadReviewState(repoRoot);
   const approved = review.humanApproved?.[slug];
-  if (isExcludedFromPublicDirectoryRender(slug, approved)) return '';
-  if (approved) {
-    const approvedUrl = String(approved.url || '').trim();
-    if (approvedUrl) {
-      const approvedQuality = assessPortDirectoryThumbnail(approvedUrl, { slug }, repoRoot);
-      if (approvedQuality.ok) return approvedUrl;
-    }
-  }
+  // An unavailable or withheld owner binding cannot authorize a different photo.
+  if (approved) return resolveOwnerApprovedPortPhotoUrl(slug, approved, repoRoot);
 
   // A cleared replacement can only be used through its verified approval above.
   if (isExcludedFromPublicDirectoryRender(slug)) return '';
@@ -282,8 +284,7 @@ function resolveApprovedPortDestinationDisplayUrl({ slug, repoRoot, portGuide, p
     verifiedBySlug
   );
   if (url) return url;
-  if (isExcludedFromPublicDirectoryRender(slug) ||
-      isExcludedFromPublicDirectoryRender(slug, loadReviewState(repoRoot).humanApproved?.[slug])) return '';
+  if (loadReviewState(repoRoot).humanApproved?.[slug] || isExcludedFromPublicDirectoryRender(slug)) return '';
   const fromPort = String(portImageUrl || '').trim();
   if (fromPort && isApprovedDestinationPhotographyUrl(fromPort)) {
     const q = assessPortDirectoryThumbnail(fromPort, { slug }, repoRoot);
@@ -300,6 +301,7 @@ function enrichSeoPortsForDirectoryIndex(
   const ownerEntries = loadDestinationOwnerPortEntryBySlug(repoRoot);
   const { humanApproved } = loadReviewState(repoRoot);
   for (const port of seoPorts) {
+    const approval = humanApproved[port.slug];
     const appPortId = slugToAppPortId[port.slug] || '';
     const portGuide =
       (appPortId && publicGuidesByAppPortId[appPortId]) || null;
@@ -309,11 +311,9 @@ function enrichSeoPortsForDirectoryIndex(
       repoRoot,
       verifiedBySlug
     );
-    if (!port.directoryImageUrl && (isExcludedFromPublicDirectoryRender(port.slug) ||
-        isExcludedFromPublicDirectoryRender(port.slug, loadReviewState(repoRoot).humanApproved?.[port.slug]))) {
+    if (!port.directoryImageUrl && (approval || isExcludedFromPublicDirectoryRender(port.slug))) {
       port.directoryImageUrl = SEADAYS_NO_PHOTO_WEBP_PATH;
     }
-    const approval = humanApproved[port.slug];
     const preserveFullComposition = approval?.geographyVerification?.authority === 'owner';
     if ((approval?.ownerReview || preserveFullComposition) && port.directoryImageUrl === approval.url) {
       port.directoryImageAlt = approval.depictedDestination;
@@ -426,6 +426,7 @@ module.exports = {
   loadDestinationOwnerCandidatesBySlug,
   loadDestinationOwnerPortEntryBySlug,
   resolveDirectoryImageUrl,
+  resolveOwnerApprovedPortPhotoUrl,
   enrichSeoPortsForDirectoryIndex,
   enrichSeoShipsForDirectoryIndex,
   resetPortsDirectoryImageCachesForTests,

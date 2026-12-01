@@ -8,9 +8,13 @@
 
 const fs = require('fs')
 const path = require('path')
+const os = require('node:os')
 const { createHash } = require('node:crypto')
 const { isExcludedFromPublicDirectoryRender } = require('./lib/destinationPhotoBatch02GeoPolicy')
-const { buildHumanApprovedHeroCaption } = require('./lib/seoShipPortPages')
+const { buildHumanApprovedHeroCaption, buildPortDetailHtml } = require('./lib/seoShipPortPages')
+const { buildPortsIndexHtml } = require('./lib/portsDirectoryIndex')
+const { resetDirectoryThumbnailQualityCachesForTests } = require('./lib/directoryThumbnailQuality')
+const { resolveDirectoryImageUrl, resolveApprovedPortDestinationDisplayUrl } = require('./lib/portsDirectoryImageResolve')
 
 const repoRoot = path.join(__dirname, '..')
 const BASE_URL = 'https://seadays.app'
@@ -30,6 +34,8 @@ const applySlugs = report.rows.filter((r) => r.type === 'port').map((r) => r.slu
 const regenSlugs = applySlugs.filter((s) => s !== 'goa-india')
 const ownerReviewId = 'port-photography-20261201-21cacc97d7e4'
 const reviewed = Object.entries(humanApproved).filter(([, photo]) => photo.ownerReview?.reviewId === ownerReviewId)
+const confirmed = Object.entries(humanApproved).filter(([, photo]) =>
+  photo.geographyVerification?.evidence === 'qa-evidence/port-photography-owner-decisions-20261201/OWNER_GEOGRAPHY_OVERRIDE.md')
 const fav = 'seadaysfav.png'
 
 function absFromHuman(url) {
@@ -86,10 +92,7 @@ function checkOwnerReview() {
   const csv = fs.readFileSync(path.join(archive, 'seadays-port-photography-decisions-20261201.csv'))
   const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
   assert(sha256(csv) === fs.readFileSync(path.join(archive, 'SHA256SUMS'), 'utf8').trim().split(/\s+/)[0], 'owner CSV checksum')
-  assert(reviewed.length === 16, '16 CSV selections after the Bremerhaven override')
-  assert(reviewed.filter(([, photo]) => photo.ownerDecision === 'APPROVE_A').length === 10, '10 applicable A selections')
-  assert(reviewed.filter(([, photo]) => photo.ownerDecision === 'APPROVE_B').length === 6, '6 B selections')
-  assert(reviewed.filter(([, photo]) => /^CC BY-SA/.test(photo.licenseTerms)).length === 11, '11 ShareAlike photographs')
+  assert(reviewed.map(([slug]) => slug).sort().join(',') === 'costa-maya-mexico,nice-france', 'applicable CSV selections')
   for (const [slug, photo] of reviewed) {
     assert(photo.url === `/assets/img/ports-directory/ports/${slug}/destination-owner-approved-20261201.jpg`, `${slug} local owner asset`)
     const bytes = fs.readFileSync(path.join(repoRoot, photo.url.slice(1)))
@@ -103,8 +106,8 @@ function checkOwnerReview() {
     assert(figure.includes('max-height: none;'), `${slug} desktop caption space`)
     assert(!/^CC BY-SA/.test(photo.licenseTerms) || /same licence/i.test(caption), `${slug} ShareAlike disclosure`)
   }
-  for (const slug of ['bremen-germany', 'bremerhaven-germany']) {
-    const photo = humanApproved[slug]
+  assert(confirmed.length === 16, '16 existing photographs under owner authority')
+  for (const [slug, photo] of confirmed) {
     assert(photo.productionGeoVerified === true && photo.geographyVerification?.authority === 'owner', `${slug} owner geography confirmation`)
     assert(photo.url === `/assets/img/ports-directory/ports/${slug}/destination-owner-downloads-53-${slug}.webp`, `${slug} original photo path`)
     const bytes = fs.readFileSync(path.join(repoRoot, photo.url.slice(1)))
@@ -128,14 +131,54 @@ function checkOwnerReview() {
   assert(adabya?.includes('data-verified-photo="0"') && !humanApproved['adabya-egypt'], 'Adabya sourcing hold')
 }
 
+function checkOwnerAuthorityDuringGeneration() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seadays-photo-authority-'))
+  const slug = 'owner-fixture-germany'
+  const approvedUrl = `/assets/img/ports-directory/ports/${slug}/owner.webp`
+  const automatedUrl = 'https://images.pexels.com/photos/999999999/pexels-photo-999999999.jpeg'
+  const approvedPath = path.join(root, approvedUrl.slice(1))
+  const statePath = path.join(root, 'data/ports-directory-image-review-state.json')
+  const port = { slug, name: 'Owner fixture', country: 'Germany', region: 'Northern Europe', image_url: automatedUrl }
+  const hero = { url: automatedUrl, author: 'Automatic candidate', license: 'Pexels License', licenseUrl: 'https://www.pexels.com/license/' }
+  const state = JSON.stringify({ humanApproved: { [slug]: { url: approvedUrl } } })
+  resetDirectoryThumbnailQualityCachesForTests()
+  try {
+    fs.mkdirSync(path.dirname(approvedPath), { recursive: true })
+    fs.mkdirSync(path.dirname(statePath), { recursive: true })
+    const bytes = fs.readFileSync(path.join(repoRoot, humanApproved['bremen-germany'].url.slice(1)))
+    fs.writeFileSync(approvedPath, bytes)
+    fs.writeFileSync(statePath, state)
+    const renderIndex = () => buildPortsIndexHtml({ repoRoot: root, ports: [port] })
+    const renderGuide = () => buildPortDetailHtml(port, [], [], [], {
+      baseUrl: BASE_URL, repoRoot: root, portGuide: { hero }, affiliate: {}, defaultImage: '/fallback.webp',
+    })
+    assert(resolveDirectoryImageUrl(port, { hero }, root, { [slug]: automatedUrl }) === approvedUrl, 'owner photo beats catalogue sources')
+    for (const html of [renderIndex(), renderGuide()]) {
+      assert(html.includes(`src="${approvedUrl}"`) && !html.includes(automatedUrl), 'regeneration keeps the owner photo')
+    }
+    assert(fs.readFileSync(approvedPath).equals(bytes) && fs.readFileSync(statePath, 'utf8') === state, 'regeneration preserves the asset and approval')
+    fs.unlinkSync(approvedPath)
+    assert(resolveApprovedPortDestinationDisplayUrl({ slug, repoRoot: root, portGuide: { hero }, portImageUrl: automatedUrl }) === '', 'missing owner file cannot authorize an automated candidate')
+    const index = renderIndex()
+    const guide = renderGuide()
+    assert(!index.includes(automatedUrl) && index.includes('data-verified-photo="0"'), 'missing owner photo uses the directory fallback')
+    assert(!guide.includes(automatedUrl) && guide.includes('property="og:image" content="/fallback.webp"'), 'missing owner photo preserves the default guide preview')
+    assert(fs.readFileSync(statePath, 'utf8') === state, 'a missing file leaves the approval in place')
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+    resetDirectoryThumbnailQualityCachesForTests()
+  }
+}
+
 function main() {
   for (const slug of new Set([...regenSlugs, ...reviewed.map(([slug]) => slug)])) checkPort(slug)
   checkOwnerReview()
+  checkOwnerAuthorityDuringGeneration()
 
   const goa = fs.readFileSync(path.join(repoRoot, 'ports', 'goa-india', 'index.html'), 'utf8')
   assert(/http-equiv=["']refresh["']/i.test(goa) && /mormugao-port-goa-india/.test(goa), 'goa-india must remain redirect stub')
 
-  console.log(`OK test-port-guide-human-approved-hero (${regenSlugs.length} historical checks, 16 CSV selections, two owner overrides + Goa redirect)`)
+  console.log(`OK test-port-guide-human-approved-hero (${regenSlugs.length} historical checks, owner authority and fallback during generation, Goa redirect)`)
 }
 
 main()

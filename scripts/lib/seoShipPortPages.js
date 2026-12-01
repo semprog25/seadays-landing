@@ -31,7 +31,7 @@ const {
 const { usesPassengerEditorialLead, preparePassengerGuideText } = require('./publicGuideCopySanitize');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
 const { isExcludedFromPublicDirectoryRender } = require('./destinationPhotoBatch02GeoPolicy');
-const { loadDestinationOwnerPortEntryBySlug } = require('./portsDirectoryImageResolve');
+const { loadDestinationOwnerPortEntryBySlug, resolveOwnerApprovedPortPhotoUrl } = require('./portsDirectoryImageResolve');
 const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 const {
   PORT_DESTINATION_HERO_CSS,
@@ -156,30 +156,6 @@ function loadPortsDirectoryHumanApprovedBySlug(repoRoot) {
   } catch {
     return {};
   }
-}
-
-function resolveRepoAssetPath(repoRoot, sitePath) {
-  const s = String(sitePath || '').trim();
-  if (!s.startsWith('/')) return '';
-  return path.join(repoRoot, s.replace(/^\//, ''));
-}
-
-/**
- * Owner-directory human approvals for port guides: must pass photography policy.
- * On-disk assets under /assets/ must exist so static OG previews never 404.
- * @returns {object|null}
- */
-function pickHumanApprovedDestinationHero(portSlug, humanBySlug, repoRoot) {
-  const approved = humanBySlug && portSlug ? humanBySlug[portSlug] : null;
-  if (!approved || typeof approved !== 'object') return null;
-  if (isExcludedFromPublicDirectoryRender(portSlug, approved)) return null;
-  const url = String(approved.url || '').trim();
-  if (!url || !isApprovedDestinationPhotographyUrl(url)) return null;
-  if (url.startsWith('/')) {
-    const abs = resolveRepoAssetPath(repoRoot, url);
-    if (!abs || !fs.existsSync(abs)) return null;
-  }
-  return approved;
 }
 
 function absolutePublicImageUrl(baseUrl, url) {
@@ -1652,10 +1628,10 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   const blogPick = blogArticles.slice(0, 3);
   const articleImages = new Set(blogPick.map((a) => pickArticleImage(a)).filter(Boolean));
   const repoRoot = opts.repoRoot || path.join(__dirname, '..', '..');
-  const humanBySlug = loadPortsDirectoryHumanApprovedBySlug(repoRoot);
-  const humanApproved = pickHumanApprovedDestinationHero(port.slug, humanBySlug, repoRoot);
-  const photoWithheld = isExcludedFromPublicDirectoryRender(port.slug, humanBySlug[port.slug]) ||
-    (!humanApproved && isExcludedFromPublicDirectoryRender(port.slug));
+  const approval = loadPortsDirectoryHumanApprovedBySlug(repoRoot)[port.slug];
+  const approvedUrl = resolveOwnerApprovedPortPhotoUrl(port.slug, approval, repoRoot);
+  const humanApproved = approvedUrl ? approval : null;
+  const photoWithheld = !approvedUrl && (approval || isExcludedFromPublicDirectoryRender(port.slug));
   const licensedHero = humanApproved || photoWithheld ? { html: '', url: '' } : buildLicensedHero(guide, h1);
   const ownerEntry = port?.slug && !photoWithheld ? loadDestinationOwnerPortEntryBySlug(repoRoot)[port.slug] : null;
   let ownerHeroUrl = String(ownerEntry?.heroImageUrl || ownerEntry?.directoryImageUrl || '').trim();
@@ -1671,7 +1647,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
       : '';
   let displayImageUrl = '';
   if (licensedHero.url) displayImageUrl = licensedHero.url;
-  else if (humanApproved) displayImageUrl = String(humanApproved.url || '').trim();
+  else if (humanApproved) displayImageUrl = approvedUrl;
   else if (ownerHero) displayImageUrl = ownerHero;
   else if (approvedPortImage) displayImageUrl = approvedPortImage;
   const ogImage = displayImageUrl

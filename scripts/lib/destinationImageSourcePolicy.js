@@ -3,11 +3,8 @@
 const { isSeadaysNoPhotoPlaceholderUrl, isSeadaysBackToRegionsNavigationUrl } = require('./seadaysNoPhotoAsset');
 
 /**
- * Destination photography order:
- * 1. Pexels  2. Unsplash  3. Wikimedia Commons for region/country browse only
- * 4. Seadays no-photo placeholder.
- * Port destination heroes stay Pexels/Unsplash/owner assets until a country or region
- * photo is explicitly published. Ship heroes and terminal photos are unchanged.
+ * Owner decisions and published owner approvals take precedence over catalogue candidates.
+ * Provider ordering applies only when sourcing an alternative for owner approval.
  */
 
 const PEXELS_IMAGE_HOST = 'images.pexels.com';
@@ -15,7 +12,7 @@ const UNSPLASH_IMAGE_HOSTS = new Set(['images.unsplash.com', 'plus.unsplash.com'
 const OWNER_ASSET_PREFIX = '/assets/img/ports-directory/';
 
 const DESTINATION_POLICY_NOTE =
-  'Destination photography order: Pexels, then Unsplash, then Wikimedia Commons for region and country browse only when those have no suitable landscape, then the Seadays no-photo placeholder. Commons files must have a commercial-reuse licence (CC0, CC BY, CC BY-SA, or public domain). Port destination heroes are not filled from Commons until an owner-approved country or region image is published. Ship heroes and terminal infrastructure photos are unchanged.';
+  'Photography authority: latest explicit owner decision, existing manually owner-approved website asset, verified owner-approved replacement, then the SeaDays fallback. Catalogue generation preserves owner-approved bindings and files. When sourcing an alternative, use Pexels, Unsplash, or Wikimedia Commons for region and country browse under a commercial-reuse licence. Port heroes may use owner-approved local assets. Preserve verified credits, licence terms and full composition.';
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;

@@ -48,7 +48,7 @@ function readIndexMarkers(html) {
     costaMayaRestored: slugCardSnippet(html, 'costa-maya-mexico').includes('data-verified-photo="1"') &&
       slugCardSnippet(html, 'costa-maya-mexico').includes('/costa-maya-mexico/destination-owner-approved-20261201.jpg'),
     adabyaNeutral: hasNeutralDirectoryCard(html, 'adabya-egypt'),
-    ownerPhotosUncropped: ['bremen-germany', 'bremerhaven-germany'].every(slug => {
+    ownerPhotosUncropped: ['bremen-germany', 'bremerhaven-germany', 'mormugao-port-goa-india', 'new-mangalore-india'].every(slug => {
       const card = slugCardSnippet(html, slug);
       return card.includes(`destination-owner-downloads-53-${slug}.webp`) && card.includes('object-fit:contain;');
     }),
@@ -67,7 +67,7 @@ function assertProductionIndexMarkers(html, label) {
   assert(m.costaMayaRestored && !html.includes('destination-exterior-batch02-alt-pexels-1450352.webp'),
     `${label}: Costa Maya uses its verified replacement`);
   assert(m.adabyaNeutral, `${label}: Adabya neutral card`);
-  assert(m.ownerPhotosUncropped, `${label}: exact Bremen and Bremerhaven photographs display in full`);
+  assert(m.ownerPhotosUncropped, `${label}: owner-authority photographs display in full`);
   assert(!/owner-review|reject13-debug|image-review-label/i.test(html), `${label}: no debug labels`);
 
   const finalPath = path.join(repoRoot, 'data', 'destination-photo-batch-02-final-approvals.json');
