@@ -31,6 +31,7 @@ const {
 const { usesPassengerEditorialLead, preparePassengerGuideText } = require('./publicGuideCopySanitize');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
 const { loadDestinationOwnerPortEntryBySlug } = require('./portsDirectoryImageResolve');
+const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 const {
   PORT_DESTINATION_HERO_CSS,
   buildPortDestinationHeroHtml,
@@ -1413,9 +1414,9 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   const title = `${ship.name} Cruise Ship Guide | ${ship.cruise_line}`;
   const h1 = `${ship.name} Cruise Ship Guide`;
   const metaDesc = buildShipMetaDescription(ship);
-  const licensedHero = ship.verifiedHeroGuide
-    ? buildLicensedHero({ hero: ship.verifiedHeroGuide }, `${ship.name} cruise ship`)
-    : { html: '', url: '' };
+  const licensedHero = ship.noPhotoHero
+    ? buildShipNoPhotoHero(BASE_URL)
+    : buildLicensedHero({ hero: ship.verifiedHeroGuide }, `${ship.name} cruise ship`);
   const ogImage = licensedHero.url || ship.image_url || opts.defaultImage;
   const whyBullets = buildShipWhyBullets(ship, overviewText);
   const faqItems = buildShipFaqItems(ship);
@@ -1590,13 +1591,27 @@ function buildLicensedHero(guide, fallbackAlt) {
   const titleHtml = hero.title ? `“${escapeHtml(hero.title)}”` : '';
   const licenseHtml = `<a href="${escapeHtml(licenseUrl)}">${escapeHtml(license)}</a>`;
   const caption = ['Photo:', authorHtml, sourceHtml, titleHtml, licenseHtml].filter(Boolean).join(' / ').replace(/^Photo: \/ /, 'Photo: ');
+  const approvedPath = hero.approvedShipPhotoPath;
+  const image = approvedPath
+    ? `<img class="seo-hero-img" src="${escapeHtml(approvedPath)}" alt="${escapeHtml(alt)}" width="${hero.width}" height="${hero.height}" loading="eager" decoding="async" style="height:auto;max-height:none;object-fit:contain" onerror="this.onerror=null;this.alt='';this.nextElementSibling.hidden=true;this.src='${SEADAYS_NO_PHOTO_WEBP_PATH}'">`
+    : `<img class="seo-hero-img" src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" width="1280" loading="eager" decoding="async">`;
+  const disclosure = approvedPath && hero.adaptationNote
+    ? ` <span class="seo-hero-adaptation">${escapeHtml(hero.adaptationNote)}</span>`
+    : '';
   return {
     url,
     html:
       `<figure class="seo-hero">` +
-      `<img class="seo-hero-img" src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" width="1280" loading="eager" decoding="async">` +
-      `<figcaption>${caption}</figcaption>` +
+      image +
+      `<figcaption>${caption}${disclosure}</figcaption>` +
       `</figure>`,
+  };
+}
+
+function buildShipNoPhotoHero(baseUrl) {
+  return {
+    url: `${baseUrl}${SEADAYS_NO_PHOTO_WEBP_PATH}`,
+    html: `<figure class="seo-hero"><img class="seo-hero-img" src="${SEADAYS_NO_PHOTO_WEBP_PATH}" alt="" width="1014" height="601" loading="eager" decoding="async" style="height:auto;object-fit:contain"></figure>`,
   };
 }
 
@@ -1846,4 +1861,5 @@ module.exports = {
   buildShipAggregateRatingJsonLd,
   buildHumanApprovedHeroCaption,
   buildLicensedHero,
+  buildShipNoPhotoHero,
 };

@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Regenerate /ships/index.html with Wikimedia hero thumbnails from local harvest manifest.
+ * Regenerate /ships/index.html with verified and owner-reviewed ship images.
  *
  * Usage:
  *   node scripts/regenerate-ships-index.js
@@ -14,6 +14,7 @@ const { buildShipsIndexHtml } = require('./generateBlogs');
 const { buildSeoShipRecords } = require('./lib/seoShipPortPages');
 const { allShips: APP_ALL_SHIPS } = require('./lib/appCruiseDataset');
 const { enrichSeoShipsForDirectoryIndex } = require('./lib/portsDirectoryImageResolve');
+const { isSeadaysNoPhotoPlaceholderUrl } = require('./lib/seadaysNoPhotoAsset');
 
 const repoRoot = path.join(__dirname, '..');
 const indexPath = path.join(repoRoot, 'ships/index.html');
@@ -29,7 +30,7 @@ function main() {
   const activeShips = APP_ALL_SHIPS.filter((s) => !s.status || s.status === 'active');
   const seoShips = buildSeoShipRecords(activeShips);
   enrichSeoShipsForDirectoryIndex(seoShips, { repoRoot });
-  const withPhotos = seoShips.filter((s) => String(s.directoryImageUrl || '').trim()).length;
+  const withPhotos = seoShips.filter((s) => s.directoryImageUrl && !isSeadaysNoPhotoPlaceholderUrl(s.directoryImageUrl)).length;
   const html = buildShipsIndexHtml({
     ships: seoShips,
     articles: [],
