@@ -227,9 +227,10 @@ function buildHumanApprovedHeroCaption(approved) {
   const licenseUrl = String(approved.licenseUrl || '').trim();
   const sourcePageUrl = String(approved.sourcePageUrl || '').trim();
   const reviewed = approved.verificationStatus === 'VERIFIED_PORT_PHOTO';
-  const sourceLabel = reviewed && approved.provider === 'Wikimedia Commons'
-    ? approved.providerImageId
-    : inferStockSourceLabel(approved);
+  const sourceLabel = String(approved.creditSourceTitle || '').trim() ||
+    (reviewed && approved.provider === 'Wikimedia Commons'
+      ? approved.providerImageId
+      : inferStockSourceLabel(approved));
 
   const modNote = String(approved.creditModifications || '').trim();
 
