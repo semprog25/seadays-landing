@@ -30,6 +30,22 @@ const GUEST_REVIEW_EXACT = [
   'ships/celebrity-solstice/index.html',
 ];
 
+const SHIP_PHOTO_MANIFEST = 'data/owner-reviewed-ship-photography.json';
+const SHIP_PHOTO = 'assets/img/ships-directory/ships/example-ship/example-ship-123456789abc.webp';
+const SHIP_PHOTO_OUTPUTS = [
+  SHIP_PHOTO_MANIFEST,
+  SHIP_PHOTO,
+  'ships/index.html',
+  'ships/example-ship/index.html',
+  'ships/example-placeholder/index.html',
+];
+const SHIP_PHOTO_RELEASE = [
+  ...SHIP_PHOTO_OUTPUTS,
+  'scripts/generateBlogs.js',
+  'scripts/lib/seoShipPortPages.js',
+  'memory-bank/activeContext.md',
+];
+
 function test(name, fn) {
   fn();
   console.log('PASS', name);
@@ -52,6 +68,21 @@ function withTempGuard(body, fn) {
     else process.env.PORTS_REGEN_GATE_REPO_ROOT = prevGateRoot;
     fs.rmSync(dir, { recursive: true, force: true });
   }
+}
+
+function withCommittedShipPhotoRelease(fn) {
+  withTempGuard({ profile: 'guest-reviews-code-only', exactPaths: GUEST_REVIEW_EXACT }, (dir) => {
+    for (const relativePath of SHIP_PHOTO_OUTPUTS) {
+      const file = path.join(dir, relativePath);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, 'fixture');
+    }
+    fs.writeFileSync(path.join(dir, SHIP_PHOTO_MANIFEST), JSON.stringify({
+      photos: { 'example-ship': { imagePath: `/${SHIP_PHOTO}` } },
+      noPhotoSlugs: ['example-placeholder'],
+    }));
+    fn(dir);
+  });
 }
 
 test('no guard file leaves push classification unchanged', () => {
@@ -135,6 +166,44 @@ test('guard missing exactPaths self-entry is rejected at load', () => {
       assert.ok(loaded.error);
     }
   );
+});
+
+test('complete committed ship photography release skips push generation', () => {
+  withCommittedShipPhotoRelease((dir) => {
+    const verdict = evaluatePushReleaseGuard(SHIP_PHOTO_RELEASE, { repoRoot: dir });
+    assert.strictEqual(verdict?.action, 'suppress');
+    const plan = resolveGenerationPlan({ eventName: 'push', changedFiles: SHIP_PHOTO_RELEASE });
+    assert.strictEqual(plan.channel, 'skip');
+    assert.strictEqual(plan.skip, true);
+    assert.strictEqual(plan.allowOrphanCleanup, false);
+  });
+});
+
+test('ship photography suppression requires all committed outputs and rejects mixed scope', () => {
+  withCommittedShipPhotoRelease((dir) => {
+    const check = (files) => evaluatePushReleaseGuard(files, { repoRoot: dir });
+    for (const output of SHIP_PHOTO_OUTPUTS) {
+      assert.strictEqual(check(SHIP_PHOTO_RELEASE.filter((file) => file !== output)), null, output);
+    }
+    for (const extra of [
+      'ports/index.html',
+      'scripts/lib/portGuideSections.js',
+      'blog/example/index.html',
+      'ships/unapproved/index.html',
+      'sitemap.xml',
+    ]) {
+      assert.strictEqual(check([...SHIP_PHOTO_RELEASE, extra]), null, extra);
+    }
+    fs.renameSync(path.join(dir, SHIP_PHOTO), path.join(dir, 'missing-photo.webp'));
+    assert.strictEqual(check(SHIP_PHOTO_RELEASE), null);
+  });
+});
+
+test('invalid configured release guard still rejects an otherwise complete ship release', () => {
+  withCommittedShipPhotoRelease((dir) => {
+    fs.writeFileSync(path.join(dir, '.github/ci-generation-release-guard.json'), '{not-json');
+    assert.strictEqual(evaluatePushReleaseGuard(SHIP_PHOTO_RELEASE, { repoRoot: dir }).action, 'reject');
+  });
 });
 
 console.log('ci-generation-release-guard tests passed');

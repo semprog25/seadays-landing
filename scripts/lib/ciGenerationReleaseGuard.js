@@ -4,6 +4,17 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_GUARD_REL = '.github/ci-generation-release-guard.json';
+const SHIP_PHOTOGRAPHY_MANIFEST = 'data/owner-reviewed-ship-photography.json';
+const SHIP_PHOTOGRAPHY_SUPPORT_PATHS = new Set([
+  'memory-bank/activeContext.md',
+  'scripts/apply-ship-detail-verified-hero-publication.js',
+  'scripts/generateBlogs.js',
+  'scripts/lib/portsDirectoryImageResolve.js',
+  'scripts/lib/seoShipPortPages.js',
+  'scripts/lib/shipsDirectoryClient.js',
+  'scripts/regenerate-ships-index.js',
+]);
+const SHIP_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function normalizePath(file) {
   return String(file || '')
@@ -46,25 +57,62 @@ function samePathSet(a, b) {
   return true;
 }
 
+// A committed ship photography release already contains the complete website output.
+function isCompleteShipPhotographyRelease(changedFiles, repoRoot) {
+  const outputs = [SHIP_PHOTOGRAPHY_MANIFEST, 'ships/index.html'];
+  if (!outputs.every((file) => changedFiles.includes(file))) return false;
+
+  let manifest;
+  try {
+    manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, SHIP_PHOTOGRAPHY_MANIFEST), 'utf8'));
+  } catch {
+    return false;
+  }
+  const photos = manifest?.photos;
+  if (!photos || typeof photos !== 'object' || Array.isArray(photos) || !Array.isArray(manifest.noPhotoSlugs)) {
+    return false;
+  }
+  const entries = Object.entries(photos);
+  if (!entries.length) return false;
+  for (const [slug, photo] of entries) {
+    if (!SHIP_SLUG_RE.test(slug) || typeof photo?.imagePath !== 'string') return false;
+    const file = path.posix.basename(photo.imagePath);
+    const imagePath = `assets/img/ships-directory/ships/${slug}/${file}`;
+    if (!/^[a-z0-9-]+\.webp$/.test(file) || photo.imagePath !== `/${imagePath}`) return false;
+    outputs.push(imagePath, `ships/${slug}/index.html`);
+  }
+  for (const slug of manifest.noPhotoSlugs) {
+    if (typeof slug !== 'string' || !SHIP_SLUG_RE.test(slug) || Object.hasOwn(photos, slug)) return false;
+    outputs.push(`ships/${slug}/index.html`);
+  }
+
+  const changedOutputs = changedFiles.filter((file) => !SHIP_PHOTOGRAPHY_SUPPORT_PATHS.has(file));
+  return samePathSet(changedOutputs, outputs) &&
+    outputs.every((file) => fs.lstatSync(path.join(repoRoot, file), { throwIfNoEntry: false })?.isFile());
+}
+
 /**
- * Push-only release guard. Suppresses bulk generation only when changed files
- * exactly match an approved path set declared in the guard file at HEAD.
+ * Push-only release guard. Matches configured exact releases and complete
+ * committed ship photography output before ordinary generation classification.
  */
 function evaluatePushReleaseGuard(changedFiles, { repoRoot = process.cwd() } = {}) {
   const loaded = loadReleaseGuard(repoRoot);
-  if (!loaded) return null;
-  if (loaded.error) {
+  if (loaded?.error) {
     return { action: 'reject', reason: loaded.error };
   }
 
   const normalized = (Array.isArray(changedFiles) ? changedFiles : []).map(normalizePath).filter(Boolean);
   if (!normalized.length) return null;
 
-  if (samePathSet(normalized, loaded.exactPaths)) {
+  if (loaded && samePathSet(normalized, loaded.exactPaths)) {
     return {
       action: 'suppress',
       reason: `release-guard:${loaded.profile}:exact-path-match`,
     };
+  }
+
+  if (isCompleteShipPhotographyRelease(normalized, repoRoot)) {
+    return { action: 'suppress', reason: 'ship-photography-committed-release:exact-output-match' };
   }
 
   return null;
