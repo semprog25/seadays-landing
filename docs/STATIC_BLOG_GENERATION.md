@@ -127,16 +127,17 @@ This section records how **broken or wrong blog card / hero images** on `seadays
 
 ## Catalogue photography authority
 
-The website owns the manually approved photographs used by the website and app. Resolve choices in this order.
+The website is authoritative for all manually uploaded, manually selected and owner-approved ship and port photographs, including Bremen, Bremerhaven, Goa and Mangalore. Resolve choices in this order.
 
 1. Apply the latest explicit owner decision for the identity and asset.
 2. Keep the existing manually owner-approved website photograph.
 3. Use a verified replacement approved by the owner.
-4. Use the SeaDays fallback while a suitable asset is unavailable.
+4. Use an automatically sourced and verified photograph where no owner selection exists.
+5. Use the approved SeaDays fallback while a suitable asset is unavailable.
 
-The `humanApproved` records in `data/ports-directory-image-review-state.json` and the ship records in `data/owner-reviewed-ship-photography.json` are input to generation. Directory, guide and app catalogue bindings follow the same approved file for each canonical identity. Aliases use their canonical guide. A generator must preserve the approval and must never substitute an automated choice for an unavailable owner-approved file. Record explicit supersession against the exact asset and keep earlier decisions in provenance.
+The `humanApproved` records in `data/ports-directory-image-review-state.json`, the `FROZEN_OWNER` port selections in `data/ports-directory-destination-owner-candidates.json` and the ship records in `data/owner-reviewed-ship-photography.json` are input to generation. Directory, guide and app catalogue bindings follow the same approved file for each canonical identity. Aliases use their canonical guide. A generator must preserve the approval and must never substitute an automated choice for an unavailable owner-approved file. Record explicit supersession against the exact asset and keep earlier decisions in provenance.
 
-Use the owner's confirmation as geographical authority for the binding and reuse the documented evidence. Preserve the exact approved bytes, including any previously approved composition. Resize only if technically necessary and preserve aspect ratio and full composition. Retain the verified creator, source link, licence, actual modifications and applicable ShareAlike terms. Keep unresolved fields flagged.
+Owner upload or selection establishes geographical approval for the exact binding. Missing geotags, GPS coordinates, EXIF location metadata and geographical descriptions must never trigger rejection, replacement, hiding or a geography hold in generation, validation or audits. Reuse documented evidence and skip further geographical research on approved photographs. Preserve the exact approved bytes, including any previously approved composition. Resize only if technically necessary and preserve aspect ratio and full composition. Retain the verified creator, source link, licence, actual modifications and applicable ShareAlike terms. Keep unresolved fields flagged and leave unknown metadata unfilled.
 
 ## Contextual Internal Links
 

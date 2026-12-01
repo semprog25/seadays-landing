@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const { createHash } = require('node:crypto');
 const path = require('path');
 const { assessPortDirectoryThumbnail, loadReviewState, ownerPortsDirectoryAssetExists } = require('./directoryThumbnailQuality');
 const {
@@ -43,11 +44,13 @@ let verifiedShipHeroBySlugCache = null;
 let verifiedShipHeroUrlBySlugCache = null;
 let destinationOwnerCandidatesCache = null;
 let destinationOwnerPortEntriesCache = null;
+const destinationOwnerPayloads = new Map();
 
 function resetPortsDirectoryImageCachesForTests() {
   verifiedDestinationUrlBySlugCache = null;
   destinationOwnerCandidatesCache = null;
   destinationOwnerPortEntriesCache = null;
+  destinationOwnerPayloads.clear();
   verifiedShipHeroUrlBySlugCache = null;
   verifiedShipHeroBySlugCache = null;
 }
@@ -79,26 +82,31 @@ function shipImageUrlLooksGeneric(url) {
 }
 
 function readDestinationOwnerPayload(repoRoot) {
-  const filePath = path.join(
-    repoRoot,
-    'data',
-    'ports-directory-destination-owner-candidates.json'
-  );
-  if (!fs.existsSync(filePath)) return null;
-  try {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  } catch {
-    return null;
+  if (!destinationOwnerPayloads.has(repoRoot)) {
+    const file = path.join(repoRoot, 'data', 'ports-directory-destination-owner-candidates.json');
+    let payload = null;
+    if (fs.existsSync(file)) {
+      try {
+        payload = JSON.parse(fs.readFileSync(file, 'utf8'));
+      } catch {
+        // Treat an unreadable candidate manifest as unavailable.
+      }
+    }
+    destinationOwnerPayloads.set(repoRoot, payload);
   }
+  return destinationOwnerPayloads.get(repoRoot);
 }
 
 // These local files have a source and a visual review under the delegated photo programme.
 function isReviewedPortPhoto(slug, entry, repoRoot) {
-  if (entry?.verificationStatus !== 'VERIFIED_PORT_PHOTO') return false;
-  if (slug === 'nice-france' || isExcludedFromPublicDirectoryRender(slug)) return false;
+  const authority = entry?.visualApproval?.authority;
+  const frozen = authority === 'FROZEN_OWNER';
+  if (!frozen && (entry?.verificationStatus !== 'VERIFIED_PORT_PHOTO' || slug === 'nice-france')) return false;
+  if (isExcludedFromPublicDirectoryRender(slug)) return false;
   const url = entry.directoryImageUrl;
-  return entry.productionLicenseVerified === true && entry.productionGeoVerified === true &&
-    ['FROZEN_OWNER', 'DELEGATED_CODEX'].includes(entry.visualApproval?.authority) &&
+  const geographyApproved = frozen ||
+    (authority === 'DELEGATED_CODEX' && entry.productionGeoVerified === true);
+  return entry.productionLicenseVerified === true && geographyApproved &&
     Boolean(entry.sourcePageUrl && entry.photographer && entry.licenseTerms && entry.licenseUrl) &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) &&
     url === `/assets/img/ports-directory/ports/${slug}/reviewed-destination.webp` &&
@@ -114,7 +122,8 @@ function loadDestinationOwnerPortEntryBySlug(repoRoot) {
     payload?.ports && typeof payload.ports === 'object' ? payload.ports : {};
   for (const [slug, entry] of Object.entries(ports)) {
     if (!entry || typeof entry !== 'object') continue;
-    if (entry.verificationStatus === 'VERIFIED_PORT_PHOTO' && !isReviewedPortPhoto(slug, entry, repoRoot)) continue;
+    const reviewed = entry.verificationStatus === 'VERIFIED_PORT_PHOTO' || entry.visualApproval?.authority === 'FROZEN_OWNER';
+    if (reviewed && !isReviewedPortPhoto(slug, entry, repoRoot)) continue;
     map[slug] = entry;
   }
   destinationOwnerPortEntriesCache = map;
@@ -222,18 +231,34 @@ function loadVerifiedPortDestinationUrlBySlug(repoRoot) {
   return map;
 }
 
+function loadRecordedOwnerPortPhoto(slug, repoRoot) {
+  const explicit = loadReviewState(repoRoot).humanApproved[slug];
+  if (explicit) return explicit;
+  const entry = readDestinationOwnerPayload(repoRoot)?.ports?.[slug];
+  return entry?.visualApproval?.authority === 'FROZEN_OWNER' ? entry : null;
+}
+
 function resolveOwnerApprovedPortPhotoUrl(slug, approved, repoRoot) {
   if (isExcludedFromPublicDirectoryRender(slug, approved)) return '';
+  if (approved?.visualApproval?.authority === 'FROZEN_OWNER') {
+    return isReviewedPortPhoto(slug, approved, repoRoot) ? approved.directoryImageUrl : '';
+  }
   const url = String(approved?.url || '').trim();
   if (!isApprovedDestinationPhotographyUrl(url)) return '';
   if (url.startsWith('/') && !ownerPortsDirectoryAssetExists(url, repoRoot)) return '';
+  const confirmation = approved?.geographyVerification;
+  if (confirmation?.authority === 'owner' && confirmation.assetBlob) {
+    if (!url.startsWith('/')) return '';
+    const bytes = fs.readFileSync(path.join(repoRoot, url.slice(1)));
+    const blob = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+    if (blob !== confirmation.assetBlob) return '';
+  }
   return url;
 }
 
 function resolveDirectoryImageUrl(port, portGuide, repoRoot, verifiedBySlug) {
   const slug = port?.slug ? String(port.slug).trim() : '';
-  const review = loadReviewState(repoRoot);
-  const approved = review.humanApproved?.[slug];
+  const approved = loadRecordedOwnerPortPhoto(slug, repoRoot);
   // An unavailable or withheld owner binding cannot authorize a different photo.
   if (approved) return resolveOwnerApprovedPortPhotoUrl(slug, approved, repoRoot);
 
@@ -284,7 +309,7 @@ function resolveApprovedPortDestinationDisplayUrl({ slug, repoRoot, portGuide, p
     verifiedBySlug
   );
   if (url) return url;
-  if (loadReviewState(repoRoot).humanApproved?.[slug] || isExcludedFromPublicDirectoryRender(slug)) return '';
+  if (loadRecordedOwnerPortPhoto(slug, repoRoot) || isExcludedFromPublicDirectoryRender(slug)) return '';
   const fromPort = String(portImageUrl || '').trim();
   if (fromPort && isApprovedDestinationPhotographyUrl(fromPort)) {
     const q = assessPortDirectoryThumbnail(fromPort, { slug }, repoRoot);
@@ -299,9 +324,8 @@ function enrichSeoPortsForDirectoryIndex(
 ) {
   const verifiedBySlug = loadVerifiedPortDestinationUrlBySlug(repoRoot);
   const ownerEntries = loadDestinationOwnerPortEntryBySlug(repoRoot);
-  const { humanApproved } = loadReviewState(repoRoot);
   for (const port of seoPorts) {
-    const approval = humanApproved[port.slug];
+    const approval = loadRecordedOwnerPortPhoto(port.slug, repoRoot);
     const appPortId = slugToAppPortId[port.slug] || '';
     const portGuide =
       (appPortId && publicGuidesByAppPortId[appPortId]) || null;
@@ -426,6 +450,7 @@ module.exports = {
   loadDestinationOwnerCandidatesBySlug,
   loadDestinationOwnerPortEntryBySlug,
   resolveDirectoryImageUrl,
+  loadRecordedOwnerPortPhoto,
   resolveOwnerApprovedPortPhotoUrl,
   enrichSeoPortsForDirectoryIndex,
   enrichSeoShipsForDirectoryIndex,

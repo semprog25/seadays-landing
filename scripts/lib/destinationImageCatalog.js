@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
 const { loadDestinationOwnerPortEntryBySlug } = require('./portsDirectoryImageResolve');
+const { isExcludedFromPublicDirectoryRender } = require('./destinationPhotoBatch02GeoPolicy');
 
 const VERIFICATION = {
   VERIFIED: 'VERIFIED',
@@ -69,7 +70,7 @@ function buildDestinationImageCatalog(repoRoot, opts = {}) {
 
   for (const [slug, approved] of Object.entries(humanApproved)) {
     const portMeta = ports.find((p) => p.slug === slug);
-    const excluded = approved.excludedFromPublicDirectoryRender === true;
+    const excluded = isExcludedFromPublicDirectoryRender(slug, approved);
     pushRecord(byKey, `${slug}:port-destination`, {
       portSlug: slug,
       country: portMeta?.country || '',
@@ -77,6 +78,9 @@ function buildDestinationImageCatalog(repoRoot, opts = {}) {
       role: 'port-destination',
       provider: approved.provider || 'owner',
       displayUrl: approved.url || '',
+      sourcePageUrl: approved.sourcePageUrl || '',
+      photographer: approved.photographer || '',
+      licenseTerms: approved.licenseTerms || '',
       geographicEvidence: approved.depictedDestination || '',
       verificationStatus: excluded ? VERIFICATION.NEEDS_REVIEW : VERIFICATION.VERIFIED,
       attribution: approved.approvedBy ? `Approved ${approved.approvedAt || ''} by ${approved.approvedBy}` : '',
@@ -90,7 +94,7 @@ function buildDestinationImageCatalog(repoRoot, opts = {}) {
     if (!entry || typeof entry !== 'object') continue;
     const portMeta = ports.find((p) => p.slug === slug);
     const status =
-      String(entry.verificationStatus || '') === 'VERIFIED'
+      entry.visualApproval?.authority === 'FROZEN_OWNER' || ['VERIFIED', 'VERIFIED_PORT_PHOTO'].includes(entry.verificationStatus)
         ? VERIFICATION.VERIFIED
         : VERIFICATION.NEEDS_REVIEW;
     const url = String(entry.directoryImageUrl || entry.heroImageUrl || '').trim();
@@ -104,10 +108,12 @@ function buildDestinationImageCatalog(repoRoot, opts = {}) {
         displayUrl: url,
         focalPoint: entry.cropFocal?.directory || entry.cropFocal?.hero || null,
         geographicEvidence: entry.depictedDestination || entry.notes || '',
-        verificationStatus: humanApproved[slug] ? VERIFICATION.VERIFIED : status,
+        verificationStatus: humanApproved[slug]?.url === url
+          ? (isExcludedFromPublicDirectoryRender(slug, humanApproved[slug]) ? VERIFICATION.NEEDS_REVIEW : VERIFICATION.VERIFIED)
+          : status,
         sourcePageUrl: entry.sourcePageUrl || '',
         photographer: entry.photographer || '',
-        licenseTerms: entry.license || 'Owner-supplied Pexels/Unsplash import',
+        licenseTerms: entry.licenseTerms || entry.license || '',
         notes: entry.notes || '',
       });
     }

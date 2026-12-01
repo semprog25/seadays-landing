@@ -19,8 +19,8 @@ const {
 } = require('./seadaysNoPhotoAsset');
 const buildPortsDirectoryClientScriptSource = require('./portsDirectoryIndex.client');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
-const { assessPortDirectoryThumbnail, ownerPortsDirectoryAssetExists, loadReviewState } = require('./directoryThumbnailQuality');
-const { resolveOwnerApprovedPortPhotoUrl } = require('./portsDirectoryImageResolve');
+const { assessPortDirectoryThumbnail, ownerPortsDirectoryAssetExists } = require('./directoryThumbnailQuality');
+const { loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl } = require('./portsDirectoryImageResolve');
 const {
   buildDestinationDirectoryCardHtml,
   DESTINATION_DIRECTORY_CARD_CSS,
@@ -202,7 +202,7 @@ function portHasVerifiedDirectoryPhoto(port) {
  * @returns {{ hasVerifiedPhoto: boolean, imgUrl: string }}
  */
 function resolveVerifiedPortDirectoryImageUrl(port, repoRoot) {
-  const approval = loadReviewState(repoRoot).humanApproved[port.slug];
+  const approval = loadRecordedOwnerPortPhoto(port.slug, repoRoot);
   if (approval) {
     const imgUrl = resolveOwnerApprovedPortPhotoUrl(port.slug, approval, repoRoot);
     return { hasVerifiedPhoto: Boolean(imgUrl), imgUrl };

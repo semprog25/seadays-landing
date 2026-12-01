@@ -39,7 +39,10 @@ const COSTA_MAYA_OWNER_PREVIEW_SHA256 = '50f8f029de0a3187c91c2db8bd4013c7db003fe
 function isExcludedFromPublicDirectoryRender(slug, approvedPhoto) {
   if (approvedPhoto?.excludedFromPublicDirectoryRender === true) return true;
   if (!getProviderGeoContradiction(slug)) return false;
-  if (approvedPhoto?.productionGeoVerified !== true || approvedPhoto.productionLicenseVerified !== true) return true;
+  if (approvedPhoto?.productionLicenseVerified !== true) return true;
+  // This authority is tied to the exact asset. The resolver checks its recorded Git blob.
+  const ownerConfirmation = approvedPhoto.geographyVerification;
+  if (ownerConfirmation?.authority === 'owner' && /^[a-f0-9]{40}$/.test(ownerConfirmation.assetBlob)) return false;
   if (slug === 'costa-maya-mexico') {
     return !(
       approvedPhoto.url === COSTA_MAYA_OWNER_REPLACEMENT_URL &&

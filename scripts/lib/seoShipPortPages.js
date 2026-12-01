@@ -31,7 +31,7 @@ const {
 const { usesPassengerEditorialLead, preparePassengerGuideText } = require('./publicGuideCopySanitize');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
 const { isExcludedFromPublicDirectoryRender } = require('./destinationPhotoBatch02GeoPolicy');
-const { loadDestinationOwnerPortEntryBySlug, resolveOwnerApprovedPortPhotoUrl } = require('./portsDirectoryImageResolve');
+const { loadDestinationOwnerPortEntryBySlug, loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl } = require('./portsDirectoryImageResolve');
 const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 const {
   PORT_DESTINATION_HERO_CSS,
@@ -147,17 +147,6 @@ function pickFirstFiniteNumber(...values) {
   return null;
 }
 
-function loadPortsDirectoryHumanApprovedBySlug(repoRoot) {
-  const filePath = path.join(repoRoot, 'data', 'ports-directory-image-review-state.json');
-  if (!fs.existsSync(filePath)) return {};
-  try {
-    const payload = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    return payload.humanApproved && typeof payload.humanApproved === 'object' ? payload.humanApproved : {};
-  } catch {
-    return {};
-  }
-}
-
 function absolutePublicImageUrl(baseUrl, url) {
   const u = String(url || '').trim();
   if (!u) return '';
@@ -202,7 +191,7 @@ function buildHumanApprovedHeroCaption(approved) {
   const licenseTerms = String(approved.licenseTerms || '').trim();
   const licenseUrl = String(approved.licenseUrl || '').trim();
   const sourcePageUrl = String(approved.sourcePageUrl || '').trim();
-  const reviewed = approved.verificationStatus === 'VERIFIED_PORT_PHOTO';
+  const reviewed = approved.verificationStatus === 'VERIFIED_PORT_PHOTO' || approved.visualApproval?.authority === 'FROZEN_OWNER';
   const sourceLabel = String(approved.creditSourceTitle || '').trim() ||
     (reviewed && approved.provider === 'Wikimedia Commons'
       ? approved.providerImageId
@@ -1628,7 +1617,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   const blogPick = blogArticles.slice(0, 3);
   const articleImages = new Set(blogPick.map((a) => pickArticleImage(a)).filter(Boolean));
   const repoRoot = opts.repoRoot || path.join(__dirname, '..', '..');
-  const approval = loadPortsDirectoryHumanApprovedBySlug(repoRoot)[port.slug];
+  const approval = loadRecordedOwnerPortPhoto(port.slug, repoRoot);
   const approvedUrl = resolveOwnerApprovedPortPhotoUrl(port.slug, approval, repoRoot);
   const humanApproved = approvedUrl ? approval : null;
   const photoWithheld = !approvedUrl && (approval || isExcludedFromPublicDirectoryRender(port.slug));

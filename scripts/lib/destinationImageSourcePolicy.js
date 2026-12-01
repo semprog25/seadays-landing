@@ -12,7 +12,7 @@ const UNSPLASH_IMAGE_HOSTS = new Set(['images.unsplash.com', 'plus.unsplash.com'
 const OWNER_ASSET_PREFIX = '/assets/img/ports-directory/';
 
 const DESTINATION_POLICY_NOTE =
-  'Photography authority: latest explicit owner decision, existing manually owner-approved website asset, verified owner-approved replacement, then the SeaDays fallback. Catalogue generation preserves owner-approved bindings and files. When sourcing an alternative, use Pexels, Unsplash, or Wikimedia Commons for region and country browse under a commercial-reuse licence. Port heroes may use owner-approved local assets. Preserve verified credits, licence terms and full composition.';
+  'Photography authority: latest explicit owner decision, existing manually owner-approved website asset, verified owner-approved replacement, automatically sourced and verified photo where no owner selection exists, then the SeaDays fallback. Owner selection establishes geography without geotags or location descriptions. Catalogue generation preserves owner-approved bindings and files. When sourcing an alternative, use Pexels, Unsplash, or Wikimedia Commons for region and country browse under a commercial-reuse licence. Port heroes may use owner-approved local assets. Preserve verified credits, licence terms and full composition.';
 
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
