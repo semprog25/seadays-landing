@@ -551,6 +551,7 @@ function buildPortCardsHtml(directoryPorts, repoRoot) {
         imgUrl,
         alt: port.directoryImageAlt || `${port.displayName}, ${port.country}`,
         objectPosition: port.directoryImageObjectPosition,
+        preserveFullComposition: port.preserveDirectoryImageComposition,
         blurbHtml,
         bookableHtml,
         ratingHtml,

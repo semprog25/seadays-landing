@@ -298,6 +298,7 @@ function enrichSeoPortsForDirectoryIndex(
 ) {
   const verifiedBySlug = loadVerifiedPortDestinationUrlBySlug(repoRoot);
   const ownerEntries = loadDestinationOwnerPortEntryBySlug(repoRoot);
+  const { humanApproved } = loadReviewState(repoRoot);
   for (const port of seoPorts) {
     const appPortId = slugToAppPortId[port.slug] || '';
     const portGuide =
@@ -311,6 +312,13 @@ function enrichSeoPortsForDirectoryIndex(
     if (!port.directoryImageUrl && (isExcludedFromPublicDirectoryRender(port.slug) ||
         isExcludedFromPublicDirectoryRender(port.slug, loadReviewState(repoRoot).humanApproved?.[port.slug]))) {
       port.directoryImageUrl = SEADAYS_NO_PHOTO_WEBP_PATH;
+    }
+    const approval = humanApproved[port.slug];
+    const preserveFullComposition = approval?.geographyVerification?.authority === 'owner';
+    if ((approval?.ownerReview || preserveFullComposition) && port.directoryImageUrl === approval.url) {
+      port.directoryImageAlt = approval.depictedDestination;
+      port.preserveDirectoryImageComposition = preserveFullComposition;
+      continue;
     }
     const ownerEntry = port?.slug ? ownerEntries[port.slug] : null;
     if (ownerEntry?.locationCaption && port.directoryImageUrl === ownerEntry.directoryImageUrl) {

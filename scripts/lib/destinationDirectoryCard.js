@@ -1,7 +1,7 @@
 'use strict';
 
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
-const { objectPositionStyle, parseFocalPercent } = require('./ownerImagePresentation');
+const { parseFocalPercent } = require('./ownerImagePresentation');
 const {
   buildNoPhotoDirectoryMediaHtml,
   NO_PHOTO_OBJECT_FIT_CSS,
@@ -20,20 +20,17 @@ function escapeHtml(s) {
 
 const DESTINATION_CARD_NEUTRAL_MEDIA = buildNoPhotoDirectoryMediaHtml();
 
-function buildDirectoryCardImageStyleAttr(objectPosition) {
-  if (objectPosition && typeof objectPosition === 'object') {
-    const pos = objectPositionStyle(objectPosition);
-    return pos ? ` style="${pos}"` : '';
-  }
+function buildDirectoryCardImageStyleAttr(objectPosition, preserveFullComposition) {
   const pos =
     typeof objectPosition === 'string' && objectPosition.trim()
       ? objectPosition.trim()
       : parseFocalPercent(objectPosition);
-  return pos ? ` style="object-position:${pos};"` : '';
+  const css = (pos ? `object-position:${pos};` : '') + (preserveFullComposition ? 'object-fit:contain;' : '');
+  return css ? ` style="${css}"` : '';
 }
 
 /**
- * @param {{ imgUrl: string, alt: string, objectPosition?: string|object, loading?: string, imgClassExtra?: string }} media
+ * @param {{ imgUrl: string, alt: string, objectPosition?: string|object, preserveFullComposition?: boolean, loading?: string, imgClassExtra?: string }} media
  */
 function buildDestinationCardMediaHtml(media) {
   const url = String(media?.imgUrl || '').trim();
@@ -44,7 +41,7 @@ function buildDestinationCardMediaHtml(media) {
   const loading = media?.loading === 'eager' ? 'eager' : 'lazy';
   const extraClass = media?.imgClassExtra ? ` ${media.imgClassExtra}` : '';
   const focalAttr = buildDirectoryCardFocalDataAttr(media?.objectPosition);
-  const styleAttr = buildDirectoryCardImageStyleAttr(media?.objectPosition);
+  const styleAttr = buildDirectoryCardImageStyleAttr(media?.objectPosition, media?.preserveFullComposition);
   const onErr =
     "this.onerror=null;this.src='" +
     SEADAYS_NO_PHOTO_WEBP_PATH +
@@ -92,6 +89,7 @@ function buildDestinationDirectoryCardHtml(options) {
     imgUrl: options?.imgUrl,
     alt: options?.alt || title,
     objectPosition: options?.objectPosition,
+    preserveFullComposition: options?.preserveFullComposition,
     loading: options?.loading,
   });
 

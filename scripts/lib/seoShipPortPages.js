@@ -1777,12 +1777,15 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
           : null;
     const creditedPhoto = displayImageUrl ? (heroSource === 'human' ? humanApproved : null) : reviewedPhoto;
     const figcaption = buildHumanApprovedHeroCaption(creditedPhoto);
+    const preserveFullComposition = creditedPhoto?.geographyVerification?.authority === 'owner';
     heroImg = buildPortDestinationHeroHtml({
       url: displayImageUrl || reviewedPhoto.heroImageUrl,
       alt: creditedPhoto?.locationCaption ? creditedPhoto.depictedDestination : h1,
       loading: 'eager',
       ownerFocal: focal || (!displayImageUrl && reviewedPhoto?.cropFocal?.hero),
       figcaptionHtml: figcaption,
+      showFullCaption: Boolean(creditedPhoto?.ownerReview) || preserveFullComposition,
+      preserveFullComposition,
     });
   }
   const callSummary = portCallsAsHomeport(port, terminals) ? 'Home port' : 'Port call';

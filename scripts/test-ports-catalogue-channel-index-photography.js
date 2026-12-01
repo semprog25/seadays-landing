@@ -45,7 +45,13 @@ function readIndexMarkers(html) {
     regionImages: (html.match(/region-card-image/g) || []).length,
     curacaoRestored: slugCardSnippet(html, 'curacao-willemstad-curacao').includes('data-verified-photo="1"') &&
       slugCardSnippet(html, 'curacao-willemstad-curacao').includes('destination-owner-downloads-53-curacao-willemstad-curacao.webp'),
-    costaMayaNeutral: hasNeutralDirectoryCard(html, 'costa-maya-mexico'),
+    costaMayaRestored: slugCardSnippet(html, 'costa-maya-mexico').includes('data-verified-photo="1"') &&
+      slugCardSnippet(html, 'costa-maya-mexico').includes('/costa-maya-mexico/destination-owner-approved-20261201.jpg'),
+    adabyaNeutral: hasNeutralDirectoryCard(html, 'adabya-egypt'),
+    ownerPhotosUncropped: ['bremen-germany', 'bremerhaven-germany'].every(slug => {
+      const card = slugCardSnippet(html, slug);
+      return card.includes(`destination-owner-downloads-53-${slug}.webp`) && card.includes('object-fit:contain;');
+    }),
   };
 }
 
@@ -58,7 +64,10 @@ function assertProductionIndexMarkers(html, label) {
   assert(m.wikimedia === 0, `${label}: no Wikimedia destination URLs`);
   assert(m.regionImages >= 10, `${label}: region card images (got ${m.regionImages})`);
   assert(m.curacaoRestored, `${label}: exact verified Curaçao owner replacement`);
-  assert(m.costaMayaNeutral, `${label}: Costa Maya neutral card`);
+  assert(m.costaMayaRestored && !html.includes('destination-exterior-batch02-alt-pexels-1450352.webp'),
+    `${label}: Costa Maya uses its verified replacement`);
+  assert(m.adabyaNeutral, `${label}: Adabya neutral card`);
+  assert(m.ownerPhotosUncropped, `${label}: exact Bremen and Bremerhaven photographs display in full`);
   assert(!/owner-review|reject13-debug|image-review-label/i.test(html), `${label}: no debug labels`);
 
   const finalPath = path.join(repoRoot, 'data', 'destination-photo-batch-02-final-approvals.json');
