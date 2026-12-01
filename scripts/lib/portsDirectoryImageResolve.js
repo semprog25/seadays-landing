@@ -13,6 +13,7 @@ const {
   isCatalogImageRecordDisplayable,
 } = require('./catalogImage/validateCatalogImageRecord');
 const { parseFocalPercent } = require('./ownerImagePresentation');
+const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 
 const DESTINATION_KV_PREFIX = 'port:image:destination:';
 const SHIP_HERO_KV_PREFIX = 'ship:image:hero:';
@@ -316,6 +317,13 @@ function enrichSeoPortsForDirectoryIndex(
   return seoPorts;
 }
 
+function loadOwnerReviewedShipPhotography(repoRoot) {
+  const file = path.join(repoRoot, 'data', 'owner-reviewed-ship-photography.json');
+  return fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8'))
+    : { photos: {}, noPhotoSlugs: [] };
+}
+
 function loadVerifiedShipHeroBySlug(repoRoot) {
   if (verifiedShipHeroBySlugCache) return verifiedShipHeroBySlugCache;
   const map = Object.create(null);
@@ -352,6 +360,13 @@ function loadVerifiedShipHeroBySlug(repoRoot) {
     const guide = verifiedShipHeroGuideFromRecord(raw, url);
     map[slug] = { url, guide };
   }
+  for (const [slug, { imagePath, ...credit }] of Object.entries(loadOwnerReviewedShipPhotography(repoRoot).photos)) {
+    if (!fs.existsSync(path.join(repoRoot, imagePath.slice(1)))) {
+      throw new Error(`Missing owner-reviewed ship photograph for ${slug}: ${imagePath}`);
+    }
+    const url = `https://seadays.app${imagePath}`;
+    map[slug] = { url, guide: { ...credit, url, approvedShipPhotoPath: imagePath } };
+  }
   verifiedShipHeroBySlugCache = map;
   return map;
 }
@@ -369,10 +384,16 @@ function loadVerifiedShipHeroUrlBySlug(repoRoot) {
 
 function enrichSeoShipsForDirectoryIndex(seoShips, { repoRoot }) {
   const verifiedBySlug = loadVerifiedShipHeroBySlug(repoRoot);
+  const { noPhotoSlugs } = loadOwnerReviewedShipPhotography(repoRoot);
   for (const ship of seoShips) {
+    if (noPhotoSlugs.includes(ship.slug)) {
+      ship.directoryImageUrl = SEADAYS_NO_PHOTO_WEBP_PATH;
+      ship.noPhotoHero = true;
+      continue;
+    }
     const entry = ship?.slug ? verifiedBySlug[ship.slug] : null;
     const url = entry?.url ? String(entry.url).trim() : '';
-    ship.directoryImageUrl = url;
+    ship.directoryImageUrl = entry?.guide?.approvedShipPhotoPath || url;
     if (!url) continue;
     if (shipImageUrlLooksGeneric(ship.image_url)) {
       ship.image_url = url;
@@ -385,6 +406,7 @@ function enrichSeoShipsForDirectoryIndex(seoShips, { repoRoot }) {
 module.exports = {
   extractOgImageFromPortPage,
   loadVerifiedPortDestinationUrlBySlug,
+  loadOwnerReviewedShipPhotography,
   loadVerifiedShipHeroUrlBySlug,
   loadVerifiedShipHeroBySlug,
   loadDestinationOwnerCandidatesBySlug,

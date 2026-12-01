@@ -57,6 +57,7 @@ const { getFaviconHeadHtml } = require('./lib/faviconHead');
 const { insertArticleMidAdSlot, getAdSlotCss } = require('./lib/adsenseArticleSlot');
 const { applyBlogStoreCtasToHtml, getBlogStoreCtaCss } = require('./lib/blogStoreCta');
 const { getAdsTxtFileContents, isAdSenseConfigured } = require('./lib/adsenseConfig');
+const { downloadPagePath } = require('./lib/storeLinks');
 const {
   getSiteHeaderHtml,
   getSiteFooterHtml,
@@ -2003,11 +2004,16 @@ function buildShipsIndexHtml({ ships, articles, featuredGuideCardsHtml }) {
       const line = normalizeKey(ship.cruise_line);
       const imgUrl = String(ship.directoryImageUrl || '').trim();
       const hasPhoto = imgUrl && !imgUrl.includes('seadaysfav.png');
+      const ownerReviewed = ship.verifiedHeroGuide?.approvedShipPhotoPath === imgUrl;
       return {
         slug: ship.slug,
         name: ship.name || ship.slug,
         line,
         imgUrl: hasPhoto ? imgUrl : '',
+        ...(ownerReviewed ? {
+          imgAlt: ship.verifiedHeroGuide.alt,
+          photoCredit: ship.verifiedHeroGuide.author,
+        } : {}),
         ratingHtml: buildShipDirectoryRatingHtml(ship),
       };
     });
@@ -2021,6 +2027,11 @@ function buildShipsIndexHtml({ ships, articles, featuredGuideCardsHtml }) {
     .join('\n');
 
   const safeFeaturedGuideCardsHtml = typeof featuredGuideCardsHtml === 'string' ? featuredGuideCardsHtml : '';
+  const downloadHref = downloadPagePath({
+    source: 'seadays_web',
+    medium: 'ship_guide',
+    campaign: 'ship_guide',
+  });
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -2113,6 +2124,7 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
 @media (max-width: 600px) { .directory-crawl-list { columns: 1; } }
 .directory-card--with-photo { display: flex; flex-direction: column; }
 .directory-card-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(20,20,20,0.9)); }
+.directory-card-image--owner-reviewed { height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
 .directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 img.img-loading { filter: blur(8px); transform: scale(1.03); }
 .featured-guides { max-width: 1200px; margin: 0 auto 20px; padding: 0 20px; }
@@ -2195,7 +2207,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
           <strong>Want the full reviews?</strong>
           <span>Download SeaDays to read and leave reviews for ships and ports.</span>
         </div>
-        <a class="directory-btn directory-btn-primary" href="/#download">Get the app</a>
+        <a class="directory-btn directory-btn-primary" href="${escapeHtml(downloadHref)}">Get the app</a>
       </div>
     </section>
     <section class="featured-guides" aria-label="Popular cruise guides">

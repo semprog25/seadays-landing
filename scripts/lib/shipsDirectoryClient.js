@@ -1,6 +1,7 @@
 'use strict';
 
 const { buildHorizontalScrollWheelHelperSource } = require('./horizontalScrollWheel');
+const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 
 module.exports = function buildShipsDirectoryClientScriptSource() {
   return `(function(){
@@ -38,26 +39,39 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       });
     }
     function buildCardElement(ship, index){
-      var hasPhoto = !!(ship.imgUrl && String(ship.imgUrl).trim());
+      var hasImage = !!(ship.imgUrl && String(ship.imgUrl).trim());
+      var isPlaceholder = ship.imgUrl === '${SEADAYS_NO_PHOTO_WEBP_PATH}';
       var a = document.createElement('a');
       a.href = '/ships/' + encodeURIComponent(ship.slug) + '/';
-      a.className = hasPhoto
+      a.className = hasImage
         ? 'seo-grid-card directory-card directory-card--with-photo'
         : 'seo-grid-card directory-card';
       a.setAttribute('data-group', ship.line || '');
       a.setAttribute('data-item', ship.slug || '');
-      if(hasPhoto) a.setAttribute('data-verified-photo', '1');
-      if(hasPhoto){
+      if(hasImage && !isPlaceholder) a.setAttribute('data-verified-photo', '1');
+      if(hasImage){
         var img = document.createElement('img');
         img.className = 'directory-card-image img-loading';
-        img.src = ship.imgUrl;
-        img.alt = ship.name || ship.slug || 'Cruise ship';
+        img.alt = isPlaceholder ? '' : ship.imgAlt || ship.name || ship.slug || 'Cruise ship';
         img.width = 400;
         img.height = 225;
+        if(ship.photoCredit){
+          img.classList.add('directory-card-image--owner-reviewed');
+          img.width = 450;
+          img.height = 300;
+          img.onerror = function(){
+            img.onerror = null;
+            img.alt = '';
+            img.src = '${SEADAYS_NO_PHOTO_WEBP_PATH}';
+            a.removeAttribute('data-verified-photo');
+            a.querySelector('.directory-photo-credit').remove();
+          };
+        }
         img.decoding = 'async';
         img.loading = index < SHIP_PAGE_SIZE ? 'eager' : 'lazy';
         img.setAttribute('data-img-source', 'directory');
         img.onload = function(){ img.classList.remove('img-loading'); };
+        img.src = ship.imgUrl;
         a.appendChild(img);
       }
       var body = document.createElement('span');
@@ -65,6 +79,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       body.innerHTML =
         '<span class="seo-grid-card-title">' + escAttr(ship.name) + '</span>' +
         '<span class="seo-grid-card-meta">' + escAttr(ship.line || 'Cruise line') + '</span>' +
+        (ship.photoCredit ? '<span class="seo-grid-card-meta directory-photo-credit">Photo by ' + escAttr(ship.photoCredit) + '</span>' : '') +
         '<span class="seo-grid-card-bottom">' +
         (ship.ratingHtml || '') +
         '<span class="seo-grid-card-hint">View ship guide →</span></span>';
