@@ -1,5 +1,11 @@
 # Landing photography handoff
 
+## Permanent owner photography authority, 1 December 2026
+
+The website is authoritative for manually uploaded, manually selected and owner-approved ship and port photographs. Apply the latest explicit owner approval, the existing owner-selected website photograph, an explicitly approved verified replacement, an automatically sourced and verified photo where no owner selection exists, then the approved SeaDays fallback. Owner upload or selection establishes geography without geotags, GPS, EXIF location fields or location descriptions. Reuse existing evidence and skip further geography research. Synchronize exact files and canonical aliases to the app. Preserve composition, aspect ratio, licence and known attribution.
+
+The local candidate preserves the exact Bremen and Bremerhaven photographs and the 14 restored website files, including Goa and New Mangalore. The port directory, guide generator and catalogue validator respect recorded owner approvals without requiring a second geography flag. Exact-file and licence checks still apply where recorded. The [approved files and provenance](../qa-evidence/port-photography-owner-decisions-20261201/OWNER_GEOGRAPHY_OVERRIDE.md) and [permanent policy](../docs/STATIC_BLOG_GENERATION.md#catalogue-photography-authority) record the decision.
+
 ## Generation classifier fix candidate, 1 December 2026
 
 The blog and port classifiers reproduced the same fail-closed error on the 378-path [PR #170](https://github.com/semprog25/seadays-landing/pull/170) merge diff at `35a9ad05`. The neutral Viator banner was already present and the shared `scripts/generateBlogs.js` path matched its recovery allowlist. [PR #159](https://github.com/semprog25/seadays-landing/pull/159) confirmed the other side of that matcher. Its three allowlisted paths selected guarded port regeneration, and the output guard blocked a generated ship index change.

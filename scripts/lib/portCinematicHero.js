@@ -63,7 +63,7 @@ function resolvePortHeroFocalPercent(options) {
 }
 
 /**
- * @param {{ url: string, alt: string, figcaptionHtml?: string, loading?: string, focalPercent?: string, ownerFocal?: object, guideHeroFocal?: object }} opts
+ * @param {{ url: string, alt: string, figcaptionHtml?: string, showFullCaption?: boolean, preserveFullComposition?: boolean, loading?: string, focalPercent?: string, ownerFocal?: object, guideHeroFocal?: object }} opts
  */
 function buildPortDestinationHeroHtml(opts) {
   const url = String(opts?.url || '').trim();
@@ -72,10 +72,13 @@ function buildPortDestinationHeroHtml(opts) {
   const loading = opts?.loading === 'lazy' ? 'lazy' : 'eager';
   const figcaptionHtml = opts?.figcaptionHtml != null ? String(opts.figcaptionHtml) : '';
   const focal = resolvePortHeroFocalPercent(opts);
-  const styleAttr = `--seo-hero-focal: ${focal};`;
+  // The desktop frame caps the photo height. A credit beneath it needs its own space.
+  const captionSpace = opts.showFullCaption && figcaptionHtml ? ' max-height: none;' : '';
+  const styleAttr = `--seo-hero-focal: ${focal};${captionSpace}`;
+  const imageFit = opts.preserveFullComposition ? ' style="object-fit:contain;"' : '';
   return (
     `<figure class="seo-hero seo-hero--destination" style="${styleAttr}">` +
-    `<img class="seo-hero-img seo-hero-img--port-destination" src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" width="1280" loading="${loading}" decoding="async">` +
+    `<img class="seo-hero-img seo-hero-img--port-destination" src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" width="1280" loading="${loading}" decoding="async"${imageFit}>` +
     (figcaptionHtml ? `<figcaption>${figcaptionHtml}</figcaption>` : '') +
     `</figure>`
   );

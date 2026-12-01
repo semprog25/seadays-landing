@@ -43,8 +43,15 @@ function readIndexMarkers(html) {
     imgTags: (html.match(/<img/g) || []).length,
     wikimedia: html.includes('upload.wikimedia.org') ? 1 : 0,
     regionImages: (html.match(/region-card-image/g) || []).length,
-    curacaoNeutral: hasNeutralDirectoryCard(html, 'curacao-willemstad-curacao'),
-    costaMayaNeutral: hasNeutralDirectoryCard(html, 'costa-maya-mexico'),
+    curacaoRestored: slugCardSnippet(html, 'curacao-willemstad-curacao').includes('data-verified-photo="1"') &&
+      slugCardSnippet(html, 'curacao-willemstad-curacao').includes('destination-owner-downloads-53-curacao-willemstad-curacao.webp'),
+    costaMayaRestored: slugCardSnippet(html, 'costa-maya-mexico').includes('data-verified-photo="1"') &&
+      slugCardSnippet(html, 'costa-maya-mexico').includes('/costa-maya-mexico/destination-owner-approved-20261201.jpg'),
+    adabyaNeutral: hasNeutralDirectoryCard(html, 'adabya-egypt'),
+    ownerPhotosUncropped: ['bremen-germany', 'bremerhaven-germany', 'mormugao-port-goa-india', 'new-mangalore-india'].every(slug => {
+      const card = slugCardSnippet(html, slug);
+      return card.includes(`destination-owner-downloads-53-${slug}.webp`) && card.includes('object-fit:contain;');
+    }),
   };
 }
 
@@ -56,8 +63,11 @@ function assertProductionIndexMarkers(html, label) {
   assert(m.imgTags >= 50, `${label}: directory img tags (got ${m.imgTags})`);
   assert(m.wikimedia === 0, `${label}: no Wikimedia destination URLs`);
   assert(m.regionImages >= 10, `${label}: region card images (got ${m.regionImages})`);
-  assert(m.curacaoNeutral, `${label}: Curaçao neutral card`);
-  assert(m.costaMayaNeutral, `${label}: Costa Maya neutral card`);
+  assert(m.curacaoRestored, `${label}: exact verified Curaçao owner replacement`);
+  assert(m.costaMayaRestored && !html.includes('destination-exterior-batch02-alt-pexels-1450352.webp'),
+    `${label}: Costa Maya uses its verified replacement`);
+  assert(m.adabyaNeutral, `${label}: Adabya neutral card`);
+  assert(m.ownerPhotosUncropped, `${label}: owner-authority photographs display in full`);
   assert(!/owner-review|reject13-debug|image-review-label/i.test(html), `${label}: no debug labels`);
 
   const finalPath = path.join(repoRoot, 'data', 'destination-photo-batch-02-final-approvals.json');
@@ -69,7 +79,10 @@ function assertProductionIndexMarkers(html, label) {
       const ha = JSON.parse(
         fs.readFileSync(path.join(repoRoot, 'data', 'ports-directory-image-review-state.json'), 'utf8')
       ).humanApproved?.[row.portSlug];
-      if (ha?.url) assert(!html.includes(ha.url), `${label}: excluded tile absent ${row.portSlug}`);
+      if (ha?.url && isExcludedFromPublicDirectoryRender(row.portSlug, ha)) {
+        assert(!html.includes(ha.url), `${label}: excluded tile absent ${row.portSlug}`);
+      }
+      assert(!html.includes(row.localAssetPath), `${label}: superseded geography-held photo absent ${row.portSlug}`);
     }
   }
   assert(eligible === 23, `${label}: 23 eligible batch02 public photos`);

@@ -20,6 +20,7 @@ const {
 const buildPortsDirectoryClientScriptSource = require('./portsDirectoryIndex.client');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
 const { assessPortDirectoryThumbnail, ownerPortsDirectoryAssetExists } = require('./directoryThumbnailQuality');
+const { loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl } = require('./portsDirectoryImageResolve');
 const {
   buildDestinationDirectoryCardHtml,
   DESTINATION_DIRECTORY_CARD_CSS,
@@ -201,6 +202,11 @@ function portHasVerifiedDirectoryPhoto(port) {
  * @returns {{ hasVerifiedPhoto: boolean, imgUrl: string }}
  */
 function resolveVerifiedPortDirectoryImageUrl(port, repoRoot) {
+  const approval = loadRecordedOwnerPortPhoto(port.slug, repoRoot);
+  if (approval) {
+    const imgUrl = resolveOwnerApprovedPortPhotoUrl(port.slug, approval, repoRoot);
+    return { hasVerifiedPhoto: Boolean(imgUrl), imgUrl };
+  }
   const url = String(port.directoryImageUrl || port.image_url || '').trim();
   if (isDirectoryPlaceholderImage(url)) {
     return { hasVerifiedPhoto: false, imgUrl: '' };
@@ -551,6 +557,7 @@ function buildPortCardsHtml(directoryPorts, repoRoot) {
         imgUrl,
         alt: port.directoryImageAlt || `${port.displayName}, ${port.country}`,
         objectPosition: port.directoryImageObjectPosition,
+        preserveFullComposition: port.preserveDirectoryImageComposition,
         blurbHtml,
         bookableHtml,
         ratingHtml,

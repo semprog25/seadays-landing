@@ -14,6 +14,8 @@ const fs = require('fs');
 const path = require('path');
 const { buildPortAliasRedirectMap } = require('./portBrowseAliases');
 const { getSiteFooterHtml } = require('./siteShell');
+const { loadReviewState } = require('./directoryThumbnailQuality');
+const { buildHumanApprovedHeroCaption } = require('./seoShipPortPages');
 
 const BASE_URL = 'https://seadays.app';
 
@@ -86,9 +88,13 @@ function isPortSplitSlug(slug) {
   return Boolean(PORT_SPLIT_PAGES[String(slug || '').trim()]);
 }
 
-function buildPortSplitHtml(slug) {
+function buildPortSplitHtml(slug, repoRoot) {
   const page = PORT_SPLIT_PAGES[slug];
   const canonical = `${BASE_URL}/ports/${encodeURI(slug)}/`;
+  const photo = loadReviewState(repoRoot).humanApproved?.[slug];
+  const directoryPhotoCredit = photo?.productionLicenseVerified === true
+    ? buildHumanApprovedHeroCaption(photo)
+    : '';
   const links = (page.links || [])
     .map(
       (link) =>
@@ -111,6 +117,7 @@ function buildPortSplitHtml(slug) {
     '</p><ul>' +
     links +
     '</ul>' +
+    (directoryPhotoCredit ? '<p>Directory photograph. ' + directoryPhotoCredit + '</p>' : '') +
     getSiteFooterHtml() +
     '</body></html>\n'
   );
@@ -187,7 +194,7 @@ function writePortSeoRedirectPages(repoRoot, seoPorts = [], options = {}) {
   for (const slug of Object.keys(PORT_SPLIT_PAGES)) {
     const dir = path.join(repoRoot, 'ports', slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), buildPortSplitHtml(slug), 'utf8');
+    fs.writeFileSync(path.join(dir, 'index.html'), buildPortSplitHtml(slug, repoRoot), 'utf8');
     written.push(slug);
   }
 
