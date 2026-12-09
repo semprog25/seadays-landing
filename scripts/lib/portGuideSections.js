@@ -640,6 +640,13 @@ const BATCH5_FAQ_DISTANCE_COPY = {
 
 /** Omit the distance FAQ when the guide has transfer advice instead of a pier-to-centre estimate. */
 const SKIP_DISTANCE_FAQ_SLUGS = new Set([
+  'alexandria-egypt',
+  'belfast-united-kingdom',
+  'brindisi-italy',
+  'calvi-corsica-france',
+  'costa-maya-mexico',
+  'heraklion-crete-greece',
+  'montego-bay-jamaica',
   'bremen-germany',
   'cuxhaven-germany',
   'dublin-ireland',
