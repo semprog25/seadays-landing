@@ -308,8 +308,7 @@ for (const [set, count] of shipSetCounts) {
 
 const halifax = published.find((p) => p.slug === 'halifax-ns-canada');
 assert.ok(halifax, 'halifax page');
-assert.ok(halifax.html.includes('id="guest-reviews"'));
-assert.ok(halifax.html.includes('href="#guest-reviews"'));
+assert.doesNotMatch(halifax.html, /id="guest-reviews"|href="#guest-reviews"/);
 assert.ok(halifax.html.includes('viator.com'));
 assert.ok(halifax.html.includes('campaign=seadays-web-phalifax'));
 assert.ok(halifax.html.includes('Secure checkout · Partner handled'));
