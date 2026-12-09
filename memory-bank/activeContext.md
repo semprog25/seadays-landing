@@ -1,5 +1,11 @@
 # Landing photography handoff
 
+## GR-03 port guide cohort, 9 December 2026
+
+[PR189 production verification](https://github.com/semprog25/seadays-landing/pull/189#issuecomment-7566252915) confirms deployment from `021623f8`, all 52 excluded public paths returning 404 and the approved 3,312-file artifact with only stylesheet revision metadata differences. It records the older internal reports for a separate cleanup before AdSense resubmission.
+
+The [GR-03 source and acceptance ledger](../qa-evidence/gr-03-port-editorial/README.md) records 60 edited shore plans with unchanged research provenance, 120 matching visible and structured FAQ pairs, 486 resolved fragment links, and byte-identical repeat regeneration. The candidate has 155 improved guides and 174 remaining, including four evidence holds. Five aliases and the Tokyo and Edinburgh follow-ups are outside the cohort. CMP remains disabled. The cohort stops at independent draft review.
+
 ## Internal documentation packaging, 9 December 2026
 
 The Pages build excludes `docs/`, `memory-bank/` and the root `AGENTS.md` instructions. The pre-upload check rejects the internal paths, including the rendered `AGENTS.html`. The files stay in Git for development, editorial work and CI. The production artifact at `409d55fa` had no passenger-facing dependencies on these paths. The packaging change is at independent review and GR-03 remains paused.
