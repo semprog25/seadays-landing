@@ -644,6 +644,7 @@ const BATCH5_FAQ_DISTANCE_COPY = {
 
 /** Guide distance field is airport/parking notes, not pier-to-centre — omit mismatched distance FAQ. */
 const SKIP_DISTANCE_FAQ_SLUGS = new Set([
+  'mumbai-india',
   'galveston-tx-united-states',
   'boston-ma-united-states',
   'cape-liberty-bayonne-nj-united-states',
@@ -1128,9 +1129,13 @@ function buildEntryCollapsedSection(guide, gate, cityName, port) {
   const parts = [visa, entry].filter(Boolean);
   if (!parts.length) return '';
   const body = parts.map((part) => `<p class="pg-prose">${escapeHtml(part)}</p>`).join('');
+  const sourceUrl = String(p.entrySourceUrl || '').trim();
+  const sourceLink = /^https:\/\//i.test(sourceUrl)
+    ? `<p class="pg-prose"><a class="pg-editorial-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Official visa guidance</a></p>`
+    : '';
   return section(
     'Entry & documents',
-    `<details class="pg-terminal-card"><summary><span>Documents and entry rules</span></summary>${body}</details>`,
+    `<details class="pg-terminal-card"><summary><span>Documents and entry rules</span></summary>${body}${sourceLink}</details>`,
     'entry-requirements'
   );
 }
