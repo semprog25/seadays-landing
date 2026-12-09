@@ -2373,7 +2373,7 @@
       "portName": "Auckland",
       "country": "New Zealand",
       "portInfo": {
-        "description": "Port of Auckland operates cruise as a distinct operations line alongside Fergusson Container Terminal and multi-cargo wharves. Key projects naming includes Te Waharoa | Auckland International Cruise Terminal. The cruise content also identifies Princes Wharf as Auckland’s secondary cruise berth, shared with Hilton Auckland hotel function space when not hosting ships. Cruise schedules and FAQs are published by the port; embarking passengers are directed to their cruise line/travel agent for check-in specifics.",
+        "description": "Auckland’s central cruise wharves are next to the downtown waterfront. Stay around the Viaduct or choose a ferry outing from the pier area when the return fits.",
         "location": "",
         "timezone": "NZST (UTC+12) / NZDT (UTC+13)",
         "language": "English, Māori",
@@ -2413,29 +2413,26 @@
         "entryRequirements": "Valid passport required. NZeTA or visa required for most visitors."
       },
       "gettingThere": {
-        "fromTerminal": "Te Waharoa International Cruise Terminal",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Waterfront CBD access is often short from Queens Wharf precinct — confirm which berth.",
+        "fromTerminal": "Check Queens Wharf or Princes Wharf on your sailing documents. Both are on the downtown waterfront.",
+        "transportation": [],
+        "distanceToCity": "The Viaduct and central city are by the cruise waterfront. A ferry outing needs a separate crossing.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Waterfront CBD access is often short from Queens Wharf precinct — confirm which berth."
+        "publicTransport": "The Downtown Ferry Terminal sits between the two cruise wharves. Check both sailing times before choosing a trip across the harbour.",
+        "distanceAnswer": "The Viaduct and central city are by the cruise waterfront. A ferry outing needs a separate crossing."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Viaduct / waterfront — ~120 min.",
-          "Sky Tower / CBD — urban.",
-          "Waiheke ferry — long-call only."
+          "Viaduct Harbour waterfront",
+          "Sky Tower and the central city",
+          "Downtown ferry to Devonport"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Ask which berth (Te Waharoa vs Princes) before planning a walk."
+        "shortCall": "Walk from the wharf toward the Viaduct and return along the waterfront.",
+        "standardCall": "Combine the Viaduct Harbour with a visit to the central streets around the Sky Tower. Save your actual wharf as the return point.",
+        "longerCall": "Take a ferry to Devonport if the timetable allows a clear return. Keep the Viaduct as a shore-side alternative.",
+        "practicalTip": "Use the named wharf for reboarding. The Downtown Ferry Terminal is between Queens and Princes wharves.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -2458,7 +2455,17 @@
         "stage29_release_bundle_hash": "a2b8efa26a281ec9fc3315136e1b75fb41651e87d80ce4f0826e78377450e35e",
         "applied_at_utc": "2026-11-08T12:29:41.823Z",
         "stage28_candidate_content_hash": "0c6e787689c17bad813d874a0438adba9d778620f43fabceeb9f9b012c3afee2"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Which wharf do I return to in Auckland?",
+          "a": "Check Queens Wharf or Princes Wharf on your sailing documents. The Downtown Ferry Terminal is between them."
+        },
+        {
+          "q": "Can I take a ferry from near the cruise ship?",
+          "a": "Yes. The Downtown Ferry Terminal is between the cruise wharves. Check both sailing times and allow time to reach your ship from the ferry."
+        }
+      ]
     },
     "b-zios": {
       "appPortId": "b-zios",
@@ -4425,7 +4432,7 @@
       "portName": "Brisbane",
       "country": "Australia",
       "portInfo": {
-        "description": "Port of Brisbane publishes a Cruise hub covering the facility, getting here, the terminal, car parking, ship schedule, FAQs, contacts and accessibility. An important operational note states the BICT is only open when a cruise ship is at berth; prepaid parking is managed by Wilson Parking with limited drive-up in Car Park 3. Cruise guests seeking sailing details are directed to their line or travel agent.",
+        "description": "Brisbane’s international cruise terminal is downriver from the city. Make either South Bank or a Brisbane River ferry ride your city focus and arrange the two terminal transfers first.",
         "location": "",
         "timezone": "AEST (UTC+10)",
         "language": "English",
@@ -4466,29 +4473,26 @@
         "entryRequirements": "Valid passport required. ETA or visa required for all non-citizens."
       },
       "gettingThere": {
-        "fromTerminal": "Brisbane International Cruise Terminal",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Port precinct is distant from CBD — use port “Getting here” guidance / ship shuttles.",
+        "fromTerminal": "Use Brisbane International Cruise Terminal in Pinkenba and follow the port directions for passenger pickup.",
+        "transportation": [],
+        "distanceToCity": "South Bank and the city centre are separate road transfers from the terminal.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Port precinct is distant from CBD — use port “Getting here” guidance / ship shuttles."
+        "publicTransport": "Arrange a taxi, rideshare or a ship transfer to the inner city. Treat Brisbane River ferries as travel within the city, with a separate ride back to the terminal.",
+        "distanceAnswer": "South Bank and the city centre are separate road transfers from the terminal."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "South Bank / CBD — ~180 min with transfer.",
-          "River ferry — scenic.",
-          "Lone Pine / hinterland — long call."
+          "South Bank riverfront",
+          "Cultural Centre precinct",
+          "Brisbane River ferry from the city"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Don’t arrive on a non-ship day expecting the terminal to be open."
+        "shortCall": "If the road transfer fits, make South Bank the only stop and choose a return pickup before leaving the port.",
+        "standardCall": "Walk the South Bank riverfront and add the Cultural Centre precinct if a visit there fits.",
+        "longerCall": "Choose a Brisbane River ferry ride from the city as the main outing. Plan the last leg from the ferry stop to your cruise terminal before riding.",
+        "practicalTip": "Save the full Pinkenba terminal name, and confirm where your car or ship transfer will collect you.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -4510,7 +4514,17 @@
         "owner_publication_authorized": false,
         "stage49_release_bundle_hash": "74305cf8a7298f1ec9bcb23806119e12ace6448c25b02e80c7094738a606a789",
         "applied_at_utc": "2026-11-08T18:18:36.561Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk from Brisbane International Cruise Terminal to South Bank?",
+          "a": "Plan a separate road transfer. The cruise terminal is in Pinkenba and South Bank is in the inner city."
+        },
+        {
+          "q": "Can I use a river ferry for my Brisbane shore day?",
+          "a": "Use a city ferry once you reach an inner-city stop. Arrange a separate ride between the city and the cruise terminal."
+        }
+      ]
     },
     "broome": {
       "appPortId": "broome",
@@ -4883,7 +4897,7 @@
       "portName": "Cairns",
       "country": "Australia",
       "portInfo": {
-        "description": "Ports North manages the Port of Cairns as a multi-purpose regional port serving project/bulk/general cargo, cruise shipping, fishing fleet and reef passenger ferries. The authority states Cairns is one of the country’s busiest cruise destinations for major international cruise ships and publishes cruise ship schedules and cruise contacts. Marlin Marina is marketed for super yachts — do not treat it as the ocean-liner berth without line confirmation.",
+        "description": "A call at the Cairns Cruise Liner Terminal starts by the city waterfront. Check whether your itinerary uses that berth or a Yorkeys Knob arrival before planning an Esplanade walk.",
         "location": "",
         "timezone": "AEST (UTC+10)",
         "language": "English",
@@ -4925,29 +4939,26 @@
         "entryRequirements": "Valid passport required. ETA or visa required for all non-citizens."
       },
       "gettingThere": {
-        "fromTerminal": "Port of Cairns cruise berths",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Esplanade/CBD are often close — confirm pier and security fence path.",
+        "fromTerminal": "Check Ports North’s schedule and your ship’s instructions for Cairns Cruise Liner Terminal or Yorkeys Knob.",
+        "transportation": [],
+        "distanceToCity": "The city terminal is on the waterfront near central Cairns. A Yorkeys Knob arrival needs a separate plan into town.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Esplanade/CBD are often close — confirm pier and security fence path."
+        "publicTransport": "Walk from the city terminal toward the Esplanade. For Yorkeys Knob, check the ship’s landing and onward transfer before setting out for the centre.",
+        "distanceAnswer": "The city terminal is on the waterfront near central Cairns. A Yorkeys Knob arrival needs a separate plan into town."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Reef day trip — full day if call length allows.",
-          "Esplanade / lagoon — short call.",
-          "Kuranda / rainforest — half/full day."
+          "Cairns marina waterfront",
+          "Esplanade promenade",
+          "Esplanade Lagoon area"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Wet-season thunderstorms can cancel reef boats — have a backup."
+        "shortCall": "From the city terminal, stay by the marina and walk toward the Esplanade.",
+        "standardCall": "Make the Esplanade and Lagoon area the focus of a waterfront outing. Check your return pickup before adding it from Yorkeys Knob.",
+        "longerCall": "Choose a reef outing only when the operator’s published return and your actual arrival point leave enough margin. The Esplanade is the shore-side option.",
+        "practicalTip": "Confirm the landing before prebooking an outing that departs from central Cairns.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -4969,7 +4980,17 @@
         "owner_publication_authorized": false,
         "stage49_release_bundle_hash": "74305cf8a7298f1ec9bcb23806119e12ace6448c25b02e80c7094738a606a789",
         "applied_at_utc": "2026-11-08T18:18:36.561Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk to the Esplanade from a Cairns cruise call?",
+          "a": "Start on foot from the city terminal. If your ship lists Yorkeys Knob, check the separate landing and transfer arrangements."
+        },
+        {
+          "q": "Should I book a reef trip on a short call?",
+          "a": "Use the Esplanade as the simpler plan. Choose a reef trip only after confirming that its departure and return fit your terminal and all-aboard time."
+        }
+      ]
     },
     "cannes": {
       "appPortId": "cannes",
@@ -9438,7 +9459,7 @@
       "portName": "Fukuoka",
       "country": "Japan",
       "portInfo": {
-        "description": "Hakata Port in Fukuoka City is a major Kyushu cruise and ferry gateway toward Busan and Shanghai. The MLIT Cruise Ship Pier and Terminal Facility Specification sheet (as of 1 January 2026) lists Chuo Wharf berths No. 5 (270 m / −10 m) and No. 6 (330 m / −10.5 m) served by the Chuo Wharf Cruise Center opened May 2015, with CIQ available, ISPS yes, and ~3 km / 15 minutes to downtown. Hakozaki Wharf berths No. 4–5 provide 425 m at −10/−12 m without a dedicated terminal building on the sheet. Port contact: Port and Harbor Operation Section, +81-92-282-7292; cruise_hakata@city.fukuoka.lg.jp.",
+        "description": "Cruise calls at Hakata Port bring you to Fukuoka. Plan the connection from the assigned wharf and keep Kushida Shrine and the Kawabata area together for a compact city visit.",
         "location": "",
         "timezone": "JST (UTC+9)",
         "language": "Japanese",
@@ -9478,29 +9499,26 @@
         "entryRequirements": "Valid passport required. Some nationalities need visa in advance."
       },
       "gettingThere": {
-        "fromTerminal": "Chuo #5",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "No downtown shuttle required per sheet; ~15 min by car to centre.",
+        "fromTerminal": "Fukuoka lists the Chuo Wharf Cruise Center for cruise calls. Check the berth and return gate shown for your ship.",
+        "transportation": [],
+        "distanceToCity": "Hakata Port is separate from the Hakata Station and Tenjin districts. Use the wharf name rather than the city name when looking up the trip.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "No downtown shuttle required per sheet; ~15 min by car to centre."
+        "publicTransport": "Use the city’s Hakata Port access information for the assigned wharf. Check the return pickup before setting out for Nakasu-Kawabata or Tenjin.",
+        "distanceAnswer": "Hakata Port is separate from the Hakata Station and Tenjin districts. Use the wharf name rather than the city name when looking up the trip."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Canal City / Hakata centre — ~120 min.",
-          "Kushida Shrine area — ~4 km / 15 min per sheet.",
-          "Ramen / seafood — neighbourhood walks."
+          "Kushida Shrine",
+          "Kawabata Shopping Arcade",
+          "Canal City Hakata"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Confirm Chuo vs Hakozaki — facilities differ."
+        "shortCall": "If the transfer fits, choose the Kushida Shrine area as your only city stop.",
+        "standardCall": "Pair Kushida Shrine with Kawabata Shopping Arcade or Canal City Hakata and keep the return from the same neighbourhood.",
+        "longerCall": "Choose Tenjin as an alternative district for a longer city outing. Include the return to Chuo Wharf before adding Nakasu-Kawabata.",
+        "practicalTip": "Keep the cruise wharf name on your map. A search for Hakata alone may take you to the railway station.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -9523,7 +9541,17 @@
         "stage29_release_bundle_hash": "a2b8efa26a281ec9fc3315136e1b75fb41651e87d80ce4f0826e78377450e35e",
         "applied_at_utc": "2026-11-08T12:29:41.824Z",
         "stage28_candidate_content_hash": "92e56b40a881ef01afca13ab835541d3ea6a22ab2d17900c00794ec7f0c8b070"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Is Hakata Port the same stop as Hakata Station?",
+          "a": "No. Check the port access directions for your wharf. Hakata Station is in the city, separate from the cruise arrival."
+        },
+        {
+          "q": "What is a compact Fukuoka shore outing?",
+          "a": "Pair Kushida Shrine with nearby Kawabata Shopping Arcade or Canal City Hakata. Plan your return to the cruise wharf before leaving that area."
+        }
+      ]
     },
     "geiranger-fjord": {
       "appPortId": "geiranger-fjord",
@@ -17165,7 +17193,7 @@
       "portName": "Lyttelton",
       "country": "New Zealand",
       "portInfo": {
-        "description": "Lyttelton Port Company welcomes cruise guests as the gateway to Canterbury. LPC states its cruise berth is New Zealand’s first purpose-built cruise ship facility: 148 metres long, able to cater to the world’s largest cruise vessels up to 362 m long carrying up to 6,000 passengers and 2,000 crew, with a shoreside shelter for coach transfers and an amenities building. There is no walk-off access from the cruise berth; on ship days dedicated shuttles run to Lyttelton (Norwich Quay stop) and Christchurch (Cashel Street). Meeting parties should arrange to meet in town or the city centre, not at the berth.",
+        "description": "Cruise ships berth at Lyttelton, over the Port Hills from central Christchurch. Choose the port town or a city outing based on the passenger shuttle available for your call.",
         "location": "",
         "timezone": "NZST (UTC+12) / NZDT (UTC+13)",
         "language": "English, Māori",
@@ -17213,29 +17241,26 @@
         "entryRequirements": "Valid passport required. NZeTA or visa required for most non-citizens."
       },
       "gettingThere": {
-        "fromTerminal": "Lyttelton purpose-built cruise berth",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Use ship/LPC shuttles only from the berth.",
+        "fromTerminal": "Follow Lyttelton Port Company and ship instructions for leaving the cruise berth through the controlled port area.",
+        "transportation": [],
+        "distanceToCity": "Lyttelton township and central Christchurch are separate destinations from the berth.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Use ship/LPC shuttles only from the berth."
+        "publicTransport": "Use the shuttle instructions for your call. Check whether the service goes to Lyttelton township or central Christchurch and where it returns from.",
+        "distanceAnswer": "Lyttelton township and central Christchurch are separate destinations from the berth."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Christchurch city rebuild / gardens — ~180 min with shuttle.",
-          "Lyttelton township cafés — short hop.",
-          "Diamond Harbour ferry — views."
+          "Lyttelton harbour township",
+          "Christchurch Botanic Gardens",
+          "Avon River and Riverside Market"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Do not plan to walk off the berth — shuttle is mandatory."
+        "shortCall": "Use the township transfer if available and stay around Lyttelton’s harbour streets and cafés.",
+        "standardCall": "Use the Christchurch transfer and make the Botanic Gardens your main visit.",
+        "longerCall": "Pair the Botanic Gardens with a walk along the Avon or a stop at Riverside Market. Check the city shuttle pickup before adding a second city stop.",
+        "practicalTip": "Arrange any independent meeting point in town according to the port’s visitor instructions.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -17257,7 +17282,17 @@
         "owner_publication_authorized": false,
         "stage49_release_bundle_hash": "74305cf8a7298f1ec9bcb23806119e12ace6448c25b02e80c7094738a606a789",
         "applied_at_utc": "2026-11-08T18:18:36.562Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk independently out of Lyttelton’s cruise berth?",
+          "a": "Follow the port’s passenger exit instructions and use the designated transport from the berth. Arrange independent pickups in town."
+        },
+        {
+          "q": "Should I stay in Lyttelton or go to Christchurch?",
+          "a": "Choose Lyttelton for the local harbour town. For the Botanic Gardens or the Avon, use the transfer into Christchurch and confirm the return pickup."
+        }
+      ]
     },
     "m-laga": {
       "appPortId": "m-laga",
@@ -29247,7 +29282,7 @@
       "portName": "Singapore",
       "country": "Singapore",
       "portInfo": {
-        "description": "Marina Bay Cruise Centre Singapore is the purpose-built two-berth cruise gateway at Marina South. The operator architecture page states a 395 m pier (18 m wide) able to berth ships up to 220,000 GRT, 360 m LOA and 11.5 m draft, with 36,000 sqm terminal space and 11,700 passenger capacity, plus Green Mark certification. Global Ports Holding’s Singapore Cruise Port page lists SATS-Creuers as terminal operator, two berths, 695 m total berthing line, 11.3–11.5 m quay depth, max LOA 360 m, draught 11.3 m, ~500 m to city centre and 25 km to the airport, with no height restrictions. Singapore Cruise Centre (HarbourFront) exists as a separate MPA facility family — not treated as MBCCS here.",
+        "description": "Singapore has separate facilities at Marina Bay and HarbourFront. Check the terminal before choosing between a Marina Bay outing and a visit starting around HarbourFront.",
         "location": "",
         "timezone": "SGT (UTC+8)",
         "language": "English, Malay, Mandarin, Tamil",
@@ -29292,29 +29327,26 @@
         "entryRequirements": "Valid passport required. Some nationalities need visa."
       },
       "gettingThere": {
-        "fromTerminal": "MBCCS",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "GPH cites ~500 m to city centre.",
+        "fromTerminal": "Confirm Marina Bay Cruise Centre Singapore or the Singapore Cruise Centre terminal at HarbourFront on your sailing documents.",
+        "transportation": [],
+        "distanceToCity": "Marina Bay Cruise Centre is in the Marina South area. HarbourFront is a separate arrival point.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "GPH cites ~500 m to city centre."
+        "publicTransport": "From Marina Bay Cruise Centre, follow its directions to Marina South Pier MRT or use the signed road pickup. Plan independently from HarbourFront if that is your terminal.",
+        "distanceAnswer": "Marina Bay Cruise Centre is in the Marina South area. HarbourFront is a separate arrival point."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Marina Bay / Gardens by the Bay — ~150 min.",
-          "Civic District / river — short transit.",
-          "Sentosa / coaches — allow buffer."
+          "Marina Bay waterfront",
+          "Gardens by the Bay",
+          "HarbourFront as a separate district"
         ],
-        "shortCall": "Marina Bay loop + 75 min buffer.",
-        "standardCall": "Bay + one neighbourhood + 90 min buffer.",
-        "longerCall": "Island/Sentosa day with ≥120 min buffer.",
-        "practicalTip": "Confirm you are at MBCCS not HarbourFront Singapore Cruise Centre."
+        "shortCall": "Choose one Marina Bay waterfront stop if the connection from your terminal fits. Keep time to return to the same terminal.",
+        "standardCall": "Make Gardens by the Bay the main visit and check the return connection to your actual cruise facility before entering a timed attraction.",
+        "longerCall": "Pair Gardens by the Bay with a walk around the Marina Bay waterfront. Leave HarbourFront or Sentosa as a separate choice if your ship uses that side of the city.",
+        "practicalTip": "Confirm the full terminal name in your journey planner before booking the trip back.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -29338,7 +29370,17 @@
         "stage34_release_bundle_hash": "de3707a73b6abe37e51f1197a4d04d454aefab5c3f870d1e18b9ca11accee14b",
         "applied_at_utc": "2026-11-08T13:18:28.226Z",
         "stage33_candidate_content_hash": "fa100dd42a650ae6ed0eeb0d1305fe2dff3aa4bad40272b52f52da48c9965d24"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Which MRT station serves Marina Bay Cruise Centre?",
+          "a": "The terminal’s arrival guide directs passengers to Marina South Pier MRT. Check whether Marina Bay or HarbourFront is your actual cruise terminal first."
+        },
+        {
+          "q": "Can I combine Gardens by the Bay with another stop?",
+          "a": "The Marina Bay waterfront is the simplest extension. Leave time to return to your specific cruise terminal rather than combining distant districts."
+        }
+      ]
     },
     "sir-bani-yas": {
       "appPortId": "sir-bani-yas",
@@ -31422,7 +31464,7 @@
       "portName": "Sydney (Australia)",
       "country": "Australia",
       "portInfo": {
-        "description": "Australia's largest city with iconic harbor, Opera House, and Bridge.",
+        "description": "Sydney’s Overseas Passenger Terminal starts in Circular Quay, while White Bay has a separate approach. Choose a harbour walk or a ferry outing after checking the terminal on your cruise documents.",
         "location": "",
         "timezone": "AEST (UTC+10) / AEDT (UTC+11)",
         "language": "English",
@@ -31468,29 +31510,26 @@
         "entryRequirements": "Valid passport required. ETA or visa required for all non-citizens."
       },
       "gettingThere": {
-        "fromTerminal": "Overseas Passenger Terminal",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "OPT guests often walk into Circular Quay; White Bay needs bus/taxi — confirm which terminal your ship uses.",
+        "fromTerminal": "Check whether you need the Overseas Passenger Terminal in The Rocks or White Bay Cruise Terminal.",
+        "transportation": [],
+        "distanceToCity": "Circular Quay and The Rocks are by the Overseas Passenger Terminal. Plan a separate transfer from White Bay.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "OPT guests often walk into Circular Quay; White Bay needs bus/taxi — confirm which terminal your ship uses."
+        "publicTransport": "Use the named terminal when booking your ride. Circular Quay is the starting point for the harbour walk and for the Manly ferry.",
+        "distanceAnswer": "Circular Quay and The Rocks are by the Overseas Passenger Terminal. Plan a separate transfer from White Bay."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Opera House / Circular Quay — ~120 min.",
-          "Harbour Bridge / The Rocks — walking.",
-          "Bondi or ferry to Manly — timed returns."
+          "Circular Quay waterfront",
+          "The Rocks and the Sydney Opera House forecourt",
+          "Manly ferry from Circular Quay"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Check OPT vs White Bay on the ship’s daily program before planning a walk-off."
+        "shortCall": "From the Overseas Passenger Terminal, stay around Circular Quay and The Rocks. From White Bay, first make sure the trip to the centre and back fits.",
+        "standardCall": "Pair The Rocks with a walk around Circular Quay toward the Sydney Opera House forecourt.",
+        "longerCall": "Use the Manly ferry as the main outing if both crossings fit. From White Bay include the final road transfer after the ferry returns.",
+        "practicalTip": "Save the terminal name separately from the name of the ferry wharf.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -31514,7 +31553,17 @@
         "owner_publication_authorized": false,
         "bulk_50_release_bundle_hash": "4e731d5625d1427e2b33d5637131f893b418de023a5476d8b1f534b6d831bb6a",
         "applied_at_utc": "2026-11-09T06:35:44.501Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Which Sydney cruise terminal is at Circular Quay?",
+          "a": "The Overseas Passenger Terminal is at Circular Quay in The Rocks. White Bay Cruise Terminal has a separate approach."
+        },
+        {
+          "q": "Can I take the Manly ferry on a longer call?",
+          "a": "Start at Circular Quay and check the return ferry. Include a separate trip back to the ship if your terminal is at White Bay."
+        }
+      ]
     },
     "sydney-canada": {
       "appPortId": "sydney-canada",
@@ -34589,7 +34638,7 @@
       "portName": "Tokyo / Yokohama",
       "country": "Japan",
       "portInfo": {
-        "description": "Cruise itineraries labelled Tokyo often berth at Yokohama (Osanbashi) or at Tokyo Port facilities. Tokyo International Cruise Terminal (TICT) at Aomi and Harumi Passenger Terminal are different facilities—match the terminal name on your sailing documents. The City of Yokohama publishes Osanbashi berth dimensions and approach limits including Yokohama Bay Bridge air draft. Tokyo Port Terminal Corporation notes that Harumi remains in use alongside TICT—do not assume they are the same pier.",
+        "description": "Yokohama and Tokyo are different cruise arrivals. Plan a Yokohama waterfront day from a central Yokohama terminal, or pick one Tokyo district if your ship docks in Tokyo.",
         "location": "",
         "timezone": "JST (UTC+9)",
         "language": "Japanese",
@@ -34603,27 +34652,26 @@
         "entryRequirements": "Carry a valid passport. Cruise transit formalities can differ from airport entry—follow your ship’s document checklist and terminal instructions."
       },
       "gettingThere": {
-        "fromTerminal": "Confirm on sailing documents: Osanbashi International Passenger Terminal (Yokohama) or Tokyo International Cruise Terminal / Harumi Passenger Terminal (Tokyo). These are not interchangeable.",
-        "transportation": [
-          "Train and metro links",
-          "Local buses",
-          "Taxis"
-        ],
-        "distanceAnswer": "Walking and transfer times depend on which terminal you use. Osanbashi is within Yokohama waterfront; Tokyo terminals require confirmed rail or shuttle plans—verify with your cruise line before planning.",
-        "taxiInfo": "Taxis are generally available when cruise ships are in port; confirm pickup areas with terminal staff.",
-        "publicTransport": "From Osanbashi, Nihon-odori Station on the Minatomirai Line is a short walk per city port information. From TICT or Harumi, use Yurikamome or other Tokyo transit—confirm routes for your sailing date."
+        "fromTerminal": "Check the city and terminal on your sailing documents. Yokohama lists Osanbashi, Shinko and Daikoku, and Tokyo International Cruise Terminal is in Tokyo.",
+        "transportation": [],
+        "distanceAnswer": "Osanbashi and Shinko are by central Yokohama’s waterfront. Daikoku and Tokyo International Cruise Terminal need separate route planning.",
+        "taxiInfo": "",
+        "publicTransport": "Use the City of Yokohama’s directions for your Yokohama terminal. From Tokyo International Cruise Terminal, check the Yurikamome connection from the station of the same name.",
+        "distanceToCity": "Osanbashi and Shinko are by central Yokohama’s waterfront. Daikoku and Tokyo International Cruise Terminal need separate route planning.",
+        "walkingTime": ""
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Minato Mirai / Chinatown (Yokohama)—plan only when Osanbashi is your terminal.",
-          "Tokyo neighbourhood day—from TICT or Harumi with confirmed rail transfers.",
-          "Kamakura or Hakone coaches—full-day only with confirmed operators and generous return buffer."
+          "Yamashita Park by the Yokohama waterfront",
+          "Shinko Red Brick Warehouse district",
+          "Minato Mirai waterfront"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Read the exact terminal name on sailing documents—TICT, Harumi, and Osanbashi are different facilities."
+        "shortCall": "From Osanbashi, stay around the waterfront and Yamashita Park. For a different terminal, verify the ride before committing to that walk.",
+        "standardCall": "From a central Yokohama terminal, make the Red Brick Warehouse and Shinko waterfront your focus. From the Tokyo terminal, choose a single Tokyo district instead.",
+        "longerCall": "Explore the Minato Mirai waterfront and add one nearby stop on a longer Yokohama call. For Tokyo or Daikoku, confirm the whole return route before going farther afield.",
+        "practicalTip": "Write down both the terminal and the city. The wrong city name can route you to a different port.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -34653,7 +34701,17 @@
         "owner_publication_authorized_at_utc": "2026-11-12T12:03:25.812Z",
         "publication_policy_clearance_ref": "qa-evidence/publication-batch-04-tokyo/BATCH04_TOKYO_PUBLICATION_POLICY_CLEARANCE.json",
         "candidate_applied_at_utc": "2026-11-12T12:03:25.812Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Are Tokyo and Yokohama cruise terminals interchangeable?",
+          "a": "No. Check the city and facility in your documents. Yokohama has multiple terminals, and Tokyo International Cruise Terminal is in Tokyo."
+        },
+        {
+          "q": "Can I walk from Osanbashi into Yokohama?",
+          "a": "Osanbashi is by the central waterfront. Yamashita Park is a nearby focus for a short visit. Confirm alternative transport if you are assigned Daikoku."
+        }
+      ]
     },
     "ystad": {
       "appPortId": "ystad",
@@ -40533,23 +40591,23 @@
       "portName": "Adelaide, Australia",
       "country": "Australia",
       "portInfo": {
-        "description": "Flinders Ports is South Australia’s leading private port operator, owning Port Adelaide and six regional ports. The company describes Outer Harbor’s shipping channel as a busy hub where hundreds of trade and cruise vessels move goods and tourists into and out of South Australia. Contact listed: 296 St Vincent Street, Port Adelaide SA 5015; +61 8 8447 0611. Confirm berth and terminal details with the port operator or your cruise line.",
+        "description": "Adelaide’s cruise passengers arrive at Outer Harbor, with a train connection into the city. Choose North Terrace or the Central Market as your main city stop and plan the rail return first.",
         "timezone": "",
         "language": "",
         "currency": ""
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "North Terrace museums / gardens — ~180 min.",
-          "Central Market — food.",
-          "Hills or Barossa — long-call only.",
-          "Adelaide CBD / North Terrace museums"
+          "Outer Harbor rail connection",
+          "North Terrace cultural precinct",
+          "Adelaide Central Market"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Outer Harbor is not walkable to CBD — budget transfer time."
+        "shortCall": "If the return train fits, take the line to Adelaide Railway Station and stay around North Terrace.",
+        "standardCall": "Pair a North Terrace museum visit with a short walk nearby. Use Adelaide Railway Station as the return point for Outer Harbor.",
+        "longerCall": "Add the Central Market district if both rail journeys still fit. Choose the market instead of a museum if the connection leaves time for only one area.",
+        "practicalTip": "Save Outer Harbor Railway Station as the return destination and check service changes.",
+        "showDurationEstimates": false
       },
       "researchImport": {
         "landing_slug": "adelaide-australia",
@@ -40572,19 +40630,25 @@
         "applied_at_utc": "2026-11-09T12:03:01.414Z"
       },
       "gettingThere": {
-        "fromTerminal": "Port Adelaide / Outer Harbor cruise landing — Outer Harbor / Port Adelaide, South Australia",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Plan a road transfer from Outer Harbor to North Terrace / CBD.",
-        "distanceAnswer": "Plan a road transfer from Outer Harbor to North Terrace / CBD.",
+        "fromTerminal": "Use the Port Adelaide Passenger Terminal at Outer Harbor. Follow the signed route to Outer Harbor Railway Station if taking the train.",
+        "transportation": [],
+        "distanceToCity": "Outer Harbor is outside central Adelaide. North Terrace and the Central Market require a city transfer.",
+        "distanceAnswer": "Outer Harbor is outside central Adelaide. North Terrace and the Central Market require a city transfer.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date."
+        "publicTransport": "Adelaide Metro runs the Outer Harbor line into Adelaide Railway Station. Check the return service for your date before choosing activities downtown."
       },
-      "shorePlansFirst": true
+      "shorePlansFirst": true,
+      "travelerQuestions": [
+        {
+          "q": "Where do I catch a train from Adelaide’s cruise terminal?",
+          "a": "Use Outer Harbor Railway Station near the passenger terminal. Check Adelaide Metro for trains to Adelaide Railway Station and the return."
+        },
+        {
+          "q": "What works as one city stop in Adelaide?",
+          "a": "Choose North Terrace from Adelaide Railway Station. The Central Market makes a separate focus if you prefer a food stop."
+        }
+      ]
     },
     "alesund": {
       "appPortId": "alesund",
@@ -41013,23 +41077,23 @@
       "portName": "Dunedin, New Zealand",
       "country": "New Zealand",
       "portInfo": {
-        "description": "Port Otago Limited describes itself as New Zealand’s always-open primary export port for the lower South Island. Its site includes a Cruise section covering cruise schedule, wharf access, passenger information, tour operators’ information and cruise-specific policies. General enquiries +64 3 472 7890.",
+        "description": "Check the Dunedin-area berth first. Port Chalmers offers a local harbour visit, while the Railway Station and Octagon make a central Dunedin outing with a separate transfer.",
         "timezone": "",
         "language": "",
         "currency": ""
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Dunedin city / railway station — ~180 min with transfer.",
-          "Otago Peninsula wildlife — half day.",
-          "Speight’s / local food — short.",
-          "Dunedin city / Otago Peninsula"
+          "Port Chalmers harbour town",
+          "Dunedin Railway Station",
+          "The Octagon in central Dunedin"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Layer up — harbour wind chill is real."
+        "shortCall": "If you are at Port Chalmers and time is short, stay in the town rather than taking the city transfer.",
+        "standardCall": "Go into central Dunedin for the Railway Station and the Octagon. Confirm your return pickup on arrival.",
+        "longerCall": "Choose an Otago Peninsula outing only after confirming the operator’s pickup and return at your berth. Keep the central city as the simpler option.",
+        "practicalTip": "Use Port Chalmers or Dunedin as shown on your sailing documents when booking a ride.",
+        "showDurationEstimates": false
       },
       "researchImport": {
         "landing_slug": "dunedin-new-zealand",
@@ -41052,19 +41116,25 @@
         "applied_at_utc": "2026-11-09T12:03:01.414Z"
       },
       "gettingThere": {
-        "fromTerminal": "Port Otago cruise landing (Port Chalmers / Dunedin harbour) — Port Otago, Otago Harbour",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Expect shuttle/coach to Dunedin CBD / peninsula tours.",
-        "distanceAnswer": "Expect shuttle/coach to Dunedin CBD / peninsula tours.",
+        "fromTerminal": "Port Otago lists calls at Port Chalmers and Dunedin. Use the actual berth from your sailing documents.",
+        "transportation": [],
+        "distanceToCity": "Port Chalmers is a harbour town outside central Dunedin. A call at Port Chalmers needs its own city connection.",
+        "distanceAnswer": "Port Chalmers is a harbour town outside central Dunedin. A call at Port Chalmers needs its own city connection.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date."
+        "publicTransport": "Check Port Otago and your ship for the shuttle or transport meeting point serving your berth. Save the named return stop from the city."
       },
-      "shorePlansFirst": true
+      "shorePlansFirst": true,
+      "travelerQuestions": [
+        {
+          "q": "Is Port Chalmers in central Dunedin?",
+          "a": "Port Chalmers is outside central Dunedin. Check the ship or port information for the transfer that serves your berth."
+        },
+        {
+          "q": "What can I see in one central Dunedin visit?",
+          "a": "Pair the Railway Station with the Octagon. Confirm where the return transport to your berth will collect you."
+        }
+      ]
     },
     "eleuthera": {
       "appPortId": "eleuthera",
