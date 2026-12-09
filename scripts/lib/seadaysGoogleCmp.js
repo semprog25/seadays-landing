@@ -3,53 +3,51 @@
 /**
  * Google Privacy & messaging (googlefc) integration helpers.
  * Source of truth for consent authority rules — keep browser runtime aligned.
- * @see https://developers.google.com/interactive-media-ads/docs/sdks/html5/client-side/consent-mode
+ * @see assets/js/seadays-google-cmp.js
  */
 
-const PURPOSE = {
-  GRANTED: 'CONSENT_MODE_PURPOSE_STATUS_GRANTED',
-  DENIED: 'CONSENT_MODE_PURPOSE_STATUS_DENIED',
-  UNKNOWN: 'CONSENT_MODE_PURPOSE_STATUS_UNKNOWN',
-  NOT_APPLICABLE: 'CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE',
-  NOT_CONFIGURED: 'CONSENT_MODE_PURPOSE_STATUS_NOT_CONFIGURED',
+// GoogleFcConsentModeUserStatus and ConsentModePurposeStatusEnum:
+// https://developers.google.com/funding-choices/fc-api-docs
+const PURPOSE = { UNKNOWN: 0, GRANTED: 1, DENIED: 2, NOT_APPLICABLE: 3, NOT_CONFIGURED: 4 };
+const FIELDS = {
+  ad_storage: 'adStoragePurposeConsentStatus',
+  ad_user_data: 'adUserDataPurposeConsentStatus',
+  ad_personalization: 'adPersonalizationPurposeConsentStatus',
+  analytics_storage: 'analyticsStoragePurposeConsentStatus',
 };
+const purposeFields = Object.values(FIELDS);
 
-const AD_PURPOSE_KEYS = ['ad_storage', 'ad_user_data', 'ad_personalization'];
+function validResponse(values) {
+  return values != null && typeof values === 'object' && !Array.isArray(values) &&
+    purposeFields.every(function (field) {
+      const status = values[field];
+      return Object.prototype.hasOwnProperty.call(values, field) &&
+        Number.isInteger(status) && status >= PURPOSE.UNKNOWN && status <= PURPOSE.NOT_CONFIGURED;
+    });
+}
+
+function isCmpRegulatedRegion(values) {
+  // Retain CMP authority until every purpose explicitly reports non-applicability.
+  return !validResponse(values) || !purposeFields.every(function (field) {
+    return values[field] === PURPOSE.NOT_APPLICABLE;
+  });
+}
+
+function consentModeUpdateFromGoogleValues(values) {
+  const valid = validResponse(values);
+  function decision(key) {
+    return valid && values[FIELDS[key]] === PURPOSE.GRANTED ? 'granted' : 'denied';
+  }
+  return {
+    analytics_storage: decision('analytics_storage'),
+    ad_storage: decision('ad_storage'),
+    ad_user_data: decision('ad_user_data'),
+    ad_personalization: decision('ad_personalization'),
+  };
+}
 
 function isGoogleCmpIntegrationEnabled(flag) {
   return flag === true;
-}
-
-function purposeStatus(values, key) {
-  if (!values || typeof values !== 'object') return PURPOSE.UNKNOWN;
-  var raw = values[key];
-  if (typeof raw !== 'string') return PURPOSE.UNKNOWN;
-  return raw;
-}
-
-/** European regulations path: googlefc reports purposes as applicable (not NOT_APPLICABLE). */
-function isCmpRegulatedRegion(consentModeValues) {
-  var adStorage = purposeStatus(consentModeValues, 'ad_storage');
-  if (adStorage === PURPOSE.NOT_APPLICABLE) return false;
-  if (adStorage === PURPOSE.NOT_CONFIGURED) return true;
-  return true;
-}
-
-function isPurposeGranted(status) {
-  return status === PURPOSE.GRANTED;
-}
-
-function consentModeUpdateFromGoogleValues(consentModeValues) {
-  var analytics = purposeStatus(consentModeValues, 'analytics_storage');
-  var adStorage = purposeStatus(consentModeValues, 'ad_storage');
-  var adUser = purposeStatus(consentModeValues, 'ad_user_data');
-  var adPers = purposeStatus(consentModeValues, 'ad_personalization');
-  return {
-    analytics_storage: isPurposeGranted(analytics) ? 'granted' : 'denied',
-    ad_storage: isPurposeGranted(adStorage) ? 'granted' : 'denied',
-    ad_user_data: isPurposeGranted(adUser) ? 'granted' : 'denied',
-    ad_personalization: isPurposeGranted(adPers) ? 'granted' : 'denied',
-  };
 }
 
 function prefsFromConsentModeUpdate(update) {
@@ -88,7 +86,7 @@ function resolveEffectiveConsentPrefs(input) {
     return { analytics: 'denied', advertising: 'denied', authority: 'app_webview' };
   }
 
-  if (input && input.cmpLoadFailed) {
+  if (input.cmpLoadFailed || !validResponse(input.consentModeValues)) {
     return { analytics: 'denied', advertising: 'denied', authority: 'cmp_fail_closed' };
   }
 
@@ -136,13 +134,7 @@ function hasAdvertisingConsentForAds(input) {
   var regulated = isCmpRegulatedRegion(input && input.consentModeValues);
   if (!regulated) return true;
 
-  if (!(input && input.hasTcfApi)) return false;
-
-  var values = input.consentModeValues || {};
-  for (var i = 0; i < AD_PURPOSE_KEYS.length; i++) {
-    if (!isPurposeGranted(purposeStatus(values, AD_PURPOSE_KEYS[i]))) return false;
-  }
-  return true;
+  return input.hasTcfApi === true;
 }
 
 function shouldRequestNonPersonalizedAds(input) {
@@ -164,7 +156,7 @@ function shouldDeferLocalStorageConsentWrite(input) {
 
 module.exports = {
   PURPOSE,
-  AD_PURPOSE_KEYS,
+  AD_PURPOSE_KEYS: ['ad_storage', 'ad_user_data', 'ad_personalization'],
   isGoogleCmpIntegrationEnabled,
   isCmpRegulatedRegion,
   consentModeUpdateFromGoogleValues,

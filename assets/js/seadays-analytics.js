@@ -130,12 +130,12 @@
   }
 
   function getEffectivePrefs() {
-    if (
-      GOOGLE_CMP_ENABLED &&
-      typeof window.seadaysGoogleCmpResolveEffectivePrefs === 'function'
-    ) {
-      var resolved = window.seadaysGoogleCmpResolveEffectivePrefs(readPrefs(), isAppClientOpen());
-      if (resolved) return resolved;
+    if (GOOGLE_CMP_ENABLED) {
+      if (typeof window.seadaysGoogleCmpResolveEffectivePrefs === 'function') {
+        var resolved = window.seadaysGoogleCmpResolveEffectivePrefs(readPrefs(), isAppClientOpen());
+        if (resolved) return resolved;
+      }
+      return { analytics: 'denied', advertising: 'denied' };
     }
     return readPrefs();
   }
@@ -318,14 +318,20 @@
     );
   }
 
+  function canUseCustomBanner() {
+    return !GOOGLE_CMP_ENABLED || (
+      typeof window.seadaysGoogleCmpShouldShowCustomBanner === 'function' &&
+      window.seadaysGoogleCmpShouldShowCustomBanner(isAppClientOpen())
+    );
+  }
+
   function openConsentSettings() {
-    if (
-      GOOGLE_CMP_ENABLED &&
-      typeof window.seadaysGoogleCmpShowRevocation === 'function' &&
-      window.seadaysGoogleCmpShowRevocation()
-    ) {
+    if (!canUseCustomBanner()) {
+      if (!isAppClientOpen() && typeof window.seadaysGoogleCmpShowRevocation === 'function') {
+        window.seadaysGoogleCmpShowRevocation();
+      }
+      // A synchronous CMP callback can still report the previous grant.
       applyPrefs({ analytics: 'denied', advertising: 'denied' });
-      if (typeof window.seadaysSyncAdSlots === 'function') window.seadaysSyncAdSlots();
       return;
     }
     clearPrefs();
@@ -346,57 +352,34 @@
   }
 
   function runConsentInit() {
-    if (cmpInitDone) return;
-    cmpInitDone = true;
-
-    if (isAppClientOpen()) {
-      applyPrefs({ analytics: 'denied', advertising: 'denied' });
+    if (!cmpInitDone) {
       bindClickTracking();
+      cmpInitDone = true;
+    }
+
+    if (isAppClientOpen() || !canUseCustomBanner()) {
+      hideBanner();
+      applyPrefs(isAppClientOpen() ? { analytics: 'denied', advertising: 'denied' } : getEffectivePrefs());
       return;
     }
 
     var stored = readPrefs();
-    var prefs = getEffectivePrefs();
-    var showCustom = true;
-    if (GOOGLE_CMP_ENABLED) {
-      showCustom =
-        typeof window.seadaysGoogleCmpShouldShowCustomBanner === 'function' &&
-        window.seadaysGoogleCmpShouldShowCustomBanner(isAppClientOpen());
-    }
-
-    if (GOOGLE_CMP_ENABLED && typeof window.seadaysGoogleCmpGetState === 'function') {
-      var cmpState = window.seadaysGoogleCmpGetState();
-      if (cmpState && cmpState.regulated && cmpState.consentModeValues) {
-        applyPrefs(prefs);
-        bindClickTracking();
-        return;
-      }
-    }
-
     var hasDecision = stored.analytics === 'granted' || stored.analytics === 'denied';
     if (hasDecision) {
-      prefs = writePrefs({
+      writePrefs({
         analytics: stored.analytics || 'denied',
         advertising: stored.advertising || 'denied'
       });
       applyPrefs(getEffectivePrefs());
     } else {
       applyPrefs({ analytics: 'denied', advertising: 'denied' });
-      if (showCustom) showBanner();
+      showBanner();
     }
-    bindClickTracking();
   }
 
   function initWithGoogleCmp() {
     applyPrefs({ analytics: 'denied', advertising: 'denied' });
-    window.seadaysOnGoogleCmpReady = function () {
-      if (!cmpInitDone) {
-        runConsentInit();
-        return;
-      }
-      applyPrefs(getEffectivePrefs());
-      if (typeof window.seadaysSyncAdSlots === 'function') window.seadaysSyncAdSlots();
-    };
+    window.seadaysOnGoogleCmpReady = runConsentInit;
     if (typeof window.seadaysGoogleCmpGetState === 'function') {
       var st = window.seadaysGoogleCmpGetState();
       if (st && st.ready) runConsentInit();
