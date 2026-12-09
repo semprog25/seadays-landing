@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Sixty-port editorial cohort, 9 December 2026
+
+Resumed from verified production `0334a5fb0`. Three groups of 20 guides use the PR177 atomic writer and the PR186 publication checks. All 60 pages regenerated identically and retained their publication holds. The [source ledger and verification](../qa-evidence/port-editorial-60/README.md) record 120 verified visible and structured FAQ pairs, 470 working jump links, and 234 remaining browse-listed generic guides. Five aliases remain outside the inventory. Four source-blocked candidates were deferred and replaced. Production CMP remains disabled. The cohort stops at independent draft review.
+
 ## PR185 generation correction, 9 December 2026
 
 The automatic blog workflow classified the six-file disclosure release as full generation and pushed `f6c3b7cb` with 608 changed files. This correction restores the four reviewed blog articles and their index, the reviewed port directory, and the related-reading sections of 11 guides. The disclosure pages, 86 ad placements, 169 sitemap URLs, guide source records, and held publication states were checked against `2706fe74`. The 60-port editorial cohort is paused for independent review. [Generation run](https://github.com/semprog25/seadays-landing/actions/runs/48362701901)
