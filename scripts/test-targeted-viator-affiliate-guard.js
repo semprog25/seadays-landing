@@ -64,9 +64,8 @@ test('non-targeted mode does not enforce affiliate guard', () => {
 const halifaxPath = path.join(root, 'ports', 'halifax-ns-canada', 'index.html');
 const halifaxHtml = fs.readFileSync(halifaxPath, 'utf8');
 
-test('published halifax keeps guest reviews and viator cta', () => {
-  assert.ok(halifaxHtml.includes('id="guest-reviews"'));
-  assert.ok(halifaxHtml.includes('href="#guest-reviews"'));
+test('published halifax retains its Viator CTA without an empty review section', () => {
+  assert.doesNotMatch(halifaxHtml, /id="guest-reviews"|href="#guest-reviews"/);
   assert.ok(halifaxHtml.includes('viator.com'));
   assert.ok(halifaxHtml.includes('campaign=seadays-web-phalifax'));
   assert.ok(halifaxHtml.includes('Secure checkout · Partner handled'));
@@ -79,7 +78,7 @@ test('halifax patch touches only bookable experiences block', () => {
   const block = before.match(/<section class="pg-section pg-booking" id="bookable-experiences"[\s\S]*?<\/section>/);
   assert.ok(block, 'bookable-experiences section');
   const stripped = before.replace(block[0], '');
-  assert.ok(stripped.includes('id="guest-reviews"'));
+  assert.ok(stripped.includes('id="quick-facts"'));
   assert.ok(stripped.includes('id="getting-there"'));
 });
 

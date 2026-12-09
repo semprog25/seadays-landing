@@ -37,29 +37,21 @@ function buildStarGlyphsFromRating(numeric) {
  * Guest Reviews block for ship/port detail pages. Uses live aggregate fields only; never invents data.
  */
 function buildGuestReviewsSectionHtml(entity) {
+  if (!hasRatedGuestReviews(entity)) return '';
+
   const labelName = String(entity?.name || 'this page').trim();
-  if (hasRatedGuestReviews(entity)) {
-    const display = formatGuestReviewRating(entity.rating);
-    const count = Math.round(Number(entity.reviewCount));
-    const stars = buildStarGlyphsFromRating(entity.rating);
-    const reviewLabel = count === 1 ? '1 guest review' : `${count} guest reviews`;
-    return (
-      `<section class="guest-reviews" id="guest-reviews" aria-labelledby="guest-reviews-heading">` +
-      `<h2 id="guest-reviews-heading">Guest reviews</h2>` +
-      `<p class="guest-reviews-summary">` +
-      `<span class="guest-reviews-stars" role="img" aria-label="Average rating ${escapeHtml(display)} out of 5 from ${count} guest reviews on ${escapeHtml(labelName)}">${stars}</span>` +
-      `<span class="guest-reviews-meta"><strong>${escapeHtml(display)}</strong> · ${escapeHtml(reviewLabel)}</span>` +
-      `</p>` +
-      `<p class="guest-reviews-note">Ratings come from verified guest submissions in the SeaDays app.</p>` +
-      `</section>`
-    );
-  }
+  const display = formatGuestReviewRating(entity.rating);
+  const count = Math.round(Number(entity.reviewCount));
+  const stars = buildStarGlyphsFromRating(entity.rating);
+  const reviewLabel = count === 1 ? '1 guest review' : `${count} guest reviews`;
   return (
     `<section class="guest-reviews" id="guest-reviews" aria-labelledby="guest-reviews-heading">` +
     `<h2 id="guest-reviews-heading">Guest reviews</h2>` +
-    `<p class="guest-reviews-empty">No guest reviews yet.</p>` +
-    `<p class="guest-reviews-cta">Sailed on ${escapeHtml(labelName)}? Share your experience in SeaDays after your cruise.</p>` +
-    `<p class="guest-reviews-cta"><a class="guest-reviews-download" href="/download/">Get SeaDays</a></p>` +
+    `<p class="guest-reviews-summary">` +
+    `<span class="guest-reviews-stars" role="img" aria-label="Average rating ${escapeHtml(display)} out of 5 from ${count} guest reviews on ${escapeHtml(labelName)}">${stars}</span>` +
+    `<span class="guest-reviews-meta"><strong>${escapeHtml(display)}</strong> · ${escapeHtml(reviewLabel)}</span>` +
+    `</p>` +
+    `<p class="guest-reviews-note">Ratings come from verified guest submissions in the SeaDays app.</p>` +
     `</section>`
   );
 }
