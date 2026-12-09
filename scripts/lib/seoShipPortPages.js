@@ -668,6 +668,7 @@ function buildSeoShipRecords(rawList) {
       name,
       cruise_line,
       description: String(description).trim(),
+      editorialOverview: raw.editorialOverview,
       highlights,
       image_url: String(image_url).trim(),
       shipClass: raw.shipClass || raw.class || raw.type || '',
@@ -1432,11 +1433,27 @@ function publishableShipOverview(ship) {
   return text;
 }
 
+function buildShipEditorialOverview(ship) {
+  const source = ship.editorialOverview;
+  if (!Array.isArray(source) || source.length === 0) return null;
+  const paragraphs = source.map((paragraph) => cleanPortCopy(paragraph));
+  const description = paragraphs.join(' ');
+  if (paragraphs.some((paragraph, i) => !paragraph || paragraph !== source[i]) ||
+      /[<>]/.test(description) || isCruiseLineSalesCopy(description) || !shipOverviewMatchesSubject(ship, description)) {
+    throw new Error(`Invalid editorial overview for ${ship.slug}`);
+  }
+  // The audit still holds the legacy Overview. Newly reviewed planning copy has its own heading.
+  const heading = shipOverviewHiddenByAudit(ship.slug) ? 'Onboard planning' : 'Overview';
+  const body = paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n');
+  return { html: `<h2>${heading}</h2><article class="seo-body">${body}</article>`, description };
+}
+
 function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opts) {
   const BASE_URL = opts.baseUrl;
   const canonical = `${BASE_URL}/ships/${ship.slug}/`;
   const overviewText = publishableShipOverview(ship);
   const introParas = overviewText ? splitIntoParagraphs(overviewText) : [];
+  const editorialOverview = buildShipEditorialOverview(ship);
   const shipClass = shipClassNounPhrase(ship);
   const title = `${ship.name} Cruise Ship Guide | ${ship.cruise_line}`;
   const h1 = `${ship.name} Cruise Ship Guide`;
@@ -1514,7 +1531,7 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   }
   if (additionalProperty.length) vehicle.additionalProperty = additionalProperty;
 
-  const jsonLdDesc = (introParas.join(' ') || metaDesc).slice(0, 500);
+  const jsonLdDesc = editorialOverview?.description || (introParas.join(' ') || metaDesc).slice(0, 500);
   const aggregateRating = buildShipAggregateRatingJsonLd(ship);
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1532,9 +1549,9 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
     ? `<img class="seo-hero-img" src="${escapeHtml(ship.image_url)}" alt="${escapeHtml(ship.name)} cruise ship" width="800" height="420" loading="eager" decoding="async">`
     : '';
   const heroBlock = licensedHero.html || heroImg;
-  const overviewHtml = introParas.length
+  const overviewHtml = editorialOverview?.html || (introParas.length
     ? `<h2>Overview</h2><article class="seo-body">${introParas.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}</article>`
-    : '';
+    : '');
   const highlightsHtml = whyBullets
     ? `<h2>Highlights</h2><ul>${whyBullets}</ul>`
     : '';
@@ -1869,6 +1886,7 @@ module.exports = {
   buildSeoShipRecords,
   buildSeoPortRecords,
   buildShipDetailHtml,
+  buildShipEditorialOverview,
   buildPortDetailHtml,
   pickRelatedShips,
   pickRelatedPorts,
