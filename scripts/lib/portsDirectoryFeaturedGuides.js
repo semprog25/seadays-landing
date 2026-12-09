@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { extractCanonicalHref, extractRobotsContent } = require('./publishedPortHtmlPreserve');
 const {
   pickBlogArticlesForEntity,
   pickArticleImage,
@@ -25,7 +26,7 @@ function blogRelPath(slug) {
   return `/blog/${slug}/`;
 }
 
-function loadArticleStubsFromDisk(repoRoot) {
+function loadArticleStubsFromDisk(repoRoot, { canonicalOnly = false } = {}) {
   const blogRoot = path.join(repoRoot, 'blog');
   if (!fs.existsSync(blogRoot)) return [];
   const out = [];
@@ -39,6 +40,11 @@ function loadArticleStubsFromDisk(repoRoot) {
       continue;
     }
     if (/noindex/i.test(html) && html.match(/<meta name="robots" content="[^"]*noindex/i)) continue;
+    if (canonicalOnly && (
+      extractCanonicalHref(html) !== `https://seadays.app/blog/${slug}/` ||
+      /noindex/i.test(extractRobotsContent(html)) ||
+      /<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)
+    )) continue;
     const titleRaw = (html.match(/<h1>([^<]+)<\/h1>/i) || [])[1] || slug;
     const desc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '';
     const img = extractArticleCardImageFromHtml(html);

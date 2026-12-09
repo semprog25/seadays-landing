@@ -3493,6 +3493,7 @@ async function main() {
     console.log('[generateBlogs] SEADAYS_PORTS_INDEX_ONLY=1 — skipping port detail HTML writes');
   }
   if (mode.ports && !skipPortDetailWrites) {
+  const portArticles = articles.filter((article) => !isBlogCanonicalRedirectSlug(article.slug, repoRoot));
   let portsWritten = 0;
   for (const port of seoPorts) {
     if (!shouldWritePortDetail(mode, port.slug)) continue;
@@ -3519,16 +3520,7 @@ async function main() {
     fs.mkdirSync(dir, { recursive: true });
     const relPorts = pickRelatedPorts(seoPorts, port, 5);
     const destShips = pickShipsForPortPage(seoShips, port, 4);
-    const tokens = [
-      port.name,
-      port.slug,
-      port.country,
-      port.region,
-      'cruise port',
-      'shore day',
-      ...port.name.split(/\s+/).filter((w) => w.length > 2),
-    ];
-    const blogs = withRelatedCardImages(pickBlogArticlesForEntity(articles, tokens, 6));
+    const blogs = withRelatedCardImages(pickBlogArticlesForEntity(portArticles, port, 3));
     const appPortId = slugToAppPortId[port.slug] || '';
     const portGuide = (appPortId && publicGuides.byAppPortId[appPortId]) || null;
     const portTerminals = (appPortId && terminalsPayload.byPortId[appPortId]) || [];
@@ -3566,6 +3558,7 @@ async function main() {
         affiliate,
         portGuide,
         bannerOnlyFaqPreserve,
+        refreshRelatedReading: !bannerOnlyFaqPreserve,
       });
     }
     fs.writeFileSync(outPath, portHtml, 'utf8');

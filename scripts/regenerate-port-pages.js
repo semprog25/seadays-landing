@@ -38,6 +38,7 @@ const {
   getViatorConfigFromEnv,
 } = require('./lib/viatorAffiliate');
 const { mergePublishedPortHtmlPreservation } = require('./lib/publishedPortHtmlPreserve');
+const { loadArticleStubsFromDisk } = require('./lib/portsDirectoryFeaturedGuides');
 const { getAppRepoRoot, buildPortSlugToReviewKeyMap } = require('./lib/reviewAggregateMerge');
 const {
   getAliasRedirectTarget,
@@ -239,7 +240,8 @@ function main() {
     writePublicPortGuidesFile(repoRoot, guides);
   }
   const terminals = loadTerminals(repoRoot);
-  const articles = loadBlogArticlesFromDisk(repoRoot);
+  const articles = portSlugFilter ? [] : loadBlogArticlesFromDisk(repoRoot);
+  const portArticles = loadArticleStubsFromDisk(repoRoot, { canonicalOnly: true });
   const portSlugToReviewKey = buildPortSlugToReviewKeyMap(appRoot, APP_ALL_PORTS);
   const overrides = loadLandingCruiseContentOverrides();
 
@@ -357,21 +359,19 @@ function main() {
       withAffiliate += 1;
       port.hasBookableExperiences = true;
     }
-    const blogs = pickBlogArticlesForEntity(
-      articles,
-      [port.name, port.country, port.region, 'cruise port'],
-      6
-    );
     const outPath = path.join(dir, 'index.html');
     let html = buildPortDetailHtml(
       port,
       pickRelatedPorts(seoPorts, port, 5),
       pickShipsForPortPage(seoShips, port, 4),
-      blogs,
+      portArticles,
       { ...spOpts, portGuide, portTerminals, affiliate }
     );
     if (fs.existsSync(outPath)) {
-      html = mergePublishedPortHtmlPreservation(html, fs.readFileSync(outPath, 'utf8'), { affiliate });
+      html = mergePublishedPortHtmlPreservation(html, fs.readFileSync(outPath, 'utf8'), {
+        affiliate,
+        refreshRelatedReading: true,
+      });
     }
     fs.writeFileSync(outPath, html, 'utf8');
   }
