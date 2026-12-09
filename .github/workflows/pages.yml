@@ -43,6 +43,13 @@ jobs:
       - name: Install npm (gate scripts only)
         run: npm ci --ignore-scripts
 
+      - name: Verify the shipped consent bridge and offline consent regressions
+        run: |
+          npm run build:cmp
+          git diff --exit-code -- assets/js/seadays-google-cmp.js
+          node --test scripts/test-consent-cmp-integration.js scripts/test-adsense-initialization.js
+          node scripts/test-google-cmp-head-bootstrap.js
+
       - name: Historical policy publication gate (fail closed)
         run: node scripts/assert-pages-deploy-publication-gate.js
 

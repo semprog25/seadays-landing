@@ -73,6 +73,7 @@
     "test-image-pipeline": "node scripts/test-image-pipeline.js",
     "test-seo-phase1": "node scripts/test-seo-remediation.js",
     "test-seo-remediation": "node scripts/test-seo-remediation.js",
+    "build:cmp": "esbuild scripts/lib/googleCmpBridge.js --bundle --platform=browser --target=es2020 --minify --banner:js='/* Generated from scripts/lib/googleCmpBridge.js by npm run build:cmp. IAB Tech Lab TCF core: Apache-2.0, licenses/iab-tcf-core.txt */' --outfile=assets/js/seadays-google-cmp.js",
     "test-consent-cmp-integration": "node scripts/test-consent-cmp-integration.js",
     "test-google-cmp-head-bootstrap": "node scripts/test-google-cmp-head-bootstrap.js",
     "test-content-security-policy": "node scripts/test-content-security-policy.js",
@@ -99,10 +100,14 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.0",
-    "express-rate-limit": "^7.2.0",
-    "@supabase/supabase-js": "^2.45.0"
+    "express-rate-limit": "^7.2.0"
+  },
+  "devDependencies": {
+    "@iabtechlabtcf/core": "1.5.22",
+    "esbuild": "0.28.2"
   }
 }

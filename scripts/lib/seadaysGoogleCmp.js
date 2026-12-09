@@ -6,6 +6,8 @@
  * @see assets/js/seadays-google-cmp.js
  */
 
+const { readTcfDecision } = require('./tcfDecision');
+
 // GoogleFcConsentModeUserStatus and ConsentModePurposeStatusEnum:
 // https://developers.google.com/funding-choices/fc-api-docs
 const PURPOSE = { UNKNOWN: 0, GRANTED: 1, DENIED: 2, NOT_APPLICABLE: 3, NOT_CONFIGURED: 4 };
@@ -71,7 +73,7 @@ function normalizeChoice(v) {
  * Effective prefs for seadaysGetConsentPrefs / UI.
  * When CMP owns regulated region, localStorage must not override googlefc.
  */
-function resolveEffectiveConsentPrefs(input) {
+function resolveEffectiveConsentPrefs(input, decision = readTcfDecision(input?.tcData, input?.tcfSuccess)) {
   var cmpEnabled = isGoogleCmpIntegrationEnabled(input && input.cmpEnabled);
   if (!cmpEnabled) {
     return {
@@ -86,19 +88,16 @@ function resolveEffectiveConsentPrefs(input) {
     return { analytics: 'denied', advertising: 'denied', authority: 'app_webview' };
   }
 
-  if (input.cmpLoadFailed || !validResponse(input.consentModeValues)) {
+  const local = !isCmpRegulatedRegion(input.consentModeValues);
+  if (input.cmpLoadFailed || !validResponse(input.consentModeValues) || !decision ||
+      (local ? decision.applicable !== false : decision.applicable !== true)) {
     return { analytics: 'denied', advertising: 'denied', authority: 'cmp_fail_closed' };
   }
 
-  var regulated = isCmpRegulatedRegion(input && input.consentModeValues);
-  if (regulated) {
-    var update = consentModeUpdateFromGoogleValues(input.consentModeValues);
-    var fromCmp = prefsFromConsentModeUpdate(update);
-    return {
-      analytics: fromCmp.analytics,
-      advertising: fromCmp.advertising,
-      authority: 'google_cmp',
-    };
+  if (!local) {
+    const prefs = prefsFromConsentModeUpdate(consentModeUpdateFromGoogleValues(input.consentModeValues));
+    if (!decision.advertising) prefs.advertising = 'denied';
+    return { ...prefs, authority: 'google_cmp' };
   }
 
   return {
@@ -112,46 +111,21 @@ function resolveEffectiveConsentPrefs(input) {
 function shouldShowSeaDaysCustomBanner(input) {
   var cmpEnabled = isGoogleCmpIntegrationEnabled(input && input.cmpEnabled);
   if (!cmpEnabled) return !(input && input.appClient);
-  if (input && input.appClient) return false;
-  if (input && input.cmpLoadFailed) return false;
-  if (isCmpRegulatedRegion(input && input.consentModeValues)) return false;
-  return true;
+  return resolveEffectiveConsentPrefs(input).authority === 'custom_banner';
 }
 
-/**
- * Ad requests require explicit advertising prefs AND (when CMP regulated) IAB TCF API.
- * ad_storage alone is not treated as full TCF authorization.
- */
 function hasAdvertisingConsentForAds(input) {
-  var prefs = resolveEffectiveConsentPrefs(input);
-  if (prefs.advertising !== 'granted') return false;
-
-  var cmpEnabled = isGoogleCmpIntegrationEnabled(input && input.cmpEnabled);
-  if (!cmpEnabled) return true;
-
-  if (input && input.cmpLoadFailed) return false;
-
-  var regulated = isCmpRegulatedRegion(input && input.consentModeValues);
-  if (!regulated) return true;
-
-  return input.hasTcfApi === true;
+  return resolveEffectiveConsentPrefs(input).advertising === 'granted';
 }
 
 function shouldRequestNonPersonalizedAds(input) {
-  if (hasAdvertisingConsentForAds(input)) {
-    var cmpEnabled = isGoogleCmpIntegrationEnabled(input && input.cmpEnabled);
-    var regulated = cmpEnabled && isCmpRegulatedRegion(input && input.consentModeValues);
-    if (regulated && input && input.hasTcfApi) return false;
-  }
-  if (input && input.hasTcfApi) return false;
-  return true;
+  return (input?.cmpEnabled === true && shouldShowSeaDaysCustomBanner(input)) || input?.hasTcfApi !== true;
 }
 
 function shouldDeferLocalStorageConsentWrite(input) {
   var cmpEnabled = isGoogleCmpIntegrationEnabled(input && input.cmpEnabled);
   if (!cmpEnabled) return false;
-  if (input && input.cmpLoadFailed) return true;
-  return isCmpRegulatedRegion(input && input.consentModeValues);
+  return !shouldShowSeaDaysCustomBanner(input);
 }
 
 module.exports = {

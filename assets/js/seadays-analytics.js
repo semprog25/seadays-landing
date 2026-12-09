@@ -24,6 +24,7 @@
   var GOOGLE_CMP_ENABLED = window.__SEADAYS_GOOGLE_CMP_INTEGRATION__ === true;
   var cmpInitDone = false;
   var advertisingConsentApplied = false;
+  var localConsentModeGranted = false;
 
   function normalizeChoice(v) {
     return v === 'granted' || v === 'denied' ? v : null;
@@ -124,7 +125,18 @@
 
   function applyPrefs(prefs) {
     advertisingConsentApplied = !!prefs && prefs.advertising === 'granted';
-    updateConsentMode(prefs);
+    // Google writes its four regulated purposes independently. Only the local
+    // banner writes local decisions. Retire a previous local grant on handoff.
+    if (canUseCustomBanner()) {
+      updateConsentMode(prefs);
+      localConsentModeGranted = advertisingConsentApplied || prefs.analytics === 'granted';
+    } else if (localConsentModeGranted) {
+      localConsentModeGranted = false;
+      var state = window.seadaysGoogleCmpGetState && window.seadaysGoogleCmpGetState();
+      if (!state || state.authority !== 'google_cmp') {
+        updateConsentMode({ analytics: 'denied', advertising: 'denied' });
+      }
+    }
     ensureAdsRuntime();
     if (typeof window.seadaysSyncAdSlots === 'function') window.seadaysSyncAdSlots();
   }
@@ -228,7 +240,7 @@
     document.body.appendChild(banner);
     banner.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-seadays-consent-choice]');
-      if (!btn) return;
+      if (!btn || !canUseCustomBanner() || isAppClientOpen()) return;
       var choice = btn.getAttribute('data-seadays-consent-choice');
       var prefs;
       if (choice === 'all') {
@@ -266,6 +278,7 @@
 
   function trackEvent(name, params) {
     var gtag = ensureGtag();
+    if (GOOGLE_CMP_ENABLED && getEffectivePrefs().analytics !== 'granted') return;
     var payload = params || {};
     payload.send_to = MEASUREMENT_ID;
     gtag('event', name, payload);
@@ -326,12 +339,13 @@
   }
 
   function openConsentSettings() {
-    if (!canUseCustomBanner()) {
-      if (!isAppClientOpen() && typeof window.seadaysGoogleCmpShowRevocation === 'function') {
-        window.seadaysGoogleCmpShowRevocation();
-      }
-      // A synchronous CMP callback can still report the previous grant.
+    if (isAppClientOpen() || !canUseCustomBanner()) {
+      hideBanner();
       applyPrefs({ analytics: 'denied', advertising: 'denied' });
+      if (!isAppClientOpen()) {
+        if (typeof window.seadaysGoogleCmpShowRevocation === 'function') window.seadaysGoogleCmpShowRevocation();
+        else window.__SEADAYS_CMP_SETTINGS_REQUESTED__ = true;
+      }
       return;
     }
     clearPrefs();
