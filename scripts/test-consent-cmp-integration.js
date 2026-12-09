@@ -236,3 +236,13 @@ test('a getter failure supersedes an earlier regulated grant', () => {
   assert.strictEqual(h.window.seadaysHasAdvertisingConsent(), false);
   assert.strictEqual(h.window.seadaysGoogleCmpShouldShowCustomBanner(false), false);
 });
+
+test('opening CMP settings ends denied even if revocation synchronously repeats the previous decision', () => {
+  const h = browser({ withAnalytics: true });
+  const granted = googleValues(1, 1, 1, 1);
+  h.respond(granted);
+  const w = h.window;
+  w.googlefc.showRevocationMessage = () => h.respond(granted);
+  w.seadaysOpenCookieSettings();
+  assert.strictEqual(w.seadaysHasAdvertisingConsent(), false);
+});

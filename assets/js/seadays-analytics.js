@@ -327,10 +327,11 @@
 
   function openConsentSettings() {
     if (!canUseCustomBanner()) {
-      applyPrefs({ analytics: 'denied', advertising: 'denied' });
       if (!isAppClientOpen() && typeof window.seadaysGoogleCmpShowRevocation === 'function') {
         window.seadaysGoogleCmpShowRevocation();
       }
+      // A synchronous CMP callback can still report the previous grant.
+      applyPrefs({ analytics: 'denied', advertising: 'denied' });
       return;
     }
     clearPrefs();
