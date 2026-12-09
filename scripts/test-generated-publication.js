@@ -11,7 +11,7 @@ const { buildCountryImagesManifest } = require('./lib/portsDirectoryIndex');
 const { pickBlogArticlesForEntity, buildPortRelatedReadingHtml } = require('./lib/seoShipPortPages');
 const { loadArticleStubsFromDisk } = require('./lib/portsDirectoryFeaturedGuides');
 const {
-  assertReviewedBody, assertIndexCard, assertReading, assertCountryImages,
+  assertReviewedArticle, assertReviewedBody, assertIndexCard, assertReading, assertCountryImages,
   assertDirectoryTiles, assertDisclosure, assertSitemapTransition,
 } = require('./assert-generated-publication');
 
@@ -31,7 +31,8 @@ test('stale CMS bodies and card text yield the final editorial source on each re
       return buildArticleHtml(article, body, null, null, []);
     };
     const page = await render();
-    assertReviewedBody(page, source, slug);
+    assertReviewedArticle(page, source, slug, record);
+    assert.throws(() => assertReviewedArticle(page.replace('"articleBody":"', '"articleBody":"CMS '), source, slug, record), /Structured article body/);
     assert.equal(await render(), page);
     assert.ok(page.includes(record.readMins + ' min read'));
     const card = buildIndexArticleCardHtml(article, { url, source: 'thumbnail', type: 'supabase' }, false, root);

@@ -65,7 +65,7 @@ const {
 } = require('./lib/siteShell');
 const { EDITORIAL_LINK_CSS } = require('./lib/editorialLinkCss');
 const { applyEditorialCopyToHtml, sanitizeArticleCopy } = require('./lib/editorialCopy');
-const { applyBlogProductionHygieneToHtml, resolveRelatedReadingCardTitle } = require('./lib/blogProductionHygiene');
+const { applyBlogProductionHygieneToHtml, resolveRelatedReadingCardTitle, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
 const {
   buildSeoShipRecords,
   buildSeoPortRecords,
@@ -2578,7 +2578,7 @@ async function buildArticleHtml(
   const authorJsonLd = buildArticleAuthorJsonLd(article);
   const authorByline = articleAuthorBylineLabel(article);
   const readTime = (overrideMeta.finalBody && overrideMeta.readMins) || article.readTime;
-  const articleBodyText = stripHtmlToPlainText(bodyHtml, 5000);
+  const articleBodyText = overrideMeta.finalBody ? reviewedArticleBodyText(bodyHtml) : stripHtmlToPlainText(bodyHtml, 5000);
   const keywords = Array.isArray(article.tags) && article.tags.length
     ? article.tags.map((t) => (typeof t === 'string' ? t : t?.name)).filter(Boolean)
     : (article.keywords && Array.isArray(article.keywords) ? article.keywords : []);

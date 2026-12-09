@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { extractArticleBodyFromPage } = require('./lib/blogProductionHygiene');
+const { extractArticleBodyFromPage, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
 const { loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl, loadDestinationOwnerCandidatesBySlug } = require('./lib/portsDirectoryImageResolve');
 const { shouldPreservePassengerEditorialBody } = require('./lib/publishedPortHtmlPreserve');
 const { filterSitemapXml, isNoindexHtml, isSitemapEligible } = require('./lib/sitemapIndexability');
@@ -17,6 +17,18 @@ const readJson = file => JSON.parse(read(file));
 
 function assertReviewedBody(page, source, slug) {
   assert.equal(extractArticleBodyFromPage(page)?.body.trim(), source.trim(), 'Reviewed blog body: ' + slug);
+}
+
+function assertReviewedArticle(page, source, slug, record) {
+  assertReviewedBody(page, source, slug);
+  const articles = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).filter(data => data['@type'] === 'Article');
+  assert.equal(articles.length, 1, 'Article JSON-LD: ' + slug);
+  const [article] = articles;
+  assert.equal(article.headline, record.title, 'Reviewed headline: ' + slug);
+  assert.equal(article.description, record.description, 'Reviewed description: ' + slug);
+  assert.equal(article.dateModified, record.dateModified, 'Reviewed modification date: ' + slug);
+  assert.equal(article.articleBody, reviewedArticleBodyText(source), 'Structured article body: ' + slug);
 }
 
 function assertIndexCard(page, slug, record) {
@@ -81,7 +93,7 @@ function assertGeneratedPublication() {
   for (const [slug, record] of Object.entries(meta)) {
     if (!record.finalBody) continue;
     assertIndexCard(index, slug, record.indexCard);
-    assertReviewedBody(read('blog/' + slug + '/index.html'), read('data/blog-body-overrides/' + slug + '.html'), slug);
+    assertReviewedArticle(read('blog/' + slug + '/index.html'), read('data/blog-body-overrides/' + slug + '.html'), slug, record);
   }
   for (const [port, slugs] of Object.entries(readJson('data/reviewed-port-reading.json'))) {
     assertReading(read('ports/' + port + '/index.html'), slugs, port);
@@ -138,4 +150,4 @@ if (require.main === module) {
   if (process.argv[2]) assertChangedOutput(process.argv[2]);
   console.log('Generated publication checks passed');
 }
-module.exports = { assertReviewedBody, assertIndexCard, assertDirectoryTiles, assertSitemapTransition, assertReading, assertCountryImages, assertDisclosure, assertGeneratedPublication };
+module.exports = { assertReviewedArticle, assertReviewedBody, assertIndexCard, assertDirectoryTiles, assertSitemapTransition, assertReading, assertCountryImages, assertDisclosure, assertGeneratedPublication };
