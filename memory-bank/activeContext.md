@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## GR-02 editorial standard, 9 December 2026
+
+The [editorial quality standard](../docs/editorial-quality-standard.md) records the review rubric, 20 production-page assessments and cohort guidance against PR187 production `1f99582b0`. The inventory remains 95 improved and 234 remaining. The document is at the draft review gate.
+
 ## Sixty-port editorial cohort, 9 December 2026
 
 Resumed from verified production `0334a5fb0`. Three groups of 20 guides use the PR177 atomic writer and the PR186 publication checks. All 60 pages regenerated identically and retained their publication holds. The [source ledger and verification](../qa-evidence/port-editorial-60/README.md) record 120 verified visible and structured FAQ pairs, 470 working jump links, and 234 remaining browse-listed generic guides. Five aliases remain outside the inventory. Four source-blocked candidates were deferred and replaced. Production CMP remains disabled. The cohort stops at independent draft review.
