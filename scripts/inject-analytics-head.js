@@ -92,7 +92,7 @@ function main() {
       continue;
     }
 
-    const after = injectAnalyticsHead(before);
+    const after = injectAnalyticsHead(before, rel);
     if (after !== before) {
       fs.writeFileSync(full, after, 'utf8');
       injected += 1;
