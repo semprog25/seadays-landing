@@ -899,7 +899,14 @@ function normalizeArticlePlace(text) {
     .trim();
 }
 
+const reviewedPortReading = require('../../data/reviewed-port-reading.json');
+
 function pickRelevantPortArticles(articles, port, max) {
+  const selected = reviewedPortReading[port.slug];
+  if (Array.isArray(selected)) {
+    const bySlug = new Map(articles.map(article => [article.slug, article]));
+    return selected.slice(0, max).map(slug => bySlug.get(slug)).filter(Boolean);
+  }
   const name = formatPortCoreName(port);
   const place = normalizeArticlePlace(port.country === 'United States' ? name.replace(/, [A-Z]{2}$/, '') : name);
   const region = normalizeArticlePlace(port.region);

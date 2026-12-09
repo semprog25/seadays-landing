@@ -339,8 +339,8 @@ function enrichSeoPortsForDirectoryIndex(
       port.directoryImageUrl = SEADAYS_NO_PHOTO_WEBP_PATH;
     }
     const preserveFullComposition = approval?.geographyVerification?.authority === 'owner';
-    if ((approval?.ownerReview || preserveFullComposition) && port.directoryImageUrl === approval.url) {
-      port.directoryImageAlt = approval.depictedDestination;
+    if ((approval?.ownerReview || approval?.useLocationCaptionForDirectory || preserveFullComposition) && port.directoryImageUrl === approval.url) {
+      port.directoryImageAlt = approval.useLocationCaptionForDirectory ? approval.locationCaption : approval.depictedDestination;
       port.preserveDirectoryImageComposition = preserveFullComposition;
       continue;
     }

@@ -90,7 +90,8 @@ const { buildDirectoryRuntimeImageGuardScript } = require('./lib/directoryRuntim
 const buildShipsDirectoryClientScriptSource = require('./lib/shipsDirectoryClient');
 const { enrichSeoShipsForDirectoryIndex } = require('./lib/portsDirectoryImageResolve');
 const { applyHasBookableExperiencesToSeoPorts } = require('./lib/portsDirectoryBookable');
-const { resolvePortsDirectoryFeaturedGuideCardsHtml } = require('./lib/portsDirectoryFeaturedGuides');
+const reviewedPortReading = require('../data/reviewed-port-reading.json');
+const { resolvePortsDirectoryFeaturedGuideCardsHtml, loadArticleStubsFromDisk: loadDirectoryArticleStubs } = require('./lib/portsDirectoryFeaturedGuides');
 const {
   getAliasRedirectTarget,
   collectPassengerEditorialLandingSlugs,
@@ -1247,6 +1248,9 @@ async function getArticleBodyHtml(article) {
   const overrideSlug = String(article && article.slug ? article.slug : '').replace(/[^a-z0-9-]/gi, '');
   if (overrideSlug) {
     const overridePath = path.join(__dirname, '..', 'data', 'blog-body-overrides', `${overrideSlug}.html`);
+    if (loadBlogOverrideMeta(path.join(__dirname, '..'))[overrideSlug]?.finalBody) {
+      return fs.readFileSync(overridePath, 'utf8').trim();
+    }
     if (fs.existsSync(overridePath)) {
       return applyBlogProductionHygieneToHtml(
         applyEditorialCopyToHtml(fs.readFileSync(overridePath, 'utf8').trim())
@@ -2489,6 +2493,23 @@ const RUNTIME_GUARD_SCRIPT = `<script>
 })();
 </script>`;
 
+function prepareBlogBodyForRender(article, bodyHtml, articles, more, seoPorts, seoShips, repoRoot) {
+  if (loadBlogOverrideMeta(repoRoot)[article.slug]?.finalBody) return bodyHtml;
+  const excludeIds = new Set([article.id, ...more.map((a) => a.id)]);
+  bodyHtml = injectKeywordLinksIntoBodyHtml(bodyHtml, {
+    maxShipLinks: 2,
+    maxPortLinks: 2,
+    maxSpecificPortLinks: 3,
+    maxSpecificShipLinks: 3,
+    portLinks: buildPortLinksFromSeoPorts(seoPorts),
+    shipLinks: buildShipLinksFromSeoShips(seoShips),
+  });
+  const relatedForInjection = findRelatedArticles(article, articles, excludeIds, 4);
+  bodyHtml = injectContextualLinks(bodyHtml, relatedForInjection, 4);
+  bodyHtml = rewriteCdnImgSrcAttributes(bodyHtml);
+  return applyBlogProductionHygieneToHtml(bodyHtml);
+}
+
 async function buildArticleHtml(
   article,
   bodyHtml,
@@ -2551,11 +2572,12 @@ async function buildArticleHtml(
   const navSection = navHtml ? `<nav class="article-nav" aria-label="Article navigation">${navHtml}</nav>` : '';
   const sameTopicHtml = buildSameTopicSection(article, sameTagArticles);
   const exploreHtml = buildExploreSeaDaysSection();
-  const bodyWithAdSlot = insertArticleMidAdSlot(bodyHtml);
+  const bodyWithAdSlot = overrideMeta.finalBody ? bodyHtml : insertArticleMidAdSlot(bodyHtml);
 
   const { publishedIso, modifiedIso } = resolveArticlePublicationDates(article, overrideMeta);
   const authorJsonLd = buildArticleAuthorJsonLd(article);
   const authorByline = articleAuthorBylineLabel(article);
+  const readTime = (overrideMeta.finalBody && overrideMeta.readMins) || article.readTime;
   const articleBodyText = stripHtmlToPlainText(bodyHtml, 5000);
   const keywords = Array.isArray(article.tags) && article.tags.length
     ? article.tags.map((t) => (typeof t === 'string' ? t : t?.name)).filter(Boolean)
@@ -2631,7 +2653,7 @@ ${getFaviconHeadHtml()}
             <span class="author">${escapeHtml(authorByline)}</span>
             <span>${formatDate(article.publishedAt || article.timestamp || article.updatedAt)}</span>
             ${modifiedIso && modifiedIso !== publishedIso ? `<span>Updated ${formatDate(modifiedIso)}</span>` : ''}
-            ${article.readTime ? `<span>${escapeHtml(String(article.readTime))} min read</span>` : ''}
+            ${readTime ? `<span>${escapeHtml(String(readTime))} min read</span>` : ''}
           </div>
           ${buildImgTag(heroImg, heroSource, heroType, rawTitle, 'article-hero-image', { eager: true, width: 800, height: 400 })}
         </div>
@@ -2737,9 +2759,12 @@ function resolveBlogIndexCardFields(article, repoRoot) {
   return { cardTitle: String(cardTitle), cardExcerpt: String(cardExcerpt) };
 }
 
-function buildIndexArticleCardHtml(a, imageBundle, eager, repoRoot) {
+function buildIndexArticleCardHtml(a, imageBundle, eager, repoRoot = path.join(__dirname, '..')) {
   const { url: imgUrl, source, type } = imageBundle;
-  const { cardTitle, cardExcerpt } = resolveBlogIndexCardFields(a, repoRoot);
+  const fields = resolveBlogIndexCardFields(a, repoRoot);
+  const reviewed = loadBlogOverrideMeta(repoRoot)[a.slug]?.indexCard;
+  const cardTitle = reviewed?.title || fields.cardTitle;
+  const cardExcerpt = reviewed?.excerpt || fields.cardExcerpt;
   const imgTag = buildImgTag(imgUrl, source, type, cardTitle || 'Article', 'article-card-image', { eager, width: 400, height: 230 });
   return `<a href="${BASE_URL}/blog/${a.slug}/" class="article-card">
       ${imgTag}
@@ -3493,7 +3518,8 @@ async function main() {
     console.log('[generateBlogs] SEADAYS_PORTS_INDEX_ONLY=1 — skipping port detail HTML writes');
   }
   if (mode.ports && !skipPortDetailWrites) {
-  const portArticles = articles.filter((article) => !isBlogCanonicalRedirectSlug(article.slug, repoRoot));
+  const reviewedArticles = loadDirectoryArticleStubs(repoRoot, { canonicalOnly: true });
+  const portArticles = articles.filter(article => !isBlogCanonicalRedirectSlug(article.slug, repoRoot));
   let portsWritten = 0;
   for (const port of seoPorts) {
     if (!shouldWritePortDetail(mode, port.slug)) continue;
@@ -3520,7 +3546,8 @@ async function main() {
     fs.mkdirSync(dir, { recursive: true });
     const relPorts = pickRelatedPorts(seoPorts, port, 5);
     const destShips = pickShipsForPortPage(seoShips, port, 4);
-    const blogs = withRelatedCardImages(pickBlogArticlesForEntity(portArticles, port, 3));
+    const pool = Object.hasOwn(reviewedPortReading, port.slug) ? reviewedArticles : portArticles;
+    const blogs = withRelatedCardImages(pickBlogArticlesForEntity(pool, port, 3));
     const appPortId = slugToAppPortId[port.slug] || '';
     const portGuide = (appPortId && publicGuides.byAppPortId[appPortId]) || null;
     const portTerminals = (appPortId && terminalsPayload.byPortId[appPortId]) || [];
@@ -3662,7 +3689,6 @@ async function main() {
     const portGuideCardsHtml = resolvePortsDirectoryFeaturedGuideCardsHtml({
       repoRoot,
       seoPorts,
-      articles,
     });
     writePortsDirectoryIndexFromCatalogue({
       repoRoot,
@@ -3735,19 +3761,7 @@ async function main() {
     const prev = i > 0 ? articles[i - 1] : null;
     const next = i < articles.length - 1 ? articles[i + 1] : null;
     const more = selectMoreToReadArticles(article, articles, 12);
-    const excludeIds = new Set([article.id, ...more.map((a) => a.id)]);
-    bodyHtml = injectKeywordLinksIntoBodyHtml(bodyHtml, {
-      maxShipLinks: 2,
-      maxPortLinks: 2,
-      maxSpecificPortLinks: 3,
-      maxSpecificShipLinks: 3,
-      portLinks: buildPortLinksFromSeoPorts(seoPorts),
-      shipLinks: buildShipLinksFromSeoShips(seoShips),
-    });
-    const relatedForInjection = findRelatedArticles(article, articles, excludeIds, 4);
-    bodyHtml = injectContextualLinks(bodyHtml, relatedForInjection, 4);
-    bodyHtml = rewriteCdnImgSrcAttributes(bodyHtml);
-    bodyHtml = applyBlogProductionHygieneToHtml(bodyHtml);
+    bodyHtml = prepareBlogBodyForRender(article, bodyHtml, articles, more, seoPorts, seoShips, repoRoot);
     const sameTagArticles = findSameTagArticles(article, articles, 6);
     const html = replaceSignedStorageImgSrcInHtml(
       await buildArticleHtml(article, bodyHtml, prev, next, more, sameTagArticles, {
@@ -3897,6 +3911,8 @@ if (require.main === module) {
 }
 
 module.exports = {
+  prepareBlogBodyForRender,
+  buildArticleHtml,
   getArticleBodyHtml,
   buildShipDirectoryRatingHtml,
   buildShipsIndexHtml,

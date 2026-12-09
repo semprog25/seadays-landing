@@ -57,8 +57,26 @@ echo "[ci-safe-push] SOURCE_SHA=${SOURCE_SHA}"
 echo "[ci-safe-push] REMOTE_SHA=${REMOTE_SHA}"
 echo "[ci-safe-push] LOCAL_HEAD=$(git rev-parse HEAD)"
 
+# Validate the tree being pushed. Channel runs can leave unrelated, unstaged
+# files on disk, and rebasing can change the authoritative policy inputs.
+validate_generated_commit() (
+  set -euo pipefail
+  git diff --exit-code --quiet "${REMOTE_SHA}" HEAD -- . \
+    ':(exclude)blog' ':(exclude)ports' ':(exclude)ships' \
+    ':(exclude)sitemap.xml' ':(exclude)index.html' || {
+      echo "::error::Generated commit contains a path outside the publication outputs."
+      exit 1
+    }
+  local snapshot
+  snapshot="$(mktemp -d)"
+  trap 'rm -rf -- "${snapshot}"' EXIT
+  git archive HEAD | tar -x -C "${snapshot}"
+  NODE_PATH="$(pwd)/node_modules" node "${snapshot}/scripts/assert-generated-publication.js" "${REMOTE_SHA}"
+)
+
 if [[ "${REMOTE_SHA}" == "${SOURCE_SHA}" ]]; then
   echo "[ci-safe-push] main unchanged during generation — fast-forward push"
+  validate_generated_commit
   git push "${PUSH_REMOTE}" "HEAD:${PUSH_BRANCH}"
   echo "[ci-safe-push] push OK"
   exit 0
@@ -82,6 +100,7 @@ if [[ "${rebase_rc}" -ne 0 ]]; then
   exit 0
 fi
 
+validate_generated_commit
 set +e
 git push "${PUSH_REMOTE}" "HEAD:${PUSH_BRANCH}"
 push_rc=$?
