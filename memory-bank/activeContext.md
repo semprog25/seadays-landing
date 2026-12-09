@@ -1,5 +1,11 @@
 # Landing photography handoff
 
+## GR-03 third port guide cohort, 9 December 2026
+
+[PR191 production verification](https://github.com/semprog25/seadays-landing/pull/191#issuecomment-7567429817) confirms exact-tree deployment at `6d13c026`, 60 matching guide and hero hashes, 86 unchanged ad placements, the 169-URL sitemap, the 52 public exclusions and disabled CMP.
+
+The [third GR-03 source and acceptance ledger](../qa-evidence/gr-03-third-port-cohort/README.md) records 60 additional shore plans with unchanged research provenance and byte-identical repeat regeneration. The candidate reaches 275 of 329 improved guides, with 54 generic browse-listed guides remaining, including four evidence holds. Five aliases and the Tokyo, Edinburgh, direct sources and legacy packaging follow-ups remain outside the cohort. The draft stops at independent technical review.
+
 ## GR-03 second port guide cohort, 9 December 2026
 
 [PR190 production verification](https://github.com/semprog25/seadays-landing/pull/190#issuecomment-7566834087) confirms exact-tree deployment at `106c9c62`, 60 matching guide and hero hashes, all protected controls, and a 65-path classifier skip. All 52 PR189 exclusions still return 404.
