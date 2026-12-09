@@ -36,7 +36,7 @@ function allowsGoogleAds(model, data) {
 }
 
 // Read the authoritative callback and its TC string together. Nothing here loads a GVL or contacts a vendor.
-function readTcfDecision(data, success) {
+function readTcfEvent(data, success) {
   if (success !== true || data?.cmpId !== GOOGLE_CMP || !Number.isInteger(data.cmpVersion) ||
       !Number.isInteger(data.tcfPolicyVersion) || data.tcfPolicyVersion < 4) return null;
   // Outside scope, the IAB permits TCData without cmpStatus, eventStatus or tcString.
@@ -45,26 +45,40 @@ function readTcfDecision(data, success) {
     return (data.cmpStatus === undefined || data.cmpStatus === 'loaded') &&
       (data.eventStatus === undefined || complete) ? { applicable: false } : null;
   }
-  if (data.cmpStatus !== 'loaded' || !complete) return null;
+  const uiShown = data.eventStatus === 'cmpuishown';
+  if (data.cmpStatus !== 'loaded' || (!complete && !uiShown)) return null;
   if (data.gdprApplies !== true || typeof data.tcString !== 'string') return null;
   if (![data.purpose?.consents, data.purpose?.legitimateInterests, data.vendor?.consents, data.vendor?.legitimateInterests]
     .every(map => map && typeof map === 'object' && !Array.isArray(map))) return null;
   try {
     const segments = data.tcString.split('.');
-    // v2 service-specific core, mandatory v2.3 disclosed vendors, optional publisher TC.
-    if (segments.length < 2 || segments.length > 3 || !segments[0].startsWith('C') ||
-        !/^[I-P]/.test(segments[1]) || (segments[2] && !/^[Y-Za-f]/.test(segments[2]))) return null;
+    // The core is first. Identify each following segment by its three-bit type.
+    if (!segments[0].startsWith('C') || segments.length < 2 || segments.length > 3) return null;
+    let disclosed;
+    let publisher;
+    for (const segment of segments.slice(1)) {
+      const type = Base64Url.decode(segment.charAt(0)).slice(0, 3);
+      if (type === '001' && !disclosed) disclosed = segment;
+      else if (type === '011' && !publisher) publisher = segment;
+      else return null;
+    }
+    if (!disclosed) return null;
     const tc = TCString.decode(data.tcString);
     const coreBits = 213 + tc.vendorConsents.bitLength + tc.vendorLegitimateInterests.bitLength + tc.publisherRestrictions.bitLength;
-    if (!segmentFits(segments[0], coreBits) || !segmentFits(segments[1], 3 + tc.vendorsDisclosed.bitLength) ||
-        (segments.length === 3 && !segmentFits(segments[2], 57 + 2 * tc.numCustomPurposes))) return null;
+    if (!segmentFits(segments[0], coreBits) || !segmentFits(disclosed, 3 + tc.vendorsDisclosed.bitLength) ||
+        (publisher && !segmentFits(publisher, 57 + 2 * tc.numCustomPurposes))) return null;
     if (tc.version !== 2 || !tc.isServiceSpecific || tc.cmpId !== data.cmpId || tc.cmpVersion !== data.cmpVersion ||
         data.isServiceSpecific !== true ||
         tc.policyVersion < 4 || tc.policyVersion !== data.tcfPolicyVersion || tc.vendorListVersion < 1 ||
         tc.created.getTime() <= 0 || tc.created > tc.lastUpdated || tc.lastUpdated.getTime() > Date.now()) return null;
+    if (uiShown) return { uiShown: true, updated: tc.lastUpdated.getTime() };
     return { applicable: true, updated: tc.lastUpdated.getTime(), advertising: allowsGoogleAds(tc, data) };
   } catch {
     return null;
   }
 }
-module.exports = { readTcfDecision };
+function readTcfDecision(data, success) {
+  const event = readTcfEvent(data, success);
+  return event?.uiShown ? null : event;
+}
+module.exports = { readTcfDecision, readTcfEvent };

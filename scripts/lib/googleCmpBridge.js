@@ -1,6 +1,6 @@
 'use strict';
 
-const { readTcfDecision } = require('./tcfDecision');
+const { readTcfEvent } = require('./tcfDecision');
 const { isCmpRegulatedRegion, resolveEffectiveConsentPrefs } = require('./seadaysGoogleCmp');
 
 function install() {
@@ -15,6 +15,7 @@ function install() {
   let subscribedApi;
   let awaitingAction = window.__SEADAYS_CMP_SETTINGS_REQUESTED__ === true;
   let interacted = false;
+  let uiListenerId = null;
   let revision = 0;
   let lastUpdated = 0;
 
@@ -41,7 +42,7 @@ function install() {
     subscribedApi = undefined;
     modeReady = false;
     decision = null;
-    interacted = false;
+    uiListenerId = null;
     loadFailed = false;
     notify();
     if (previous !== undefined) {
@@ -63,21 +64,33 @@ function install() {
         window.__tcfapi('addEventListener', 2, (data, success) => {
           if (current !== generation) return;
           if (data?.listenerId !== undefined) listenerId = data.listenerId;
-          const next = readTcfDecision(data, success);
-          // A settings request or a displayed CMP invalidates saved regulated consent.
-          // A later tcloaded cannot replay it over a completed withdrawal.
-          if ((awaitingAction || interacted) && next?.applicable && data.eventStatus === 'tcloaded') return;
+          const next = readTcfEvent(data, success);
+          const previousDecision = decision;
+          const completesUi = uiListenerId !== null && data?.listenerId === uiListenerId;
+          uiListenerId = null;
           const eventRevision = ++revision;
           decision = null;
           if (data?.eventStatus === 'cmpuishown') awaitingAction = true;
-          if (!next || (next.applicable && next.updated < lastUpdated)) {
+          if (!next || next.updated < lastUpdated) {
+            refresh();
+            return;
+          }
+          if (next.uiShown) {
+            lastUpdated = next.updated;
+            if (Number.isInteger(data.listenerId) && data.listenerId >= 0) uiListenerId = data.listenerId;
             refresh();
             return;
           }
           if (next.applicable) lastUpdated = next.updated;
           if (data.eventStatus === 'useractioncomplete') {
-            awaitingAction = false;
             interacted = true;
+            // LastUpdated has UTC-day precision. A completion outside a fresh UI
+            // cycle is indistinguishable from a replay, even with a valid TC string.
+            if (next.applicable && !completesUi) {
+              refresh();
+              return;
+            }
+            awaitingAction = false;
             refresh();
             // The TCF listener can run before Google's Consent Mode handler.
             // Close immediately, then join the current Google values after dispatch.
@@ -86,6 +99,15 @@ function install() {
               decision = next;
               refresh();
             }, 0);
+          } else if (next.applicable && (awaitingAction || interacted)) {
+            // A saved decision can narrow an established grant. It cannot
+            // establish authority or reinstate a withdrawn or pending grant.
+            if (!awaitingAction && previousDecision?.applicable) {
+              // Google can withdraw an ad purpose without changing the TC string.
+              // Its current getter cannot establish what it returned for the old grant.
+              decision = { ...next, advertising: false };
+            }
+            refresh();
           } else {
             decision = next;
             refresh();
@@ -124,6 +146,7 @@ function install() {
   window.seadaysGoogleCmpShowRevocation = () => {
     if (!enabled) return false;
     awaitingAction = true;
+    uiListenerId = null;
     ++revision;
     decision = null;
     notify();

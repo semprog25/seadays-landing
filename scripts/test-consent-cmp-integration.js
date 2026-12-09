@@ -379,6 +379,7 @@ test('mixed Google signals retain independent analytics and Google is the only r
   assert.deepEqual({ ...h.window.seadaysGetConsentPrefs() }, { analytics: 'granted', advertising: 'denied' });
   assert.equal(updates(h).length, 0);
   h.values(googleValues(1, 1, 1, 2));
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   await flush();
   assert.deepEqual({ ...h.window.seadaysGetConsentPrefs() }, { analytics: 'denied', advertising: 'granted' });
@@ -389,7 +390,7 @@ test('withdrawal cancels pending loader and rejects stale Google grants and TCF 
   const h = integration();
   h.respond(full);
   assert.equal(adsAllowed(h), true);
-  h.event({ ...tcEvent(), eventStatus: 'cmpuishown' });
+  showCmp(h);
   assert.equal(adsAllowed(h), false);
   h.event(tcEvent('useractioncomplete', m => m.vendorConsents.unset(755)));
   h.loaded();
@@ -398,15 +399,18 @@ test('withdrawal cancels pending loader and rejects stale Google grants and TCF 
   h.event(tcEvent());
   h.modeReady();
   assert.equal(adsAllowed(h), false);
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   await flush();
   assert.equal(h.pushes.length, 1);
   h.addSlot();
   h.values(googleValues(2, 2, 2, 2));
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   assert.equal(h.window.adsbygoogle.pauseAdRequests, 1);
   assert.equal(adsAllowed(h), false);
   h.values(full);
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   await flush();
   assert.equal(h.pushes.length, 2);
@@ -427,6 +431,7 @@ for (const revocation of ['absent', 'throws', 'replays']) {
     h.event(tcEvent());
     assert.equal(adsAllowed(h), false);
     assert.equal(h.nodes.has('seadays-consent-banner'), false);
+    showCmp(h);
     h.event(tcEvent('useractioncomplete'));
     await flush();
     assert.equal(adsAllowed(h), true);
@@ -475,6 +480,7 @@ test('late CMP grant after opening settings before either callback waits for rea
   h.respond(full);
   assert.equal(adsAllowed(h), false);
   assert.equal(h.scripts.length, 0);
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   await flush();
   assert.equal(adsAllowed(h), true);
@@ -483,6 +489,7 @@ test('late CMP grant after opening settings before either callback waits for rea
 test('same-turn Google changes and live values at loader completion prevent stale pushes', async () => {
   const h = integration();
   h.respond(full);
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   assert.equal(adsAllowed(h), false);
   h.values(googleValues(1, 1, 2, 1));
@@ -491,6 +498,7 @@ test('same-turn Google changes and live values at loader completion prevent stal
   assert.equal(adsAllowed(h), false);
   assert.equal(h.pushes.length, 0);
   h.values(full);
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   // An error in the same dispatch invalidates the deferred grant.
   h.event(null, false);
@@ -519,6 +527,7 @@ test('analytics events follow the independent regulated analytics choice', async
   h.storeClick();
   assert.equal(events().length, 0);
   h.values(googleValues(2, 2, 2, 1));
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   await flush();
   h.storeClick();
@@ -562,7 +571,9 @@ test('every local authority transition requires both explicit non-applicability 
 test('an older completed action cannot supersede a newer withdrawal', async () => {
   const h = integration();
   h.respond(full);
+  showCmp(h);
   h.event(tcEvent('useractioncomplete', m => m.vendorConsents.unset(755)));
+  showCmp(h);
   h.event(tcEvent('useractioncomplete', m => { m.created = m.lastUpdated = new Date(2020, 0, 1); }));
   await flush();
   assert.equal(adsAllowed(h), false);
@@ -599,6 +610,7 @@ test('flexible purpose restricted to consent needs Google purpose consent', asyn
   const restrict = m => m.publisherRestrictions.add(755, new PurposeRestriction(7, 1));
   h.event(tcEvent('tcloaded', restrict));
   assert.equal(adsAllowed(h), false);
+  showCmp(h);
   h.event(tcEvent('useractioncomplete', m => { restrict(m); m.purposeConsents.set(7); }));
   await flush();
   assert.equal(adsAllowed(h), true);
@@ -612,6 +624,7 @@ test('regrant resumes already-filled placements without a duplicate push', async
   assert.equal(h.pushes.length, 1);
   h.window.seadaysOpenCookieSettings();
   assert.equal(h.window.adsbygoogle.pauseAdRequests, 1);
+  showCmp(h);
   h.event(tcEvent('useractioncomplete'));
   await flush();
   assert.equal(h.window.adsbygoogle.pauseAdRequests, 0);
@@ -625,5 +638,114 @@ test('CMP-enabled ad initializer never substitutes a preference getter for its m
   h.window.seadaysGetConsentPrefs = () => ({ advertising: 'granted' });
   h.loaded();
   await flush();
+  assert.equal(h.pushes.length, 0);
+});
+
+function showCmp(h) {
+  h.event(tcEvent('cmpuishown', m => {
+    m.vendorConsents.unset(755);
+    for (const id of [1, 3, 4]) m.purposeConsents.unset(id);
+  }));
+}
+
+for (const timing of ['after dispatch', 'during dispatch']) {
+  test('restrictive tcloaded cancels the completed grant ' + timing, async () => {
+    const h = integration();
+    h.respond(full);
+    showCmp(h);
+    h.event(tcEvent('useractioncomplete'));
+    if (timing === 'after dispatch') {
+      await flush();
+      assert.equal(adsAllowed(h), true);
+    }
+    h.event(tcEvent('tcloaded', m => m.purposeConsents.unset(4)));
+    h.loaded();
+    await flush();
+    assert.equal(adsAllowed(h), false);
+    assert.equal(h.pushes.length, 0);
+    h.event(tcEvent());
+    assert.equal(adsAllowed(h), false);
+  });
+}
+
+test('same-day grant replay needs a fresh CMP UI cycle after withdrawal', async () => {
+  const h = integration();
+  h.respond(full);
+  const grant = tcEvent('useractioncomplete');
+  showCmp(h);
+  h.event(grant);
+  await flush();
+  assert.equal(adsAllowed(h), true);
+  showCmp(h);
+  h.event(tcEvent('useractioncomplete', m => m.vendorConsents.unset(755)));
+  await flush();
+  assert.equal(adsAllowed(h), false);
+  h.event(grant);
+  h.loaded();
+  await flush();
+  assert.equal(adsAllowed(h), false);
+  assert.equal(h.pushes.length, 0);
+  showCmp(h);
+  h.event(grant);
+  await flush();
+  assert.equal(adsAllowed(h), true);
+  assert.equal(h.pushes.length, 1);
+});
+
+for (const [label, order, allowed] of [
+  ['publisher before disclosure', ['core','pub','disclosed'], true],
+  ['disclosure before publisher', ['core','disclosed','pub'], true],
+  ['duplicate disclosure', ['core','disclosed','disclosed'], false],
+  ['publisher twice', ['core','pub','pub'], false],
+  ['no disclosure', ['core','pub'], false],
+  ['unknown segment', ['core','disclosed','unknown'], false],
+  ['core out of position', ['pub','core','disclosed'], false],
+  ['empty trailing segment', ['core','disclosed','empty'], false],
+]) {
+  test('TCF segment identity / ' + label, () => {
+    const h = integration();
+    const data = tcEvent();
+    const [core, disclosed] = data.tcString.split('.');
+    const segments = { core, disclosed, pub: SegmentEncoder.encode(new TCModel(), Segment.PUBLISHER_TC), unknown: 'wAAA', empty: '' };
+    data.tcString = order.map(id => segments[id]).join('.');
+    h.values(full);
+    h.apiReady();
+    h.event(data);
+    h.modeReady();
+    assert.equal(adsAllowed(h), allowed);
+  });
+}
+
+for (const reason of ['invalid UI string', 'failed UI callback', 'different listener', 'intervening error']) {
+  test('unresolved UI evidence cannot authorize completion / ' + reason, async () => {
+    const h = integration();
+    h.respond(full);
+    const ui = tcEvent('cmpuishown');
+    if (reason === 'invalid UI string') ui.tcString = '';
+    h.event(ui, reason !== 'failed UI callback');
+    if (reason === 'intervening error') h.event(null, false);
+    const completion = tcEvent('useractioncomplete');
+    if (reason === 'different listener') completion.listenerId++;
+    h.event(completion);
+    h.loaded();
+    await flush();
+    assert.equal(adsAllowed(h), false);
+    assert.equal(h.pushes.length, 0);
+  });
+}
+
+test('saved TC grant cannot reopen a Google-only withdrawal after interaction', async () => {
+  const h = integration();
+  h.respond(full);
+  showCmp(h);
+  h.values(googleValues(1, 1, 2, 1));
+  h.event(tcEvent('useractioncomplete'));
+  await flush();
+  assert.equal(adsAllowed(h), false);
+  h.values(full);
+  h.event(tcEvent());
+  h.loaded();
+  await flush();
+  assert.equal(adsAllowed(h), false);
   assert.equal(h.pushes.length, 0);
 });
