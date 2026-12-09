@@ -3897,6 +3897,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  getArticleBodyHtml,
   buildShipDirectoryRatingHtml,
   buildShipsIndexHtml,
   isSignedStorageUrl,

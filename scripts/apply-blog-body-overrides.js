@@ -49,12 +49,28 @@ function applyVisibleTitle(html, title) {
   next = next.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${attr}">`);
   next = next.replace(/<meta property="twitter:title" content="[^"]*">/, `<meta property="twitter:title" content="${attr}">`);
   next = next.replace(/<h1>[^<]*<\/h1>/, `<h1>${text}</h1>`);
-  next = next.replace(/("headline":")((?:\\.|[^"\\])*)(")/, `$1${JSON.stringify(title).slice(1, -1)}$3`);
   next = next.replace(
     /(<nav class="article-breadcrumbs"[\s\S]*?<span>)[^<]*(<\/span><\/nav>)/,
     `$1${text}$2`
   );
   return next;
+}
+
+function applyStructuredEditorialFields(html, meta, plain) {
+  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (tag, raw) => {
+    const data = JSON.parse(raw);
+    if (data['@type'] === 'Article') {
+      if (meta.title) data.headline = meta.title;
+      if (meta.description) data.description = meta.description;
+      if (meta.dateModified) data.dateModified = meta.dateModified;
+      data.articleBody = plain;
+    } else if (data['@type'] === 'BreadcrumbList' && meta.title && data.itemListElement.length) {
+      data.itemListElement.at(-1).name = meta.title;
+    } else {
+      return tag;
+    }
+    return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+  });
 }
 
 function cardSnippet(description) {
@@ -67,7 +83,10 @@ function refreshCardsForSlug(html, slug, title, description) {
   const href = `/blog/${slug}/`;
   if (!html.includes(href)) return html;
   return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, (anchor) => {
-    if (!anchor.includes(href)) return anchor;
+    if (!anchor.includes(`href="${href}"`)) return anchor;
+    if (title && /class="article-nav-(?:prev|next)"/.test(anchor)) {
+      return anchor.replace(/<span>[^<]*<\/span>(<\/a>)$/, (_, close) => `<span>${escapeHtml(title)}</span>${close}`);
+    }
     const hasTitle = anchor.includes('more-card-title') || anchor.includes('article-card-title');
     const hasExcerpt = anchor.includes('more-card-excerpt') || anchor.includes('article-card-excerpt');
     if (!hasTitle && !hasExcerpt) return anchor;
@@ -145,25 +164,28 @@ function applyOverride(slug, meta) {
       /<meta property="twitter:description" content="[^"]*">/,
       `<meta property="twitter:description" content="${attr}">`
     );
-    html = html.replace(
-      /("headline":"[^"]+","description":")((?:\\.|[^"\\])*)(")/,
-      `$1${JSON.stringify(desc).slice(1, -1)}$3`
-    );
   }
   if (meta && meta.readMins) {
     html = html.replace(/<span>\d+ min read<\/span>/, `<span>${Number(meta.readMins)} min read</span>`);
   }
   if (meta && meta.dateModified) {
     const iso = String(meta.dateModified);
-    html = html.replace(/"dateModified":"[^"]*"/, `"dateModified":"${iso}"`);
+    const date = new Date(`${iso}T00:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== iso) {
+      throw new Error(`Invalid editorial date for ${slug}`);
+    }
+    const label = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+    const updated = `<span>Updated ${label}</span>`;
+    html = html.replace(/(<meta property="article:modified_time" content=")[^"]*"/, (_, prefix) => `${prefix}${iso}"`);
+    const updatedTag = /<span>Updated [^<]*<\/span>/;
+    html = updatedTag.test(html)
+      ? html.replace(updatedTag, updated)
+      : html.replace(/(<span>\d+ min read<\/span>)/, (_, readTime) => `${updated}\n            ${readTime}`);
   }
   if (meta && meta.title) {
     html = applyVisibleTitle(html, String(meta.title));
   }
-  html = html.replace(
-    /("articleBody":")((?:\\.|[^"\\])*)(")/,
-    (_m, pre, _old, post) => pre + JSON.stringify(plain).slice(1, -1) + post
-  );
+  html = applyStructuredEditorialFields(html, meta || {}, plain);
   html = applyBlogStoreCtasToHtml(html, slug);
   fs.writeFileSync(indexPath, html, 'utf8');
   return { slug, words: plain.split(/\s+/).filter(Boolean).length };
