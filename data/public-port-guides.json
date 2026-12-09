@@ -851,18 +851,18 @@
           "Taxi",
           "Coach excursion"
         ],
-        "distanceToCity": "MedCruise describes escorted/secured cruise handling. Confirm whether your ship uses a shuttle or controlled coach pickup; do not assume a free walk from the quay into town. Taxi or an organised vehicle is the planning default. Exact passenger-exit-to-sight route lengths remain unresolved until the actual berth/gate is known. The itineraries reserve 45 minutes for first/last city transfers, 30 minutes for city-to-city attraction legs, and a 60-minute terminal buffer. These are conservative editorial allowances, not measured road times. If your line or driver forecasts longer, drop a stop. A short map separation between Qaitbay and the library is not a usable road-time source.",
+        "distanceToCity": "Ask your cruise line where to meet a shuttle, taxi or excursion coach after leaving the port.",
         "walkingTime": "",
         "taxiInfo": "",
         "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "MedCruise describes escorted/secured cruise handling. Confirm whether your ship uses a shuttle or controlled coach pickup; do not assume a free walk from the quay into town. Taxi or an organised vehicle is the planning default. Exact passenger-exit-to-sight route lengths remain unresolved until the actual berth/gate is known. The itineraries reserve 45 minutes for first/last city transfers, 30 minutes for city-to-city attraction legs, and a 60-minute terminal buffer. These are conservative editorial allowances, not measured road times. If your line or driver forecasts longer, drop a stop. A short map separation between Qaitbay and the library is not a usable road-time source."
+        "distanceAnswer": "Ask your cruise line where to meet a shuttle, taxi or excursion coach after leaving the port."
       },
       "thingsToDo": {
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
         "topThings": [
           "Citadel of Qaitbay, Pharos peninsula: allow 75 minutes for the fortress/harbour setting; OSM location is corroborated geographically by Ministry material about the adjacent underwater site. Do not confuse underwater archaeology with a public diving excursion.",
           "Bibliotheca Alexandrina, eastern Corniche: allow 90 minutes for a selective library/cultural-complex visit; check which galleries and museums are open and ticketed.",
-          "Kom el-Dikka, central Alexandria: about 90 minutes for the open-air Roman/Byzantine remains, including theatre, baths and mosaics. Sun and uneven paths matter; no unverified accessibility guarantee.",
+          "Kom el-Dikka: Explore the Roman theatre, baths and mosaics at this open-air archaeological site.",
           "Kom al-Shoqafa catacombs, near the Serapeum: about 75 minutes for the funerary complex; steps/underground access should be checked before booking.",
           "Serapeum/Diocletian’s Column, Alexandria: around 60 minutes; this is the monument popularly called Pompey’s Pillar, with the correct historical identification retained."
         ],
@@ -3262,14 +3262,14 @@
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
         "topThings": [
           "City centre — ~90 min.",
-          "Titanic Belfast / Quarter — ~90 min (ticket hours unverified).",
+          "Visit Titanic Belfast in the Titanic Quarter. Check admission times and book ahead if your schedule is tight.",
           "Giant’s Causeway — long-call coach only.",
           "Belfast city centre / Titanic Quarter area"
         ],
         "shortCall": "≥4 h. Exit 25 + one city block 90 + return 25 + buffer 60 = 200.",
         "standardCall": "≥6 h. Titanic + lunch; buffer 60. Skip Causeway.",
         "longerCall": "Causeway coaches only with ≥90 min return buffer.",
-        "practicalTip": "Confirm D1 vs Pollock — LOA/draught differ sharply."
+        "practicalTip": "Confirm which cruise berth your ship is using before arranging pickup or a return ride."
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -4315,7 +4315,7 @@
       "portName": "Brindisi",
       "country": "Italy",
       "portInfo": {
-        "description": "Brindisi shares Bari Brindisi Cruise Terminal (BBCT) development planning with Bari. After describing Bari’s Pier 10 fit-out, the same BBCT Development Plans page states that the main project for Brindisi is redevelopment of the Costa Morena area through construction of a new cruise terminal. The municipal/port authority site porto.brindisi.it did not return usable content in earlier research fetches, so LOA, draught and current gangway coordinates remain unverified pending a successful primary fetch.",
+        "description": "Brindisi is a cruise call on Puglia’s Adriatic coast. Confirm the quay and port exit with your ship before arranging a pickup or heading for the waterfront.",
         "location": "",
         "timezone": "CET (UTC+1) / CEST (UTC+2)",
         "language": "Italian",
@@ -4379,7 +4379,7 @@
         ],
         "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
         "standardCall": "≥6 h. Extend centro/lunch by 90 min on the short plan; keep buffer 60. Do not invent inland Lecce timing without a coach return ≥90 min before all-aboard (Lecce not sourced on BBCT page).",
-        "longerCall": "Lecce or Ostuni only as verified long-call coaches — not claimed from BBCT sources. Overnight: waterfront evening (editorial).",
+        "longerCall": "For a longer visit, consider a prearranged trip to Lecce or Ostuni. Confirm the return with your operator before leaving Brindisi.",
         "practicalTip": "Ask explicitly “Costa Morena or inner harbour?” before timing the monument walk."
       },
       "shorePlansFirst": true,
@@ -5011,15 +5011,15 @@
       "thingsToDo": {
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
         "topThings": [
-          "Le Suquet, Le Suquet hill via the old-town lanes, Cannes: Climb to the historic quarter for views over harbour and bay. Allow about 90 minutes (editorial estimate). Steep lanes and steps; choose the waterfront instead if needed.",
-          "La Croisette, Boulevard de la Croisette at the Palais, Cannes: A flat seafront stretch with the city’s best-known hotel and cinema setting. Allow about 60 minutes (editorial estimate). Public beach access and individual venues have separate rules.",
-          "Palais des Festivals exterior and cinema handprints, Palais des Festivals/Esplanade Pompidou, Cannes: Look for the cinema landmarks without assuming interior admission. Allow about 40 minutes (editorial estimate). Red-carpet/event areas can be controlled; no current tour is guaranteed.",
-          "Forville market area — redevelopment-aware visit, Marché Forville and signed temporary trading sites, Cannes: A current local-food stop only after checking the municipality’s split-site directions. Allow about 45 minutes (editorial estimate). Do not promise normal access to the whole hall or the future roof garden.",
-          "Rue Meynadier, Rue Meynadier, Cannes: Use the pedestrian food-shopping street as a lower-town link rather than another vehicle transfer. Allow about 40 minutes (editorial estimate). Individual shops and opening times are not verified."
+          "Le Suquet: Climb the lanes of the old town for views over the harbour and bay.",
+          "La Croisette: Follow the seafront boulevard past hotels and beaches.",
+          "Palais des Festivals: See the exterior and look for the cinema handprints nearby.",
+          "Marché Forville: Check the city’s current market location and opening days before going.",
+          "Rue Meynadier: Browse the food shops along this pedestrian street."
         ],
-        "shortCall": "Local-time window 09:00–13:30; last tender assumed 12:45 or later. 09:00–09:45 outward tender; 09:45–10:15 marked harbour exit and climb; 10:15–11:15 Le Suquet; 11:15–11:45 descend and short lower-town pause; 11:45–12:00 return to Cruise Shuttles.12:00–12:30 queue; 12:30–13:00 tender/boarding; 13:00–13:30 explicit 30-minute aboard buffer. Omit the climb if construction routing or tender delay consumes the allowance.",
-        "standardCall": "Local-time window 09:00–16:00; last tender assumed 15:15 or later. 09:00–09:45 tender; 09:45–10:15 walk to Rue Meynadier/Forville area; 10:15–11:15 food streets, using only open signed market areas; 11:15–12:00 walk to Palais and handprints; 12:00–13:00 lunch; 13:00–14:00 Croisette; 14:00–14:30 walk back to Cruise Shuttles.14:30–15:00 queue; 15:00–15:30 tender/boarding; 15:30–16:00 explicit 30-minute aboard buffer.",
-        "longerCall": "Local-time window 09:00–18:00; last tender assumed 17:15 or later. 09:00–09:45 tender; 09:45–10:15 harbour exit/Le Suquet climb; 10:15–11:45 old town; 11:45–12:30 descend and Rue Meynadier; 12:30–13:30 lunch; 13:30–14:30 Palais/Croisette; 14:30–15:30 flexible seafront time; 15:30–16:30 unhurried return through the marked harbour route.16:30–17:00 tender queue; 17:00–17:30 boat/boarding; 17:30–18:00 explicit 30-minute aboard buffer. This intentionally avoids an unverified second boat connection; an island alternative needs its own dated ferry schedule.",
+        "shortCall": "Choose either the uphill lanes of Le Suquet or a waterfront stroll. Check your last tender and allow time for the queue.",
+        "standardCall": "Browse Rue Meynadier and the Forville market area, then walk past the Palais des Festivals and along La Croisette. Leave time to return to the tender landing.",
+        "longerCall": "Combine Le Suquet with lunch in town and an afternoon on La Croisette. Set your turnaround time from the ship’s last tender.",
         "practicalTip": "Follow the Cruise Shuttles signs for the ship. The public Lérins ferry pier and its ticket office are different facilities, and an attractive harbour shortcut can run into a construction boundary."
       },
       "shorePlansFirst": true,
@@ -6340,17 +6340,17 @@
           "Taxi",
           "Coach excursion"
         ],
-        "distanceToCity": "Cobh town. Walk-off heritage streets — minutes unverified. Cork city. Transfer required from Cobh/Ringaskiddy — minutes unverified.",
+        "distanceToCity": "Cobh’s cruise berth is beside the town’s heritage waterfront. For Cork city or a call at Ringaskiddy, confirm the onward transfer before setting out.",
         "walkingTime": "",
         "taxiInfo": "",
         "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Cobh town. Walk-off heritage streets — minutes unverified. Cork city. Transfer required from Cobh/Ringaskiddy — minutes unverified."
+        "distanceAnswer": "Cobh’s cruise berth is beside the town’s heritage waterfront. For Cork city or a call at Ringaskiddy, confirm the onward transfer before setting out."
       },
       "thingsToDo": {
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
         "topThings": [
           "Cobh waterfront / cathedral views — ~90 min.",
-          "Titanic/emigration heritage sites — ticket hours unverified.",
+          "Explore Cobh’s Titanic and emigration history. Check opening times and tickets for the attractions you plan to visit.",
           "Cork city — coach; long-call.",
           "Cobh town / waterfront heritage"
         ],
@@ -6594,13 +6594,13 @@
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
         "topThings": [
           "Port village / beach club — ~120 min if open on your call day.",
-          "Mahahual beach boulevard — transfer unverified.",
+          "Stroll the waterfront in Mahahual. Confirm your ride there and back before leaving the port.",
           "Chacchoben / other ruins — coach; long call."
         ],
         "shortCall": "Stay in port village (~120) + 75 min buffer.",
         "standardCall": "One ruins excursion only with line timing + 90 min buffer.",
         "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Do not trust LOA “Oasis-capable” claims until the operator page is readable."
+        "practicalTip": "Check your ship’s meeting point and return instructions before arranging a trip outside the port."
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -35037,9 +35037,9 @@
       "thingsToDo": {
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
         "topThings": [
-          "Cathedral / Grote Markt area — ~90 min (hours not verified).",
+          "Visit Grote Markt and the nearby Cathedral of Our Lady. Check visitor opening times before heading inside.",
           "Scheldt waterfront — ~40 min.",
-          "MAS — long-call; ticket hours unverified.",
+          "Visit the MAS museum in the Eilandje district. Check opening times and ticket availability before you go.",
           "Antwerp historic centre / cathedral area"
         ],
         "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
@@ -35048,14 +35048,14 @@
         "practicalTip": "Read the ticket: Antwerp vs Zeebrugge are different landings under one authority."
       },
       "gettingThere": {
-        "fromTerminal": "Antwerp city Scheldt cruise landing (unverified berth id) — Antwerp, Belgium",
+        "fromTerminal": "Antwerp cruise terminal on the Scheldt",
         "transportation": [
           "Walking",
           "Taxi",
           "Coach excursion"
         ],
-        "distanceToCity": "If alongside in the city centre, expect a short walk to the historic core — minutes unverified. If your ticket says Zeebrugge, use the Zeebrugge guide instead.",
-        "distanceAnswer": "If alongside in the city centre, expect a short walk to the historic core — minutes unverified. If your ticket says Zeebrugge, use the Zeebrugge guide instead.",
+        "distanceToCity": "The cruise terminal in Antwerp is on the Scheldt in the historic centre. If your itinerary lists Zeebrugge, plan from that port instead.",
+        "distanceAnswer": "The cruise terminal in Antwerp is on the Scheldt in the historic centre. If your itinerary lists Zeebrugge, plan from that port instead.",
         "walkingTime": "",
         "taxiInfo": "",
         "publicTransport": "Confirm local transport options with the ship on your call date."
@@ -35408,7 +35408,7 @@
       "portName": "Bremen, Germany",
       "country": "Germany",
       "portInfo": {
-        "description": "bremenports’ cruise-shipping competence page centres on Bremerhaven’s Columbus Quay facilities (up to four liners; check-in areas for around 4,000 passengers). This guide for Bremen city therefore does not invent a city ocean terminal. Confirm whether your itinerary is Bremen city or Bremerhaven before planning."
+        "description": "Bremen and Bremerhaven are separate cities. If your ship uses the Columbus Cruise Center in Bremerhaven, plan onward transport separately for a visit to Bremen."
       },
       "thingsToDo": {
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
@@ -35421,17 +35421,17 @@
         "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
         "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
         "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Ticket naming “Bremen” often means Bremerhaven for ocean ships — verify."
+        "practicalTip": "Confirm the arrival port before booking an excursion or arranging a pickup."
       },
       "gettingThere": {
-        "fromTerminal": "Bremen city landing (ocean cruise not evidenced on cited bremenports cruise pages) — Bremen, Germany",
+        "fromTerminal": "Check your itinerary for the arrival port and berth",
         "transportation": [
           "Walking",
           "Taxi",
           "Coach excursion"
         ],
-        "distanceToCity": "If berthed in Bremerhaven: city of Bremen is a separate inland transfer — minutes unverified here. If river/city berth confirmed by line: Marktplatz walk times still unverified.",
-        "distanceAnswer": "If berthed in Bremerhaven: city of Bremen is a separate inland transfer — minutes unverified here. If river/city berth confirmed by line: Marktplatz walk times still unverified.",
+        "distanceToCity": "If your itinerary lists Bremerhaven, arrange a separate transfer to Bremen or spend your visit in Bremerhaven.",
+        "distanceAnswer": "If your itinerary lists Bremerhaven, arrange a separate transfer to Bremen or spend your visit in Bremerhaven.",
         "walkingTime": "",
         "taxiInfo": "",
         "publicTransport": "Confirm local transport options with the ship on your call date."
@@ -35515,16 +35515,16 @@
       "portName": "Calvi (Corsica), France",
       "country": "France",
       "portInfo": {
-        "description": "On Corsica’s northwest coast, Calvi combines a fortified headland with a marina and a long bay beach. You can have a satisfying day without leaving town:the upper streets provide the historical setting, and the lower waterfront is the easier alternative for anyone avoiding the climb. The Balagne villages are a separate road excursion, not places to append casually to a short tender window."
+        "description": "On Corsica’s northwest coast, Calvi combines a fortified headland with a marina and a long bay beach. Walk uphill into the citadel or stay by the water for an easier stroll. Allow for a separate road trip to visit the Balagne villages."
       },
       "thingsToDo": {
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
         "topThings": [
-          "Citadel of Calvi, Citadel entrance, Calvi upper town: Follow the ramparts and cobbled lanes for a compact introduction to the fortified town. Allow about 90 minutes (editorial estimate). Uphill and uneven; do not describe it as step-free.",
-          "Saint-Jean-Baptiste Cathedral, Saint-Jean-Baptiste Cathedral, inside Calvi citadel: A distinct interior stop within the citadel route. Allow about 30 minutes (editorial estimate). Worship/access times unverified; exterior remains a fallback.",
-          "Calvi beach, Town end of Calvi beach beside the marina, Calvi: Use the near end of the bay for a manageable beach day. Allow about 120 minutes (editorial estimate). No guarantee of lifeguards, swimming or accessible sand routes.",
-          "Calvi marina waterfront, Quai Landry/Calvi marina waterfront, Calvi: A flatter café-and-harbour alternative to the citadel climb. Allow about 45 minutes (editorial estimate). Working marina edges are not unrestricted boarding pontoons.",
-          "Paoli Square, Île-Rousse, Place Paoli, Île-Rousse, Balagne: A specific town-centre destination for a longer prearranged road excursion. Allow about 90 minutes (editorial estimate). A separate town; allow a full return road block, not a short walk from Calvi."
+          "Citadel of Calvi: Follow the uphill lanes through the fortified upper town.",
+          "Saint-Jean-Baptiste Cathedral: See the cathedral in the citadel and check visitor access if you plan to go inside.",
+          "Calvi beach: Spend time by the bay near town and follow posted swimming guidance.",
+          "Quai Landry: Walk along the marina waterfront and stop for a drink by the harbour.",
+          "Place Paoli, L’Île-Rousse: Visit the town square on a separate outing if you have time for the return trip."
         ],
         "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
         "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
@@ -35532,14 +35532,14 @@
         "practicalTip": "Photograph the actual tender pickup before climbing. Returning to a different stretch of a yacht harbour can waste the very margin meant to protect the ship connection."
       },
       "gettingThere": {
-        "fromTerminal": "Calvi — cruise anchorage — n/a — anchorage position allocated per vessel",
+        "fromTerminal": "Calvi tender landing, as advised by your ship",
         "transportation": [
           "Walking",
           "Taxi",
           "Coach excursion"
         ],
-        "distanceToCity": "The Corsica Cruise Club’s French page explicitly says anchorage only. Secondary Whatsinport identifies Quai Landry as the tender landing; the primary page does not name that quay. Plan on the line’s confirmed marina landing, not an independently chosen yacht pontoon. Allow 45 minutes outward for queue/boat/landing and at least 90 minutes at the end for landing queue, tender and aboard margin; increase this for a more distant anchorage. From Quai Landry, allow 20–30 minutes uphill to the citadel at an unhurried pace. Prearrange any village excursion return to the same landing.",
-        "distanceAnswer": "The Corsica Cruise Club’s French page explicitly says anchorage only. Secondary Whatsinport identifies Quai Landry as the tender landing; the primary page does not name that quay. Plan on the line’s confirmed marina landing, not an independently chosen yacht pontoon. Allow 45 minutes outward for queue/boat/landing and at least 90 minutes at the end for landing queue, tender and aboard margin; increase this for a more distant anchorage. From Quai Landry, allow 20–30 minutes uphill to the citadel at an unhurried pace. Prearrange any village excursion return to the same landing.",
+        "distanceToCity": "Follow the ship’s tender instructions and check the landing point and last return tender before setting out for the waterfront or citadel.",
+        "distanceAnswer": "Follow the ship’s tender instructions and check the landing point and last return tender before setting out for the waterfront or citadel.",
         "walkingTime": "",
         "taxiInfo": "",
         "publicTransport": "Confirm local transport options with the ship on your call date."
@@ -40808,7 +40808,7 @@
       "portName": "Curacao (Willemstad), Curacao",
       "country": "Curacao",
       "portInfo": {
-        "description": "CPA states cruise ships dock at the Mega Pier Cruise facility or the Otrobanda wharves in St. Anna Bay, both with full ship services. The Willemstad port page places the Megapier jetty about 200 m west of the bay entrance with 15 m draft alongside and notes it is not subject to St. Anna Bay restrictions that affect traffic under the Queen Emma pontoon bridge and Queen Juliana bridge. Entrance channel navigable width 263.6 m, minimum depth 15.2 m. Rif Seaport master plan (2014 unveil) describes a second mega pier and waterfront village to expand capacity — treat build-out status as unverified unless confirmed on a current CPA schedule page.",
+        "description": "Cruise ships in Willemstad use the Mega Pier or the Otrobanda wharves in St. Anna Bay. Confirm your berth before arranging transport.",
         "timezone": "",
         "language": "",
         "currency": ""
@@ -40817,7 +40817,7 @@
         "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
         "topThings": [
           "Punda / Otrobanda colourful harbourfront — ~120 min.",
-          "Floating market / Fort Amsterdam area — hours not verified.",
+          "Explore Punda’s waterfront and see Fort Amsterdam near the entrance to St. Anna Bay.",
           "West-punt beaches / snorkeling — coach; long call.",
           "Willemstad UNESCO harbour (Punda / Otrobanda)"
         ],
@@ -40853,11 +40853,11 @@
           "Taxi",
           "Coach excursion"
         ],
-        "distanceToCity": "Otrobanda assignment: walk toward Queen Emma Bridge / Punda. Megapier: Rif waterfront; exact walk minutes to Punda not published as a number on the pages used — plan heat, hills and a return buffer. Confirm which facility before timing a walking day.",
-        "distanceAnswer": "Otrobanda assignment: walk toward Queen Emma Bridge / Punda. Megapier: Rif waterfront; exact walk minutes to Punda not published as a number on the pages used — plan heat, hills and a return buffer. Confirm which facility before timing a walking day.",
+        "distanceToCity": "The Mega Pier and the Otrobanda wharves are on the Otrobanda side of the harbour. The Queen Emma Bridge links Otrobanda with Punda.",
+        "distanceAnswer": "The Mega Pier and the Otrobanda wharves are on the Otrobanda side of the harbour. The Queen Emma Bridge links Otrobanda with Punda.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Otrobanda assignment: walk toward Queen Emma Bridge / Punda. Megapier: Rif waterfront; exact walk minutes to Punda not published as a number on the pages used — plan heat, hills and a return buffer. Confirm which facility before timing a walking day."
+        "publicTransport": "Ask your ship where to meet a taxi or excursion pickup if you plan to visit beaches beyond Willemstad."
       },
       "shorePlansFirst": true
     },
