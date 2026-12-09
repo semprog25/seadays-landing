@@ -125,8 +125,13 @@ function stripAnalyticsFromHtml(html) {
  * Inserts after <meta charset> when possible, otherwise after <head>.
  * Idempotent when the shared snippet is already present and unique.
  */
-function injectAnalyticsHead(html) {
+function injectAnalyticsHead(html, relativePath) {
   if (!html || typeof html !== 'string') return html;
+
+  // The two dedicated disclosure pages must remain readable without consent tags.
+  if (relativePath === 'privacy.html' || relativePath === 'cookies.html') {
+    return ensureAppleItunesAppMeta(ensureAdsenseAccountMeta(stripAnalyticsFromHtml(html)));
+  }
 
   const hasSharedScript = /\/assets\/js\/seadays-analytics\.js/.test(html);
   const hasConsentDefault = /gtag\(\s*['"]consent['"]\s*,\s*['"]default['"]/.test(html);

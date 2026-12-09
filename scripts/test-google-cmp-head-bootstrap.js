@@ -2,8 +2,10 @@
 'use strict';
 
 const assert = require('assert');
+const fs = require('node:fs');
+const path = require('node:path');
 const bootstrap = require('./lib/googleCmpHeadBootstrap');
-const { getAnalyticsHeadHtml } = require('./lib/analyticsSnippet');
+const { getAnalyticsHeadHtml, injectAnalyticsHead } = require('./lib/analyticsSnippet');
 
 function test(name, fn) {
   fn();
@@ -45,6 +47,21 @@ test('shouldUnpauseAdRequests only when flag on and ads consented', () => {
   assert.strictEqual(bootstrap.shouldUnpauseAdRequests(false, true), false);
   assert.strictEqual(bootstrap.shouldUnpauseAdRequests(true, false), false);
   assert.strictEqual(bootstrap.shouldUnpauseAdRequests(true, true), true);
+});
+
+test('disclosure pages stay tag-free when reprocessed, including older tagged copies', () => {
+  const tagged = '<head><meta charset="UTF-8">' + getAnalyticsHeadHtml() + '</head>';
+  const tracking = /googletagmanager|__SEADAYS_GOOGLE_CMP|adsbygoogle|seadays-(?:analytics|download)\.js|gtag\(/i;
+  for (const page of ['privacy.html', 'cookies.html']) {
+    const published = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+    assert.doesNotMatch(published, tracking);
+    assert.strictEqual(injectAnalyticsHead(published, page), published);
+    const cleaned = injectAnalyticsHead(tagged, page);
+    assert.doesNotMatch(cleaned, tracking);
+    assert.match(cleaned, /apple-itunes-app/);
+    assert.strictEqual(injectAnalyticsHead(cleaned, page), cleaned);
+  }
+  assert.strictEqual(injectAnalyticsHead(tagged, 'about.html'), tagged);
 });
 
 console.log('\nAll google CMP head bootstrap tests passed.');

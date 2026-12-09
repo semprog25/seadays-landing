@@ -3,62 +3,8 @@
 <head>
     
     <meta charset="UTF-8">
-<!-- SeaDays analytics: GA4 G-WSQDQ33QZD + Consent Mode v2 -->
 <meta name="google-adsense-account" content="ca-pub-3084834499411817">
 <meta name="apple-itunes-app" content="app-id=6759758357">
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  analytics_storage: 'denied',
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  wait_for_update: 500
-});
-</script>
-<script>
-(function(){
-  if (window.__SEADAYS_GOOGLE_CMP_INTEGRATION__ !== true) return;
-  window.__SEADAYS_GOOGLE_CMP_HEAD_BOOTSTRAP__ = true;
-  window.googlefc = window.googlefc || {};
-  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-  window.googlefc.callbackQueue.push({
-    CONSENT_MODE_DATA_READY: function () {
-      window.__SEADAYS_GOOGLE_CMP_CONSENT_MODE_READY__ = true;
-      if (typeof window.seadaysOnGoogleCmpReady === 'function') window.seadaysOnGoogleCmpReady();
-    }
-  });
-  window.adsbygoogle = window.adsbygoogle || [];
-  window.adsbygoogle.pauseAdRequests = 1;
-  if (!document.getElementById('seadays-google-cmp-bridge')) {
-    var bridge = document.createElement('script');
-    bridge.id = 'seadays-google-cmp-bridge';
-    bridge.src = '/assets/js/seadays-google-cmp.js';
-    bridge.async = false;
-    document.head.appendChild(bridge);
-  }
-  if (document.getElementById('seadays-adsense-script')) return;
-  var s = document.createElement('script');
-  s.id = 'seadays-adsense-script';
-  s.async = true;
-  s.crossOrigin = 'anonymous';
-  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent('ca-pub-3084834499411817');
-  document.head.appendChild(s);
-})();
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WSQDQ33QZD"></script>
-<script>
-gtag('js', new Date());
-gtag('config', 'G-WSQDQ33QZD');
-window.__SEADAYS_GA_READY__ = true;
-</script>
-<script src="/assets/js/seadays-analytics.js" defer></script>
-<script src="/assets/js/seadays-download.js" defer></script>
-
-
-
-
 
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -268,9 +214,9 @@ window.__SEADAYS_GA_READY__ = true;
                 <p>On our website we use <strong>Google Analytics 4 (GA4)</strong> to understand how visitors use pages such as the homepage, blog, ship and port guides, and feature pages. We use Google Consent Mode v2 with analytics and advertising storage <strong>denied by default</strong>.</p>
                 <p>If you choose <strong>Accept analytics</strong> or <strong>Accept analytics &amp; ads</strong>, we set <code>analytics_storage</code> to granted so GA4 can use analytics cookies. Choosing analytics alone does <strong>not</strong> grant advertising consent. If you choose <strong>Decline all</strong>, analytics storage stays denied.</p>
                 <p>
-                    <button type="button" id="seadaysCookieSettingsBtn" style="min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,0,51,0.45);background:rgba(255,0,51,0.15);color:#fff;font-weight:700;cursor:pointer;">
+                    <a href="/about.html#cookie-settings" id="seadaysCookieSettingsLink" style="display:inline-block;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,0,51,0.45);background:rgba(255,0,51,0.15);color:#fff;font-weight:700;cursor:pointer;">
                         Change website cookie preferences
-                    </button>
+                    </a>
                 </p>
                 <p style="margin-top:12px;font-size:14px;color:rgba(255,255,255,0.55);">This control affects seadays.app analytics and advertising cookie preferences. Mobile app ad consent is managed in the SeaDays app under Profile → Settings → Privacy &amp; Data → Ad privacy options.</p>
             </div>
@@ -461,10 +407,10 @@ window.__SEADAYS_GA_READY__ = true;
         <!-- seadays-site-shell:footer-end seadays-site-shell -->
 </div>
 <script>
-      document.getElementById('seadaysCookieSettingsBtn')?.addEventListener('click', function () {
-        if (typeof window.seadaysOpenCookieSettings === 'function') window.seadaysOpenCookieSettings();
-        else window.location.hash = 'cookie-settings';
-      });
+      const client = new URLSearchParams(location.search).get('seadays_client');
+      if (['ios_app', 'android_app', 'app'].includes(client)) {
+        document.getElementById('seadaysCookieSettingsLink').search = '?seadays_client=' + client;
+      }
     </script>
 </body>
 </html>
