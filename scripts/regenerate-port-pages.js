@@ -371,6 +371,7 @@ function main() {
       html = mergePublishedPortHtmlPreservation(html, fs.readFileSync(outPath, 'utf8'), {
         affiliate,
         refreshRelatedReading: true,
+        preserveEditorialPhotographyMetadata: Array.isArray(portGuide?.travelerQuestions),
       });
     }
     fs.writeFileSync(outPath, html, 'utf8');

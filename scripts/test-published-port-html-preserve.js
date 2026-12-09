@@ -250,4 +250,28 @@ assert.strictEqual(stripBookable(aalborgMerged), stripBookable(aalborgBase), 'aa
 const tamperedBase = aalborgBase.replace('Limfjord city', 'Limfjord city TAMPER');
 assert.notStrictEqual(stripBookable(tamperedBase), stripBookable(aalborgBase), 'guard: non-banner tamper detected');
 
+const portPhotoMetadata = (hero, social, description, image) =>
+  `<head><meta property="og:image" content="${social}"><meta property="twitter:image" content="${social}">` +
+  `<script type="application/ld+json">${JSON.stringify({ '@type': 'TouristDestination', description, image })}</script>` +
+  `</head><figure class="seo-hero seo-hero--destination"><img src="${hero}"></figure>`;
+const existingPhotoMetadata = portPhotoMetadata('/approved.webp', '/default.png', 'Old guide');
+const generatedPhotoMetadata = portPhotoMetadata('/approved.webp', '/approved.webp', 'New guide', '/approved.webp');
+const editorialPhotoOptions = { preserveEditorialPhotographyMetadata: true };
+assert.strictEqual(
+  mergePublishedPortHtmlPreservation(generatedPhotoMetadata, existingPhotoMetadata, editorialPhotoOptions),
+  portPhotoMetadata('/approved.webp', '/default.png', 'New guide'),
+  'an editorial refresh retains existing image metadata for the exact same hero'
+);
+const newPhotoMetadata = portPhotoMetadata('/new.webp', '/new.webp', 'New guide', '/new.webp');
+assert.strictEqual(
+  mergePublishedPortHtmlPreservation(newPhotoMetadata, existingPhotoMetadata, editorialPhotoOptions),
+  newPhotoMetadata,
+  'a different hero uses the newly generated metadata'
+);
+assert.strictEqual(
+  mergePublishedPortHtmlPreservation(generatedPhotoMetadata, existingPhotoMetadata),
+  generatedPhotoMetadata,
+  'legacy regeneration keeps its existing behavior'
+);
+
 console.log('test-published-port-html-preserve: OK');

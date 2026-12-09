@@ -49,6 +49,7 @@ const TRAVELER_QUESTIONS_SECTION_RE = /<section class="pg-section" id="traveler-
 const QUICK_FACTS_SECTION_RE = /<section class="pg-section" id="quick-facts"[\s\S]*?<\/section>/i;
 const LEAD_GUIDE_RE = /<p class="pg-prose pg-lead-guide">[\s\S]*?<\/p>/i;
 const HEAD_BLOCK_RE = /<head\b[^>]*>[\s\S]*?<\/head>/i;
+const DESTINATION_HERO_RE = /<figure\b[^>]*class="seo-hero seo-hero--destination"[^>]*>[\s\S]*?<\/figure>/i;
 const PORT_DETAIL_JSON_LD_DEDUPE_TYPES = ['TouristDestination', 'BreadcrumbList', 'FAQPage'];
 const JSON_LD_SCRIPT_TAG_RE =
   /<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi;
@@ -85,6 +86,28 @@ function extractJsonLdScriptTagByType(html, schemaType) {
     }
   }
   return '';
+}
+
+function preserveEditorialPhotographyMetadata(generated, existing) {
+  const hero = extractFirstMatch(existing, DESTINATION_HERO_RE);
+  if (!hero || hero !== extractFirstMatch(generated, DESTINATION_HERO_RE)) return generated;
+
+  let html = generated;
+  for (const meta of [/<meta property="og:image"[^>]*>/i, /<meta (?:name|property)="twitter:image"[^>]*>/i]) {
+    const previous = extractFirstMatch(existing, meta);
+    if (previous) html = html.replace(meta, () => previous);
+  }
+  const destinationTag = (markup) => extractJsonLdScriptTagByType(markup, 'TouristDestination');
+  const oldTag = destinationTag(existing);
+  const newTag = destinationTag(html);
+  if (!oldTag || !newTag) return html;
+  const read = (tag) => parseJsonLdScriptInner(tag.replace(/^<script[^>]*>|<\/script>$/gi, ''));
+  const prior = read(oldTag);
+  const next = read(newTag);
+  if (!prior || !next || prior.image === next.image) return html;
+  if (Object.hasOwn(prior, 'image')) next.image = prior.image;
+  else delete next.image;
+  return html.replace(newTag, () => `<script type="application/ld+json">${JSON.stringify(next).replace(/</g, '\\u003c')}</script>`);
 }
 
 function headHasJsonLdType(html, schemaType) {
@@ -376,6 +399,9 @@ function mergePassengerEditorialBodyPreservation(generatedHtml, existingHtml, po
 function mergePublishedPortHtmlPreservation(generatedHtml, existingHtml, opts = {}) {
   if (!existingHtml) return generatedHtml;
   let html = generatedHtml;
+  if (opts.preserveEditorialPhotographyMetadata || Array.isArray(opts.portGuide?.travelerQuestions)) {
+    html = preserveEditorialPhotographyMetadata(html, existingHtml);
+  }
   const existingRobots = extractRobotsContent(existingHtml);
   const generatedRobots = extractRobotsContent(generatedHtml);
   if (
