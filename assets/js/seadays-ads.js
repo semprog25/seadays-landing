@@ -32,6 +32,7 @@
       if (typeof window.seadaysHasAdvertisingConsent === 'function') {
         return window.seadaysHasAdvertisingConsent() === true;
       }
+      if (isCmpIntegrationEnabled()) return false;
       if (typeof window.seadaysGetConsentPrefs === 'function') {
         var prefs = window.seadaysGetConsentPrefs();
         return !!prefs && typeof prefs === 'object' && !Array.isArray(prefs) &&
@@ -74,8 +75,8 @@
   function resumePausedAdRequestsIfAllowed() {
     if (cmpRequestsResumed || !isCmpIntegrationEnabled() || !hasAdvertisingConsent()) return;
     // The active vendor API exposes pauseAdRequests as a setter.
-    window.adsbygoogle.pauseAdRequests = 0;
     cmpRequestsResumed = true;
+    window.adsbygoogle.pauseAdRequests = 0;
   }
 
   function isAdLoaderReady() {
@@ -170,7 +171,21 @@
     var slots = getSlots();
     if (!hasAdvertisingConsent()) {
       stopInitialization(slots);
+      if (cmpRequestsResumed) {
+        cmpRequestsResumed = false;
+        window.adsbygoogle.pauseAdRequests = 1;
+      }
       return;
+    }
+    if (isCmpIntegrationEnabled() && !cmpRequestsResumed) {
+      // Re-show previously filled units on regrant without pushing them again.
+      var filled = slots.filter(function (slot) {
+        return attemptedSlots.has(slot) && slot.getAttribute('data-ad-filled') === '1';
+      });
+      if (filled.length && applyAdvertisingPreference()) {
+        resumePausedAdRequestsIfAllowed();
+        if (hasAdvertisingConsent()) filled.forEach(function (slot) { setSlotInactive(slot, false); });
+      }
     }
     if (pendingInitialization) return;
 
