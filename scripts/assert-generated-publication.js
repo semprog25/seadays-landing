@@ -6,7 +6,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { extractArticleBodyFromPage, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
 const { loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl, loadDestinationOwnerCandidatesBySlug } = require('./lib/portsDirectoryImageResolve');
-const { shouldPreservePassengerEditorialBody } = require('./lib/publishedPortHtmlPreserve');
+const { createCatalogueEditorialGuard } = require('./lib/generatedCatalogueEditorial');
 const { filterSitemapXml, isNoindexHtml, isSitemapEligible } = require('./lib/sitemapIndexability');
 const { assertHistoricalPolicyPublicationGate } = require('./lib/bulkPortPublication/historicalPolicyPublicationGate');
 const { assertPagesPassengerEditorialPePolicy } = require('./lib/bulkPortPublication/batch03OchoRiosReleaseBinding');
@@ -133,12 +133,15 @@ function assertChangedOutput(base) {
     assertSitemapTransition(git('show', base + ':sitemap.xml'), read('sitemap.xml'), url => isSitemapEligible(root, url));
   }
   const existing = new Set(git('ls-tree', '-r', '-z', '--name-only', base, '--', 'blog', 'ports', 'ships').split('\0'));
-  for (const file of changed.filter(file => file.endsWith('.html') && existing.has(file))) {
-    const before = git('show', base + ':' + file);
+  const checkEditorial = createCatalogueEditorialGuard(
+    readJson('data/public-port-guides.json').byAppPortId,
+    readJson('data/public-port-terminals.json').byPortId,
+    readJson('data/landing-cruise-content-overrides.json').ships
+  );
+  for (const file of changed.filter(file => file.endsWith('.html'))) {
+    const before = existing.has(file) ? git('show', base + ':' + file) : '';
     const after = fs.existsSync(path.join(root, file)) ? read(file) : '';
-    if (/^ports\/[^/]+\/index\.html$/.test(file)) {
-      assert.ok(!shouldPreservePassengerEditorialBody(after, before), 'Port call plans removed: ' + file);
-    }
+    checkEditorial(file, before, after);
     if (isNoindexHtml(before)) assert.ok(isNoindexHtml(after), 'Publication hold: ' + file);
     const slots = page => (page.match(/data-ad-slot="4330928521"/g) || []).length;
     if (slots(before)) assert.equal(slots(after), slots(before), 'Ad placement: ' + file);

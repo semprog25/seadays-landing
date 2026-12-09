@@ -1,0 +1,97 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { parse } = require('node-html-parser');
+const { createCatalogueEditorialGuard } = require('./lib/generatedCatalogueEditorial');
+
+const guides = require('../data/public-port-guides.json').byAppPortId;
+const terminals = require('../data/public-port-terminals.json').byPortId;
+const ships = require('../data/landing-cruise-content-overrides.json').ships;
+const check = createCatalogueEditorialGuard(guides, terminals, ships);
+const boston = 'ports/boston-ma-united-states/index.html';
+const singapore = 'ports/singapore-singapore/index.html';
+const breeze = 'ships/carnival-breeze/index.html';
+const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+
+function edit(html, selector, text) {
+  const page = parse(html);
+  const target = page.querySelector(selector);
+  assert.ok(target, selector);
+  target.set_content(text);
+  return page.toString();
+}
+
+function editSchema(html, type, change) {
+  const page = parse(html);
+  const script = page.querySelectorAll('script[type="application/ld+json"]')
+    .find(node => JSON.parse(node.rawText)['@type'] === type);
+  const record = JSON.parse(script.rawText);
+  change(record);
+  script.set_content(JSON.stringify(record));
+  return page.toString();
+}
+
+test('reject changed shore plans, arrival guidance and visible or structured FAQ answers with the same cards', () => {
+  const before = read(boston);
+  for (const [selector, label] of [
+    ['.pg-call-plan-body', /shorePlans/],
+    ['#getting-there dd', /arrival/],
+    ['.pg-qa-card p', /questions/],
+  ]) {
+    const after = edit(before, selector, 'Unreviewed replacement text.');
+    assert.equal(parse(before).querySelectorAll(selector).length, parse(after).querySelectorAll(selector).length);
+    assert.throws(() => check(boston, before, after), label);
+  }
+  const after = editSchema(before, 'FAQPage', record => { record.mainEntity[0].acceptedAnswer.text = 'Replaced.'; });
+  assert.throws(() => check(boston, before, after), /faq/);
+  assert.throws(() => check(boston, before, edit(after, '.pg-qa-card p', 'Replaced.')), /questions/);
+  const terminalPage = read(singapore);
+  assert.throws(() => check(singapore, terminalPage, edit(terminalPage, '.pg-terminal-card-title', 'Other terminal')), /terminals/);
+});
+
+test('accept a reviewed port edit and cover a newly recorded landing slug on its first generation', () => {
+  const before = read(boston);
+  const guide = structuredClone(guides.boston);
+  guide.thingsToDo.shortCall += ' Reviewed plan revision.';
+  guide.gettingThere.fromTerminal += ' Reviewed arrival revision.';
+  guide.travelerQuestions[0].a += ' Reviewed answer revision.';
+  let after = edit(before, '.pg-call-plan-body', guide.thingsToDo.shortCall);
+  after = edit(after, '#getting-there dd', guide.gettingThere.fromTerminal);
+  after = edit(after, '.pg-qa-card p', guide.travelerQuestions[0].a);
+  after = editSchema(after, 'FAQPage', record => { record.mainEntity[0].acceptedAnswer.text = guide.travelerQuestions[0].a; });
+  const reviewed = createCatalogueEditorialGuard({ boston: guide }, {}, {});
+  reviewed(boston, before, after);
+  assert.throws(() => reviewed(boston, before, edit(after, '.pg-qa-card p', guides.boston.travelerQuestions[0].a)), /questions/);
+
+  guide.researchImport.landing_slug = 'new-reviewed-destination';
+  const future = createCatalogueEditorialGuard({ newGuide: guide }, {}, {});
+  const file = 'ports/new-reviewed-destination/index.html';
+  future(file, '', after);
+  assert.throws(() => future(file, '', before), /shorePlans/);
+});
+
+test('ship paragraphs and WebPage description follow the reviewed overview independently', () => {
+  const before = read(breeze);
+  const changedText = 'Unreviewed ship planning text.';
+  assert.throws(() => check(breeze, before, edit(before, 'article.seo-body p', changedText)), /editorialOverview/);
+  assert.throws(() => check(breeze, before, editSchema(before, 'WebPage', record => { record.description = changedText; })), /WebPage description/);
+  const ship = structuredClone(ships['carnival-breeze']);
+  ship.editorialOverview[0] += ' Reviewed planning revision.';
+  const after = editSchema(edit(before, 'article.seo-body p', ship.editorialOverview[0]), 'WebPage',
+    record => { record.description = ship.editorialOverview.join(' '); });
+  createCatalogueEditorialGuard({}, {}, { 'carnival-breeze': ship })(breeze, before, after);
+});
+
+test('ignore equivalent inline markup, entities, indentation and unrelated page content', () => {
+  const port = read(boston);
+  const source = guides.boston.thingsToDo.shortCall;
+  const formatted = edit(port, '.pg-call-plan-body', source.replace('Follow the', '\n <em>Follow</em>&nbsp;the'));
+  check(boston, port, edit(formatted, 'footer', 'Updated footer.'));
+  const ship = read(breeze);
+  const overview = ships['carnival-breeze'].editorialOverview[0];
+  const styled = edit(ship, 'article.seo-body p', overview.replace('sea day', '<strong>sea</strong>   day'));
+  check(breeze, ship, edit(styled, 'footer', 'Updated footer.'));
+});
