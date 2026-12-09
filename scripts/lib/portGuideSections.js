@@ -642,9 +642,11 @@ const BATCH5_FAQ_DISTANCE_COPY = {
     'Canada Place and the downtown cruise piers are at the city centre waterfront; Waterfront Station SkyTrain and SeaBus links are at the foot of Howe Street.',
 };
 
-/** Guide distance field is airport/parking notes, not pier-to-centre — omit mismatched distance FAQ. */
+/** Omit the distance FAQ when the guide has transfer advice instead of a pier-to-centre estimate. */
 const SKIP_DISTANCE_FAQ_SLUGS = new Set([
   'mumbai-india',
+  'kochi-india',
+  'shanghai-china',
   'galveston-tx-united-states',
   'boston-ma-united-states',
   'cape-liberty-bayonne-nj-united-states',
