@@ -55,7 +55,6 @@
         refreshFromGoogleFc();
       },
     });
-    if (readGoogleConsentModeValues()) refreshFromGoogleFc();
   }
 
   function start() {
@@ -89,47 +88,55 @@
     return false;
   };
 
-  var PURPOSE = {
-    GRANTED: 'CONSENT_MODE_PURPOSE_STATUS_GRANTED',
-    DENIED: 'CONSENT_MODE_PURPOSE_STATUS_DENIED',
-    NOT_APPLICABLE: 'CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE',
-    NOT_CONFIGURED: 'CONSENT_MODE_PURPOSE_STATUS_NOT_CONFIGURED',
+  // GoogleFcConsentModeUserStatus and ConsentModePurposeStatusEnum:
+  // https://developers.google.com/funding-choices/fc-api-docs
+  var PURPOSE = { UNKNOWN: 0, GRANTED: 1, DENIED: 2, NOT_APPLICABLE: 3, NOT_CONFIGURED: 4 };
+  var FIELDS = {
+    ad_storage: 'adStoragePurposeConsentStatus',
+    ad_user_data: 'adUserDataPurposeConsentStatus',
+    ad_personalization: 'adPersonalizationPurposeConsentStatus',
+    analytics_storage: 'analyticsStoragePurposeConsentStatus',
   };
-  var AD_KEYS = ['ad_storage', 'ad_user_data', 'ad_personalization'];
+  var purposeFields = Object.values(FIELDS);
 
-  window.seadaysGoogleCmpIsRegulatedRegion = function (values) {
-    if (!values || typeof values !== 'object') return false;
-    var adStorage = values.ad_storage;
-    if (typeof adStorage !== 'string') return true;
-    if (adStorage === PURPOSE.NOT_APPLICABLE) return false;
-    return true;
-  };
-
-  function purposeStatus(values, key) {
-    if (!values || typeof values !== 'object') return 'CONSENT_MODE_PURPOSE_STATUS_UNKNOWN';
-    var raw = values[key];
-    return typeof raw === 'string' ? raw : 'CONSENT_MODE_PURPOSE_STATUS_UNKNOWN';
+  function validResponse(values) {
+    return values != null && typeof values === 'object' && !Array.isArray(values) &&
+      purposeFields.every(function (field) {
+        var status = values[field];
+        return Object.prototype.hasOwnProperty.call(values, field) &&
+          Number.isInteger(status) && status >= PURPOSE.UNKNOWN && status <= PURPOSE.NOT_CONFIGURED;
+      });
   }
 
-  function consentUpdateFromValues(values) {
-    function granted(key) {
-      return purposeStatus(values, key) === PURPOSE.GRANTED ? 'granted' : 'denied';
+  function isCmpRegulatedRegion(values) {
+    // Retain CMP authority until every purpose explicitly reports non-applicability.
+    return !validResponse(values) || !purposeFields.every(function (field) {
+      return values[field] === PURPOSE.NOT_APPLICABLE;
+    });
+  }
+
+  function consentModeUpdateFromGoogleValues(values) {
+    var valid = validResponse(values);
+    function decision(key) {
+      return valid && values[FIELDS[key]] === PURPOSE.GRANTED ? 'granted' : 'denied';
     }
     return {
-      analytics_storage: granted('analytics_storage'),
-      ad_storage: granted('ad_storage'),
-      ad_user_data: granted('ad_user_data'),
-      ad_personalization: granted('ad_personalization'),
+      analytics_storage: decision('analytics_storage'),
+      ad_storage: decision('ad_storage'),
+      ad_user_data: decision('ad_user_data'),
+      ad_personalization: decision('ad_personalization'),
     };
   }
+
+  window.seadaysGoogleCmpIsRegulatedRegion = isCmpRegulatedRegion;
 
   /** Keep aligned with scripts/lib/seadaysGoogleCmp.js */
   window.seadaysGoogleCmpResolveEffectivePrefs = function (localStoragePrefs, appClient) {
     if (!ENABLED) return null;
     if (appClient) return { analytics: 'denied', advertising: 'denied' };
-    if (state.loadFailed) return { analytics: 'denied', advertising: 'denied' };
+    if (!state.ready || state.loadFailed) return { analytics: 'denied', advertising: 'denied' };
     if (window.seadaysGoogleCmpIsRegulatedRegion(state.consentModeValues)) {
-      var u = consentUpdateFromValues(state.consentModeValues);
+      var u = consentModeUpdateFromGoogleValues(state.consentModeValues);
       var adsOk =
         u.ad_storage === 'granted' && u.ad_user_data === 'granted' && u.ad_personalization === 'granted';
       return {
@@ -155,15 +162,7 @@
   window.seadaysGoogleCmpHasAdvertisingConsent = function (localStoragePrefs, appClient) {
     var prefs = window.seadaysGoogleCmpResolveEffectivePrefs(localStoragePrefs, appClient);
     if (!prefs || prefs.advertising !== 'granted') return false;
-    if (state.loadFailed) return false;
-    if (window.seadaysGoogleCmpIsRegulatedRegion(state.consentModeValues)) {
-      if (typeof window.__tcfapi !== 'function') return false;
-      var values = state.consentModeValues || {};
-      for (var i = 0; i < AD_KEYS.length; i++) {
-        if (purposeStatus(values, AD_KEYS[i]) !== PURPOSE.GRANTED) return false;
-      }
-    }
-    return true;
+    return !isCmpRegulatedRegion(state.consentModeValues) || typeof window.__tcfapi === 'function';
   };
 
   window.seadaysGoogleCmpShouldRequestNpa = function (localStoragePrefs, appClient) {
