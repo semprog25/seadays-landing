@@ -23,6 +23,7 @@
   /** Set true only after AdSense Privacy & messaging is published (see docs/GOOGLE_CMP_INTEGRATION.md). */
   var GOOGLE_CMP_ENABLED = window.__SEADAYS_GOOGLE_CMP_INTEGRATION__ === true;
   var cmpInitDone = false;
+  var advertisingConsentApplied = false;
 
   function normalizeChoice(v) {
     return v === 'granted' || v === 'denied' ? v : null;
@@ -122,6 +123,7 @@
   }
 
   function applyPrefs(prefs) {
+    advertisingConsentApplied = !!prefs && prefs.advertising === 'granted';
     updateConsentMode(prefs);
     ensureAdsRuntime();
     if (typeof window.seadaysSyncAdSlots === 'function') window.seadaysSyncAdSlots();
@@ -145,6 +147,8 @@
   window.seadaysGetConsentPrefs = getConsentPrefs;
 
   window.seadaysHasAdvertisingConsent = function () {
+    // Withdrawal denies locally before the CMP reports its next consent values.
+    if (!advertisingConsentApplied) return false;
     if (
       GOOGLE_CMP_ENABLED &&
       typeof window.seadaysGoogleCmpHasAdvertisingConsent === 'function'
