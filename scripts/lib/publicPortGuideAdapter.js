@@ -2,6 +2,9 @@
 
 const fs = require('fs');
 const path = require('path');
+const { createHash } = require('node:crypto');
+const { isDeepStrictEqual } = require('node:util');
+const { collectChangedPaths } = require('./portResearchImport/jsonDiff');
 const { resolveAppRepoRoot } = require('./resolveAppRepoRoot');
 
 /**
@@ -522,11 +525,9 @@ function loadPublicPortGuidesFile(repoRoot) {
   }
 }
 
-function writeGuidesJsonAtomic(filePath, payload) {
+function writeGuidesJsonAtomic(filePath, content) {
   const dir = path.dirname(filePath);
-  fs.mkdirSync(dir, { recursive: true });
   const tmp = path.join(dir, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`);
-  const content = `${JSON.stringify(payload, null, 2)}\n`;
   try {
     fs.writeFileSync(tmp, content, 'utf8');
     fs.renameSync(tmp, filePath);
@@ -541,25 +542,103 @@ function writeGuidesJsonAtomic(filePath, payload) {
   return filePath;
 }
 
-function assertPublicPortGuidesBeforePersist(payload) {
+function isProtectedEditorialGuide(guide) {
+  const research = guide?.researchImport;
+  return research?.publication_tier === 'passenger_editorial' ||
+    Array.isArray(guide?.travelerQuestions) ||
+    Boolean(guide?.politics?.entrySourceUrl) ||
+    Boolean(research?.approved_field_set?.length) ||
+    research?.owner_approved === true || typeof research?.owner_publication_authorized === 'boolean' ||
+    typeof research?.owner_indexing_authorized === 'boolean';
+}
+
+const EDITORIAL_CONTENT_FIELDS = [
+  'portInfo.description', 'gettingThere', 'thingsToDo', 'shorePlansFirst', 'travelerQuestions',
+  'politics.entryRequirements', 'politics.visaRequirements', 'politics.entrySourceUrl',
+];
+
+function describeEditorialGuideEdit(before, after) {
+  const canonicalJson = (guide) => JSON.stringify(guide, (_, value) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, value[key]]));
+  });
+  const beforeJson = canonicalJson(before);
+  const afterJson = canonicalJson(after);
+  const hash = (json) => createHash('sha256').update(json).digest('hex');
+  return {
+    beforeSha256: hash(beforeJson),
+    afterSha256: hash(afterJson),
+    changedFields: collectChangedPaths(JSON.parse(beforeJson), JSON.parse(afterJson)).sort(),
+  };
+}
+
+function assertPublicPortGuidesBeforePersist(filePath, payload, reviewedEditorialEdits) {
   const { assertPublicPortGuidesPayloadSafe } = require('./bulkPortPublication/crossCountryHomonymPublicationGuards');
   assertPublicPortGuidesPayloadSafe(payload);
+
+  let persisted;
+  try {
+    persisted = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return;
+    throw error;
+  }
+
+  const incoming = payload?.byAppPortId || {};
+  const protectedIds = new Set();
+  const protectedSlugs = new Set();
+  for (const [id, before] of Object.entries(persisted?.byAppPortId || {})) {
+    if (!isProtectedEditorialGuide(before)) continue;
+    protectedIds.add(id);
+    if (before.appPortId) protectedIds.add(before.appPortId);
+    const slug = String(before.researchImport?.landing_slug || '').trim();
+    if (slug) protectedSlugs.add(slug);
+
+    const after = Object.hasOwn(incoming, id) ? incoming[id] : undefined;
+    if (isDeepStrictEqual(before, after)) continue;
+    if (!isProtectedEditorialGuide(after)) {
+      throw new Error(`Protected port guide ${id} cannot be removed, moved or stripped of editorial protection`);
+    }
+    const edit = describeEditorialGuideEdit(before, after);
+    if (!edit.changedFields.length || !edit.changedFields.every((field) =>
+      EDITORIAL_CONTENT_FIELDS.some((allowed) => field === allowed || field.startsWith(allowed + '.'))
+    )) {
+      throw new Error(`Protected port guide ${id} has changes outside reviewed editorial content`);
+    }
+    if (!Object.hasOwn(reviewedEditorialEdits, id) || !isDeepStrictEqual(reviewedEditorialEdits[id], edit)) {
+      throw new Error(`Protected port guide ${id} requires an exact reviewed field diff and current record hash`);
+    }
+  }
+
+  for (const [id, after] of Object.entries(incoming)) {
+    const before = persisted?.byAppPortId?.[id];
+    const slug = String(after?.researchImport?.landing_slug || '').trim();
+    if ((protectedIds.has(after?.appPortId) && after.appPortId !== before?.appPortId) ||
+      (protectedSlugs.has(slug) && slug !== String(before?.researchImport?.landing_slug || '').trim())) {
+      throw new Error(`Port guide ${id} cannot claim a protected port identity from another slot`);
+    }
+  }
 }
 
-function writePublicPortGuidesFile(repoRoot, payload) {
-  assertPublicPortGuidesBeforePersist(payload);
-  const dir = path.join(repoRoot, 'data');
-  fs.mkdirSync(dir, { recursive: true });
-  const p = path.join(dir, 'public-port-guides.json');
-  fs.writeFileSync(p, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  return p;
+function writePublicPortGuidesFile(repoRoot, payload, options) {
+  return writePublicPortGuidesFileAtomic(repoRoot, payload, options);
 }
 
-/** Same payload guard as writePublicPortGuidesFile; atomic rename for research apply batches. */
-function writePublicPortGuidesFileAtomic(repoRoot, payload) {
-  assertPublicPortGuidesBeforePersist(payload);
-  const p = path.join(repoRoot, 'data', 'public-port-guides.json');
-  return writeGuidesJsonAtomic(p, payload);
+/** Approval comes from an independently reviewed diff, separate from the incoming payload. */
+function writePublicPortGuidesFileAtomic(repoRoot, payload, { reviewedEditorialEdits = {} } = {}) {
+  const filePath = path.join(repoRoot, 'data', 'public-port-guides.json');
+  const content = `${JSON.stringify(payload, null, 2)}\n`;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  // Keep the persisted comparison and replacement together across both writer entry points.
+  const lockPath = path.join(path.dirname(filePath), '.public-port-guides.json.lock');
+  const lock = fs.openSync(lockPath, 'wx');
+  try {
+    assertPublicPortGuidesBeforePersist(filePath, JSON.parse(content), reviewedEditorialEdits);
+    return writeGuidesJsonAtomic(filePath, content);
+  } finally {
+    fs.closeSync(lock);
+    fs.unlinkSync(lockPath);
+  }
 }
 
 /**
@@ -599,6 +678,7 @@ module.exports = {
   extractAllPublicPortGuides,
   buildSlugToAppPortIdMap,
   loadPublicPortGuidesFile,
+  describeEditorialGuideEdit,
   writePublicPortGuidesFile,
   writePublicPortGuidesFileAtomic,
   sanitizeBootstrapPublicPortGuidesExtract,

@@ -276,7 +276,7 @@ function buildCallPlanCard(kind, duration, title, body) {
     `<header class="pg-call-plan-head">` +
     `<span class="pg-call-plan-icon" aria-hidden="true"></span>` +
     `<div class="pg-call-plan-titles">` +
-    `<p class="pg-call-plan-duration">${escapeHtml(duration)}</p>` +
+    (duration ? `<p class="pg-call-plan-duration">${escapeHtml(duration)}</p>` : '') +
     `<h3 class="pg-call-plan-title">${escapeHtml(title)}</h3>` +
     `</div></header>` +
     `<p class="pg-call-plan-body">${escapeHtml(preparePassengerGuideText(body))}</p>` +
@@ -287,7 +287,7 @@ function buildCallPlanCard(kind, duration, title, body) {
 /**
  * Destination-specific shore-day guidance (replaces SEO template "Things to do" when present).
  * Expected guide.thingsToDo shape:
- *   { intro?, topThings[], shortCall?, standardCall?, longerCall?, practicalTip? }
+ *   { intro?, topThings[], shortCall?, standardCall?, longerCall?, practicalTip?, showDurationEstimates? }
  */
 function buildThingsToDoSection(guide) {
   const t = guide && guide.thingsToDo;
@@ -298,19 +298,20 @@ function buildThingsToDoSection(guide) {
     blocks.push(`<p class="pg-prose pg-things-intro">${escapeHtml(preparePassengerGuideText(t.intro))}</p>`);
   }
   const callPlans = [];
+  const durationLabel = (label) => t.showDurationEstimates === false ? '' : label;
   if (hasText(t.shortCall)) {
     callPlans.push(
-      buildCallPlanCard('short', 'About 4–5 hours ashore', 'Short call', t.shortCall)
+      buildCallPlanCard('short', durationLabel('About 4–5 hours ashore'), 'Short call', t.shortCall)
     );
   }
   if (hasText(t.standardCall)) {
     callPlans.push(
-      buildCallPlanCard('standard', 'About 6–8 hours ashore', 'Standard call', t.standardCall)
+      buildCallPlanCard('standard', durationLabel('About 6–8 hours ashore'), 'Standard call', t.standardCall)
     );
   }
   if (hasText(t.longerCall)) {
     callPlans.push(
-      buildCallPlanCard('longer', '8+ hours or overnight', 'Longer call', t.longerCall)
+      buildCallPlanCard('longer', durationLabel('8+ hours or overnight'), 'Longer call', t.longerCall)
     );
   }
   if (callPlans.length) {
@@ -699,6 +700,16 @@ function buildTransportFaqAnswer(guide, portName, portSlug) {
 }
 
 function collectPortFaqItems(guide, portName, portSlug) {
+  // An editorial list is authoritative, including when there are no supported answers.
+  if (Array.isArray(guide?.travelerQuestions)) {
+    return guide.travelerQuestions
+      .map((item) => ({
+        q: preparePassengerGuideText(item?.q),
+        a: prepareFaqPassengerText(preparePassengerGuideText(item?.a)),
+      }))
+      .filter((item) => item.q && item.a)
+      .slice(0, 3);
+  }
   const questions = [];
   const skipPoliticsFaqSlugs = new Set([
     'hamburg-germany',
@@ -782,16 +793,12 @@ function clipFaqAnswer(text) {
 }
 
 function buildTravelerQuestionsSection(guide, portName, opts = {}) {
-  const questions = collectPortFaqItems(guide, portName, opts.portSlug)
-    .map((item) => {
-      const clipped = clipFaqAnswer(item.a);
-      return { q: item.q, a: clipped };
-    })
-    .filter((item) => item.q && item.a)
-    .slice(0, 3);
+  const items = collectPortFaqItems(guide, portName, opts.portSlug);
+  const questions = Array.isArray(guide?.travelerQuestions)
+    ? items
+    : items.map(({ q, a }) => ({ q, a: clipFaqAnswer(a) })).filter((item) => item.a).slice(0, 3);
   if (!questions.length) return '';
   const cards = questions
-    .slice(0, 4)
     .map(
       (item) =>
         `<article class="pg-qa-card">` +

@@ -10538,7 +10538,7 @@
       "portName": "Halifax",
       "country": "Canada",
       "portInfo": {
-        "description": "Halifax Port Authority markets Halifax as Atlantic Canada’s marquee cruise port, with more than 2,000 feet (611 m) of continuous Seaport berth space and dedicated passenger terminals at Pavilions 20 and 22. Principal cruise berths are Piers 22 and 20 with direct ship-to-shore access; Pier 23 is also used for cruise activities. The published 2026 cruise schedule is updated by the port and marks some calls as TND — passengers arrive/depart Pier 24 by ship’s tenders — so the landing is not always a Seaport alongside berth. Season framing on the schedule page runs roughly April–November.",
+        "description": "Halifax Seaport is on the downtown waterfront. A shore day can stay along the Harbourwalk around Pier 21 and the Maritime Museum, or continue uphill to the Halifax Citadel.",
         "location": "",
         "timezone": "AST (UTC-4) / ADT (UTC-3)",
         "language": "English",
@@ -10582,33 +10582,36 @@
       "politics": {
         "governmentType": "Federal parliamentary constitutional monarchy",
         "stability": "Highly stable",
-        "visaRequirements": "Entry and visa rules depend on nationality and itinerary. Confirm requirements with official government sources and your cruise line before travel; rules can change.",
-        "entryRequirements": "Valid passport usually required. Many visa-exempt visitors need an Electronic Travel Authorization (eTA) from the Government of Canada—confirm before you sail."
+        "visaRequirements": "For a cruise arrival in Halifax, Canada does not require an eTA, though a visitor visa may still be required depending on your passport.",
+        "entryRequirements": "",
+        "entrySourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/check-visa-eta.html"
       },
       "gettingThere": {
-        "fromTerminal": "Halifax Seaport",
+        "fromTerminal": "The Port of Halifax lists passenger facilities at Pavilions 20 and 22. Check your assigned arrival point, especially if the schedule shows a tender call.",
         "transportation": [
           "Waterfront boardwalk",
-          "Ferry",
-          "Local buses"
+          "Halifax Transit bus",
+          "Alderney ferry"
         ],
-        "distanceToCity": "Terminal located on downtown waterfront",
-        "walkingTime": "5-15 minutes to downtown attractions—confirm on your sailing programme before you rely on a fixed walk time.",
-        "taxiInfo": "Taxis readily available at terminal",
-        "publicTransport": "Good bus and ferry connections",
-        "distanceAnswer": "Terminal located on downtown waterfront"
+        "distanceToCity": "The cruise pavilions are on the downtown waterfront.",
+        "walkingTime": "",
+        "taxiInfo": "",
+        "publicTransport": "The Harbourwalk connects the Seaport with the downtown waterfront. The Halifax Transit ferry to Alderney Landing leaves from the downtown Halifax ferry terminal.",
+        "distanceAnswer": "The cruise pavilions are on the downtown waterfront."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "Use the Harbourwalk for an easy-to-follow shore plan and pick a museum near the waterfront. The Citadel climb and Dartmouth ferry are separate extensions.",
         "topThings": [
-          "Halifax Seaport waterfront — shops, market days, boardwalk — ~90 min.",
-          "Downtown / Citadel Hill — uphill time not measured here; long-call only if buffer allows.",
-          "Halifax Seaport / waterfront district"
+          "Harbourwalk along the Halifax waterfront",
+          "Canadian Museum of Immigration at Pier 21",
+          "Maritime Museum of the Atlantic",
+          "Halifax Citadel National Historic Site"
         ],
-        "shortCall": "≥4 h. Exit 20 + Seaport/waterfront 90 + return 20 + buffer 75 = 205 illustrative. Skip Citadel if tendering or late all-aboard.",
-        "standardCall": "≥6 h. Add museum 120 + lunch 60; keep ≥90 min return buffer (longer if TND).",
-        "longerCall": "Peggy’s Cove or further South Shore only with organised timing and ≥120 min return buffer; road times not verified here.",
-        "practicalTip": "Check whether your call is Pier 20/22/23 or TND on the Port of Halifax schedule before planning a tight museum itinerary — tender calls use Pier 24 and all-aboard is earlier than the listed departure."
+        "shortCall": "Stay around the Seaport and visit the Canadian Museum of Immigration at Pier 21 if it is open. Return along the waterfront.",
+        "standardCall": "Follow the Harbourwalk to the Maritime Museum of the Atlantic. If you prefer the Citadel, make the hilltop site your main visit instead.",
+        "longerCall": "Add a harbour crossing to Alderney Landing only after checking the Halifax Transit return ferry. Leave time to walk from the downtown ferry terminal back to your arrival point.",
+        "practicalTip": "Check your arrival point and all-aboard instructions before picking a route back along the Seaport.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -10630,7 +10633,21 @@
         "owner_publication_authorized": false,
         "stage49_release_bundle_hash": "74305cf8a7298f1ec9bcb23806119e12ace6448c25b02e80c7094738a606a789",
         "applied_at_utc": "2026-11-08T18:18:36.563Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "What can I do on foot near Halifax Seaport?",
+          "a": "Visit the Canadian Museum of Immigration at Pier 21 or follow the Harbourwalk to the Maritime Museum of the Atlantic. The Citadel is uphill from the waterfront."
+        },
+        {
+          "q": "Where do I catch the ferry to Dartmouth?",
+          "a": "The Alderney ferry departs from the downtown Halifax ferry terminal. Check the return sailing and allow time for the walk back to your ship’s arrival point."
+        },
+        {
+          "q": "Do I need a Canadian eTA when arriving by cruise ship?",
+          "a": "Canada does not require an eTA for arrival by sea. You may still need a visitor visa, and any separate flight to Canada has its own entry requirements. Check the government entry tool for your passport and itinerary."
+        }
+      ]
     },
     "hamburg": {
       "appPortId": "hamburg",
@@ -11208,7 +11225,7 @@
       "portName": "Helsinki",
       "country": "Finland",
       "portInfo": {
-        "description": "A typical shore day mixes harbour architecture, design landmarks and the Suomenlinna sea fortress. Choose one principal outdoor site and leave margin for tram/ferry connections. Berth assignment is published with letter codes (LHB/LHC/LHD, ERA, EKL); do not treat “Helsinki” alone as a single door. The 2025 traffic release shows cruise volume recovering strongly while remaining an order of magnitude smaller than Helsinki–Tallinn ferry flows—plan as a cruise quay day, not a ferry terminal day.",
+        "description": "Helsinki’s cruise quays are spread around the city. Start with the berth on your sailing programme, then choose between the Market Square waterfront and a ferry outing to the Suomenlinna sea fortress.",
         "location": "Located on the Gulf of Finland",
         "timezone": "EET (UTC+2) / EEST (UTC+3)",
         "language": "Finnish, Swedish",
@@ -11253,36 +11270,36 @@
       "politics": {
         "governmentType": "Parliamentary republic",
         "stability": "Highly stable",
-        "visaRequirements": "Schengen Area rules apply, visa-free for many nationalities",
-        "entryRequirements": "Valid passport required, EU citizens need ID card"
+        "visaRequirements": "Check the Finnish Ministry for Foreign Affairs visa and travel-document guidance for your passport before your Helsinki call.",
+        "entryRequirements": "",
+        "entrySourceUrl": "https://um.fi/visa-requirement-and-travel-documents-accepted-by-finland"
       },
       "gettingThere": {
-        "fromTerminal": "Multiple terminals (West, South, Katajanokan, Hernesaari)",
+        "fromTerminal": "The Port of Helsinki lists cruise quays at Hernesaari, South Harbour, Katajanokka and West Harbour. Use your actual quay as the starting point for the trip into town.",
         "transportation": [
-          "Tram",
-          "Bus",
-          "Walking",
-          "Bicycle"
+          "Walking from central quays",
+          "HSL trams and buses",
+          "HSL ferry to Suomenlinna"
         ],
-        "distanceToCity": "Most terminals within walking distance of city center",
-        "walkingTime": "10-30 minutes to city center depending on terminal",
-        "taxiInfo": "Taxis available at all terminals",
-        "publicTransport": "Excellent tram and bus network",
-        "distanceAnswer": "Most terminals within walking distance of city center"
+        "distanceToCity": "South Harbour and Katajanokka are by the central waterfront.",
+        "walkingTime": "",
+        "taxiInfo": "",
+        "publicTransport": "Use the HSL journey planner from your assigned quay. The public Suomenlinna ferry leaves from Market Square and returns to the same waterfront.",
+        "distanceAnswer": "South Harbour and Katajanokka are by the central waterfront."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "Market Square, the Old Market Hall and the Esplanade make one central circuit. Treat Suomenlinna as a separate outing with a ferry back to the city.",
         "topThings": [
-          "Suomenlinna Sea Fortress: allow 2–3 hours on island plus ferry. Follow official getting-here guidance; ferry tickets and winter schedules vary.",
-          "Temppeliaukio (Rock Church), Lutherinkatu 3: allow 30–60 minutes when open for visitors; check service/visit calendar.",
-          "Market Square / South Harbour waterfront: allow about 60 minutes for a short harbour orientation if berthing nearby.",
-          "Design District / Esplanadi stroll: editorial 60–90 minutes when weather allows; not a timed admission.",
-          "Suomenlinna Sea Fortress"
+          "Market Square at South Harbour",
+          "Old Market Hall for an indoor waterfront stop",
+          "Esplanade park and the central promenade",
+          "Suomenlinna sea fortress by ferry from Market Square"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Read the berth code (LHB/LHC/LHD vs ERA/EKL vs Olympia) before navigating. Hernesaari and Katajanokka are different districts on opposite sides of the South Harbour."
+        "shortCall": "Start at Market Square, stop at the Old Market Hall and follow the Esplanade if you have time. Check your route from the quay before leaving the ship.",
+        "standardCall": "Make Suomenlinna the main visit if the HSL ferry fits your call. Check the return ferry and the transfer from Market Square back to the quay.",
+        "longerCall": "After returning from Suomenlinna, add the Old Market Hall or the Esplanade only if the return transfer is comfortably within your ship’s schedule.",
+        "practicalTip": "Save the name of your cruise quay and your return connection before you board the ferry.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -11306,7 +11323,17 @@
         "stage34_release_bundle_hash": "de3707a73b6abe37e51f1197a4d04d454aefab5c3f870d1e18b9ca11accee14b",
         "applied_at_utc": "2026-11-08T13:18:28.225Z",
         "stage33_candidate_content_hash": "9388ea2d9770d6ec8cb7d690b5b7c87e616fb534d2e15eec4c09e01213b4cb75"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Which Helsinki cruise quay should I use to plan transport?",
+          "a": "Use the assigned quay in your sailing programme. The port uses Hernesaari, South Harbour, Katajanokka and West Harbour, so start your HSL search from the specific quay."
+        },
+        {
+          "q": "Where do I board the ferry to Suomenlinna?",
+          "a": "The HSL ferry leaves from Market Square. Check the return departure as well as the connection from Market Square back to your ship’s quay."
+        }
+      ]
     },
     "hilo": {
       "appPortId": "hilo",
@@ -31618,7 +31645,7 @@
       "portName": "Tallinn",
       "country": "Estonia",
       "portInfo": {
-        "description": "Tallinn pairs a modern cruise terminal with one of Northern Europe’s most compact medieval cores. From the Cruise Terminal roof promenade and the short walk toward Viru Gate you can be among church spires in under half an hour if mobility and crowds cooperate. Ferry terminals A/D share the harbour but use different vehicle gates—follow cruise signage. Estonian Weather Service Tallinn-Harku 1991–2020 normals average about 6.4°C annually with a cool, damp climate; grippy shoes beat fashion.",
+        "description": "Tallinn’s cruise terminal is in Old City Harbour. The Old Town is a practical choice for a port day. Start with the lower town and add the Toompea viewpoints if you want to make the uphill leg.",
         "location": "",
         "timezone": "EET (UTC+2) / EEST (UTC+3)",
         "language": "Estonian",
@@ -31656,35 +31683,36 @@
       "politics": {
         "governmentType": "Unitary parliamentary republic",
         "stability": "Highly stable",
-        "visaRequirements": "Entry and visa rules depend on nationality. Many visitors use Schengen short-stay rules, but requirements change—confirm with official government sources and your cruise line before travel.",
-        "entryRequirements": "Carry a valid passport (or a national ID where your cruise line and destination authorities accept it). Cruise transit formalities can differ from a normal airport entry—follow your ship’s document list."
+        "visaRequirements": "Check Estonia’s Ministry of Foreign Affairs visa and travel-document guidance for your passport before your Tallinn call.",
+        "entryRequirements": "",
+        "entrySourceUrl": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/who-does-not-need-visa-visit-estonia"
       },
       "gettingThere": {
-        "fromTerminal": "Tallinn Cruise Terminal — Logi tn 4/2, Tallinn",
+        "fromTerminal": "Use the Cruise Terminal in Old City Harbour. The ferry gates at terminals A and D are separate from the cruise area.",
         "transportation": [
           "Walking",
           "Taxi",
-          "Coach excursion"
+          "Tram from Vanasadam"
         ],
-        "distanceToCity": "Port of Tallinn: Cruise Terminal at Logi tn 4/2; tram no. 2 stops Vanasadam and Linnahall about 500 m; rooftop promenade open to the public roughly 06:00–01:00 with walk-only rules on the promenade. Allow 20–35 minutes each way between the terminal building and Town Hall Square including cobbles and photo stops—editorial estimate; confirm tram headway in the local journey planner for the call date. Do not confuse Cruise Terminal access with Terminal A/D ferry vehicle gates—use the port map. Taxis and cruise shuttles use marked bays; ISPS rules can close casual shortcuts when ships are alongside. Airport (TLL): plan a separate transfer; do not treat a short Baltic call as an airport day-trip without a live plan and a generous buffer back to the gangway.",
+        "distanceToCity": "The Old Town is within walking distance of the Cruise Terminal. Toompea is uphill from Town Hall Square.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Port of Tallinn: Cruise Terminal at Logi tn 4/2; tram no. 2 stops Vanasadam and Linnahall about 500 m; rooftop promenade open to the public roughly 06:00–01:00 with walk-only rules on the promenade. Allow 20–35 minutes each way between the terminal building and Town Hall Square including cobbles and photo stops—editorial estimate; confirm tram headway in the local journey planner for the call date. Do not confuse Cruise Terminal access with Terminal A/D ferry vehicle gates—use the port map. Taxis and cruise shuttles use marked bays; ISPS rules can close casual shortcuts when ships are alongside. Airport (TLL): plan a separate transfer; do not treat a short Baltic call as an airport day-trip without a live plan and a generous buffer back to the gangway."
+        "publicTransport": "For a tram connection, use the Vanasadam stop by ferry Terminal A. For the Old Town walk or a taxi back, use the Cruise Terminal as your landmark.",
+        "distanceAnswer": "The Old Town is within walking distance of the Cruise Terminal. Toompea is uphill from Town Hall Square."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "Make Town Hall Square the centre of your visit. St Catherine’s Passage is a lower-town detour and the Kohtuotsa viewpoint is an uphill extension.",
         "topThings": [
-          "Town Hall Square (Raekoja plats): allow 45–60 minutes for the square, side streets and a coffee. Cobbles and cruise groups slow progress.",
-          "Toompea / Alexander Nevsky / viewing platforms: allow 75–90 minutes including the uphill walk. Skip the tower queue if the call is short.",
-          "Viru Gate and adjacent Bastion / Musumägi area: allow 30–45 minutes as a soft landing from the harbour.",
-          "St. Catherine’s Passage / masters’ workshops lane: allow 30–45 minutes when combining with Town Hall Square.",
-          "Telliskivi / Balti Jaam market (longer calls only): allow 90–120 minutes including tram/taxi—only with a verified return plan. Estimate markers."
+          "Town Hall Square and the lower Old Town",
+          "St Catherine’s Passage and Masters’ Courtyard",
+          "Kohtuotsa viewpoint on Toompea",
+          "Estonian Maritime Museum in Fat Margaret"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Photograph the Cruise Terminal entrance and your ship’s funnel colour before walking into Old Town; multiple ships can share the harbour and lookalikes confuse taxi returns."
+        "shortCall": "Walk to Town Hall Square and St Catherine’s Passage, then return to the Cruise Terminal.",
+        "standardCall": "Start around Town Hall Square, then go up to the Kohtuotsa viewpoint on Toompea if you want the climb. Return through the lower town.",
+        "longerCall": "Spend more time in the Old Town and add the Estonian Maritime Museum in Fat Margaret if it is open. Use the harbour-side route for the trip back.",
+        "practicalTip": "Save the Cruise Terminal location before leaving the harbour. The tram stop is by ferry Terminal A, away from the cruise entrance.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -31704,7 +31732,17 @@
         "stage63_50_release_prep": true,
         "stage63_50_bundle_hash": "28ddf82d6f92065d8d7bf82c2e33db9f3b74144d1e3381cac7e8aaa5c96f7ae8",
         "applied_at_utc": "2026-11-09T07:40:45.217Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk from Tallinn Cruise Terminal to the Old Town?",
+          "a": "The Old Town is within walking distance from the Cruise Terminal. Start with Town Hall Square and save Toompea for a longer uphill walk."
+        },
+        {
+          "q": "Where is the tram stop for Tallinn’s Old City Harbour?",
+          "a": "Vanasadam is by ferry Terminal A. Save the separate Cruise Terminal location for your return to the ship."
+        }
+      ]
     },
     "tangier": {
       "appPortId": "tangier",
@@ -38667,34 +38705,34 @@
       "portName": "Lisbon, Portugal",
       "country": "Portugal",
       "portInfo": {
-        "description": "Lisbon's main cruise terminal sits on the Tagus beside Alfama, so you can walk into the old town. Lisbon Cruise Port (Global Ports Holding) lists two terminals and four main berths totalling 1,425 m, with another 483 m available from the Port Authority if needed. Oasis-class ships can use Berth 1. The Baixa, the castle and Belém are the classic day plan; Belém needs a tram, bus or taxi."
+        "description": "Lisbon’s cruise terminals are on the Tagus waterfront below the historic centre. Plan a riverside visit to Praça do Comércio or an uphill visit to Alfama. Keep Belém as a separate outing with a return connection."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "Choose between the Tagus waterfront and an uphill walk in Alfama. Belém works as its own outing if the transport and return suit your call.",
         "topThings": [
-          "Alfama lanes and viewpoints (editorial). 60 min.",
-          "Castelo de São Jorge. 75 min.",
-          "Praça do Comércio and Baixa. 45 min.",
-          "Mosteiro dos Jerónimos, Belém. 75 min.",
-          "Torre de Belém — timed entry after May 2026 reopening; exterior-only without a slot. 15–45 min."
+          "Praça do Comércio, the Tagus-facing square by Baixa",
+          "Alfama’s hillside streets",
+          "Castelo de São Jorge for views over Lisbon",
+          "Jerónimos Monastery in Belém"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Confirm which terminal (Jardim do Tabaco or Santa Apolónia) is on your boarding documents. Both are near the riverfront, but Santa Apolónia is closer to the metro station."
+        "shortCall": "Follow the waterfront to Praça do Comércio and the entrance to Baixa. Trace the river back to the terminal named on your sailing documents.",
+        "standardCall": "Make Alfama the main visit and continue uphill to Castelo de São Jorge if you want to see the city from above. Leave time to return down to the waterfront.",
+        "longerCall": "Take the Carris 15E toward Belém for the Jerónimos Monastery area. Check the route and the return before leaving central Lisbon.",
+        "practicalTip": "Save your terminal name before heading out. Both cruise terminals are on the waterfront, but they are separate return points.",
+        "showDurationEstimates": false
       },
       "gettingThere": {
-        "fromTerminal": "Lisbon Cruise Port Terminal (Jardim do Tabaco) — Av. Infante Dom Henrique, Alfama, Lisboa",
+        "fromTerminal": "Lisbon Cruise Port uses the main terminal at Jardim do Tabaco and the Santa Apolónia passenger terminal. Check the terminal name in your sailing documents.",
         "transportation": [
           "Walking",
-          "Taxi",
-          "Coach excursion"
+          "Metro",
+          "Carris tram and bus"
         ],
-        "distanceToCity": "Walk: Praça do Comércio is about 1 km along the river (estimate); Alfama starts next to the terminal.",
-        "distanceAnswer": "Walk: Praça do Comércio is about 1 km along the river (estimate); Alfama starts next to the terminal.",
+        "distanceToCity": "Alfama is above the waterfront. Praça do Comércio is farther along the river toward Baixa.",
+        "distanceAnswer": "Alfama is above the waterfront. Praça do Comércio is farther along the river toward Baixa.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": ""
+        "publicTransport": "Santa Apolónia and Terreiro do Paço are on the Blue Line. For Belém, check the current Carris 15E route and its stop for the Jerónimos Monastery."
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -38714,7 +38752,17 @@
         "stage66_next_50_release_prep": true,
         "stage66_next_50_bundle_hash": "fa5374ed6b10a8c13bfa44cf95c401a865e5b9de800d3ee9b81892de1f16acad",
         "applied_at_utc": "2026-11-09T08:46:58.113Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk into central Lisbon from the cruise port?",
+          "a": "Praça do Comércio and Baixa are along the waterfront. Alfama and Castelo de São Jorge are uphill, so choose the riverside route if you want to avoid that climb."
+        },
+        {
+          "q": "How do I get to Belém from central Lisbon?",
+          "a": "Check the Carris 15E route for the Jerónimos Monastery area. Confirm your return service and the terminal named in your sailing documents before setting out."
+        }
+      ]
     },
     "lubeck-travemunde": {
       "appPortId": "lubeck-travemunde",
@@ -40515,23 +40563,23 @@
       "portName": "Åndalsnes, Norway",
       "country": "Norway",
       "portInfo": {
-        "description": "Åndalsnes (Rauma) is a Romsdalsfjord cruise destination under Molde og Romsdal Havn IKS. The authority’s Rauma quay page publishes Tindekaia (ISPS, 232 m, depth 8.0–12.0 m) and Søndre kai (ISPS, 116 m, 9.0–10.0 m). The Cruise Norway Molde/Åndalsnes sheet names Tindekaia as the designated cruise quay, states maximum ship length 330 m, and cites ~200 m to the city centre. Anchorage is also described on the sheet (Åndalsnes 40–60 m depth).",
+        "description": "Åndalsnes sits at the head of Romsdalsfjord. From a call at Tindekaia, you can build a shore day around the waterfront, the Norwegian Mountaineering Centre and the Romsdalen Gondola. Choose the railway as your main outing if its departures fit your call.",
         "timezone": "",
         "language": "",
         "currency": ""
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "Start at the waterfront and pick between an indoor visit at the Norwegian Mountaineering Centre and a gondola trip for fjord views.",
         "topThings": [
-          "Åndalsnes centre / fjord front — ~45–90 min.",
-          "Romsdalen Gondola — sheet attraction; duration not verified beyond sheet.",
-          "Trollstigen — coach product; long day — buffers required.",
-          "Trollstigen / Romsdalen Gondola (excursion destinations)"
+          "Åndalsnes waterfront and Romsdalsfjord views",
+          "Norwegian Mountaineering Centre for local climbing history",
+          "Romsdalen Gondola for views above the town"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Confirm Tindekaia vs Søndre kai vs tender before the 200 m centre assumption."
+        "shortCall": "Walk the waterfront and visit the Norwegian Mountaineering Centre if it is open. Head back through the town centre.",
+        "standardCall": "Pair the waterfront with the Romsdalen Gondola if conditions and return departures suit your call. Keep the mountaineering museum as an indoor alternative.",
+        "longerCall": "Make the Rauma Railway your main outing only if you can confirm a return that brings you back before all-aboard. Stay in town if the train times do not work.",
+        "practicalTip": "Check the gondola’s operating status before planning the day around it.",
+        "showDurationEstimates": false
       },
       "researchImport": {
         "landing_slug": "andalsnes-norway",
@@ -40554,19 +40602,28 @@
         "applied_at_utc": "2026-11-09T12:03:01.414Z"
       },
       "gettingThere": {
-        "fromTerminal": "Tindekaia — Åndalsnes, Rauma",
+        "fromTerminal": "The port authority lists Tindekaia for Åndalsnes cruise calls. Check the berth shown in your sailing programme before leaving the ship.",
         "transportation": [
           "Walking",
-          "Taxi",
-          "Coach excursion"
+          "Rauma Railway"
         ],
-        "distanceToCity": "Sheet cites ~200 m to Åndalsnes centre and shuttle bus No. Independent walk survey not done — treat 200 m as sheet claim.",
-        "distanceAnswer": "Sheet cites ~200 m to Åndalsnes centre and shuttle bus No. Independent walk survey not done — treat 200 m as sheet claim.",
+        "distanceToCity": "Tindekaia is on the town waterfront, near the centre.",
+        "distanceAnswer": "Tindekaia is on the town waterfront, near the centre.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Sheet cites ~200 m to Åndalsnes centre and shuttle bus No. Independent walk survey not done — treat 200 m as sheet claim."
+        "publicTransport": "Åndalsnes station is on the Rauma Railway beside the Romsdalen Gondola. Use Entur to check both legs before committing to a rail outing."
       },
-      "shorePlansFirst": true
+      "shorePlansFirst": true,
+      "travelerQuestions": [
+        {
+          "q": "What can I do near the cruise quay in Åndalsnes?",
+          "a": "From Tindekaia, stay around the waterfront and visit the Norwegian Mountaineering Centre in town. The gondola is beside Åndalsnes railway station."
+        },
+        {
+          "q": "Can I take the Rauma Railway from Åndalsnes?",
+          "a": "Åndalsnes station is on the Rauma Railway. Use Entur to check the outbound and return trains and compare them with your ship’s all-aboard time."
+        }
+      ]
     },
     "angra-do-heroismo": {
       "appPortId": "angra-do-heroismo",
