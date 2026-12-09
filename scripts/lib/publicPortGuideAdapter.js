@@ -674,6 +674,7 @@ function sanitizeBootstrapPublicPortGuidesExtract(payload) {
 }
 
 module.exports = {
+  isProtectedEditorialGuide,
   resolveAppRepoRoot,
   extractAllPublicPortGuides,
   buildSlugToAppPortIdMap,

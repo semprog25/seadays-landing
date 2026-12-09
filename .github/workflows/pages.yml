@@ -56,6 +56,12 @@ jobs:
       - name: Batch 03 PE release binding (Ocho 361 / Kirkenes 362, fail closed)
         run: node scripts/assert-batch03-ocho-rios-pages-release-binding.js
 
+      - name: Reviewed generation and automatic push regressions
+        run: |
+          node --test scripts/test-generated-publication.js scripts/test-generated-catalogue-editorial.js
+          node scripts/assert-generated-publication.js
+          bash scripts/test-ci-safe-push.sh
+
       - name: Jekyll publication scope
         run: node scripts/test-jekyll-qa-evidence-exclude.js
 

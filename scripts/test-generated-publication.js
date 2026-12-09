@@ -1,0 +1,89 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {
+  getArticleBodyHtml, prepareBlogBodyForRender, buildArticleHtml, buildIndexArticleCardHtml,
+} = require('./generateBlogs');
+const { buildCountryImagesManifest } = require('./lib/portsDirectoryIndex');
+const { pickBlogArticlesForEntity, buildPortRelatedReadingHtml } = require('./lib/seoShipPortPages');
+const { loadArticleStubsFromDisk } = require('./lib/portsDirectoryFeaturedGuides');
+const {
+  assertReviewedArticle, assertReviewedBody, assertIndexCard, assertReading, assertCountryImages,
+  assertDirectoryTiles, assertDisclosure, assertSitemapTransition,
+} = require('./assert-generated-publication');
+
+const root = path.join(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const review = require('../data/blog-body-overrides/meta.json');
+const recommendations = require('../data/reviewed-port-reading.json');
+const countries = require('../data/ports-directory-country-images.json').countries;
+
+test('stale CMS bodies and card text yield the final editorial source on each render', async () => {
+  for (const [slug, record] of Object.entries(review).filter(([, entry]) => entry.finalBody)) {
+    const source = read('data/blog-body-overrides/' + slug + '.html');
+    const url = 'https://auth.seadays.app/storage/v1/object/public/SeadaysPublic/blog-images/test.jpg';
+    const article = { id: slug, slug, title: 'CMS title', excerpt: 'CMS teaser', content: '<p>CMS copy</p>', thumbnailUrl: url };
+    const render = async () => {
+      const body = prepareBlogBodyForRender(article, await getArticleBodyHtml(article), [article], [], [], [], root);
+      return buildArticleHtml(article, body, null, null, []);
+    };
+    const page = await render();
+    assertReviewedArticle(page, source, slug, record);
+    assert.throws(() => assertReviewedArticle(page.replace('"articleBody":"', '"articleBody":"CMS '), source, slug, record), /Structured article body/);
+    assert.equal(await render(), page);
+    assert.ok(page.includes(record.readMins + ' min read'));
+    const card = buildIndexArticleCardHtml(article, { url, source: 'thumbnail', type: 'supabase' }, false, root);
+    assertIndexCard(card, slug, record.indexCard);
+    assert.throws(() => assertIndexCard(card.replace('article-card-title', 'missing-title'), slug, record.indexCard));
+  }
+});
+
+test('generated shell whitespace is immaterial and source edits must agree with the rendered body', () => {
+  const page = body => '<main>\n   <div class="article-body">' + body + '</div>\n</main>';
+  const updated = '<p>Gratuities</p>';
+  assertReviewedBody(page('\n' + updated), updated, 'spending');
+  assert.throws(() => assertReviewedBody(page('<p><a>Gratuities</a></p>'), updated, 'spending'));
+});
+
+test('both port writers select and render the signed-off recommendations from canonical articles', () => {
+  const articles = loadArticleStubsFromDisk(root, { canonicalOnly: true });
+  for (const [slug, expected] of Object.entries(recommendations)) {
+    const rendered = buildPortRelatedReadingHtml(pickBlogArticlesForEntity(articles, { slug }, 3));
+    const section = read('ports/' + slug + '/index.html').match(/<section[^>]*id="more-reading"[\s\S]*?<\/section>/)[0];
+    assert.equal(rendered, section, slug);
+    assertReading(rendered, expected, slug);
+    assert.throws(() => assertReading(rendered.replace('/blog/' + expected[0], '/blog/other'), expected, slug));
+  }
+});
+
+test('country overrides take precedence over catalogue order and preserve required credit', () => {
+  const firstPort = { slug: 'alicante-spain', country: 'Spain', directoryImageUrl: '/assets/img/ports-directory/ports/alicante-spain/reviewed-destination.webp' };
+  const manifest = buildCountryImagesManifest([firstPort], root).manifest;
+  const page = () => '<script type="application/json" id="portsDirectoryCountryImages">' + JSON.stringify(manifest) + '</script>';
+  assertCountryImages(page(), countries);
+  assert.equal(manifest.spain.sourcePortSlug, 'barcelona-spain');
+  manifest.spain.url = firstPort.directoryImageUrl;
+  assert.throws(() => assertCountryImages(page(), countries), /Country image: spain/);
+  const [key, record] = Object.entries(countries).find(([, source]) => source.attributionRequired);
+  delete manifest[key].photographer;
+  assert.throws(() => assertCountryImages(page(), { [key]: record }), /photographer/);
+});
+
+test('a different destination image on an approved tile fails the push guard', () => {
+  const src = require('../data/ports-directory-image-review-state.json').humanApproved['curacao-willemstad-curacao'].url;
+  const card = '<a data-item="curacao-willemstad-curacao"><img src="' + src + '"></a>';
+  assertDirectoryTiles(card);
+  assert.throws(() => assertDirectoryTiles(card.replace(src, countries.spain.url)), /Directory tile photo/);
+});
+
+test('disclosures and eligible sitemap URLs stay protected, including against a partial feed', () => {
+  assertDisclosure('<main>Privacy</main>', 'privacy.html');
+  assert.throws(() => assertDisclosure('<script src="/assets/js/seadays-google-cmp.js"></script>', 'cookies.html'));
+  const old = '<url><loc>https://seadays.app/blog/approved/</loc></url>';
+  assert.throws(() => assertSitemapTransition(old, '', () => true), /Eligible URL removed/);
+  assertSitemapTransition(old, '', () => false);
+  assertSitemapTransition(old, old + '<url><loc>https://seadays.app/blog/new/</loc></url>', () => true);
+});

@@ -8,28 +8,12 @@
 
 const fs = require('fs');
 const path = require('path');
+const { reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
 const { applyBlogStoreCtasToHtml } = require('./lib/blogStoreCta');
 
 const ROOT = path.join(__dirname, '..');
 const OVERRIDE_DIR = path.join(ROOT, 'data', 'blog-body-overrides');
 const META_PATH = path.join(OVERRIDE_DIR, 'meta.json');
-
-function stripHtmlToPlainText(html, max) {
-  const text = String(html || '')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!max || text.length <= max) return text;
-  return text.slice(0, max).trim();
-}
 
 function escapeAttr(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -151,7 +135,7 @@ function applyOverride(slug, meta) {
     throw new Error(`Could not find article-body block in ${slug}`);
   }
   html = next;
-  const plain = stripHtmlToPlainText(body, 5000);
+  const plain = reviewedArticleBodyText(body);
   const desc = meta && meta.description ? String(meta.description) : '';
   if (desc) {
     const attr = escapeAttr(desc);

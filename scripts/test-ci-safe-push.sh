@@ -21,6 +21,16 @@ git clone "${TMP}/origin.git" "${TMP}/main" >/dev/null 2>&1
 git -C "${TMP}/main" config user.email "test@example.com"
 git -C "${TMP}/main" config user.name "tester"
 mkdir -p "${TMP}/main/blog" "${TMP}/main/ports" "${TMP}/main/ships"
+# The transport fixture uses a verifier that rejects a marked bad candidate.
+# The publication rules themselves run against the landing data in the Node suite.
+mkdir -p "${TMP}/main/scripts"
+cat > "${TMP}/main/scripts/assert-generated-publication.js" <<'JS'
+const fs = require('node:fs');
+const path = require('node:path');
+if (fs.readFileSync(path.join(__dirname, '../blog/a.html'), 'utf8').includes('invalid-output')) {
+  throw new Error('Rejected generated fixture');
+}
+JS
 echo base > "${TMP}/main/index.html"
 echo base > "${TMP}/main/sitemap.xml"
 echo base > "${TMP}/main/blog/a.html"
@@ -142,6 +152,28 @@ if [[ "${rc}" -eq 0 ]] && [[ "${AFTER}" == "${PROTECTED}" ]]; then
 else
   bad "rebase conflict handling (rc=${rc} after=${AFTER})"
 fi
+
+# A failing verifier must prevent both the fast-forward and rebased pushes.
+for mode in fast-forward rebase; do
+  runner="${TMP}/reject-${mode}"
+  git clone "${TMP}/origin.git" "${runner}" >/dev/null 2>&1
+  base="$(git -C "${runner}" rev-parse HEAD)"
+  echo invalid-output > "${runner}/blog/a.html"
+  if [[ "${mode}" == rebase ]]; then
+    echo concurrent > "${TMP}/conflictor/second.txt"
+    git -C "${TMP}/conflictor" add second.txt
+    git -C "${TMP}/conflictor" commit -qm concurrent
+    git -C "${TMP}/conflictor" push origin main >/dev/null
+  fi
+  before="$(git --git-dir="${TMP}/origin.git" rev-parse main)"
+  if (cd "${runner}" && SOURCE_SHA="${base}" bash "${SCRIPT}") >"${TMP}/reject.log" 2>&1; then
+    bad "${mode} allowed invalid output"
+  elif grep -q 'Rejected generated fixture' "${TMP}/reject.log" && [[ "$(git --git-dir="${TMP}/origin.git" rev-parse main)" == "${before}" ]]; then
+    ok "${mode} rejects invalid generated commit"
+  else
+    bad "${mode} unexpected failure"
+  fi
+done
 
 echo
 echo "ci-safe-push tests: ${pass} passed, ${fail} failed"

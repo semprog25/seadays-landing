@@ -322,7 +322,25 @@ function patchArticleHeroImageCss(html) {
   );
 }
 
+function reviewedArticleBodyText(html, max = 5000) {
+  const text = String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!max || text.length <= max) return text;
+  return text.slice(0, max).trim();
+}
+
 module.exports = {
+  reviewedArticleBodyText,
   LEAKED_EDITORIAL_PATTERNS,
   LEAKED_EDITORIAL_TEST_RE,
   SD28_TEMPLATE_MARKERS,
