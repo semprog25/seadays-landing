@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const DEFAULT_GUARD_REL = '.github/ci-generation-release-guard.json';
 const SHIP_PHOTOGRAPHY_MANIFEST = 'data/owner-reviewed-ship-photography.json';
@@ -15,6 +16,8 @@ const SHIP_PHOTOGRAPHY_SUPPORT_PATHS = new Set([
   'scripts/regenerate-ships-index.js',
 ]);
 const SHIP_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const PORT_GUIDE_RELEASE_BASE = 'f051674459f2a3394d4ad59218403c19289bc932';
+const PORT_GUIDE_RELEASE_MERGE = '490c19050322e3b116891433feaea53554d366dc';
 
 function normalizePath(file) {
   return String(file || '')
@@ -91,11 +94,28 @@ function isCompleteShipPhotographyRelease(changedFiles, repoRoot) {
     outputs.every((file) => fs.lstatSync(path.join(repoRoot, file), { throwIfNoEntry: false })?.isFile());
 }
 
-/**
- * Push-only release guard. Matches configured exact releases and complete
- * committed ship photography output before ordinary generation classification.
- */
-function evaluatePushReleaseGuard(changedFiles, { repoRoot = process.cwd() } = {}) {
+// PR #173 shipped its verified port pages as committed output. Bind the release
+// to both reviewed commits so other pushes with the same paths still hit the normal guards.
+function isReviewedPortGuideRelease(changedFiles, repoRoot, beforeSha, headSha) {
+  if (beforeSha !== PORT_GUIDE_RELEASE_BASE || headSha !== PORT_GUIDE_RELEASE_MERGE) return false;
+  try {
+    const reviewedPaths = execFileSync('git', ['diff', '--name-only', '-z', beforeSha, headSha], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).split('\0');
+    return samePathSet(changedFiles, reviewedPaths);
+  } catch {
+    return false;
+  }
+}
+
+/** Match complete committed releases before generation classification. */
+function evaluatePushReleaseGuard(changedFiles, {
+  repoRoot = process.cwd(),
+  beforeSha = process.env.GITHUB_EVENT_BEFORE,
+  headSha = process.env.GITHUB_SHA,
+} = {}) {
   const loaded = loadReleaseGuard(repoRoot);
   if (loaded?.error) {
     return { action: 'reject', reason: loaded.error };
@@ -113,6 +133,10 @@ function evaluatePushReleaseGuard(changedFiles, { repoRoot = process.cwd() } = {
 
   if (isCompleteShipPhotographyRelease(normalized, repoRoot)) {
     return { action: 'suppress', reason: 'ship-photography-committed-release:exact-output-match' };
+  }
+
+  if (isReviewedPortGuideRelease(normalized, repoRoot, beforeSha, headSha)) {
+    return { action: 'suppress', reason: 'port-guide-committed-release:exact-reviewed-merge' };
   }
 
   return null;
