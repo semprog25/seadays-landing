@@ -608,8 +608,6 @@ const BATCH3_FAQ_DISTANCE_COPY = {
     'the cruise terminal is about a 500-metre walk from the city centre, according to Global Ports Holding port materials.',
   'bonifacio-france':
     'From the harbour landing, the haute ville citadel is a steep climb—allow roughly 20–40 minutes depending on pace and heat.',
-  'ensenada-mexico':
-    'Ensenada Cruiseport Village sits on Boulevard Costero in Zona Centro, so the Malecón and downtown are at the waterfront rather than a long transfer from the ship.',
 };
 
 const BATCH4_FAQ_DISTANCE_COPY = {
@@ -619,8 +617,6 @@ const BATCH4_FAQ_DISTANCE_COPY = {
     'From the harbour, Bodrum Castle and the marina promenade are a short walk—allow roughly 10–20 minutes plus security or ticket time at the castle.',
   'bremerhaven-germany':
     'From the cruise terminal area, Havenwelten and downtown Bremerhaven are about a 30-minute walk via the promenade and Kaiserschleuse, or use cruise-day shuttles—confirm times with the ship.',
-  'esbjerg-denmark':
-    'Esbjerg is primarily a turnaround port; pier-to-town walk minutes are not verified on official pages—confirm local transfer options on your sailing day.',
 };
 
 const BATCH5_FAQ_DISTANCE_COPY = {
@@ -645,6 +641,11 @@ const BATCH5_FAQ_DISTANCE_COPY = {
 /** Omit the distance FAQ when the guide has transfer advice instead of a pier-to-centre estimate. */
 const SKIP_DISTANCE_FAQ_SLUGS = new Set([
   'bremen-germany',
+  'cuxhaven-germany',
+  'dublin-ireland',
+  'emden-germany',
+  'esbjerg-denmark',
+  'florence-pisa-livorno-italy',
   'mumbai-india',
   'kochi-india',
   'shanghai-china',
