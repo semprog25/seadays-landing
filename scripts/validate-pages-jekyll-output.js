@@ -21,6 +21,7 @@ function walkRelativeFiles(dir, base = dir) {
   for (const name of fs.readdirSync(dir)) {
     const abs = path.join(dir, name)
     const rel = path.relative(base, abs).split(path.sep).join('/')
+    assert.notStrictEqual(name, 'node_modules', `node_modules must not be served from Pages: ${rel}`)
     const st = fs.statSync(abs)
     if (st.isDirectory()) out.push(...walkRelativeFiles(abs, base))
     else out.push(rel)
