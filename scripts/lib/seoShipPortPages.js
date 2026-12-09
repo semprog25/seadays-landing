@@ -879,7 +879,61 @@ function splitIntoParagraphs(longText) {
   return paras.length ? paras : [longText];
 }
 
-function pickBlogArticlesForEntity(articles, entityTokens, max = 2) {
+const PORT_ARTICLE_REGIONS = {
+  'balearic islands': 'mediterranean',
+  'greek isles': 'mediterranean',
+  riviera: 'mediterranean',
+  fjords: 'norwegian fjords',
+};
+const NON_SPECIFIC_PORT_REGIONS = new Set(['atlantic', 'northeast', 'other', 'south']);
+const PORT_DAY_ARTICLE = 'cruise-port-days-how-to-make-the-most-of-your-time-ashore';
+const REGIONAL_PORT_TOPIC_RE = /\b(?:cruise ports|cruise guide|key ports|itinerary|itineraries|routes|packing list|shore excursions|caribbean vs mediterranean)\b/;
+
+function normalizeArticlePlace(text) {
+  return String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+function pickRelevantPortArticles(articles, port, max) {
+  const name = formatPortCoreName(port);
+  const place = normalizeArticlePlace(port.country === 'United States' ? name.replace(/, [A-Z]{2}$/, '') : name);
+  const region = normalizeArticlePlace(port.region);
+  const regionalTerm = PORT_ARTICLE_REGIONS[region] || region;
+  const ranked = [];
+  for (const article of articles) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug || '')) continue;
+    // Titles and slugs signal the subject; incidental mentions in excerpts do not.
+    const subjects = [article.title, article.slug].map(
+      (s) => ` ${normalizeArticlePlace(s).replace(/\broyal caribbean\b/g, '')} `
+    );
+    const mentions = (phrase) => phrase && subjects.some((subject) => subject.includes(` ${phrase} `));
+    if (mentions(place)) ranked.push({ article, priority: 3 });
+    else if (
+      !NON_SPECIFIC_PORT_REGIONS.has(region) &&
+      mentions(regionalTerm) &&
+      subjects.some((subject) => REGIONAL_PORT_TOPIC_RE.test(subject))
+    ) {
+      ranked.push({ article, priority: 2 });
+    } else if (article.slug === PORT_DAY_ARTICLE) {
+      ranked.push({ article, priority: 1 });
+    }
+  }
+  ranked.sort((a, b) => b.priority - a.priority || a.article.slug.localeCompare(b.article.slug));
+  const seen = new Set();
+  return ranked.filter(({ article }) => {
+    if (seen.has(article.slug)) return false;
+    seen.add(article.slug);
+    return true;
+  }).slice(0, max).map(({ article }) => article);
+}
+
+function pickBlogArticlesForEntity(articles, entity, max = 2) {
+  if (!Array.isArray(entity)) return pickRelevantPortArticles(articles, entity, max);
+  const entityTokens = entity;
   const rawTokens = entityTokens
     .map((t) => String(t || '').trim())
     .filter(Boolean);
@@ -1053,6 +1107,13 @@ function buildArticleCards(articles, label = 'Read more') {
     })
     .join('');
   return cards ? `<div class="seo-article-grid">${cards}</div>` : '';
+}
+
+function buildPortRelatedReadingHtml(articles) {
+  const cards = buildArticleCards(articles, 'Port guide');
+  return cards
+    ? `<section class="seo-cross-block" id="more-reading"><h2>More reading</h2>${cards}</section>`
+    : '';
 }
 
 function buildFunVisualPanel(kind, entity, relatedArticles) {
@@ -1614,7 +1675,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   const relations = applyPortPageOverrides(port, relatedPorts, relatedShips);
   const portPick = relations.relatedPorts.slice(0, 4);
   const shipPick = relations.hideCallingShips ? [] : relations.relatedShips.slice(0, 4);
-  const blogPick = blogArticles.slice(0, 3);
+  const blogPick = pickBlogArticlesForEntity(blogArticles, port, 3);
   const articleImages = new Set(blogPick.map((a) => pickArticleImage(a)).filter(Boolean));
   const repoRoot = opts.repoRoot || path.join(__dirname, '..', '..');
   const approval = loadRecordedOwnerPortPhoto(port.slug, repoRoot);
@@ -1657,7 +1718,6 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   const relatedShipLinks = shipPick
     .map((s) => `<li><a href="/ships/${escapeHtml(s.slug)}/">${escapeHtml(s.name)}</a> <span style="color:rgba(255,255,255,0.45)">(${escapeHtml(s.cruise_line)})</span></li>`)
     .join('');
-  const blogCards = buildArticleCards(blogPick, 'Port guide');
   const guideHtml = buildPhase1GuideHtml({
     port: {
       ...port,
@@ -1676,7 +1736,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
     relations.hideCallingShips
       ? ''
       : `<section class="seo-cross-block" id="ships-calling" data-related="itinerary"><h2>Ships calling here</h2><ul class="seo-cross-list">${relatedShipLinks}</ul></section>`,
-    `<section class="seo-cross-block" id="more-reading"><h2>More reading</h2>${blogCards || '<ul class="seo-cross-list"><li><a href="/blog/">SeaDays blog</a></li></ul>'}</section>`,
+    buildPortRelatedReadingHtml(blogPick),
   ].filter(Boolean).join('\n');
   const jumpNav = buildPortJumpNav(`${guideHtml}\n${relatedHtml}`);
 
@@ -1822,6 +1882,7 @@ module.exports = {
   extractArticleCardImageFromHtml,
   pickArticleImage,
   buildArticleCards,
+  buildPortRelatedReadingHtml,
   getBlogTitleBySourceSlug,
   resolveRelatedReadingCardTitle,
   relatedReadingCardExcerpt,

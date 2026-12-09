@@ -2,13 +2,17 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const path = require('node:path');
 const {
   relatedReadingCardExcerpt,
   isBrokenRelatedReadingExcerpt,
   isCompleteRelatedReadingExcerpt,
   buildArticleCards,
   buildPortDetailHtml,
+  pickBlogArticlesForEntity,
 } = require('./lib/seoShipPortPages');
+const { loadArticleStubsFromDisk } = require('./lib/portsDirectoryFeaturedGuides');
+const { mergePublishedPortHtmlPreservation } = require('./lib/publishedPortHtmlPreserve');
 const { resolveRelatedReadingCardTitle } = require('./lib/blogProductionHygiene');
 const {
   patchRelatedReadingCardTitleInPage,
@@ -124,6 +128,55 @@ test('buildPortDetailHtml more-reading cards have readable excerpts', () => {
   });
   assert.match(html, /id="more-reading"/);
   assert.doesNotMatch(html, /is what\./i);
+});
+
+test('published catalogue picks relevant reading for the December audit ports', () => {
+  const articles = loadArticleStubsFromDisk(path.join(__dirname, '..'), { canonicalOnly: true });
+  const picked = (name, country, region) =>
+    pickBlogArticlesForEntity(articles, { name, country, region }, 3).map((article) => article.slug);
+  const shoreDay = 'cruise-port-days-how-to-make-the-most-of-your-time-ashore';
+  const fjords = 'norwegian-fjords-cruise-guide-best-season-key-ports-and-scenic-cruising';
+  const rome = 'rome-civitavecchia-cruise-port-how-to-explore-the-eternal-city';
+  const mediterranean = 'best-mediterranean-cruise-ports-what-to-do-in-each-stop';
+  assert.deepEqual(picked('Åndalsnes', 'Norway', 'Fjords'), [fjords, shoreDay]);
+  assert.deepEqual(picked('Adelaide', 'Australia', 'Australia'), [shoreDay]);
+  assert.deepEqual(picked('Hamburg', 'Germany', 'Northern Europe'), [shoreDay]);
+  assert.equal(picked('Rome (Civitavecchia)', 'Italy', 'Mediterranean')[0], rome);
+  assert.ok(picked('Barcelona', 'Spain', 'Mediterranean').includes(mediterranean));
+  assert.ok(!picked('Barcelona', 'Spain', 'Mediterranean').includes(rome));
+  assert.equal(picked('Miami, FL', 'United States', 'Florida')[0],
+    'is-the-port-of-miami-the-best-cruise-hub-full-review');
+});
+
+test('port recommendations omit incidental place mentions and do not fill empty positions', () => {
+  const port = { slug: 'adelaide-australia', name: 'Adelaide', country: 'Australia', region: 'Australia' };
+  const articles = [
+    { slug: 'cruise-cabins', title: 'Cruise cabin choices', excerpt: 'A reader from Adelaide, Australia.' },
+    { slug: 'amsterdam-transfer', title: 'Nieuw Amsterdam ship transfers' },
+    { slug: 'mediterranean-cruise-ports', title: 'Best Mediterranean cruise ports' },
+  ];
+  assert.deepEqual(pickBlogArticlesForEntity(articles, port, 3), []);
+  const html = buildPortDetailHtml(port, [], [], articles, {
+    baseUrl: 'https://seadays.app',
+    defaultImage: 'https://seadays.app/logo.png',
+    affiliate: { privateIsland: true },
+  });
+  assert.doesNotMatch(html, /id="more-reading"|href="#more-reading"|class="seo-article-card"/);
+  const banner = '<nav class="port-jump"><a href="#quick-facts">Quick facts</a></nav>';
+  const existing = `<main>\n${banner.replace('</nav>', '<a href="#more-reading">Reading</a></nav>')}\n<section class="seo-cross-block" id="more-reading"><h2>More reading</h2></section>\n</main>`;
+  const generated = `<main>\n${banner}\n</main>`;
+  assert.doesNotMatch(mergePublishedPortHtmlPreservation(generated, existing, { refreshRelatedReading: true }),
+    /id="more-reading"|href="#more-reading"/);
+  const bannerOnly = mergePublishedPortHtmlPreservation(generated, existing, { bannerOnlyFaqPreserve: true });
+  assert.match(bannerOnly, /id="more-reading"/);
+  assert.match(bannerOnly, /href="#more-reading"/);
+});
+
+test('Caribbean matching excludes cruise-line names and keeps region-specific guide topics', () => {
+  const generic = { slug: 'royal-caribbean-cruise-guide', title: 'Royal Caribbean Cruise Guide' };
+  const packing = { slug: 'caribbean-cruise-packing-list', title: 'Caribbean Cruise Packing List' };
+  const port = { name: 'Nassau', country: 'Bahamas', region: 'Caribbean' };
+  assert.deepEqual(pickBlogArticlesForEntity([generic, packing], port, 3), [packing]);
 });
 
 test('resolveRelatedReadingCardTitle applies corrections and typo hygiene', () => {

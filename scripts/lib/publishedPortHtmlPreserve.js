@@ -39,6 +39,8 @@ const HEADER_SHELL_RE =
 const FOOTER_SHELL_RE =
   /<!--\s*seadays-site-shell:footer\s*-->[\s\S]*?<!--\s*seadays-site-shell:footer-end\s+seadays-site-shell\s*-->/i;
 const MORE_READING_RE = /<section class="seo-cross-block" id="more-reading"[\s\S]*?<\/section>/i;
+const PORT_JUMP_RE = /<nav class="port-jump"[^>]*>[\s\S]*?<\/nav>/i;
+const MORE_READING_LINK = '<a href="#more-reading">Reading</a>';
 const CONTEXTUAL_CTA_RE = /<p class="seo-inline-more seadays-contextual-cta"[\s\S]*?<\/p>/i;
 const CONTEXTUAL_CTA_SECTION_RE = /<section class="seadays-contextual-cta"[^>]*>[\s\S]*?<\/section>/i;
 const THINGS_TO_DO_SECTION_RE = /<section class="pg-section" id="things-to-do"[\s\S]*?<\/section>/i;
@@ -131,6 +133,23 @@ function replaceFirstMatch(html, re, replacement) {
   const s = String(html || '');
   if (!re.test(s)) return s;
   return s.replace(re, replacement);
+}
+
+function replacePortRelatedReadingSection(html, section) {
+  if (MORE_READING_RE.test(html)) {
+    const block = section
+      ? MORE_READING_RE
+      : new RegExp(`^[ \\t]*${MORE_READING_RE.source}\\r?\\n`, 'im');
+    html = block.test(html)
+      ? html.replace(block, () => section)
+      : html.replace(MORE_READING_RE, '');
+  } else if (section) {
+    html = html.replace(/\n([ \t]*)<\/main>/i, (close, indent) => `\n${indent}  ${section}${close}`);
+  }
+  return html.replace(PORT_JUMP_RE, (nav) => {
+    if (!section) return nav.replace(MORE_READING_LINK, '');
+    return nav.includes(MORE_READING_LINK) ? nav : nav.replace('</nav>', `${MORE_READING_LINK}</nav>`);
+  });
 }
 
 /** Inline `<style>` bundle after site-shell.css on port/ship detail pages (large on main). */
@@ -350,7 +369,7 @@ function mergePassengerEditorialBodyPreservation(generatedHtml, existingHtml, po
  * When affiliate.url is present (CI secrets), generated bookable output is kept.
  * - Head styles: keep committed inline `<style>` after `/assets/css/site-shell.css` when regen uses minimal INDEX_STYLES.
  * - Site shell: keep committed header/footer HTML between `seadays-site-shell` markers when generator ships a newer shell.
- * - More reading: keep committed `#more-reading` cards so local blog picks do not churn vs production.
+ * - More reading: keep the committed section unless the caller supplies refreshed recommendations.
  * - Contextual CTA: strip retired port guide blocks; do not re-insert duplicate CTAs.
  * - Body tail: keep scripts after the starfield bootstrap (`directoryRuntimeImageGuard`) when generator omits them.
  */
@@ -394,7 +413,9 @@ function mergePublishedPortHtmlPreservation(generatedHtml, existingHtml, opts = 
   const existingFooter = extractFirstMatch(existingHtml, FOOTER_SHELL_RE);
   if (existingFooter) html = replaceFirstMatch(html, FOOTER_SHELL_RE, existingFooter);
   const existingMore = extractFirstMatch(existingHtml, MORE_READING_RE);
-  if (existingMore) html = replaceFirstMatch(html, MORE_READING_RE, existingMore);
+  if (!opts.refreshRelatedReading && (existingMore || opts.bannerOnlyFaqPreserve)) {
+    html = replacePortRelatedReadingSection(html, existingMore);
+  }
 
   // Port pages retain header, reviews, and footer links without an extra contextual CTA.
   html = String(html)
@@ -444,6 +465,7 @@ module.exports = {
   HEADER_SHELL_RE,
   FOOTER_SHELL_RE,
   MORE_READING_RE,
+  replacePortRelatedReadingSection,
   CONTEXTUAL_CTA_RE,
   CONTEXTUAL_CTA_SECTION_RE,
   TAIL_FROM_STARFIELD_SCRIPT_RE,
