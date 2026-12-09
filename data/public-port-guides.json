@@ -2634,7 +2634,7 @@
       "portName": "Bali",
       "country": "Indonesia",
       "portInfo": {
-        "description": "Bali (Benoa) is a cruise call—confirm your berth on the daily programme before you plan the day.",
+        "description": "Benoa is a port on the south side of Bali. Choose a nearby coastal outing such as Nusa Dua or Jimbaran for a short window, and treat Uluwatu and Ubud as separate road days.",
         "location": "",
         "timezone": "WITA (UTC+8)",
         "language": "Indonesian",
@@ -2677,29 +2677,27 @@
         "entryRequirements": "Valid passport with at least 6 months validity. Return ticket may be required."
       },
       "gettingThere": {
-        "fromTerminal": "Port of Benoa cruise",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "",
+        "fromTerminal": "Confirm the specific Benoa quay and authorised pickup with the ship.",
+        "transportation": [],
+        "distanceToCity": "Beach and inland destinations require a ride from Benoa.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": ""
+        "publicTransport": "Reserve a vehicle both ways and give the driver the cruise gate. Check the planned road route and amount of time at the chosen site.",
+        "distanceAnswer": "Beach and inland destinations require a ride from Benoa."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Beach time (Jimbaran/Nusa Dua) — with confirmed transfer.",
-          "Uluwatu / temple — coach.",
-          "Ubud day — long buffer required."
+          "Nusa Dua",
+          "Jimbaran",
+          "Uluwatu",
+          "Ubud"
         ],
-        "shortCall": "Nearest beach only + 75 min buffer.",
-        "standardCall": "One temple/beach combo + 90 min buffer.",
-        "longerCall": "Ubud or multi-stop with ≥120 min buffer.",
-        "practicalTip": "On multi-ship days queues for coaches spike — book ship excursions or pre-arrange transfers."
+        "shortCall": "Choose one coastal stop with a confirmed return. Stay near the ship when the port approach or traffic leaves too little time for both drives.",
+        "standardCall": "Make Uluwatu your main visit if admission, paths and road timing work. Use a south-coast stop instead if the transfer is uncertain.",
+        "longerCall": "Choose Ubud with a timed vehicle and a route back to Benoa. Leave an additional coastal stop out when the road return would be tight.",
+        "practicalTip": "Set the pickup location at the attraction before leaving the car. An island tour ending at a resort still leaves a ride to the cruise gate.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -2722,7 +2720,17 @@
         "stage29_release_bundle_hash": "a2b8efa26a281ec9fc3315136e1b75fb41651e87d80ce4f0826e78377450e35e",
         "applied_at_utc": "2026-11-08T12:29:41.823Z",
         "stage28_candidate_content_hash": "ddd82ea393b28facae3ae28f85a7c9507d1723cb9d2167499ad1959f3edc25ff"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk from Benoa port to a resort beach?",
+          "a": "Confirm the actual gate and transport. Treat Nusa Dua and Jimbaran as separate vehicle trips from the cruise area."
+        },
+        {
+          "q": "Should I combine Ubud and Uluwatu?",
+          "a": "Choose one as the main outing unless the operator can confirm all road legs and the return to Benoa with time to spare."
+        }
+      ]
     },
     "baltimore": {
       "appPortId": "baltimore",
@@ -3743,7 +3751,7 @@
       "portName": "Bodo",
       "country": "Norway",
       "portInfo": {
-        "description": "Port of Bodø states it collaborates with Visit Bodø and local tourism on sustainable cruise development and notes membership in Cruise Europe, Cruise Norway and Cruise Northern Norway and Svalbard (CNNS). Postal address Postboks 138, 8001 Bodø; visiting Bodøterminalen 4th floor, Rønvikleira; +47 75 55 10 80; firmapost@bodohavn.no.",
+        "description": "Start with your Bodø berth and its approved route into town. The city waterfront is the flexible plan, while Saltstraumen needs a separate vehicle and an appropriate tide window.",
         "location": "",
         "timezone": "CET (UTC+1) / CEST (UTC+2)",
         "language": "Norwegian",
@@ -3782,29 +3790,26 @@
         "entryRequirements": "Carry a valid passport (or a national ID where your cruise line and destination authorities accept it). Cruise transit formalities can differ from a normal airport entry—follow your ship’s document list."
       },
       "gettingThere": {
-        "fromTerminal": "Bodø cruise landing",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Centre vs terminal distance not verified — ask ship for shuttle/walk guidance.",
+        "fromTerminal": "Use the quay and city connection shown in the sailing instructions.",
+        "transportation": [],
+        "distanceToCity": "Confirm the approach from your actual berth to central Bodø.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Centre vs terminal distance not verified — ask ship for shuttle/walk guidance."
+        "publicTransport": "Check the call-day shuttle or walking directions. For Saltstraumen agree on the road return as well as when to see the tidal current.",
+        "distanceAnswer": "Confirm the approach from your actual berth to central Bodø."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Town centre / waterfront — only if the ship confirms walking distance from berth.",
-          "Saltstraumen — coach; tidal timing critical.",
-          "Aviation / war museum"
+          "Bodø waterfront",
+          "Norwegian Aviation Museum",
+          "Saltstraumen"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Without a published quay table, treat independent walking distance as unknown until the ship briefs."
+        "shortCall": "Use the central waterfront once you have confirmed the return to your berth. Stay near your pickup if the port transfer takes time.",
+        "standardCall": "Choose the aviation museum if opening and a return vehicle fit. Keep the centre if the ride or admission is uncertain.",
+        "longerCall": "Choose Saltstraumen after confirming tide timing and both road legs. Give it the longer window rather than adding a second distant stop.",
+        "practicalTip": "Check whether the useful tide window actually falls within the ship’s shore day before buying a trip.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -3835,7 +3840,17 @@
         "owner_publication_authorized_at_utc": "2026-11-11T08:26:31.229Z",
         "wave01_owner_policy_exception": true,
         "publication_batch_01_conditional_candidate": false
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I decide on Saltstraumen from the driving distance alone?",
+          "a": "No. Also check the tide window, time at the site and when the driver reaches your exact quay on return."
+        },
+        {
+          "q": "What can I do if the timing does not work?",
+          "a": "Choose central Bodø or the aviation museum when its admission and transport fit."
+        }
+      ]
     },
     "bodrum": {
       "appPortId": "bodrum",
@@ -19053,7 +19068,7 @@
       "portName": "Melbourne",
       "country": "Australia",
       "portInfo": {
-        "description": "Melbourne is a cruise call—confirm your berth on the daily programme before you plan the day.",
+        "description": "Station Pier in Port Melbourne is the starting point for the city. Choose the bayfront for a short stop or take tram 109 into central Melbourne, with a plan for the ride and walk back to the pier.",
         "location": "",
         "timezone": "AEST (UTC+10) / AEDT (UTC+11)",
         "language": "English",
@@ -19101,31 +19116,27 @@
         "entryRequirements": "Valid passport required. ETA or visa required for all non-citizens."
       },
       "gettingThere": {
-        "fromTerminal": "Station Pier — Station Pier, Port Melbourne VIC, Australia",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "About 3 km to the CBD via tram Route 109 or taxi. Public access to parts of the pier can be limited on ship days — follow Ports Victoria notices and your cruise line shuttle guidance.",
+        "fromTerminal": "Confirm the approved Station Pier exit and the route to the tram terminus.",
+        "transportation": [],
+        "distanceToCity": "Station Pier is in Port Melbourne, outside the central city.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "About 3 km to the CBD via tram Route 109 or taxi. Public access to parts of the pier can be limited on ship days — follow Ports Victoria notices and your cruise line shuttle guidance.",
-        "distanceAnswer": "About 3 km to the CBD via tram Route 109 or taxi. Public access to parts of the pier can be limited on ship days — follow Ports Victoria notices and your cruise line shuttle guidance."
+        "publicTransport": "Check tram 109 in both directions. If using a cruise shuttle, save the separate city return stop and its last usable departure.",
+        "distanceAnswer": "Station Pier is in Port Melbourne, outside the central city."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Melbourne CBD / Federation Square precinct — tram 109.",
-          "Southbank / Yarra — short CBD extension.",
-          "St Kilda / beach — opposite direction; allow extra transit.",
-          "Laneways / coffee culture — walk once in CBD.",
-          "Melbourne CBD / Southbank"
+          "Port Melbourne waterfront",
+          "Federation Square",
+          "Central Melbourne laneways",
+          "Southbank"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Check Ports Victoria’s public closure calendar before planning a pier walk; ship days often close visitor access."
+        "shortCall": "Use the Port Melbourne bayside waterfront if the city transfer would consume too much time.",
+        "standardCall": "Take tram 109 into central Melbourne and choose Federation Square or the laneways as the main stop. Check the ride back before crossing toward Southbank.",
+        "longerCall": "Link Federation Square with Southbank only if there are usable return trams and time to get from the terminus through the pier gate. Treat St Kilda as a separate tram outing.",
+        "practicalTip": "Keep the terminal walk after the tram in the return budget. The stop near Station Pier is outside the boarding area.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -19146,7 +19157,17 @@
         "stage71_preparation_bundle_hash": "0e115b7f34302350026a532e8c8f9add4bb9965e77584894181059f80f0f0f8b",
         "preparation_pr_head": "f5dde5afa91aa3f5564389148389224c51eb31cd",
         "candidate_applied_at_utc": "2026-11-09T15:23:09.400Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Does tram 109 board passengers at the ship?",
+          "a": "No. Walk to the terminus via the route Station Pier makes available that day, and allow time for the reverse walk."
+        },
+        {
+          "q": "Which is easier on a short day, Southbank or Port Melbourne?",
+          "a": "Use the Port Melbourne waterfront if a city tram ride in both directions would leave little time at the destination."
+        }
+      ]
     },
     "messina": {
       "appPortId": "messina",
@@ -19812,7 +19833,7 @@
       "portName": "Montego Bay",
       "country": "Jamaica",
       "portInfo": {
-        "description": "Montego Bay is a cruise call—confirm your berth on the daily programme before you plan the day.",
+        "description": "Treat Montego Bay as its own port rather than a starting point at Falmouth or Ocho Rios. Choose the Hip Strip or Doctor’s Cave for a local visit and reserve longer inland trips for a call with a firm return.",
         "location": "",
         "timezone": "EST (UTC-5)",
         "language": "English, Jamaican Patois",
@@ -19861,29 +19882,27 @@
         "entrySourceUrl": "https://www.embassyofjamaica.org/visitors/visa_application_guidelines.pdf#page=6"
       },
       "gettingThere": {
-        "fromTerminal": "Port of Montego Bay",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Confirm your pickup point for downtown or the beach. Montego Bay, Falmouth and Ocho Rios are separate cruise ports.",
+        "fromTerminal": "Use Port of Montego Bay on Mantica Way as named by your sailing.",
+        "transportation": [],
+        "distanceToCity": "The Hip Strip and Doctor’s Cave need a transfer from the port.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Confirm your pickup point for downtown or the beach. Montego Bay, Falmouth and Ocho Rios are separate cruise ports."
+        "publicTransport": "Prearrange a vehicle both ways from the actual cruise gate. Confirm beach or site admission and give the driver a named pickup point.",
+        "distanceAnswer": "The Hip Strip and Doctor’s Cave need a transfer from the port."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Doctor’s Cave and nearby beach areas (confirm access with your ship)",
-          "Inland falls or estate tours by coach",
-          "Gloucester Avenue (Hip Strip) and downtown markets"
+          "Hip Strip",
+          "Doctor’s Cave Beach",
+          "Local craft market",
+          "Inland estate or falls outing"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Use the cruise terminal name on your sailing programme when arranging a ride."
+        "shortCall": "Choose a single Hip Strip stop with a confirmed ride back. Keep the outing near the terminal if traffic limits the road trip.",
+        "standardCall": "Make Doctor’s Cave or a nearby craft stop the main visit. Check beach access before planning to spend most of the call there.",
+        "longerCall": "Choose a single inland estate or falls outing with a timed coach. Drop a separate beach visit if the main trip already uses most of the shore window.",
+        "practicalTip": "Have the driver confirm Montego Bay at the return end of the booking. Falmouth and Ocho Rios have separate cruise gates.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -19905,7 +19924,17 @@
         "owner_publication_authorized": false,
         "stage53_release_bundle_hash": "d521c5a24120ae12a3dd7dd46a8238dc877e1ff745ec4324d86cdc241332285f",
         "applied_at_utc": "2026-11-09T05:11:00.688Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk straight from the cruise pier to Doctor’s Cave?",
+          "a": "Plan a separate vehicle and have the driver confirm the return to the actual cruise gate."
+        },
+        {
+          "q": "Should I book a tour with pickup at Falmouth?",
+          "a": "Use the port named on your Montego Bay sailing notice. Pickup at a different Jamaican cruise port needs another road trip."
+        }
+      ]
     },
     "montevideo": {
       "appPortId": "montevideo",
@@ -20701,7 +20730,7 @@
       "portName": "Nagasaki",
       "country": "Japan",
       "portInfo": {
-        "description": "Nagasaki Port is a mountain-ringed natural harbour opened in 1571 with a long foreign-trade history visible in streets and food culture. Cruise ships pass under the Venus-Wing Bridge to a central terminal with Japan’s largest-class CIQ facilities and free Wi-Fi; a UNESCO World Heritage site is within walking distance and major districts are reachable by streetcar. Bus tours commonly include Huis Ten Bosch, onsen and Shimabara Castle. Quay dimensions vary by berth assignment—confirm with your cruise line or terminal notices for your ship.",
+        "description": "From Matsugae, choose Glover Garden or the lower waterfront first. Peace Park is a separate city trip. Check the assigned pier before using the Matsugae walking plan.",
         "location": "",
         "timezone": "JST (UTC+9)",
         "language": "Japanese",
@@ -20749,17 +20778,13 @@
         "entryRequirements": "Valid passport required. Some nationalities need visa in advance."
       },
       "gettingThere": {
-        "fromTerminal": "Nagasaki Port cruise terminal (city-centre pier) — Nagasaki Port centre, Nagasaki",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "The city centre and streetcar stops are within easy walking distance of the cruise terminal for most calls—allow a few extra minutes if you are carrying bags.",
+        "fromTerminal": "Match Matsugae or another Nagasaki berth in your ship’s instructions.",
+        "transportation": [],
+        "distanceToCity": "Matsugae is by the Glover Garden area in Nagasaki.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "The city centre and streetcar stops are within easy walking distance of the cruise terminal for most calls—allow a few extra minutes if you are carrying bags."
+        "publicTransport": "Walk for the harbour and the garden approach. Check a current streetcar or taxi return for Peace Park.",
+        "distanceAnswer": "Matsugae is by the Glover Garden area in Nagasaki."
       },
       "researchImport": {
         "landing_slug": "nagasaki-japan",
@@ -20783,26 +20808,37 @@
         "candidate_applied_at_utc": "2026-11-09T18:57:41.482Z"
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Glover Garden — ~120 min.",
-          "Dejima / Chinatown — walkable cluster.",
-          "Peace Park — allow transit.",
-          "Glover Garden / waterfront"
+          "Glover Garden",
+          "Dejima",
+          "Nagasaki Chinatown",
+          "Peace Park"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Huis Ten Bosch needs a longer coach day — skip on short calls."
+        "shortCall": "Use the harbour and lower streets near Matsugae. Add Glover Garden only when the uphill route and the time back both fit.",
+        "standardCall": "Choose Glover Garden or the Dejima and Chinatown area. Keep one main stop if opening or the slope makes walking slower.",
+        "longerCall": "Make Peace Park and the nearby museum area a separate city trip. Set the last streetcar or taxi you can take back before leaving the centre.",
+        "practicalTip": "Check the terminal name rather than relying on Nagasaki Port in a map search. The return from the Peace Park area needs the actual quay.",
+        "showDurationEstimates": false
       },
-      "shorePlansFirst": true
+      "shorePlansFirst": true,
+      "travelerQuestions": [
+        {
+          "q": "Should I use a Matsugae walk from every Nagasaki berth?",
+          "a": "Only after checking that you are at Matsugae. Use the ship’s instructions if assigned elsewhere."
+        },
+        {
+          "q": "What is a short option if I want to avoid the garden climb?",
+          "a": "Walk the lower harbour, or choose a nearby city stop whose return route is level enough for your group."
+        }
+      ]
     },
     "naha": {
       "appPortId": "naha",
       "portName": "Naha",
       "country": "Japan",
       "portInfo": {
-        "description": "Naha Port is Okinawa’s historic gateway, once a Ryukyu trading hub toward China and Southeast Asia, now a tourism and commerce harbour. MLIT notes Kokusai-dori (International Street) is about a 20-minute walk from Naha Cruise Terminal, with Tsuboya pottery street and Makishi Public Market among nearby attractions. Published location lines include Wakasa and Minatomachi areas of Naha. Quay length and depth depend on berth assignment—check sailing information from your cruise line.",
+        "description": "Use your actual Naha terminal to decide between Kokusai-dori and a farther trip to Shuri. A walk to the market area can be shortened, while Shuri needs a separate transport plan and a check of current visitor access.",
         "location": "",
         "timezone": "JST (UTC+9)",
         "language": "Japanese, Okinawan",
@@ -20851,17 +20887,13 @@
         "entryRequirements": "Valid passport required. Some nationalities need visa in advance."
       },
       "gettingThere": {
-        "fromTerminal": "Naha Cruise Terminal — Wakasa / Minatomachi area, Naha, Okinawa",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Walk ~20 min to Kokusai-dori per MLIT; monorail/taxi for farther sights.",
+        "fromTerminal": "Confirm the cruise terminal on your Okinawa itinerary. Use its pedestrian exit rather than a general ferry port pin.",
+        "transportation": [],
+        "distanceToCity": "Plan the route from the actual cruise quay to central Naha.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Walk ~20 min to Kokusai-dori per MLIT; monorail/taxi for farther sights."
+        "publicTransport": "Walk to Kokusai-dori if the berth allows it, or use a taxi. For Shuri check the monorail access and the final link to the terminal on return.",
+        "distanceAnswer": "Plan the route from the actual cruise quay to central Naha."
       },
       "researchImport": {
         "landing_slug": "okinawa-naha-japan",
@@ -20885,19 +20917,29 @@
         "candidate_applied_at_utc": "2026-11-09T18:57:41.482Z"
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Kokusai-dori / Makishi — ~150 min.",
-          "Shuri Castle area — allow transit.",
-          "Beach — coach/taxi.",
-          "Kokusai-dori / Makishi Market"
+          "Kokusai-dori",
+          "Makishi market area",
+          "Shuri Castle area"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Heat and humidity high — hydrate for the Kokusai walk."
+        "shortCall": "Use one section of Kokusai-dori and turn back before adding a second neighbourhood.",
+        "standardCall": "Make Makishi and the market area your city visit. If time gets tight, choose the main street and shorten the walk toward the port.",
+        "longerCall": "Choose the Shuri Castle area with current access and transport confirmed. Avoid adding a separate beach trip unless both rides fit the day.",
+        "practicalTip": "Check gate and station names when returning. A train or monorail stop in Naha can still leave a separate walk or ride to the ship.",
+        "showDurationEstimates": false
       },
-      "shorePlansFirst": true
+      "shorePlansFirst": true,
+      "travelerQuestions": [
+        {
+          "q": "Can I assume Shuri’s castle interiors are open?",
+          "a": "Check the current visitor route before going. Keep a market or city walk as the alternative if access or transport is unsuitable."
+        },
+        {
+          "q": "Do I need a coach for Kokusai-dori?",
+          "a": "Check the berth-to-city route. From a suitable central exit you can use the walk or a short local ride."
+        }
+      ]
     },
     "nanortalik": {
       "appPortId": "nanortalik",
@@ -23987,7 +24029,7 @@
       "portName": "Port Canaveral",
       "country": "USA",
       "portInfo": {
-        "description": "Canaveral Port Authority publishes arrival guides for seven passenger terminals in Cape Canaveral, FL 32920. North-side terminals use Charles Rowland Drive (Exit 54A); south-side terminals use Discovery Road / Christopher Columbus Drive (Exit 54B). Parking is adjacent to each terminal; ship schedules and assigned terminals can change — confirm with your cruise line before embarkation.",
+        "description": "Port Canaveral has multiple cruise terminals and two main approach groups. Use your terminal number before choosing Cocoa Beach locally or a dedicated Kennedy Space Center trip. Orlando needs a separate travel window.",
         "location": "",
         "timezone": "EST (UTC-5) / EDT (UTC-4)",
         "language": "English",
@@ -24031,31 +24073,27 @@
         "entryRequirements": "Valid passport required. ESTA required for visa-free countries. Some nationalities need visa."
       },
       "gettingThere": {
-        "fromTerminal": "Cruise Terminal 1 — 9050 Discovery Rd., Cape Canaveral, FL 32920",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "From Orlando International Airport (MCO), the port authority cites about 45 minutes via S.R. 528 East to Exit 54A (north terminals) or 54B (south terminals). Parking is adjacent; terminal assignment can change—confirm with your cruise line.",
+        "fromTerminal": "Match your assigned CT number, street address and approach from the cruise line’s instructions.",
+        "transportation": [],
+        "distanceToCity": "The beach and the space centre require separate rides.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm shuttles, taxis, and parking exits with the port or your cruise line on embarkation day.",
-        "distanceAnswer": "From Orlando International Airport (MCO), the port authority cites about 45 minutes via S.R. 528 East to Exit 54A (north terminals) or 54B (south terminals). Parking is adjacent; terminal assignment can change—confirm with your cruise line."
+        "publicTransport": "Check the return terminal with the driver before leaving. Keep any Orlando airport transfer separate from a shore-day attraction plan.",
+        "distanceAnswer": "The beach and the space centre require separate rides."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Cocoa Beach / Jetty Park area — shorter transfer than Orlando theme parks — ~120 min.",
-          "Kennedy Space Center Visitor Complex — half-day minimum — ~240 min.",
-          "Cocoa Village — mid-length call.",
-          "Cape Canaveral lighthouse area — timing Not verified.",
-          "Cape Canaveral lighthouse area — allow flexible timing; confirm access on your call day."
+          "Cocoa Beach",
+          "Jetty Park area",
+          "Cocoa Village",
+          "Kennedy Space Center Visitor Complex"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Know your Exit 54A vs 54B before the toll road fork — north and south terminal clusters are different exits."
+        "shortCall": "Choose one Cocoa Beach or Jetty Park area stop only after confirming transportation. Use what is near the gate if the departure window is tight.",
+        "standardCall": "Make Cocoa Village or the beach your single local destination. Confirm where the car picks you up and which terminal it enters on return.",
+        "longerCall": "Use a dedicated Kennedy Space Center visit when ticket and road timing fit. Leave an Orlando theme park for a separate day before or after the sailing.",
+        "practicalTip": "Put the terminal number at the start of the ride booking. An address or exit for another Port Canaveral terminal can add a second road leg.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -24076,7 +24114,17 @@
         "stage71_preparation_bundle_hash": "0e115b7f34302350026a532e8c8f9add4bb9965e77584894181059f80f0f0f8b",
         "preparation_pr_head": "f5dde5afa91aa3f5564389148389224c51eb31cd",
         "candidate_applied_at_utc": "2026-11-09T15:23:09.400Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Should I use one highway exit for every Port Canaveral terminal?",
+          "a": "No. Check the CT number and the cruise line’s current entry instructions for the appropriate approach."
+        },
+        {
+          "q": "Can I fit an Orlando theme park into a short port stop?",
+          "a": "Choose a local beach or village for a short window. Plan Orlando on a separate day rather than counting on a rushed highway return."
+        }
+      ]
     },
     "port-elizabeth": {
       "appPortId": "port-elizabeth",
@@ -25492,7 +25540,7 @@
       "portName": "Puerto Vallarta",
       "country": "Mexico",
       "portInfo": {
-        "description": "API Puerto Vallarta operates the maritime terminal on the primary northern hotel-zone boulevard at Km 4.5. The authority’s “Cómo llegar” page explains car, urban bus and cruise-ship arrival patterns, waiting halls, and berth-specific return doors for international cruise passengers. Cruise movement statistics for 2026 are published as downloadable spreadsheets/images on the API statistics page — figures were not transcribed into this guide pending careful parsing of the XLSX. Multiple international cruise lines call regularly per the same how-to-arrive page.",
+        "description": "Confirm which Puerto Vallarta muelle and puerta your ship uses. The hotel zone can make a short day. The Malecón and Zona Romántica are farther south and change the vehicle return.",
         "location": "",
         "timezone": "CST (UTC-6)",
         "language": "Spanish",
@@ -25534,31 +25582,27 @@
         "entryRequirements": "Valid passport required. Tourist card (FMM) required for most visitors."
       },
       "gettingThere": {
-        "fromTerminal": "Terminal Marítima Puerto Vallarta — Boulevard Francisco Medina Ascencio Km 4.5, Zona Hotelera Norte, Calle Heroica Escuela Naval Militar, 48333 Puerto Vallarta, Jalisco",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Check the daily programme for your berth and allow extra time on turnaround or tender days.",
+        "fromTerminal": "Use the terminal’s door assignment for Muelle 1, 2 or 3 as named by the ship.",
+        "transportation": [],
+        "distanceToCity": "The cruise terminal is on the hotel-zone side of town.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Check the daily programme for your berth and allow extra time on turnaround or tender days."
+        "publicTransport": "Check the bus stop on the boulevard or arrange a taxi. Agree on the return door before you go into the centre.",
+        "distanceAnswer": "The cruise terminal is on the hotel-zone side of town."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Hotel-zone beach near terminal — shortest logistics — ~90 min.",
-          "",
-          "Zona Romántica — further south; long-call only.",
-          "Bay boat / snorkel tours — organised; weather Jun–Oct wet.",
-          "Sierra Madre day trips — organised only."
+          "Hotel-zone waterfront",
+          "Malecón",
+          "Zona Romántica",
+          "Sierra Madre outing"
         ],
-        "shortCall": "≥4 h. Hotel-zone beach or short taxi to nearer sights; note reboard gate number before leaving.",
-        "standardCall": "≥6 h. Malecón + lunch with ≥90 min return; confirm Muelle/Puerta.",
-        "longerCall": "Botanical gardens / sierra tours need verified timing; wet-season roads slow returns.",
-        "practicalTip": "Photograph your Muelle number and matching Puerta (3 / 11 / 17) before heading downtown — returning to the wrong gate burns buffer."
+        "shortCall": "Use the hotel-zone waterfront if access and a simple ride or approved walk fit the short window.",
+        "standardCall": "Make the Malecón your main visit and confirm a pickup in Centro. Keep the walk short if the ride in takes longer than expected.",
+        "longerCall": "Extend the Malecón visit to Zona Romántica only with a confirmed return. Treat a Sierra Madre or bay boat outing as a separate day plan.",
+        "practicalTip": "Tell the driver both the muelle and the assigned puerta. Arriving at a different door could add another walk through the port approach.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -25580,7 +25624,17 @@
         "owner_publication_authorized": false,
         "stage49_release_bundle_hash": "74305cf8a7298f1ec9bcb23806119e12ace6448c25b02e80c7094738a606a789",
         "applied_at_utc": "2026-11-08T18:18:36.564Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Should I just tell a driver to take me to the port?",
+          "a": "Give the named door and berth. The terminal publishes separate passenger doors for the different muelles."
+        },
+        {
+          "q": "Can I combine a bay tour with Zona Romántica on a short call?",
+          "a": "Choose one. A bay tour has its own dock and return timing before the road trip to the terminal."
+        }
+      ]
     },
     "punta-arenas": {
       "appPortId": "punta-arenas",
@@ -26528,7 +26582,7 @@
       "portName": "Riga",
       "country": "Latvia",
       "portInfo": {
-        "description": "The Freeport of Riga Authority presents Riga as a growing Baltic cruise call. Most cruise ships use Riga Passenger Port on Eksporta iela, described as central and a short walk from Old Town attractions. Operator Rīgas pasažieru osta publishes the same address and cruise service contacts. A future Riga RoPax terminal in Eksportosta is in development planning — do not treat it as today’s gangway. Largest recorded call cited by Freeport: Celebrity Silhouette (319 m LOA, 8.6 m max draught, ~2,700 passengers).",
+        "description": "Use Riga Passenger Port as the starting point if it is your sailing’s berth. Old Town works for a short visit. Alberta iela and Central Market are separate extensions to add only after planning the return.",
         "location": "",
         "timezone": "EET (UTC+2) / EEST (UTC+3)",
         "language": "Latvian",
@@ -26567,29 +26621,27 @@
         "entryRequirements": "Carry a valid passport (or a national ID where your cruise line and destination authorities accept it). Cruise transit formalities can differ from a normal airport entry—follow your ship’s document list."
       },
       "gettingThere": {
-        "fromTerminal": "Riga Passenger Port — 3a Eksporta Street, Riga, LV-1010",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Check the daily programme for your berth and allow extra time on turnaround or tender days.",
+        "fromTerminal": "Check your Passenger Port quay and exit. Planned RoPax project locations are not sailing instructions.",
+        "transportation": [],
+        "distanceToCity": "Old Town is close to the usual Passenger Port arrival.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Check the daily programme for your berth and allow extra time on turnaround or tender days."
+        "publicTransport": "Confirm the walk from the actual gate. Prearrange a ride if the berth, distance or walking conditions make the city loop impractical.",
+        "distanceAnswer": "Old Town is close to the usual Passenger Port arrival."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Old Town (Vecrīga) — ~120 min.",
-          "Art Nouveau streets (Alberta iela area) — transfer time not verified.",
-          "Riga Old Town"
+          "Riga Old Town",
+          "Central Market",
+          "Alberta iela",
+          "Daugava riverfront"
         ],
-        "shortCall": "≥4 h. Walk/exit 25 + Old Town 90 + return 25 + 75 min buffer ≈ 215.",
-        "standardCall": "≥6 h. Add Art Nouveau or market (~90) + lunch; 90 min return buffer.",
-        "longerCall": "Day trips elsewhere in Latvia are marketed as feasible via the road network but need line coaches and ≥120 min buffer — not verified for self-timed public transport.",
-        "practicalTip": "There is no ATM in the terminal — withdraw or use cards in town."
+        "shortCall": "Use the Old Town streets and river edge. Turn back from the centre when you want to keep the route compact.",
+        "standardCall": "Choose one extension, either Central Market or the Art Nouveau streets around Alberta iela, after setting the route back to the ship.",
+        "longerCall": "Spend the longer call between Old Town and one farther district. Use a city ride if combining both would make the return walk too long.",
+        "practicalTip": "Save a map of the route from your Passenger Port gate before leaving the terminal. A planned port project on a map is not your boarding point.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -26611,7 +26663,17 @@
         "owner_publication_authorized": false,
         "stage49_release_bundle_hash": "74305cf8a7298f1ec9bcb23806119e12ace6448c25b02e80c7094738a606a789",
         "applied_at_utc": "2026-11-08T18:18:36.564Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Does a cruise arrival mean I should go to the future RoPax site?",
+          "a": "Use your ship’s Passenger Port or other exact berth assignment. The new project description does not establish your sailing’s gate."
+        },
+        {
+          "q": "Which is the easiest Riga visit to shorten?",
+          "a": "Choose Old Town and the river edge rather than adding both Central Market and Alberta iela."
+        }
+      ]
     },
     "rijeka": {
       "appPortId": "rijeka",
@@ -26672,7 +26734,7 @@
       "portName": "Rio de Janeiro",
       "country": "Brazil",
       "portInfo": {
-        "description": "Rio de Janeiro is a cruise call—confirm your berth on the daily programme before you plan the day.",
+        "description": "From Pier Mauá, Praça Mauá is the short option near the terminal. Centro adds a tram connection. Christ the Redeemer and Sugarloaf each require their own trip, ticket and return margin.",
         "location": "",
         "timezone": "BRT (UTC-3)",
         "language": "Portuguese",
@@ -26715,30 +26777,28 @@
         "entryRequirements": "Valid passport with at least 6 months validity. Visa required for most visitors."
       },
       "gettingThere": {
-        "fromTerminal": "Pier Mauá",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "VLT integration to metro hubs (Uruguaiana, Carioca, Cinelândia) per Pier Mauá access page.",
+        "fromTerminal": "Match Pier Mauá and the passenger gate on your sailing documents.",
+        "transportation": [],
+        "distanceToCity": "Praça Mauá and the waterfront museums are by the cruise area.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "VLT integration to metro hubs (Uruguaiana, Carioca, Cinelândia) per Pier Mauá access page."
+        "publicTransport": "Walk for Praça Mauá or check the VLT light rail for Centro and the route back. Reserve a round trip for a hill or beach outing.",
+        "distanceAnswer": "Praça Mauá and the waterfront museums are by the cruise area."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Praça Mauá / Museum of Tomorrow / MAR — adjacent.",
-          "Centro / Cinelândia — VLT/metro.",
-          "Christ the Redeemer / Sugarloaf — allow queues + traffic buffer.",
-          "Copacabana — longer transfer; not ideal on a short call."
+          "Praça Mauá",
+          "Museum of Tomorrow",
+          "Museu de Arte do Rio",
+          "Christ the Redeemer",
+          "Sugarloaf"
         ],
-        "shortCall": "Praça Mauá museums + waterfront + 75 min buffer.",
-        "standardCall": "One iconic viewpoint (Christ or Sugarloaf) + downtown + 90–120 min buffer for traffic.",
-        "longerCall": "Beach + viewpoint only with early start and confirmed all-aboard.",
-        "practicalTip": "Plan traffic buffers for anything beyond Praça Mauá; Rio road times vary widely."
+        "shortCall": "Use Praça Mauá and the outside of the waterfront museums. Keep the route short when central streets or the port exit are busy.",
+        "standardCall": "Choose the Museum of Tomorrow, MAR or one Centro stop. Check admission and save the VLT or taxi route back to Pier Mauá.",
+        "longerCall": "Choose Christ the Redeemer or Sugarloaf as the main outing with a confirmed road return and ticket. Leave Copacabana out if a second transfer would be tight.",
+        "practicalTip": "Ask where the ride ends relative to the port gate. Do not equate return to Centro with arrival back at the ship.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -26761,7 +26821,17 @@
         "stage44_release_bundle_hash": "cd0ca7725432c3424e9439d913ac7e7ac362ce6fc6080c91030971b13ed1ddb0",
         "applied_at_utc": "2026-11-08T17:29:10.365Z",
         "stage43_candidate_content_hash": "744f1eef6d51facc2b5b378b684b7f25547a8f7cebbf7a3c1fcbea3adca437f1"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Which Rio outing uses the fewest transfers?",
+          "a": "Praça Mauá and the waterfront museums are close to Pier Mauá once you clear the cruise gate."
+        },
+        {
+          "q": "Should I book two hill attractions on a short call?",
+          "a": "Choose one with a timed round trip, or stay by Praça Mauá. Queues and road traffic can affect both returns."
+        }
+      ]
     },
     "road-town": {
       "appPortId": "road-town",
@@ -27529,7 +27599,7 @@
       "portName": "Saint John",
       "country": "Canada",
       "portInfo": {
-        "description": "Port Saint John markets modern cruise terminals built in 2009 and 2012 with tidal-adjusting FMT gangways. Marco Polo (388 m) and Diamond Jubilee (340 m) are named with Yokohama fendering and large elevators/escalators; a third 301 m berth appears in the same facility list. Passenger pages highlight AREA 506 Waterfront Container Village next to Marco Polo and note peak season in the fall foliage period. Bay of Fundy tides affect the waterfront — gangway adjustability is part of the port’s published design story.",
+        "description": "Identify Marco Polo, Diamond Jubilee or another Saint John berth before setting out. Uptown is the local option. A Bay of Fundy outing needs the road return and, for tidal sights, the right viewing window.",
         "location": "",
         "timezone": "AST (UTC-4)",
         "language": "English, French",
@@ -27569,31 +27639,27 @@
         "entryRequirements": "Valid passport usually required. Many visa-exempt visitors need an Electronic Travel Authorization (eTA) from the Government of Canada—confirm before you sail."
       },
       "gettingThere": {
-        "fromTerminal": "Marco Polo Cruise Terminal — Port Saint John waterfront (street address Not verified beyond terminal name)",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Downtown / uptown. Walk-to-attractions framing; use Port Saint John 2026 walking maps. Fundy shore excursions need organised timing. Airport (YSJ): Not verified.",
+        "fromTerminal": "Use the terminal name stated by the ship, not the name of the closest visitor attraction.",
+        "transportation": [],
+        "distanceToCity": "Uptown Saint John is near the downtown cruise terminals.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date.",
-        "distanceAnswer": "Downtown / uptown. Walk-to-attractions framing; use Port Saint John 2026 walking maps. Fundy shore excursions need organised timing. Airport (YSJ): Not verified."
+        "publicTransport": "Follow the port’s walking map for your terminal. For Reversing Falls or a Fundy outing, book a vehicle back to the actual pier.",
+        "distanceAnswer": "Uptown Saint John is near the downtown cruise terminals."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "AREA 506 Container Village — adjacent to Marco Polo — ~60 min.",
-          "",
-          "Reversing Falls — transfer Not verified.",
-          "Bay of Fundy viewpoints — organised.",
-          "City Market — hours Not verified."
+          "AREA 506 Container Village",
+          "Saint John City Market",
+          "Uptown historic district",
+          "Reversing Falls"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "If berthed at Marco Polo, AREA 506 is the lowest-friction first stop before climbing uptown hills."
+        "shortCall": "From Marco Polo, use the AREA 506 and waterfront area. From another berth, choose a local loop that keeps the walk back manageable.",
+        "standardCall": "Choose City Market and the historic Uptown streets if openings and hills suit your group. Stay at harbour level when the uphill walk is unsuitable.",
+        "longerCall": "Choose Reversing Falls or one Fundy viewpoint with a timed ride. Check tide information before booking a trip around the tide itself.",
+        "practicalTip": "Save the correct terminal name before going Uptown. Your taxi must return you to the assigned terminal, not simply downtown.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -27613,7 +27679,17 @@
         "needs_review_25_release_prep": true,
         "needs_review_25_bundle_hash": "9183aac34842fcd9c72f349e69b21237fb0a441b6362605034a85117c71ba421",
         "applied_at_utc": "2026-11-09T06:54:11.139Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Is AREA 506 beside every terminal?",
+          "a": "It is beside Marco Polo. Check the route from your assigned terminal before using it as a short stop."
+        },
+        {
+          "q": "What determines a good Reversing Falls outing?",
+          "a": "Check the tide for what you want to see. Confirm the vehicle return and keep the waterfront option if timing does not fit."
+        }
+      ]
     },
     "saint-malo": {
       "appPortId": "saint-malo",
@@ -27984,7 +28060,7 @@
       "portName": "Salvador",
       "country": "Brazil",
       "portInfo": {
-        "description": "Brazil's first capital, known for its Portuguese colonial architecture and Afro-Brazilian culture.",
+        "description": "Contermas places a Salvador call on the lower waterfront. Mercado Modelo is a short option, while Pelourinho adds the uphill connection and the trip down. Barra needs a separate road return.",
         "location": "",
         "timezone": "BRT (UTC-3)",
         "language": "Portuguese",
@@ -28027,31 +28103,27 @@
         "entryRequirements": "Valid passport with at least 6 months validity. Visa required for most visitors."
       },
       "gettingThere": {
-        "fromTerminal": "Terminal Marítimo de Passageiros do Porto de Salvador (Contermas) — Avenida da França, Comércio, Salvador, Bahia (southern end of organised port polygonal)",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Waterfront Comércio location; Elevador Lacerda links the lower city to Pelourinho. Taxis and rideshare are the practical option for hills and heat — confirm fares locally.",
+        "fromTerminal": "Use Contermas as your assigned cruise return and follow the permitted waterfront exit.",
+        "transportation": [],
+        "distanceToCity": "The terminal is in Comércio below the historic upper city.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Waterfront Comércio location; Elevador Lacerda links the lower city to Pelourinho. Taxis and rideshare are the practical option for hills and heat — confirm fares locally.",
-        "distanceAnswer": "Waterfront Comércio location; Elevador Lacerda links the lower city to Pelourinho. Taxis and rideshare are the practical option for hills and heat — confirm fares locally."
+        "publicTransport": "Check whether Elevador Lacerda is operating, or arrange a vehicle uphill and back before choosing Pelourinho.",
+        "distanceAnswer": "The terminal is in Comércio below the historic upper city."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Elevador Lacerda + Mercado Modelo — next to the terminal zone.",
-          "Pelourinho historic centre — uphill from the elevator.",
-          "Forte São Marcelo views — offshore fort named by operator.",
-          "Barra lighthouse / beaches — longer transfer; buffer required.",
-          "Pelourinho / Elevador Lacerda area"
+          "Mercado Modelo",
+          "Elevador Lacerda",
+          "Pelourinho",
+          "Barra lighthouse area"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Budget time for the Elevador queue and the climb into Pelourinho in heat/humidity."
+        "shortCall": "Use Mercado Modelo and the lower waterfront. Keep the upper city out of a short plan when the lift queue or operation is uncertain.",
+        "standardCall": "Choose Pelourinho when the lift or a taxi supplies both connections. Use the lower market and waterfront if the city link does not fit.",
+        "longerCall": "Reserve a road trip to Barra for its lighthouse area if the vehicle can return to Contermas in time. Avoid adding it after an upper-city visit with an uncertain descent.",
+        "practicalTip": "Confirm the downward lift line or road pickup before leaving Pelourinho. Reaching Comércio still leaves the walk to the assigned terminal entrance.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -28072,7 +28144,17 @@
         "stage71_preparation_bundle_hash": "0e115b7f34302350026a532e8c8f9add4bb9965e77584894181059f80f0f0f8b",
         "preparation_pr_head": "f5dde5afa91aa3f5564389148389224c51eb31cd",
         "candidate_applied_at_utc": "2026-11-09T15:23:09.400Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I avoid the climb to Pelourinho?",
+          "a": "Check the lift or take an arranged vehicle. Use Mercado Modelo and the lower harbour if either connection is unsuitable."
+        },
+        {
+          "q": "Should I combine Barra with the upper town?",
+          "a": "Choose one when the road or lift timing is tight. Verify the full trip back through the Contermas entrance first."
+        }
+      ]
     },
     "saman": {
       "appPortId": "saman",
@@ -33430,7 +33512,7 @@
       "portName": "Trieste",
       "country": "Italy",
       "portInfo": {
-        "description": "Trieste is a distinct Adriatic cruise gateway—not a substitute for Venice or Ravenna cruise terminals. Trieste Terminal Passeggeri operates the city-centre Stazione Marittima (passenger halls 41–42) a short walk from Piazza Unità d’Italia. Confirm your berth on the daily programme; some programmes use other landings (for example overflow berths or the Sistiana area) and may need a ship shuttle or taxi.",
+        "description": "Start with the passenger berth named by your sailing. Piazza Unità and Canal Grande form a central walk if the ship’s port exit supports it. Miramare is a separate trip along the coast.",
         "location": "",
         "timezone": "CET (UTC+1) / CEST (UTC+2)",
         "language": "Italian",
@@ -33478,30 +33560,27 @@
         "entryRequirements": "Carry a valid passport (or a national ID where your cruise line and destination authorities accept it). Cruise transit formalities can differ from a normal airport entry—follow your ship’s document list."
       },
       "gettingThere": {
-        "fromTerminal": "Stazione Marittima — Molo dei Bersaglieri area (confirm berth name on your sailing programme)",
-        "transportation": [
-          "Walking to Piazza Unità and the waterfront",
-          "Taxi",
-          "Local buses",
-          "Coach excursion"
-        ],
-        "distanceToCity": "When your ship uses the central Stazione Marittima, Piazza Unità d’Italia is a short waterfront walk. Other berths need the ship’s transfer guidance—do not assume the same walk.",
-        "walkingTime": "A few minutes on foot toward Piazza Unità d’Italia when berthed at the central maritime station—confirm on your sailing programme before you rely on a fixed walk time.",
+        "fromTerminal": "Confirm the actual Trieste cruise quay and its authorised pedestrian exit.",
+        "transportation": [],
+        "distanceToCity": "City-side quays are near central Trieste. Check your own route.",
+        "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Urban buses link the centre, railway station and Miramare corridor—confirm routes, tickets and timetables on your call date.",
-        "distanceAnswer": "When your ship uses the central Stazione Marittima, Piazza Unità d’Italia is a short waterfront walk. Other berths need the ship’s transfer guidance—do not assume the same walk."
+        "publicTransport": "Walk for Piazza Unità once you have the quay approach. Arrange a confirmed ride back before going to Miramare.",
+        "distanceAnswer": "City-side quays are near central Trieste. Check your own route."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Piazza Unità d’Italia and the Rive waterfront — straightforward on foot from the central terminal when your berth is confirmed there.",
-          "Canal Grande and Borgo Teresiano",
-          "Miramare Castle — treat as a half-day outing; use a ship excursion or pre-arranged taxi/bus and confirm opening hours before you commit."
+          "Piazza Unità d’Italia",
+          "Canal Grande",
+          "Trieste waterfront",
+          "Miramare"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "Miramare or a second stop is realistic only with confirmed transport, verified opening hours, and an eight-hour or longer window.",
-        "practicalTip": "Confirm berth and gangway first; Miramare is outside the compact waterfront core—do not squeeze it into a tight call without booked transport."
+        "shortCall": "Use Piazza Unità and a short waterfront walk from a suitable city-side exit.",
+        "standardCall": "Choose the Canal Grande area and the central lanes, with a turn-back point near the quay when embarkation timing is tight.",
+        "longerCall": "Make Miramare the main visit only when opening and a round trip are confirmed. Keep the city waterfront if the transfer window is uncertain.",
+        "practicalTip": "Use the ship’s exact gate on the return, rather than a general Trieste harbour landmark or a railway station.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -33536,7 +33615,17 @@
         "stage59_prepared_at_utc": "2026-11-09T05:46:46.573Z",
         "production_baseline_sha": "8a6eec9f98f5220057a61ff63506f943b47c3cf0",
         "stage28_cache_invalidated": true
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I start the central walk at any berth?",
+          "a": "Check the authorised pedestrian exit. The centre plan assumes a city-side arrival, and a different assignment can need a ride."
+        },
+        {
+          "q": "Should I combine Miramare with a lengthy city visit?",
+          "a": "Choose the castle and gardens or the city as the main outing. Add time in town only once the road return is complete."
+        }
+      ]
     },
     "troms": {
       "appPortId": "troms",
@@ -33609,7 +33698,7 @@
       "portName": "Trondheim",
       "country": "Norway",
       "portInfo": {
-        "description": "Trondheim Port Authority (TPA) operates ISPS cruise facilities in Trondheim. Cruise quay 68 at Brattøra is published at 96 m length and 13 m depth and has received large ships including Queen Mary 2 and MSC Meraviglia. Ila 30 (280 m / 8 m) is used when 68 is unavailable; Pir 1 appears in the cruise quay table with afternoon availability notes. Anchored ships may tender to the Skansen floating bridge (~1300 m from anchorage per 2026 terms). The port terms sheet cites up to four cruise ships and 9,000 passengers per day.",
+        "description": "Trondheim’s Brattøra, Ila and Skansen arrivals give you different starting points. Use the city waterfront for a short call or choose the cathedral once you know the way back to your exact quay.",
         "location": "",
         "timezone": "CET (UTC+1) / CEST (UTC+2)",
         "language": "Norwegian",
@@ -33656,28 +33745,27 @@
         "entryRequirements": "Carry a valid passport (or a national ID where your cruise line and destination authorities accept it). Cruise transit formalities can differ from a normal airport entry—follow your ship’s document list."
       },
       "gettingThere": {
-        "fromTerminal": "Trondheim cruise terminal",
-        "transportation": [
-          "Walking to city center",
-          "Local buses"
-        ],
-        "distanceToCity": "Within Trondheim city",
-        "walkingTime": "15-20 minutes to city center—confirm on your sailing programme before you rely on a fixed walk time.",
+        "fromTerminal": "Check Brattøra Quay 68, Ila Quay 30 or the Skansen tender bridge on the ship’s notice.",
+        "transportation": [],
+        "distanceToCity": "Trondheim’s waterfront and cathedral are separate points after the port exit.",
+        "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Cruise berths are centrally located for city exploring. Confirm whether you start from Brattøra (quay 68) or Ila — walk times differ. Prefer your ship’s pier map for the gangway you use.",
-        "distanceAnswer": "Within Trondheim city"
+        "publicTransport": "Use the ship’s walking map or a checked ride. A Skansen tender adds a shore boarding step after the city walk.",
+        "distanceAnswer": "Trondheim’s waterfront and cathedral are separate points after the port exit."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "City centre / waterfront — ~90–180 min.",
-          "Regional Trøndelag excursions — line products.",
-          "Trondheim city centre / Nidaros area (destination framing)"
+          "Trondheim waterfront",
+          "Nidaros Cathedral",
+          "Historic centre",
+          "Trøndelag road outing"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Confirm Quay 68 vs Ila 30 vs Skansen tender before planning walk times."
+        "shortCall": "Use the waterfront nearest your starting point, with a shorter loop if weather or port access slows the walk.",
+        "standardCall": "Make Nidaros Cathedral and the historic centre the main visit when access fits. Use the waterfront when the longer city loop would be tight.",
+        "longerCall": "Choose one Trøndelag road outing with a vehicle that returns to the actual berth or tender landing. Add a city stop after the ride only if there is time.",
+        "practicalTip": "Write down the quay number and harbour name. A return to Brattøra does not reach Ila or Skansen.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -33698,14 +33786,24 @@
         "stage71_preparation_bundle_hash": "0e115b7f34302350026a532e8c8f9add4bb9965e77584894181059f80f0f0f8b",
         "preparation_pr_head": "f5dde5afa91aa3f5564389148389224c51eb31cd",
         "candidate_applied_at_utc": "2026-11-09T15:23:09.400Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Does Trondheim have just one cruise landing?",
+          "a": "No. Check whether you return to Brattøra, Ila or Skansen and choose your city route accordingly."
+        },
+        {
+          "q": "Can I visit the cathedral without a coach?",
+          "a": "If the walking route for your assigned berth fits, yes. Leave time to return through the port or join the tender at Skansen."
+        }
+      ]
     },
     "turku": {
       "appPortId": "turku",
       "portName": "Turku",
       "country": "Finland",
       "portInfo": {
-        "description": "Port of Turku positions itself as a smaller, service-intensive Finnish cruise alternative to the capitals. Complimentary shuttle buses run between the inner-harbour pier and the city centre throughout the call; tourist information staff and port Wi‑Fi are offered at the pier. Berth guidance splits larger ships to the inner harbour (~3 km out) and ships ≤130 m to Aura riverbanks closer to downtown. Use the published 2026 call list only as a planning hint — times may change.",
+        "description": "Turku’s inner-harbour berths and a downtown Aura River call give you different starts. Choose the riverside and cathedral once you know if you first need a shuttle from the port.",
         "location": "",
         "timezone": "EET (UTC+2) / EEST (UTC+3)",
         "language": "Finnish, Swedish",
@@ -33752,28 +33850,27 @@
         "entryRequirements": "Carry a valid passport (or a national ID where your cruise line and destination authorities accept it). Cruise transit formalities can differ from a normal airport entry—follow your ship’s document list."
       },
       "gettingThere": {
-        "fromTerminal": "Turku cruise terminal",
-        "transportation": [
-          "Walking to city center",
-          "Local buses"
-        ],
-        "distanceToCity": "Within Turku city",
-        "walkingTime": "15-20 minutes to city center—confirm on your sailing programme before you rely on a fixed walk time.",
+        "fromTerminal": "Match Berths 25–27 or the city-side Aura River location in the sailing notice.",
+        "transportation": [],
+        "distanceToCity": "The inner harbour needs a city connection. Some calls are closer to the centre.",
+        "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Good local bus network",
-        "distanceAnswer": "Within Turku city"
+        "publicTransport": "Check the ship’s shuttle stop and last return when using the inner harbour. Verify on-foot access from a downtown river berth.",
+        "distanceAnswer": "The inner harbour needs a city connection. Some calls are closer to the centre."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "River Aura waterfront / Market Square area — ~90–120 min.",
-          "Archipelago boat trips — long calls only; book through your ship or a verified operator.",
-          "Turku city centre / riverfront"
+          "Aura River waterfront",
+          "Market Square area",
+          "Turku Castle",
+          "Turku Cathedral"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Reconcile your ship’s LOA with the 240 m vs 290 m figures before assuming an inner-harbour berth."
+        "shortCall": "From a central arrival, walk the Aura River. From an inner-harbour berth, choose a short city loop only after checking both shuttle legs.",
+        "standardCall": "Make Turku Castle or the cathedral the main visit. Take the other stop only if opening and the local connection back both fit.",
+        "longerCall": "Give a separate archipelago excursion its own boat and road return. Stay in Turku if another crossing would leave a narrow return window.",
+        "practicalTip": "Save the city-side shuttle boarding point rather than following signs for a ferry or another cruise berth at the last minute.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -33794,7 +33891,17 @@
         "stage71_preparation_bundle_hash": "0e115b7f34302350026a532e8c8f9add4bb9965e77584894181059f80f0f0f8b",
         "preparation_pr_head": "f5dde5afa91aa3f5564389148389224c51eb31cd",
         "candidate_applied_at_utc": "2026-11-09T15:23:09.400Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk straight into central Turku from every berth?",
+          "a": "No. Use the call-day shuttle or another confirmed connection from the inner harbour. A downtown river berth has a different approach."
+        },
+        {
+          "q": "What should I check before adding an archipelago trip?",
+          "a": "Confirm the crossing and how you get from its arrival pier to the actual cruise berth before boarding."
+        }
+      ]
     },
     "ulvik": {
       "appPortId": "ulvik",
@@ -35209,7 +35316,7 @@
       "portName": "Wellington",
       "country": "New Zealand",
       "portInfo": {
-        "description": "Wellington’s cruise passengers land at CentrePort, which publishes a dedicated cruise passenger zone and city shuttle rules. The cruise-line information page states over 900 m of dedicated quay berth with in-house gangways and marine services. Queens Wharf is a separate city waterfront facility — not treated as the CentrePort cruise door here.",
+        "description": "CentrePort’s working berth has a controlled transfer into Wellington. Plan around the shuttle first. Te Papa and the waterfront fit a central day, while the cable car or Zealandia adds another journey.",
         "location": "Located at southern tip of North Island, New Zealand",
         "timezone": "NZST (UTC+12) / NZDT (UTC+13)",
         "language": "English, Māori",
@@ -35257,30 +35364,27 @@
         "entryRequirements": "Valid passport required. NZeTA or visa required for most visitors."
       },
       "gettingThere": {
-        "fromTerminal": "Wellington cruise terminal",
-        "transportation": [
-          "Walking to city center",
-          "Local buses"
-        ],
-        "distanceToCity": "Within Wellington city",
-        "walkingTime": "10-15 minutes to city center—confirm on your sailing programme before you rely on a fixed walk time.",
+        "fromTerminal": "Follow the port shuttle from the cruise berth. Check the call-day city stop before leaving it.",
+        "transportation": [],
+        "distanceToCity": "The berth is in a controlled port area. Use the shuttle to town.",
+        "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Excellent public transport system",
-        "distanceAnswer": "Within Wellington city"
+        "publicTransport": "Return through the Wakefield Street shuttle point when your call uses it. Arrange a separate central pickup for any vehicle outing.",
+        "distanceAnswer": "The berth is in a controlled port area. Use the shuttle to town."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Waterfront / Te Papa — after shuttle.",
-          "Cable Car / Botanic Garden — classic.",
-          "Cuba Street — short walk from shuttle area.",
-          "Wairarapa wine / Zealandia — longer transfers.",
-          "Wellington waterfront / Te Papa area"
+          "Wellington waterfront",
+          "Te Papa",
+          "Wellington Cable Car and Botanic Garden",
+          "Zealandia"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Arrange city meetups off-port — no public/taxi access at the berth."
+        "shortCall": "Walk the waterfront from the city drop-off and turn back early if the berth shuttle took time.",
+        "standardCall": "Make Te Papa the main stop, or choose the cable car and Botanic Garden after checking both rides and the approach back to the return shuttle.",
+        "longerCall": "Choose Zealandia only with its transport and visitor access confirmed. Return to the city shuttle stop rather than relying on access to the secure berth.",
+        "practicalTip": "Confirm the city stop on the day. A taxi to the cruise berth is not a substitute for the port-controlled transfer.",
+        "showDurationEstimates": false
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -35301,7 +35405,17 @@
         "stage71_preparation_bundle_hash": "0e115b7f34302350026a532e8c8f9add4bb9965e77584894181059f80f0f0f8b",
         "preparation_pr_head": "f5dde5afa91aa3f5564389148389224c51eb31cd",
         "candidate_applied_at_utc": "2026-11-09T15:23:09.400Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Can I walk out of the berth or have a taxi pick me up there?",
+          "a": "Use the cruise shuttle for the controlled port area. Confirm a city-side taxi meeting point for any independent outing."
+        },
+        {
+          "q": "What if the cable car queue is long?",
+          "a": "Choose the waterfront or Te Papa and leave time to join the shuttle back to the ship."
+        }
+      ]
     },
     "yokohama": {
       "appPortId": "yokohama",
@@ -40575,34 +40689,29 @@
       "portName": "Philadelphia, PA, United States",
       "country": "United States",
       "portInfo": {
-        "description": "PhilaPort publishes passenger embarkation and disembarkation instructions for the PhilaPort Cruise Terminal at 4 Atlantic Avenue. Guests are asked not to arrive before 9:30 a.m.; earlier arrivals may be turned away until the terminal opens. Luggage drop-off is available before entering the terminal; keep medications and travel documents in carry-on. A PhilaPort press release dated August 27, 2026 describes a ribbon-cutting for the new permanent cruise terminal and a seven-year agreement with Norwegian Cruise Line Holdings through March 31, 2033, naming Norwegian Jewel sailings through Sept. 26, 2026 and Norwegian Pearl arriving November 2026. Line schedules change — treat ship names as dated press context, not a permanent assignment table."
+        "description": "The PhilaPort terminal is at 4 Atlantic Avenue near the airport. Center City and Independence National Historical Park need a separate ride, and a pre-cruise city stay gives those sights more time than an embarkation morning."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "",
-          "South Philadelphia / stadiums corridor — nearer geography than Old City; still confirm transport.",
-          "Pre-cruise hotel night downtown — makes museum days realistic without embarkation-day rush.",
-          "Navy Yard / river views near port — casual only; attractions list Not verified.",
-          "Reading Terminal / market — downtown; needs transfer."
+          "Independence National Historical Park",
+          "Center City",
+          "Navy Yard river views"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Do not navigate to “Penn’s Landing” expecting the cruise door — PhilaPort’s published address is 4 Atlantic Avenue in the South Philadelphia port zone."
+        "shortCall": "Keep a small turnaround window for the terminal transfer and check-in. Choose river views or a nearby stop only if a timed car ride fits.",
+        "standardCall": "Use Independence National Historical Park as the main trip with a confirmed car back to Atlantic Avenue. Use one site instead of planning several timed interiors.",
+        "longerCall": "Choose a Center City outing with a reliable return, or devote a pre-cruise hotel day to museums if embarking here. Leave the last vehicle leg to the terminal protected.",
+        "practicalTip": "Use 4 Atlantic Avenue in the ride booking. A city cruise label or general port entrance will not identify the right passenger door.",
+        "showDurationEstimates": false
       },
       "gettingThere": {
-        "fromTerminal": "PhilaPort Cruise Terminal — 4 Atlantic Avenue, Philadelphia, PA 19153",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Independent arrival. Proceed to 4 Atlantic Avenue for luggage drop-off and check-in; do not arrive before 9:30 a.m.. Parking. Clarion Hotel PHL (76 Industrial Highway, Essington); complimentary shuttle; call 610-521-9600 (9:00 AM–3:00 PM) or email norwegiancruise@clarionphl.com for rates/prepay. Airport transfers. NCL airport transfers delivered to terminal per PhilaPort; PHL drive time Not verified. Disembarkation. Approx. 7:00–9:30 a.m.; rideshare only after fully disembarked using 4 Atlantic Avenue as pickup; Clarion shuttle for hotel parkers.",
-        "distanceAnswer": "Independent arrival. Proceed to 4 Atlantic Avenue for luggage drop-off and check-in; do not arrive before 9:30 a.m.. Parking. Clarion Hotel PHL (76 Industrial Highway, Essington); complimentary shuttle; call 610-521-9600 (9:00 AM–3:00 PM) or email norwegiancruise@clarionphl.com for rates/prepay. Airport transfers. NCL airport transfers delivered to terminal per PhilaPort; PHL drive time Not verified. Disembarkation. Approx. 7:00–9:30 a.m.; rideshare only after fully disembarked using 4 Atlantic Avenue as pickup; Clarion shuttle for hotel parkers.",
+        "fromTerminal": "Use PhilaPort’s Atlantic Avenue entrance and the sailing’s check-in window.",
+        "transportation": [],
+        "distanceToCity": "The cruise terminal is near the airport rather than Center City.",
+        "distanceAnswer": "The cruise terminal is near the airport rather than Center City.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date."
+        "publicTransport": "Use the ship’s airport transfer or a confirmed ride to the terminal. Check PhilaPort’s current off-site parking arrangement if driving."
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -40622,7 +40731,17 @@
         "stage66_next_50_release_prep": true,
         "stage66_next_50_bundle_hash": "fa5374ed6b10a8c13bfa44cf95c401a865e5b9de800d3ee9b81892de1f16acad",
         "applied_at_utc": "2026-11-09T08:46:58.113Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Does the cruise terminal have passenger parking?",
+          "a": "The port directs passengers to an off-site arrangement. Check the current lot and shuttle before relying on it."
+        },
+        {
+          "q": "Can I walk from the terminal to the Liberty Bell area?",
+          "a": "Plan a ride between Atlantic Avenue and Old City. Keep the return to the port within your sailing’s boarding window."
+        }
+      ]
     },
     "plymouth": {
       "appPortId": "plymouth",
@@ -43812,23 +43931,24 @@
       "portName": "Świnoujście, Poland",
       "country": "Poland",
       "portInfo": {
-        "description": "Świnoujście is a cruise call—confirm your berth on the daily programme before you plan the day.",
+        "description": "Start by finding out which side of the Świna your sailing lands on. The promenade and lighthouse are not the same outing. A crossing or cross-town transfer can change the time you need to reach the ship.",
         "timezone": "",
         "language": "",
         "currency": ""
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Beach / promenade — ~90 min if landing supports it.",
-          "Lighthouse / fortifications — hours not verified.",
-          "Usedom / German side day trip — border rules/time not verified for a short call.",
-          "Świnoujście beach / promenade"
+          "Świnoujście promenade",
+          "Lighthouse area",
+          "Fortifications",
+          "Usedom outing"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Ask “ferry terminal or cruise berth?” before assuming a beach walk."
+        "shortCall": "Choose one waterfront or promenade section convenient to your assigned landing and current route out.",
+        "standardCall": "Visit the lighthouse and fortification area only if the transport and current access fit. Use the promenade if a crossing would add too much time.",
+        "longerCall": "Choose a longer Usedom outing only after confirming the applicable transport and crossing arrangements for your sailing. Keep the local plan if the return is unclear.",
+        "practicalTip": "Set the time to start back from the far side of the river before leaving the port. Leave time for the crossing and the final walk through the passenger area.",
+        "showDurationEstimates": false
       },
       "researchImport": {
         "landing_slug": "swinoujscie-poland",
@@ -43851,19 +43971,25 @@
         "applied_at_utc": "2026-11-09T12:03:01.414Z"
       },
       "gettingThere": {
-        "fromTerminal": "Port of Świnoujście (ZMPSiŚ) — passenger/ferry area — Świnoujście, Poland",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Check the daily programme for your berth and allow extra time on turnaround or tender days.",
-        "distanceAnswer": "Check the daily programme for your berth and allow extra time on turnaround or tender days.",
+        "fromTerminal": "Confirm the passenger landing and side of the river before arranging transport.",
+        "transportation": [],
+        "distanceToCity": "Świnoujście’s sights are on both sides of the Świna.",
+        "distanceAnswer": "Świnoujście’s sights are on both sides of the Świna.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": ""
+        "publicTransport": "Check the actual crossing or road connection if it is part of your route. Confirm the return to the designated passenger gate."
       },
-      "shorePlansFirst": true
+      "shorePlansFirst": true,
+      "travelerQuestions": [
+        {
+          "q": "Can I assume the ferry terminal is the cruise gate?",
+          "a": "Use the ship’s exact passenger landing. Ferry facilities are useful for orientation but do not determine the cruise assignment."
+        },
+        {
+          "q": "How should I choose between lighthouse and beach?",
+          "a": "Use the side you start on and the day’s transfer route. Pick the outing with the simpler return if both would require a crossing."
+        }
+      ]
     },
     "tel-aviv": {
       "appPortId": "tel-aviv",
@@ -44120,23 +44246,24 @@
       "portName": "Wismar, Germany",
       "country": "Germany",
       "portInfo": {
-        "description": "Seehafen Wismar GmbH presents itself as a Baltic logistics gateway for Scandinavia–Central Europe cargo with intermodal rail/road links; the English homepage has no cruise berth facts table. Contact phone published: +49 3841 452-0. The Hansestadt Wismar Hafenamt site covers the public/municipal harbour administration. Because a dedicated cruise-terminal operator and 2026 call list were not confirmed from primary pages here, this guide refuses to invent pier names, LOA or walk times. The city’s UNESCO heritage remains the reason a cruise product would matter — contingent on a verified landing.",
+        "description": "Pin down the passenger landing before planning a walk in Wismar. The Markt and old-town brick churches are the local focus. Schwerin adds a separate vehicle return and should have its own longer window.",
         "timezone": "",
         "language": "",
         "currency": ""
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Markt / old town brick Gothic — ~120 min if landing confirmed.",
-          "Harbour waterfront — proximity depends on berth.",
-          "Day trip Rostock/Schwerin — only with long calls; not verified.",
-          "Wismar UNESCO old town"
+          "Wismar Markt",
+          "Brick Gothic old town",
+          "Historic harbour",
+          "Schwerin outing"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Ask the line whether Wismar is still offering a passenger call and which quay — seaport marketing is cargo-first."
+        "shortCall": "Use the harbourfront or a short Markt loop, depending on where the approved route brings you into town.",
+        "standardCall": "Make the Markt and brick Gothic exteriors your central visit. Keep an exterior option if church doors or museum opening do not fit.",
+        "longerCall": "Choose Schwerin only with a timed ride back to the actual cruise quay. Stay in Wismar if the return leg is uncertain.",
+        "practicalTip": "Save the assigned landing before entering the centre. Do not plan the return using only a generic Wismar port pin.",
+        "showDurationEstimates": false
       },
       "researchImport": {
         "landing_slug": "wismar-germany",
@@ -44159,19 +44286,25 @@
         "applied_at_utc": "2026-11-09T12:03:01.414Z"
       },
       "gettingThere": {
-        "fromTerminal": "Wismar cruise / passenger landing (unverified current facility)",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "Not verified until the gangway is known. UNESCO centre is compact once ashore.",
-        "distanceAnswer": "Not verified until the gangway is known. UNESCO centre is compact once ashore.",
+        "fromTerminal": "Confirm the actual quay and pickup on the ship’s notice before leaving the port.",
+        "transportation": [],
+        "distanceToCity": "Wismar’s Markt is in the old town. Verify the starting route from your quay.",
+        "distanceAnswer": "Wismar’s Markt is in the old town. Verify the starting route from your quay.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date."
+        "publicTransport": "Ask for the call-day pedestrian approach or shuttle. Book the full road return before choosing an outing beyond Wismar."
       },
-      "shorePlansFirst": true
+      "shorePlansFirst": true,
+      "travelerQuestions": [
+        {
+          "q": "Is the old town a short walk from every passenger landing?",
+          "a": "Verify the actual quay and approved exit first. The central lanes are compact once you reach them."
+        },
+        {
+          "q": "What can I see without an excursion?",
+          "a": "Choose the Markt and the historic harbour or church exteriors. Use the ship’s actual transfer or walking route back."
+        }
+      ]
     },
     "yanbu": {
       "appPortId": "yanbu",
@@ -44848,35 +44981,30 @@
       "portName": "Ponce, Puerto Rico",
       "country": "Puerto Rico",
       "portInfo": {
-        "description": "Autoridad del Puerto de Ponce documents cruise operations at piers 4, 5, and 6 on the south coast, with anchorage-and-tender assignments on some sailings. Confirm alongside vs tender on your daily programme before planning ashore time.",
+        "description": "Start with the cruise berth assignment at the Port of Ponce. Plaza Las Delicias and the historic centre are a separate city trip. Choose the plazas or a longer coast visit according to the confirmed return vehicle.",
         "timezone": "",
         "language": "",
         "currency": ""
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "",
         "topThings": [
-          "Ponce historic centre — Plaza Las Delicias — ~120 min.",
-          "Parque de Bombas firehouse museum — central Ponce — ~60 min.",
-          "Museo de Arte de Ponce — longer call with taxi — ~150 min.",
-          "La Guancha boardwalk — seafood lunch stop — ~90 min.",
-          "Coffee plantation / south-coast coach — long call only."
+          "Plaza Las Delicias",
+          "Ponce historic centre",
+          "South-coast outing"
         ],
-        "shortCall": "≥4 h. One central Ponce stop (Plaza Las Delicias area) with ≥90 min tender/transport buffer if assigned anchorage.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Ponce is not San Juan — keep port codes and excursion pickup points labelled Ponce on your documents."
+        "shortCall": "Make Plaza Las Delicias your one city stop if both rides fit. Stay near the cruise area if transport is not available in time.",
+        "standardCall": "Explore the historic centre and choose one museum or plaza stop after checking opening and the return pickup.",
+        "longerCall": "Choose a separate south-coast outing with an agreed drive back to your pier. Add no second district if it would jeopardise the boarding time.",
+        "practicalTip": "Give the driver the pier number because the vehicle approach may differ between the Port of Ponce cruise berths.",
+        "showDurationEstimates": false
       },
       "gettingThere": {
-        "fromTerminal": "Piers 4 / 5 / 6",
-        "publicTransport": "Historic centre. Allow a taxi or organised shore excursion from the municipal piers — confirm pier assignment and whether your ship is alongside or tendered before you leave the terminal area.",
-        "distanceToCity": "Historic centre. Allow a taxi or organised shore excursion from the municipal piers — confirm pier assignment and whether your ship is alongside or tendered before you leave the terminal area.",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceAnswer": "Historic centre. Allow a taxi or organised shore excursion from the municipal piers — confirm pier assignment and whether your ship is alongside or tendered before you leave the terminal area.",
+        "fromTerminal": "Check whether your ship uses Pier 4, 5 or 6 and where vehicles can meet passengers.",
+        "publicTransport": "Arrange a taxi or ship transport and agree on the city pickup before leaving the port.",
+        "distanceToCity": "Ponce’s historic centre needs a transfer from the cruise pier.",
+        "transportation": [],
+        "distanceAnswer": "Ponce’s historic centre needs a transfer from the cruise pier.",
         "walkingTime": "",
         "taxiInfo": ""
       },
@@ -44908,7 +45036,17 @@
       },
       "shorePlansFirst": true,
       "landing_slug": "ponce-puerto-rico",
-      "practicalTip": "Ponce is not San Juan — keep port codes and excursion pickup points labelled Ponce on your documents."
+      "practicalTip": "Ponce is not San Juan — keep port codes and excursion pickup points labelled Ponce on your documents.",
+      "travelerQuestions": [
+        {
+          "q": "Is the plaza next to the ship?",
+          "a": "No. Confirm a round trip between the city centre and the assigned wharf before planning a local walk."
+        },
+        {
+          "q": "What can I do if a museum is closed?",
+          "a": "Choose the historic plazas and exterior stops. They are easier to shorten for the trip back to the port."
+        }
+      ]
     }
   },
   "meta": {
