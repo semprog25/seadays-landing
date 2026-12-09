@@ -11,9 +11,18 @@ const {
   preparePassengerGuideText,
 } = require('./lib/publicGuideCopySanitize');
 const { evaluatePushReleaseGuard } = require('./lib/ciGenerationReleaseGuard');
+const { collectPortFaqItems } = require('./lib/portGuideSections');
+const { byAppPortId } = require('../data/public-port-guides.json');
 
 const REPO = path.join(__dirname, '..');
 const PILOT_SLUGS = ['acapulco-mexico', 'wismar-germany', 'skagway-ak-united-states'];
+const DESTINATION_PILOT = [
+  ['andalsnes', 'andalsnes-norway', /Rauma Railway/],
+  ['helsinki', 'helsinki-finland', /Suomenlinna/],
+  ['tallinn', 'tallinn-estonia', /Kohtuotsa/],
+  ['lisbon', 'lisbon-portugal', /Castelo de São Jorge/],
+  ['halifax', 'halifax-ns-canada', /Pier 21/],
+];
 
 function passengerProse(html) {
   const main = html.match(/<main[\s\S]*?<\/main>/i);
@@ -28,6 +37,36 @@ function assertValidJsonLd(html, slug) {
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
     JSON.parse(m[1]);
   }
+}
+
+function assertDestinationPilot() {
+  const decode = (value) => value.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const genericCopy = /Pick one neighbourhood or excursion scale|Confirm local transport options with the ship|Combine a central walk, one attraction|independent walk survey|minutes unverified|For [^,]+,\s+(?:Confirm|Walk:|Visa)\b/i;
+  const legacy = { gettingThere: { publicTransport: 'Confirm local transport options with the ship on your call date.' } };
+  assert.ok(collectPortFaqItems(legacy, 'Example', 'example').length);
+  assert.deepStrictEqual(collectPortFaqItems({ ...legacy, travelerQuestions: [] }, 'Example', 'example'), []);
+  for (const [id, slug, localLandmark] of DESTINATION_PILOT) {
+    const guide = byAppPortId[id];
+    const html = fs.readFileSync(path.join(REPO, 'ports', slug, 'index.html'), 'utf8');
+    const things = html.match(/<section class="pg-section" id="things-to-do"[\s\S]*?<\/section>/)?.[0];
+    const arrival = html.match(/<section class="pg-section" id="getting-there"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(things && arrival, `${slug} should have shore plans and terminal guidance`);
+    assert.match(things, localLandmark, slug);
+    assert.strictEqual([...things.matchAll(/<article class="pg-call-plan-card\b/g)].length, 3, slug);
+    assert.doesNotMatch(things, /class="pg-call-plan-duration"/, slug);
+    assert.ok(arrival.includes('Public transport'), slug);
+    assert.doesNotMatch(passengerProse(html), genericCopy, slug);
+    assert.ok(!/class="guest-reviews-empty"|href="#guest-reviews"/.test(html), slug);
+    const visible = [...html.matchAll(/<article class="pg-qa-card"><h3>(.*?)<\/h3><p>(.*?)<\/p><\/article>/g)]
+      .map(([, q, a]) => ({ q: decode(q), a: decode(a) }));
+    const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .filter((schema) => schema['@type'] === 'FAQPage');
+    assert.strictEqual(faq.length, 1, slug);
+    assert.deepStrictEqual(visible, guide.travelerQuestions, slug);
+    assert.deepStrictEqual(faq[0].mainEntity.map((item) => ({ q: item.name, a: item.acceptedAnswer.text })), visible, slug);
+  }
+  console.log('Destination content, scoped FAQ and FAQPage parity PASS (5 ports)');
 }
 
 function main() {
@@ -77,6 +116,8 @@ function main() {
   const audit = JSON.parse(auditOut);
   assert.strictEqual(audit.passengerVisibleNotVerified, 0);
   assert.strictEqual(audit.passengerVisibleRemainNull, 0);
+
+  assertDestinationPilot();
 
   const historicalPilotPaths = [
     '.github/ci-generation-release-guard.json',
