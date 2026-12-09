@@ -63,7 +63,9 @@ jobs:
           bash scripts/test-ci-safe-push.sh
 
       - name: Jekyll publication scope
-        run: node scripts/test-jekyll-qa-evidence-exclude.js
+        run: |
+          node scripts/test-jekyll-qa-evidence-exclude.js
+          node --test .github/scripts/test-pages-internal-docs.js
 
       - name: Setup Pages
         if: >-
@@ -79,7 +81,9 @@ jobs:
           destination: ./_site
 
       - name: Validate Pages build output
-        run: node scripts/validate-pages-jekyll-output.js
+        run: |
+          node scripts/validate-pages-jekyll-output.js
+          node .github/scripts/validate-pages-internal-docs.js
 
       - name: Upload Pages artifact for PR inspection
         if: github.event_name == 'pull_request'
