@@ -2,7 +2,7 @@
 
 ## Internal documentation packaging, 9 December 2026
 
-The Pages build excludes `docs/` and `memory-bank/` and checks the built artifact before upload. Both directories stay in Git for development, editorial work and CI. The production artifact at `409d55fa` had no passenger-facing dependencies on either directory. The packaging change is at independent review and GR-03 remains paused.
+The Pages build excludes `docs/`, `memory-bank/` and the root `AGENTS.md` instructions. The pre-upload check rejects the internal paths, including the rendered `AGENTS.html`. The files stay in Git for development, editorial work and CI. The production artifact at `409d55fa` had no passenger-facing dependencies on these paths. The packaging change is at independent review and GR-03 remains paused.
 
 ## GR-02 editorial standard, 9 December 2026
 

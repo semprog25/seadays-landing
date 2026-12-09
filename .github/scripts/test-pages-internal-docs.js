@@ -28,12 +28,14 @@ for (const file of [
   'docs/nested/index.html',
   'memory-bank/activeContext.md',
   'memory-bank/activeContext.html',
+  'AGENTS.md',
+  'AGENTS.html',
 ]) {
   test(`blocks an artifact containing ${file}`, (t) => {
     const result = validateFixture(t, ['index.html', file])
-    const [directory] = file.split('/')
+    const [blockedEntry] = file.split('/')
     assert.equal(result.status, 1, result.stderr)
-    assert.ok(result.stderr.includes(`${directory}/ must not be served from Pages`), result.stderr)
+    assert.ok(result.stderr.includes(`${blockedEntry} must not be served from Pages`), result.stderr)
   })
 }
 
