@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Internal documentation packaging, 9 December 2026
+
+The Pages build excludes `docs/`, `memory-bank/` and the root `AGENTS.md` instructions. The pre-upload check rejects the internal paths, including the rendered `AGENTS.html`. The files stay in Git for development, editorial work and CI. The production artifact at `409d55fa` had no passenger-facing dependencies on these paths. The packaging change is at independent review and GR-03 remains paused.
+
 ## GR-02 editorial standard, 9 December 2026
 
 The [editorial quality standard](../docs/editorial-quality-standard.md) records the review rubric, 20 production-page assessments and cohort guidance against PR187 production `1f99582b0`. The inventory remains 95 improved and 234 remaining. The document is at the draft review gate.

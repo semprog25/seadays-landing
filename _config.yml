@@ -1,5 +1,8 @@
 # GitHub Pages legacy Jekyll build (source: main /).
-# Keep qa-evidence in git for review/CI; do not publish under seadays.app.
+# Keep internal documentation and review evidence in Git and out of Pages.
 exclude:
   - qa-evidence
   - node_modules
+  - docs
+  - memory-bank
+  - AGENTS.md
