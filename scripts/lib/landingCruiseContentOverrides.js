@@ -37,6 +37,7 @@ function pickStringArray(value, max = 8) {
 function applyShipContentOverride(record, override) {
   if (!override || typeof override !== 'object') return record;
   const description = pickString(override.description);
+  const editorialOverview = pickStringArray(override.editorialOverview);
   const experience = pickString(override.experience);
   const shipClass = pickString(override.shipClass);
   const metaDescription = pickString(override.metaDescription);
@@ -45,6 +46,7 @@ function applyShipContentOverride(record, override) {
     ...record,
     hasContentOverride: true,
     ...(description ? { description } : {}),
+    ...(editorialOverview.length ? { editorialOverview } : {}),
     ...(experience ? { experience } : {}),
     ...(shipClass ? { shipClass } : {}),
     ...(metaDescription ? { metaDescription } : {}),
