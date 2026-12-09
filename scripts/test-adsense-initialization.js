@@ -52,7 +52,9 @@ function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp
   const scripts = [];
   const timers = new Map();
   const requests = [];
-  const queue = { push(args) { requests.push(args); } };
+  const preferenceAtInsertion = [];
+  const applied = {};
+  let vendorPush = (args) => { requests.push(args); };
   const domReady = element();
   const mem = new Map();
   let timeId = 0;
@@ -68,17 +70,12 @@ function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp
     head: {
       appendChild(script) {
         if (blocked) throw new Error('test blocker rejected the script element');
+        preferenceAtInsertion.push(window.adsbygoogle?.requestNonPersonalizedAds);
         scripts.push(script);
       },
     },
   };
-  if (existing) {
-    scripts.push(Object.assign(element(), { id: scriptId, src: loaderUrl }));
-    queue.pauseAdRequests = 1;
-  }
-  if (alreadyLoaded) queue.loaded = true;
   const window = {
-    adsbygoogle: queue,
     __SEADAYS_GOOGLE_CMP_INTEGRATION__: cmp,
     seadaysHasAdvertisingConsent: () => consent,
     setTimeout(fn) { timers.set(++timeId, fn); return timeId; },
@@ -91,6 +88,23 @@ function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp
     removeItem: (key) => mem.delete(key),
   };
   const context = vm.createContext({ window, document, localStorage, URL, URLSearchParams });
+  window.adsbygoogle = vm.runInContext('[]', context);
+  if (existing) {
+    scripts.push(Object.assign(element(), { id: scriptId, src: loaderUrl }));
+    window.adsbygoogle.pauseAdRequests = 1;
+  }
+  function installVendorApi() {
+    const queued = window.adsbygoogle;
+    window.adsbygoogle = {
+      push(args) { vendorPush(args); },
+      set requestNonPersonalizedAds(value) { applied.requestNonPersonalizedAds = value; },
+      set pauseAdRequests(value) { applied.pauseAdRequests = value; },
+    };
+    for (const key of ['requestNonPersonalizedAds', 'pauseAdRequests']) {
+      if (queued[key] !== undefined) window.adsbygoogle[key] = queued[key];
+    }
+  }
+  if (alreadyLoaded) installVendorApi();
   if (analyticsConsent) {
     window.__SEADAYS_ADS_RUNTIME__ = true;
     window.__SEADAYS_GOOGLE_CMP_BRIDGE__ = true;
@@ -105,12 +119,18 @@ function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp
     window.__SEADAYS_ADS_RUNTIME__ = false;
   }
   return {
-    slots, scripts, requests, timers, queue, window,
+    slots, scripts, requests, timers, window, preferenceAtInsertion,
+    preference(name) { return applied[name] ?? window.adsbygoogle[name]; },
+    setVendorPush(push) {
+      const previous = vendorPush;
+      vendorPush = push;
+      return previous;
+    },
     start() { vm.runInContext(ads, context); },
     consent(next) { consent = next; },
     approveCmp(next) { cmpAdvertising = next; window.seadaysOnGoogleCmpReady(); },
     sync() { window.seadaysSyncAdSlots(); },
-    loaded() { queue.loaded = true; scripts[0].dispatch('load'); },
+    loaded() { installVendorApi(); scripts[0].dispatch('load'); },
     failed() { scripts[0].dispatch('error'); },
     timeout() {
       for (const [id, cb] of [...timers]) {
@@ -120,6 +140,44 @@ function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp
     },
   };
 }
+
+test('correction reproduction: a loader-managed push API works without a loaded marker', async () => {
+  const h = harness();
+  h.start();
+  h.loaded();
+  await flush();
+  assert.equal(h.requests.length, 1);
+});
+
+test('correction reproduction: the privacy preference reaches the queue before script insertion', async () => {
+  const h = harness();
+  h.start();
+  assert.deepEqual(h.preferenceAtInsertion, [1]);
+});
+
+test('the explicit preference authority can decline the non-personalized setting', async () => {
+  const h = harness();
+  h.window.seadaysShouldRequestNonPersonalizedAds = () => false;
+  h.start();
+  assert.deepEqual(h.preferenceAtInsertion, [undefined]);
+  h.loaded();
+  await flush();
+  assert.equal(h.requests.length, 1);
+  assert.equal(h.preference('requestNonPersonalizedAds'), undefined);
+});
+
+test('withdrawal while reading the initial privacy preference prevents insertion', async () => {
+  const h = harness();
+  h.window.seadaysShouldRequestNonPersonalizedAds = () => {
+    h.consent(false);
+    return true;
+  };
+  h.start();
+  await flush();
+  assert.equal(h.scripts.length, 0);
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.preference('requestNonPersonalizedAds'), undefined);
+});
 
 test('reproduction: concurrent and repeated grant pushes one time', async () => {
   const h = harness();
@@ -176,7 +234,7 @@ test('load success with current explicit consent initializes every eligible slot
   assert.equal(h.scripts[0].src, loaderUrl);
   assert.equal(h.requests.length, 2);
   assert.equal(h.timers.size, 0);
-  assert.equal(h.queue.requestNonPersonalizedAds, 1);
+  assert.equal(h.preference('requestNonPersonalizedAds'), 1);
   assert.equal(h.slots[0].getAttribute('data-ad-filled'), '1');
   assert.equal(h.slots[1].getAttribute('data-ad-filled'), '1');
   assert.equal(h.slots[2].getAttribute('data-ad-filled'), null);
@@ -207,7 +265,7 @@ test('explicit grant from the legacy preference hook can use a successful load',
 test('attempted slot with a throwing push stays inactive and does not retry', async () => {
   const h = harness();
   let calls = 0;
-  h.queue.push = () => { calls++; throw new Error('vendor rejected slot'); };
+  h.setVendorPush(() => { calls++; throw new Error('vendor rejected slot'); });
   h.start();
   h.loaded();
   await flush();
@@ -250,7 +308,7 @@ test('load without initialized vendor API fails closed even when a push queue ex
   h.sync();
   await flush();
   assert.equal(h.requests.length, 0);
-  assert.equal(h.queue.pauseAdRequests, 1);
+  assert.equal(h.preference('pauseAdRequests'), 1);
   assert.equal(h.scripts.length, 1);
   assert.equal(h.timers.size, 0);
 });
@@ -260,12 +318,13 @@ test('existing CMP loader and queue wait for confirmed load before push or unpau
   h.start();
   await flush();
   assert.equal(h.requests.length, 0);
-  assert.equal(h.queue.pauseAdRequests, 1);
+  assert.equal(h.preference('pauseAdRequests'), 1);
   h.loaded();
   await flush();
   assert.equal(h.scripts.length, 1);
   assert.equal(h.requests.length, 1);
-  assert.equal(h.queue.pauseAdRequests, 0);
+  assert.equal(h.preference('pauseAdRequests'), 0);
+  assert.equal(h.window.adsbygoogle.pauseAdRequests, undefined, 'vendor pause setting has no getter');
 });
 
 test('already loaded CMP script with vendor readiness can be reused', async () => {
@@ -286,7 +345,7 @@ test('existing CMP script with no observable successful load fails closed', asyn
   await flush();
   assert.equal(h.requests.length, 0);
   assert.equal(h.scripts.length, 1);
-  assert.equal(h.queue.pauseAdRequests, 1);
+  assert.equal(h.preference('pauseAdRequests'), 1);
 });
 
 test('withdrawal during a load rejects pending and stale callbacks', async () => {
@@ -339,12 +398,11 @@ test('withdrawal after load prevents new initialization and regrant only fills u
 test('a withdrawal during one push leaves the next slot uninitialized', async () => {
   const h = harness();
   h.slots.push(slot());
-  const push = h.queue.push;
-  h.queue.push = (args) => {
+  const push = h.setVendorPush((args) => {
     push(args);
     h.consent(false);
     h.sync();
-  };
+  });
   h.start();
   h.loaded();
   await flush();
@@ -369,7 +427,7 @@ test('CMP revocation action invalidates pending work while Google still reports 
   h.loaded();
   await flush();
   assert.equal(h.requests.length, 0);
-  assert.equal(h.queue.pauseAdRequests, 1);
+  assert.equal(h.preference('pauseAdRequests'), 1);
   h.approveCmp(false);
   h.approveCmp(true);
   await flush();

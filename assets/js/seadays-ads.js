@@ -18,6 +18,7 @@
   var loaderPromise;
   var loaderClient;
   var pendingInitialization;
+  var cmpRequestsResumed = false;
   var attemptedSlots = new WeakSet();
 
   function getSlots() {
@@ -55,17 +56,32 @@
     return window.__SEADAYS_GOOGLE_CMP_INTEGRATION__ === true;
   }
 
-  function resumePausedAdRequestsIfAllowed() {
-    if (!isCmpIntegrationEnabled() || !hasAdvertisingConsent()) return;
-    if (window.adsbygoogle.pauseAdRequests === 1) {
-      window.adsbygoogle.pauseAdRequests = 0;
+  function applyAdvertisingPreference() {
+    if (!hasAdvertisingConsent()) return false;
+    try {
+      var nonPersonalized = typeof window.seadaysShouldRequestNonPersonalizedAds === 'function'
+        ? window.seadaysShouldRequestNonPersonalizedAds()
+        : typeof window.__tcfapi !== 'function';
+      if (!hasAdvertisingConsent()) return false;
+      window.adsbygoogle = window.adsbygoogle || [];
+      if (nonPersonalized) window.adsbygoogle.requestNonPersonalizedAds = 1;
+      return true;
+    } catch (e) {
+      return false;
     }
+  }
+
+  function resumePausedAdRequestsIfAllowed() {
+    if (cmpRequestsResumed || !isCmpIntegrationEnabled() || !hasAdvertisingConsent()) return;
+    // The active vendor API exposes pauseAdRequests as a setter.
+    window.adsbygoogle.pauseAdRequests = 0;
+    cmpRequestsResumed = true;
   }
 
   function isAdLoaderReady() {
     var api = window.adsbygoogle;
-    // The pre-load queue also has push(). Require the vendor's loaded signal.
-    return !!api && api.loaded === true && typeof api.push === 'function';
+    // Google's loader installs a push handler in place of the ordinary queue.
+    return !!api && typeof api.push === 'function' && api.push !== Array.prototype.push;
   }
 
   function ensureAdsByGoogle(clientId) {
@@ -166,22 +182,19 @@
     // Identity distinguishes the current consent attempt from callbacks queued before withdrawal.
     var initialization = {};
     pendingInitialization = initialization;
+    // Set the queue preference before a runtime-owned script can execute.
+    if (!applyAdvertisingPreference() || pendingInitialization !== initialization) {
+      if (pendingInitialization === initialization) stopInitialization(slots);
+      return;
+    }
     ensureAdsByGoogle(client)
       .then(function (ready) {
         if (pendingInitialization !== initialization) return;
-        if (!ready || !isAdLoaderReady() || !hasAdvertisingConsent()) {
-          stopInitialization(getSlots());
+        if (!ready || !isAdLoaderReady() || !applyAdvertisingPreference()) {
+          if (pendingInitialization === initialization) stopInitialization(getSlots());
           return;
         }
-
-        // Preserve the existing non-personalized request preference and CMP pause.
-        if (typeof window.seadaysShouldRequestNonPersonalizedAds === 'function') {
-          if (window.seadaysShouldRequestNonPersonalizedAds()) {
-            window.adsbygoogle.requestNonPersonalizedAds = 1;
-          }
-        } else if (typeof window.__tcfapi !== 'function') {
-          window.adsbygoogle.requestNonPersonalizedAds = 1;
-        }
+        if (pendingInitialization !== initialization) return;
         resumePausedAdRequestsIfAllowed();
 
         getSlots().forEach(function (slot) {
