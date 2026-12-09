@@ -14,6 +14,11 @@
 
   var SCRIPT_ID = 'seadays-adsense-script';
   var SCRIPT_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+  var LOAD_TIMEOUT_MS = 8000;
+  var loaderPromise;
+  var loaderClient;
+  var pendingInitialization;
+  var attemptedSlots = new WeakSet();
 
   function getSlots() {
     return Array.prototype.slice.call(
@@ -24,11 +29,12 @@
   function hasAdvertisingConsent() {
     try {
       if (typeof window.seadaysHasAdvertisingConsent === 'function') {
-        return window.seadaysHasAdvertisingConsent();
+        return window.seadaysHasAdvertisingConsent() === true;
       }
       if (typeof window.seadaysGetConsentPrefs === 'function') {
         var prefs = window.seadaysGetConsentPrefs();
-        return prefs && prefs.advertising === 'granted';
+        return !!prefs && typeof prefs === 'object' && !Array.isArray(prefs) &&
+          Object.prototype.hasOwnProperty.call(prefs, 'advertising') && prefs.advertising === 'granted';
       }
     } catch (e) {}
     return false;
@@ -51,88 +57,143 @@
 
   function resumePausedAdRequestsIfAllowed() {
     if (!isCmpIntegrationEnabled() || !hasAdvertisingConsent()) return;
-    window.adsbygoogle = window.adsbygoogle || [];
     if (window.adsbygoogle.pauseAdRequests === 1) {
       window.adsbygoogle.pauseAdRequests = 0;
     }
   }
 
+  function isAdLoaderReady() {
+    var api = window.adsbygoogle;
+    // The pre-load queue also has push(). Require the vendor's loaded signal.
+    return !!api && api.loaded === true && typeof api.push === 'function';
+  }
+
   function ensureAdsByGoogle(clientId) {
-    return new Promise(function (resolve, reject) {
-      if (window.adsbygoogle && document.getElementById(SCRIPT_ID)) {
-        resolve();
-        return;
+    if (loaderPromise) return loaderPromise;
+    loaderClient = clientId;
+    // Keep failures terminal for this document. Reload starts a new attempt.
+    loaderPromise = new Promise(function (resolve) {
+      var src = SCRIPT_SRC + '?client=' + encodeURIComponent(clientId);
+      var script;
+      var timer;
+
+      function finish(ready) {
+        window.clearTimeout(timer);
+        if (script) {
+          script.removeEventListener('load', onLoad);
+          script.removeEventListener('error', onFailure);
+        }
+        resolve(ready);
       }
-      if (document.getElementById(SCRIPT_ID)) {
-        document.getElementById(SCRIPT_ID).addEventListener('load', function () {
-          resolve();
-        });
-        document.getElementById(SCRIPT_ID).addEventListener('error', reject);
-        return;
+
+      function onLoad() {
+        finish(isAdLoaderReady());
       }
-      var s = document.createElement('script');
-      s.id = SCRIPT_ID;
-      s.async = true;
-      s.src = SCRIPT_SRC + '?client=' + encodeURIComponent(clientId);
-      s.crossOrigin = 'anonymous';
-      s.onload = function () {
-        resolve();
-      };
-      s.onerror = reject;
-      document.head.appendChild(s);
+
+      function onFailure() {
+        finish(false);
+      }
+
+      try {
+        script = document.getElementById(SCRIPT_ID);
+        var create = !script;
+        if (create) {
+          script = document.createElement('script');
+          script.id = SCRIPT_ID;
+          script.async = true;
+          script.src = src;
+          script.crossOrigin = 'anonymous';
+        } else if (script.src !== src) {
+          finish(false);
+          return;
+        } else if (isAdLoaderReady()) {
+          // The CMP head may have loaded the vendor library before this runtime.
+          finish(true);
+          return;
+        }
+        script.addEventListener('load', onLoad);
+        script.addEventListener('error', onFailure);
+        timer = window.setTimeout(onFailure, LOAD_TIMEOUT_MS);
+        if (create) document.head.appendChild(script);
+      } catch (e) {
+        finish(false);
+      }
     });
+    return loaderPromise;
+  }
+
+  function getEligibleClient(slot) {
+    if (attemptedSlots.has(slot) || slot.getAttribute('data-ad-filled') === '1') return '';
+    var ins = slot.querySelector('ins.adsbygoogle');
+    if (!ins) return '';
+    var client = (ins.getAttribute('data-ad-client') || '').trim();
+    var unit = (ins.getAttribute('data-ad-slot') || '').trim();
+    return /^ca-pub-\d{10,}$/.test(client) && /^\d{5,}$/.test(unit) ? client : '';
   }
 
   function fillSlot(slot) {
-    if (!slot || slot.getAttribute('data-ad-filled') === '1') return;
-    var ins = slot.querySelector('ins.adsbygoogle');
-    if (!ins) return;
-    var client = (ins.getAttribute('data-ad-client') || '').trim();
-    var unit = (ins.getAttribute('data-ad-slot') || '').trim();
-    if (!/^ca-pub-\d{10,}$/.test(client) || !/^\d{5,}$/.test(unit)) return;
-
+    attemptedSlots.add(slot);
     setSlotInactive(slot, false);
-    ensureAdsByGoogle(client)
-      .then(function () {
-        try {
-          window.adsbygoogle = window.adsbygoogle || [];
-          // Manual unit only — never enable_page_level_ads / Auto Ads.
-          window.adsbygoogle.push({});
-          slot.setAttribute('data-ad-filled', '1');
-        } catch (e) {}
-      })
-      .catch(function () {
-        setSlotInactive(slot, true);
-      });
+    try {
+      // Manual unit only — never enable_page_level_ads / Auto Ads.
+      window.adsbygoogle.push({});
+      slot.setAttribute('data-ad-filled', '1');
+    } catch (e) {
+      setSlotInactive(slot, true);
+    }
+  }
+
+  function stopInitialization(slots) {
+    pendingInitialization = null;
+    slots.forEach(function (slot) {
+      setSlotInactive(slot, true);
+    });
   }
 
   function syncAdSlots() {
     var slots = getSlots();
-    if (!slots.length) return;
-
     if (!hasAdvertisingConsent()) {
-      slots.forEach(function (slot) {
-        setSlotInactive(slot, true);
-      });
+      stopInitialization(slots);
       return;
     }
+    if (pendingInitialization) return;
 
-    resumePausedAdRequestsIfAllowed();
-
-    // Custom cookie banner is not an IAB TCF CMP. Until a Google-certified TCF
-    // CMP is installed, request non-personalized ads only (EEA/UK policy-safe).
-    window.adsbygoogle = window.adsbygoogle || [];
-    if (typeof window.seadaysShouldRequestNonPersonalizedAds === 'function') {
-      if (window.seadaysShouldRequestNonPersonalizedAds()) {
-        window.adsbygoogle.requestNonPersonalizedAds = 1;
-      }
-    } else if (typeof window.__tcfapi !== 'function') {
-      window.adsbygoogle.requestNonPersonalizedAds = 1;
-    }
-
-    slots.forEach(function (slot) {
-      fillSlot(slot);
+    var client = slots.map(getEligibleClient).find(function (eligibleClient) {
+      return eligibleClient && (!loaderClient || eligibleClient === loaderClient);
     });
+    if (!client) return;
+
+    // Identity distinguishes the current consent attempt from callbacks queued before withdrawal.
+    var initialization = {};
+    pendingInitialization = initialization;
+    ensureAdsByGoogle(client)
+      .then(function (ready) {
+        if (pendingInitialization !== initialization) return;
+        if (!ready || !isAdLoaderReady() || !hasAdvertisingConsent()) {
+          stopInitialization(getSlots());
+          return;
+        }
+
+        // Preserve the existing non-personalized request preference and CMP pause.
+        if (typeof window.seadaysShouldRequestNonPersonalizedAds === 'function') {
+          if (window.seadaysShouldRequestNonPersonalizedAds()) {
+            window.adsbygoogle.requestNonPersonalizedAds = 1;
+          }
+        } else if (typeof window.__tcfapi !== 'function') {
+          window.adsbygoogle.requestNonPersonalizedAds = 1;
+        }
+        resumePausedAdRequestsIfAllowed();
+
+        getSlots().forEach(function (slot) {
+          if (pendingInitialization === initialization && hasAdvertisingConsent() && getEligibleClient(slot) === client) {
+            fillSlot(slot);
+          }
+        });
+        if (pendingInitialization === initialization) pendingInitialization = null;
+      })
+      .catch(function () {
+        if (pendingInitialization === initialization) stopInitialization(getSlots());
+      });
   }
 
   window.seadaysSyncAdSlots = syncAdSlots;
