@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## PR185 generation correction, 9 December 2026
+
+The automatic blog workflow classified the six-file disclosure release as full generation and pushed `f6c3b7cb` with 608 changed files. This correction restores the four reviewed blog articles and their index, the reviewed port directory, and the related-reading sections of 11 guides. The disclosure pages, 86 ad placements, 169 sitemap URLs, guide source records, and held publication states were checked against `2706fe74`. The 60-port editorial cohort is paused for independent review. [Generation run](https://github.com/semprog25/seadays-landing/actions/runs/48362701901)
+
 ## Permanent owner photography authority, 1 December 2026
 
 The website is authoritative for manually uploaded, manually selected and owner-approved ship and port photographs. Apply the latest explicit owner approval, the existing owner-selected website photograph, an explicitly approved verified replacement, an automatically sourced and verified photo where no owner selection exists, then the approved SeaDays fallback. Owner upload or selection establishes geography without geotags, GPS, EXIF location fields or location descriptions. Reuse existing evidence and skip further geography research. Synchronize exact files and canonical aliases to the app. Preserve composition, aspect ratio, licence and known attribution.
