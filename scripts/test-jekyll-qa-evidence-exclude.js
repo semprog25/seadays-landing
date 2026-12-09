@@ -8,6 +8,8 @@
 const assert = require('assert')
 const fs = require('fs')
 const path = require('path')
+const os = require('os')
+const { spawnSync } = require('child_process')
 
 const root = path.join(__dirname, '..')
 const configPath = path.join(root, '_config.yml')
@@ -88,6 +90,31 @@ assert.ok(
   misconfigured.some((rel) => rel.startsWith('qa-evidence/')),
   'regression: wrong exclude entry must not hide qa-evidence',
 )
+
+const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'seadays-pages-exclusions-'))
+try {
+  for (const [prefix, hasFile] of [['', true], ['nested', false]]) {
+    const site = path.join(fixture, prefix || 'root')
+    const dependencyDir = path.join(site, prefix, 'node_modules')
+    fs.mkdirSync(dependencyDir, { recursive: true })
+    if (hasFile) fs.writeFileSync(path.join(dependencyDir, 'package.json'), '{}')
+    const result = spawnSync(process.execPath, [path.join(__dirname, 'validate-pages-jekyll-output.js')], {
+      encoding: 'utf8',
+      env: { ...process.env, SEADAYS_PAGES_SITE_DIR: site },
+    })
+    if (result.error) throw result.error
+    assert.strictEqual(result.status, 1)
+    assert.match(result.stderr, /node_modules must not be served from Pages/)
+  }
+} finally {
+  fs.rmSync(fixture, { recursive: true, force: true })
+}
+
+assert.ok(excludes.includes('node_modules'), 'node_modules must be in exclude list')
+const dependencyFile = 'node_modules/@esbuild/linux-x64/bin/esbuild'
+assert.ok(isExcluded(dependencyFile, excludes), 'installed build dependencies must not publish')
+assert.ok(!isExcluded(dependencyFile, excludes.filter((ex) => ex !== 'node_modules')),
+  'regression: removing the dependency exclusion must expose the fixture path')
 
 console.log('test-jekyll-qa-evidence-exclude: PASS')
 console.log(`  exclude: ${excludes.join(', ')}`)
