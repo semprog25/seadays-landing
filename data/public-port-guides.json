@@ -34638,7 +34638,7 @@
       "portName": "Tokyo / Yokohama",
       "country": "Japan",
       "portInfo": {
-        "description": "Yokohama and Tokyo are different cruise arrivals. Plan a Yokohama waterfront day from a central Yokohama terminal, or pick one Tokyo district if your ship docks in Tokyo.",
+        "description": "Cruise itineraries labelled Tokyo often berth at Yokohama (Osanbashi) or at Tokyo Port facilities. Tokyo International Cruise Terminal (TICT) at Aomi and Harumi Passenger Terminal are different facilities—match the terminal name on your sailing documents. The City of Yokohama publishes Osanbashi berth dimensions and approach limits including Yokohama Bay Bridge air draft. Tokyo Port Terminal Corporation notes that Harumi remains in use alongside TICT—do not assume they are the same pier.",
         "location": "",
         "timezone": "JST (UTC+9)",
         "language": "Japanese",
@@ -34652,13 +34652,15 @@
         "entryRequirements": "Carry a valid passport. Cruise transit formalities can differ from airport entry—follow your ship’s document checklist and terminal instructions."
       },
       "gettingThere": {
-        "fromTerminal": "Check the city and terminal on your sailing documents. Yokohama lists Osanbashi, Shinko and Daikoku, and Tokyo International Cruise Terminal is in Tokyo.",
-        "transportation": [],
-        "distanceAnswer": "Osanbashi and Shinko are by central Yokohama’s waterfront. Daikoku and Tokyo International Cruise Terminal need separate route planning.",
-        "taxiInfo": "",
-        "publicTransport": "Use the City of Yokohama’s directions for your Yokohama terminal. From Tokyo International Cruise Terminal, check the Yurikamome connection from the station of the same name.",
-        "distanceToCity": "Osanbashi and Shinko are by central Yokohama’s waterfront. Daikoku and Tokyo International Cruise Terminal need separate route planning.",
-        "walkingTime": ""
+        "fromTerminal": "Confirm on sailing documents: Osanbashi International Passenger Terminal (Yokohama) or Tokyo International Cruise Terminal / Harumi Passenger Terminal (Tokyo). These are not interchangeable.",
+        "transportation": [
+          "Train and metro links",
+          "Local buses",
+          "Taxis"
+        ],
+        "distanceAnswer": "Walking and transfer times depend on which terminal you use. Osanbashi is within Yokohama waterfront; Tokyo terminals require confirmed rail or shuttle plans—verify with your cruise line before planning.",
+        "taxiInfo": "Taxis are generally available when cruise ships are in port; confirm pickup areas with terminal staff.",
+        "publicTransport": "From Osanbashi, Nihon-odori Station on the Minatomirai Line is a short walk per city port information. From TICT or Harumi, use Yurikamome or other Tokyo transit—confirm routes for your sailing date."
       },
       "thingsToDo": {
         "intro": "",
@@ -34668,9 +34670,9 @@
           "Minato Mirai waterfront"
         ],
         "shortCall": "From Osanbashi, stay around the waterfront and Yamashita Park. For a different terminal, verify the ride before committing to that walk.",
-        "standardCall": "From a central Yokohama terminal, make the Red Brick Warehouse and Shinko waterfront your focus. From the Tokyo terminal, choose a single Tokyo district instead.",
-        "longerCall": "Explore the Minato Mirai waterfront and add one nearby stop on a longer Yokohama call. For Tokyo or Daikoku, confirm the whole return route before going farther afield.",
-        "practicalTip": "Write down both the terminal and the city. The wrong city name can route you to a different port.",
+        "standardCall": "From Osanbashi, make the Red Brick Warehouse and Shinko waterfront your focus. From TICT or Harumi, choose one Tokyo district and confirm the trip back to your terminal.",
+        "longerCall": "From Osanbashi, explore the Minato Mirai waterfront and add one nearby stop if your return fits. From TICT or Harumi, confirm the whole return route before going farther afield.",
+        "practicalTip": "Read the exact terminal name on sailing documents—TICT, Harumi, and Osanbashi are different facilities.",
         "showDurationEstimates": false
       },
       "shorePlansFirst": true,
@@ -34705,11 +34707,11 @@
       "travelerQuestions": [
         {
           "q": "Are Tokyo and Yokohama cruise terminals interchangeable?",
-          "a": "No. Check the city and facility in your documents. Yokohama has multiple terminals, and Tokyo International Cruise Terminal is in Tokyo."
+          "a": "Check the city and facility on your sailing documents. Osanbashi is in Yokohama. Tokyo International Cruise Terminal and Harumi Passenger Terminal are separate facilities in Tokyo."
         },
         {
           "q": "Can I walk from Osanbashi into Yokohama?",
-          "a": "Osanbashi is by the central waterfront. Yamashita Park is a nearby focus for a short visit. Confirm alternative transport if you are assigned Daikoku."
+          "a": "Osanbashi is by the central Yokohama waterfront. Yamashita Park is a nearby focus for a short visit."
         }
       ]
     },
