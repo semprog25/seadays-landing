@@ -82,7 +82,13 @@ jobs:
 
       - name: Build GR-05 two-page indexing review candidate
         if: github.event_name == 'pull_request' && hashFiles('qa-evidence/gr-05-index-pilot/restore-manifest.json') != ''
-        run: node .github/scripts/prepare-gr-05-indexing-review.js
+        run: |
+          # Jekyll builds these files as root in its container.
+          sudo chown "$(id -u):$(id -g)" \
+            _site/ports/helsinki-finland/index.html \
+            _site/ports/halifax-ns-canada/index.html \
+            _site/sitemap.xml
+          node .github/scripts/prepare-gr-05-indexing-review.js
 
       - name: Validate Pages build output
         run: |
