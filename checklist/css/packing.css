@@ -262,6 +262,8 @@
 }
 
 @media print {
+  @page { margin: 14mm; }
+
   html, body.checklist-hub { background: #fff !important; color: #000 !important; }
   .checklist-hub > .content-layer > :not(.checklist-main),
   .checklist-hub .checklist-main > :not(.cl-packing),
