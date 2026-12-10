@@ -36,8 +36,8 @@ test('stale CMS bodies and card text yield the final editorial source on each re
     assert.equal(await render(), page);
     assert.ok(page.includes(record.readMins + ' min read'));
     const card = buildIndexArticleCardHtml(article, { url, source: 'thumbnail', type: 'supabase' }, false, root);
-    assertIndexCard(card, slug, record.indexCard);
-    assert.throws(() => assertIndexCard(card.replace('article-card-title', 'missing-title'), slug, record.indexCard));
+    assertIndexCard(card, slug, record);
+    assert.throws(() => assertIndexCard(card.replace('article-card-title', 'missing-title'), slug, record));
   }
 });
 

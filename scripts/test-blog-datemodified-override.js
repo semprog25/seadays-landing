@@ -42,9 +42,10 @@ test('A: valid editorial dateModified used for OG and JSON-LD contract', () => {
     updatedAt: '2026-10-22',
   };
   const { publishedIso, modifiedIso } = resolveArticlePublicationDates(article, overrideMeta);
-  assert.strictEqual(modifiedIso, '2026-10-28');
-  assert.ok(ogModifiedTime(modifiedIso).includes('2026-10-28'));
-  assert.strictEqual(jsonLdDateModified(publishedIso, modifiedIso), '2026-10-28');
+  assert.match(overrideMeta.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+  assert.strictEqual(modifiedIso, overrideMeta.dateModified);
+  assert.ok(ogModifiedTime(modifiedIso).includes(overrideMeta.dateModified));
+  assert.strictEqual(jsonLdDateModified(publishedIso, modifiedIso), overrideMeta.dateModified);
 });
 
 test('B: no override dateModified preserves CMS updatedAt fallback', () => {

@@ -17,7 +17,6 @@ const SUITES = 'inside-the-most-expensive-cruise-suites-in-the-world';
 const SHIPS = 'top-10-cruise-ships-for-2026-features-reviews-and-experiences';
 const COST = 'trip-cost-analytics-in-seadays-where-cruisers-actually-leak-300800-per-voyage';
 const slugs = [REMOTE, SUITES, SHIPS, COST];
-const correctedPaths = new Set(slugs.map((slug) => `/blog/${slug}/`));
 const slugLocation = (slug) => `blog/${slug}/index.html`;
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const baseline = (file) => execFileSync('git', ['show', `${BASE}:${file}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
@@ -25,6 +24,9 @@ const schemas = (html) => Object.fromEntries([...html.matchAll(/<script type="ap
   .map(([, json]) => JSON.parse(json)).map((data) => [data['@type'], data]));
 const metaPath = 'data/blog-body-overrides/meta.json';
 const meta = JSON.parse(read(metaPath));
+const correctedPaths = new Set(Object.entries(meta)
+  .filter(([, record]) => record.finalBody)
+  .map(([slug]) => `/blog/${slug}/`));
 const decode = (s) => s.replace(/&(amp|quot|lt|gt|#39);/g, (_, key) => ({
   amp: '&', quot: '"', lt: '<', gt: '>', '#39': "'",
 })[key]);

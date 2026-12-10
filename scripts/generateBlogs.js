@@ -3278,7 +3278,14 @@ async function main() {
   } else {
     console.log('[generateBlogs] skipping CMS article fetch');
   }
-  const rawArticles = (data?.articles || []).filter(a => a && a.isDraft !== true && a.showOnWebsite !== false);
+  const canonicalRedirects = loadBlogCanonicalMap(repoRoot);
+  const overrideMetaBySlug = loadBlogOverrideMeta(repoRoot);
+  const rawArticles = (data?.articles || []).filter(a => {
+    if (!a || a.isDraft === true || a.showOnWebsite === false) return false;
+    const slug = String(a.slug || '').trim();
+    if (!Object.hasOwn(canonicalRedirects, slug)) return true;
+    return !fs.existsSync(path.join(blogDir, canonicalRedirects[slug], 'index.html'));
+  });
   const existingBlogSlugs = listPublishedBlogSlugsForSitemap(repoRoot);
   const skipBlogRewrite = !mode.blogs || (rawArticles.length === 0 && existingBlogSlugs.length > 0);
   if (rawArticles.length === 0 && !skipBlogRewrite) {
@@ -3302,7 +3309,16 @@ async function main() {
       n++;
     }
     slugMap.set(slug, true);
-    articles.push({ ...a, slug });
+    const meta = overrideMetaBySlug[slug];
+    articles.push({
+      ...a,
+      slug,
+      ...(meta?.finalBody && {
+        title: meta.title || a.title,
+        excerpt: meta.description || a.excerpt,
+        readTime: meta.readMins || a.readTime,
+      }),
+    });
   }
   articles.sort((a, b) => {
     const ta = a.publishedAt || a.timestamp || a.updatedAt || 0;

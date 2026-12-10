@@ -14,6 +14,7 @@ const { applyBlogStoreCtasToHtml } = require('./lib/blogStoreCta');
 const ROOT = path.join(__dirname, '..');
 const OVERRIDE_DIR = path.join(ROOT, 'data', 'blog-body-overrides');
 const META_PATH = path.join(OVERRIDE_DIR, 'meta.json');
+const canonicalRedirects = require('../data/blog-canonical-clusters.json');
 
 function escapeAttr(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -63,30 +64,34 @@ function cardSnippet(description) {
   return `${text.slice(0, 177).trim()}...`;
 }
 
-function refreshCardsForSlug(html, slug, title, description) {
+function refreshCardsForSlug(html, slug, title, description, readMins) {
   const href = `/blog/${slug}/`;
   if (!html.includes(href)) return html;
   return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, (anchor) => {
-    if (!anchor.includes(`href="${href}"`)) return anchor;
+    const target = anchor.match(/^<a\b[^>]*\bhref="([^"]+)"/)?.[1];
+    if (target !== href && target !== `https://seadays.app${href}`) return anchor;
     if (title && /class="article-nav-(?:prev|next)"/.test(anchor)) {
       return anchor.replace(/<span>[^<]*<\/span>(<\/a>)$/, (_, close) => `<span>${escapeHtml(title)}</span>${close}`);
     }
-    const hasTitle = anchor.includes('more-card-title') || anchor.includes('article-card-title');
-    const hasExcerpt = anchor.includes('more-card-excerpt') || anchor.includes('article-card-excerpt');
+    const hasTitle = /class="(?:more-card|article-card|blog-card)-title"/.test(anchor);
+    const hasExcerpt = /class="(?:more-card|article-card|blog-card)-excerpt"/.test(anchor);
     if (!hasTitle && !hasExcerpt) return anchor;
     let next = anchor;
     if (title && hasTitle) {
       next = next.replace(
-        /(<h3 class="(?:more-card-title|article-card-title)">)[\s\S]*?(<\/h3>)/,
+        /(<h3 class="(?:more-card-title|article-card-title|blog-card-title)">)[\s\S]*?(<\/h3>)/,
         `$1${escapeHtml(title)}$2`
       );
       next = next.replace(/(<img\b[^>]*\balt=")[^"]*(")/, `$1${escapeAttr(title)}$2`);
     }
     if (description && hasExcerpt) {
       next = next.replace(
-        /(<p class="(?:more-card-excerpt|article-card-excerpt)">)[\s\S]*?(<\/p>)/,
+        /(<p class="(?:more-card-excerpt|article-card-excerpt|blog-card-excerpt)">)[\s\S]*?(<\/p>)/,
         `$1${escapeHtml(cardSnippet(description))}$2`
       );
+    }
+    if (readMins && anchor.includes('article-card-meta')) {
+      next = next.replace(/<span>\d+ min read<\/span>/, `<span>${Number(readMins)} min read</span>`);
     }
     return next;
   });
@@ -189,18 +194,20 @@ function main() {
   const only = args.filter((arg) => arg !== '--cards-only');
   const files = fs.readdirSync(OVERRIDE_DIR).filter((f) => f.endsWith('.html'));
   if (!cardsOnly) {
-  for (const file of files) {
-    const slug = file.replace(/\.html$/, '');
-    if (only.length && !only.includes(slug)) continue;
-    const result = applyOverride(slug, metaAll[slug] || {});
-    console.log(`applied override ${result.slug} (${result.words} words)`);
-  }
+    for (const file of files) {
+      const slug = file.replace(/\.html$/, '');
+      if (Object.hasOwn(canonicalRedirects, slug)) continue;
+      if (only.length && !only.includes(slug)) continue;
+      const result = applyOverride(slug, metaAll[slug] || {});
+      console.log(`applied override ${result.slug} (${result.words} words)`);
+    }
   }
   refreshRelatedCards(metaAll, only);
 }
 
 function refreshRelatedCards(metaAll, only) {
   const slugs = Object.keys(metaAll).filter((slug) => {
+    if (Object.hasOwn(canonicalRedirects, slug)) return false;
     if (only.length && !only.includes(slug)) return false;
     const meta = metaAll[slug] || {};
     return meta.title || meta.description;
@@ -223,7 +230,9 @@ function refreshRelatedCards(metaAll, only) {
     for (const slug of slugs) {
       const meta = metaAll[slug];
       if (!meta.title && !meta.description) continue;
-      html = refreshCardsForSlug(html, slug, meta.title || '', meta.description || '');
+      // The blog index can carry reviewed card copy distinct from the article metadata.
+      if (meta.indexCard && file === path.join(blogDir, 'index.html')) continue;
+      html = refreshCardsForSlug(html, slug, meta.title || '', meta.description || '', meta.readMins);
     }
     if (html !== before) {
       fs.writeFileSync(file, html);

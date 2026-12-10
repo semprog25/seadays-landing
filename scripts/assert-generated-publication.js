@@ -32,6 +32,7 @@ function assertReviewedArticle(page, source, slug, record) {
 }
 
 function assertIndexCard(page, slug, record) {
+  const expected = record.indexCard || { title: record.title, excerpt: record.description };
   const cards = [...page.matchAll(/<a\b([^>]*?)>([\s\S]*?)<\/a>/g)].filter(([, attrs]) =>
     attrs.includes('class="article-card"') && attrs.includes('href="https://seadays.app/blog/' + slug + '/"'));
   assert.ok(cards.length, 'Missing blog index card: ' + slug);
@@ -40,7 +41,7 @@ function assertIndexCard(page, slug, record) {
   for (const [, , card] of cards) {
     for (const field of ['title', 'excerpt']) {
       const match = card.match(new RegExp('class="article-card-' + field + '">([^<]*)<'));
-      assert.equal(match?.[1].trim(), escape(record[field]), 'Blog index ' + field + ': ' + slug);
+      assert.equal(match?.[1].trim(), escape(expected[field]), 'Blog index ' + field + ': ' + slug);
     }
   }
 }
@@ -92,7 +93,7 @@ function assertGeneratedPublication() {
   const index = read('blog/index.html');
   for (const [slug, record] of Object.entries(meta)) {
     if (!record.finalBody) continue;
-    assertIndexCard(index, slug, record.indexCard);
+    assertIndexCard(index, slug, record);
     assertReviewedArticle(read('blog/' + slug + '/index.html'), read('data/blog-body-overrides/' + slug + '.html'), slug, record);
   }
   for (const [port, slugs] of Object.entries(readJson('data/reviewed-port-reading.json'))) {

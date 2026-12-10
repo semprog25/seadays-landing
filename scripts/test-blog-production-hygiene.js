@@ -280,9 +280,9 @@ test('solo vs group article drops template meta description', () => {
   );
   assert.ok(articleLd, `${slug} Article JSON-LD`);
   assert.doesNotMatch(articleLd[1], templateRe, `${slug} JSON-LD description`);
-  assert.match(html, /Compare solo and group cruise logistics/i, slug);
+  assert.match(head, /Compare a cabin of your own, a shared cabin and separate bookings/i, slug);
   assert.match(html, new RegExp(`<link rel="canonical" href="https://seadays.app/blog/${slug}/">`), slug);
-  assert.match(html, /<h1>Complete Guide to Solo Cruise Vs Group Cruise<\/h1>/, slug);
+  assert.match(html, /<h1>Solo or Group Cruise\? Choose How to Book the Same Sailing<\/h1>/, slug);
 });
 
 console.log('OK blog production hygiene');
