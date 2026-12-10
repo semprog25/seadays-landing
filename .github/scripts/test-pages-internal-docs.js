@@ -1,13 +1,17 @@
 'use strict'
 
 const assert = require('node:assert/strict')
-const { spawnSync } = require('node:child_process')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const { test } = require('node:test')
+const { validatePagesInternalDocs } = require('./validate-pages-internal-docs')
+const {
+  reportsAndResearch,
+  editorialBuildInputs,
+} = require('../../qa-evidence/legacy-internal-packaging/removed-artifact-paths.json')
 
-function validateFixture(t, files) {
+function makeFixture(t, files) {
   const siteDir = fs.mkdtempSync(path.join(os.tmpdir(), 'seadays-pages-internal-docs-'))
   t.after(() => fs.rmSync(siteDir, { recursive: true, force: true }))
   for (const file of files) {
@@ -15,42 +19,42 @@ function validateFixture(t, files) {
     fs.mkdirSync(path.dirname(target), { recursive: true })
     fs.writeFileSync(target, 'fixture')
   }
-  const result = spawnSync(process.execPath, [path.join(__dirname, 'validate-pages-internal-docs.js')], {
-    encoding: 'utf8',
-    env: { ...process.env, SEADAYS_PAGES_SITE_DIR: siteDir },
-  })
-  if (result.error) throw result.error
-  return result
+  return siteDir
 }
 
-for (const file of [
-  'docs/editorial-quality-standard.md',
-  'docs/nested/index.html',
-  'memory-bank/activeContext.md',
-  'memory-bank/activeContext.html',
-  'AGENTS.md',
-  'AGENTS.html',
+for (const [file, blocked] of [
+  ['docs/editorial-quality-standard.md', 'docs'],
+  ['docs/nested/index.html', 'docs'],
+  ['memory-bank/activeContext.md', 'memory-bank'],
+  ['memory-bank/activeContext.html', 'memory-bank'],
+  ['AGENTS.md', 'AGENTS.md'],
+  ['AGENTS.html', 'AGENTS.html'],
+  ['data/publish-gate-index-restore-manifest.json', 'data/publish-gate-index-restore-manifest.json'],
+  ...reportsAndResearch.map(file => [file, file]),
+  ...editorialBuildInputs.map(file => [file, 'data/blog-body-overrides']),
+  ['data/blog-body-overrides/future-fragment.html', 'data/blog-body-overrides'],
 ]) {
   test(`blocks an artifact containing ${file}`, (t) => {
-    const result = validateFixture(t, ['index.html', file])
-    const [blockedEntry] = file.split('/')
-    assert.equal(result.status, 1, result.stderr)
-    assert.ok(result.stderr.includes(`${blockedEntry} must not be served from Pages`), result.stderr)
+    const siteDir = makeFixture(t, ['index.html', file])
+    assert.throws(() => validatePagesInternalDocs(siteDir), {
+      message: `${blocked} must not be served from Pages`,
+    })
   })
 }
 
-test('accepts a clean artifact with similar public path names', (t) => {
-  const result = validateFixture(t, ['index.html', 'docs-guide/index.html', 'memory-bank-guide/index.html'])
-  assert.equal(result.status, 0, result.stderr)
+test('allows public pages and data beside exact exclusions', (t) => {
+  const siteDir = makeFixture(t, [
+    'index.html',
+    'docs-guide/index.html',
+    'memory-bank-guide/index.html',
+    'data/public-port-guides.json',
+    'data/public-port-terminals.json',
+    'data/reports/fact-cache/port-helsinki-finland.json',
+    'data/reports/other-catalogue-data.json',
+    'blog/the-rise-of-digital-nomads-on-cruise-ships-hype-reality-and-wifi-economics/index.html',
+    'ports/helsinki-finland/index.html',
+    'ports/halifax-ns-canada/index.html',
+    'sitemap.xml',
+  ])
+  assert.doesNotThrow(() => validatePagesInternalDocs(siteDir))
 })
-
-for (const file of [
-  'data/blog-body-overrides/the-rise-of-digital-nomads-on-cruise-ships-hype-reality-and-wifi-economics.html',
-  'data/publish-gate-index-restore-manifest.json',
-]) {
-  test(`blocks an artifact containing ${file}`, (t) => {
-    const result = validateFixture(t, ['index.html', file])
-    assert.equal(result.status, 1, result.stderr)
-    assert.ok(result.stderr.includes(`${file} must not be served from Pages`), result.stderr)
-  })
-}

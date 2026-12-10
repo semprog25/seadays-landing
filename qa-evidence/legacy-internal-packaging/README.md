@@ -1,0 +1,9 @@
+# Legacy internal Pages packaging correction
+
+The verified PR195 production archive at `78ff0f608a02186ed74a8ace41e09b62cddb916c` is the comparison baseline. PR189 identified 22 published internal review, audit and research pages. The GR-05 readiness report confirmed that Stage 61 still served a self-canonical public page. This correction excludes those 22 rendered pages and the 22 raw Markdown sources that produced them. [PR189 release evidence](https://github.com/semprog25/seadays-landing/pull/189#issuecomment-7566252915) · [GR-05 readiness report](https://github.com/semprog25/seadays-landing/pull/194#issuecomment-7575024070) · [PR195 production verification](https://github.com/semprog25/seadays-landing/pull/195#issuecomment-7586439062)
+
+The blog override directory is a generator input. Its 68 remaining published HTML fragments and their generation metadata are excluded from Pages. The 69th fragment had already been excluded in PR194. The generator keeps reading the complete source directory from Git and published articles keep their existing routes and bodies.
+
+[Exact removed artifact paths](removed-artifact-paths.json) lists 113 files present in PR195 production and expected absent from the draft archive. The report exclusions are exact paths. Other catalogue data, report-directory JSON files, research paths, source content and public images remain in scope for the existing build. No generator code or indexing directives change.
+
+The existing pre-upload validation checks both forms of each legacy report, the research index and source, the blog override directory, the signed restore manifest and the prior internal paths. Negative fixtures include every removed artifact path. Positive fixtures preserve neighbouring public and catalogue paths. Compare the hosted archive against production for exact removals and retained hashes, including the 171-URL sitemap, Helsinki, Halifax, Aalborg, publication holds, photography, ads and disabled CMP.

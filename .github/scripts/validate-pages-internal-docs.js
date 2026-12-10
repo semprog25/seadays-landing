@@ -4,18 +4,53 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const siteDir = process.env.SEADAYS_PAGES_SITE_DIR || path.join(__dirname, '../..', '_site')
-const rootEntries = fs.readdirSync(siteDir)
+const legacyReportStems = [
+  'STAGE44_BLOCKER_DIAGNOSIS',
+  'STAGE49_RELEASE_REVIEW',
+  'STAGE50_BUNDLE_RECONCILIATION',
+  'STAGE50_GATEWAY_FACT_CHECK',
+  'STAGE50_RELEASE_DECISION',
+  'STAGE51_PHU_MY_FACTUAL',
+  'STAGE53_RELEASE_REVIEW',
+  'STAGE54_EXCLUSION_RECONCILIATION',
+  'STAGE54_GATEWAY_REVIEW',
+  'STAGE54_RELEASE_DECISION',
+  'STAGE55_SCOPE_DECISION',
+  'STAGE59_TRIESTE_FACTUAL_CLEARANCE',
+  'STAGE59_TRIESTE_POLICY_EXCEPTION',
+  'STAGE60_TRIESTE_POLICY_CLEARANCE',
+  'STAGE61_BULK_50_RELEASE',
+  'STAGE62_NEEDS_REVIEW_25_REPORT',
+  'STAGE63_50_PORT_REPORT',
+  'data/reports/PHASE_1_CORRECTION_PASS_REPORT',
+  'data/reports/PHASE_1_PORT_CORRECTION_REPORT',
+  'data/reports/PORT_GUIDE_COMPLETENESS_AUDIT',
+  'data/reports/PORT_MAPPING_AUDIT',
+]
 
-for (const name of ['docs', 'memory-bank', 'AGENTS.md', 'AGENTS.html']) {
-  assert.ok(!rootEntries.includes(name), `${name} must not be served from Pages`)
-}
-
-for (const file of [
-  'data/blog-body-overrides/the-rise-of-digital-nomads-on-cruise-ships-hype-reality-and-wifi-economics.html',
+const internalPaths = [
+  'docs',
+  'memory-bank',
+  'AGENTS.md',
+  'AGENTS.html',
+  'data/blog-body-overrides',
   'data/publish-gate-index-restore-manifest.json',
-]) {
-  assert.ok(!fs.existsSync(path.join(siteDir, file)), `${file} must not be served from Pages`)
+  'research/ports/v2026-11-09-repair48/README.md',
+  'research/ports/v2026-11-09-repair48/index.html',
+  ...legacyReportStems.flatMap(stem => [`${stem}.md`, `${stem}.html`]),
+]
+
+function validatePagesInternalDocs(siteDir) {
+  assert.ok(fs.statSync(siteDir).isDirectory(), `Expected a Pages output directory at ${siteDir}`)
+  for (const entry of internalPaths) {
+    assert.ok(!fs.existsSync(path.join(siteDir, entry)), `${entry} must not be served from Pages`)
+  }
 }
 
-console.log('validate-pages-internal-docs PASS')
+if (require.main === module) {
+  const siteDir = process.env.SEADAYS_PAGES_SITE_DIR || path.join(__dirname, '../..', '_site')
+  validatePagesInternalDocs(siteDir)
+  console.log('validate-pages-internal-docs PASS')
+}
+
+module.exports = { validatePagesInternalDocs }
