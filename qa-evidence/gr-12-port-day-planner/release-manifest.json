@@ -1,0 +1,89 @@
+{
+  "base": "1f3f450a90a1e428b43c50a8ab85cc88a500ef02",
+  "baseTree": "d550882d14994f7a97687478b41b12c5e9936009",
+  "productionEvidence": "https://github.com/semprog25/seadays-landing/pull/199#issuecomment-7603339854",
+  "changes": [
+    {
+      "path": ".github/ci-generation-release-guard.json",
+      "status": "M",
+      "productionSha256": "102074b6b2a4dd64d6de674a775046585d78b28102ee249841b5b2b5cc8ea954",
+      "candidateSha256": "5f42dd461eeabe763ca9a275c0b07ecb4c2554bc4732d0713eee255ca6c305d3"
+    },
+    {
+      "path": ".github/scripts/test-port-day-planner.js",
+      "status": "A",
+      "candidateSha256": "a07f256b49d4964912f580ce49d5e305b338f63506d504dbe6e8fa84af65592b"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "status": "M",
+      "productionSha256": "f25abcf1f98e6c5deb0986d9316360e85ce3ce8bd8d4798afdd22ecb995bda60",
+      "candidateSha256": "00bc4963bfa5cc16a5c209087a5a88f61dea572d7a181af2ac4144e07f27bd67"
+    },
+    {
+      "path": "meet-saili/css/meet-saili.css",
+      "status": "M",
+      "productionSha256": "4a48fe54c8ac203ee55ac8763decc980f4b50f956f4082f685ab20cbc0163abe",
+      "candidateSha256": "f944a2683433bd96c4154608f3be42c3b555f118fb2bfc8f617ef077cb7e692d"
+    },
+    {
+      "path": "meet-saili/index.html",
+      "status": "M",
+      "productionSha256": "76d0ae6ba45882822c4315dfbabe72a30386d3fa0e4e23393dd6d0aa4931a97c",
+      "candidateSha256": "cd67dafbd3a55dbf0a32d762719f585141c73d593fa1c1ec6677d9ef9db0018a"
+    },
+    {
+      "path": "memory-bank/activeContext.md",
+      "status": "M",
+      "productionSha256": "1886ce50edea1a34e10b5fae98a54eee8c76e24c893d00f29e57e4baa43ad895",
+      "candidateSha256": "3f7c361b030f6f69a206e59c8216282127bb8c547d0d60bf249c891ccd8a9416"
+    },
+    {
+      "path": "port-day-planner/css/planner.css",
+      "status": "A",
+      "candidateSha256": "6f1eb94c6d13c27ff71417da9645b5a77ff0085742628925a22cdfc8627bd2c2"
+    },
+    {
+      "path": "port-day-planner/index.html",
+      "status": "A",
+      "candidateSha256": "80f937a8cbf8ba6a15b325e0c447cdfff6fa423f5d024ae64f3b9bcf0c22c897"
+    },
+    {
+      "path": "port-day-planner/js/planner.js",
+      "status": "A",
+      "candidateSha256": "557845c6502eed4cefb34113a71e3b72a61560d4ffd69998c97fb59fa0c78250"
+    },
+    {
+      "path": "qa-evidence/gr-12-port-day-planner/planner-desktop.png",
+      "status": "A",
+      "candidateSha256": "b62e8e30aa5d42bb328aa7843ca86ceca2ae27924965aa4dd9288b20f6bc0164"
+    },
+    {
+      "path": "qa-evidence/gr-12-port-day-planner/planner-mobile.png",
+      "status": "A",
+      "candidateSha256": "195438cec3b901aca35d99b89603cca458e91eb1adaceb01dea3ea2685115d01"
+    },
+    {
+      "path": "qa-evidence/gr-12-port-day-planner/release-manifest.json",
+      "status": "A"
+    },
+    {
+      "path": "scripts/lib/analyticsSnippet.js",
+      "status": "M",
+      "productionSha256": "a8f18ee87f2ddcae67069d221cc4a2159c6abb7ff677316f9b41a902739f4c88",
+      "candidateSha256": "25f069cff83da983368b25f2d04580d783accae05cabe5f4fcf3e57130abd576"
+    }
+  ],
+  "publicPaths": [
+    "meet-saili/css/meet-saili.css",
+    "meet-saili/index.html",
+    "port-day-planner/css/planner.css",
+    "port-day-planner/index.html",
+    "port-day-planner/js/planner.js"
+  ],
+  "manifestSelfHash": "The manifest is bound by the reviewed Git tree.",
+  "expectedProductionPushClassification": {
+    "channel": "skip",
+    "generate_args": ""
+  }
+}
