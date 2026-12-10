@@ -19,7 +19,8 @@ const ADSENSE_ACCOUNT_META_RE =
 function isFirstPartyOnlyPage(relativePath) {
   return relativePath === 'checklist/index.html' ||
     relativePath === 'meet-saili/index.html' ||
-    relativePath === 'cruise-budget-planner/index.html';
+    relativePath === 'cruise-budget-planner/index.html' ||
+    relativePath === 'port-day-planner/index.html';
 }
 
 /**

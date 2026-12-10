@@ -85,10 +85,10 @@ jobs:
           node scripts/validate-pages-jekyll-output.js
           node .github/scripts/validate-pages-internal-docs.js
 
-      - name: Verify the packing assistant and budget calculator in Chrome
+      - name: Verify Saili’s planning tools in Chrome
         env:
           SEADAYS_BROWSER_TEST_SITE: _site
-        run: node --test .github/scripts/test-packing-assistant.js .github/scripts/test-budget-calculator.js
+        run: node --test .github/scripts/test-packing-assistant.js .github/scripts/test-budget-calculator.js .github/scripts/test-port-day-planner.js
 
       - name: Upload Pages artifact for PR inspection
         if: github.event_name == 'pull_request'

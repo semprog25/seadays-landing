@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## GR-12 Saili’s Port-Day Planner, 11 December 2026
+
+The noindex planner is linked from Meet Saili. Dated ship times, optional per-event UTC offsets, user estimates and a return buffer determine whether the ordered activities fit. One draft stays in the browser. The planner links to existing verified guides without importing trip-specific estimates. The [desktop and mobile evidence](../qa-evidence/gr-12-port-day-planner/) accompanies independent review against PR199 production `1f3f450a`.
+
 ## GR-11 scheduled blog reconciliation, 10 December 2026
 
 The [path ledger](../qa-evidence/gr-11-cruise-budget/generated-reconciliation.json) reconciles the 102 generated paths in `e07cc5ad` against verified production `0fc5dbbd`. It retains corroborated title, reading-time, image-label and canonical-navigation corrections and restores reviewed recommendation rankings, homepage copy and sitemap bytes. The calculator, packing assistant and review screenshots are preserved. PR199 returns to independent technical review.

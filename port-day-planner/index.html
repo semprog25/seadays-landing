@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="apple-itunes-app" content="app-id=6759758357">
+  <title>Saili’s Port-Day Planner | SeaDays</title>
+  <meta name="description" content="Plan a cruise day ashore around your ship’s schedule using your own travel, activity and return buffer estimates.">
+  <link rel="canonical" href="https://seadays.app/port-day-planner/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/checklist/css/checklist.css">
+  <link rel="stylesheet" href="/checklist/css/packing.css">
+  <link rel="stylesheet" href="/port-day-planner/css/planner.css">
+  <script src="/port-day-planner/js/planner.js" defer></script>
+</head>
+<body class="checklist-page checklist-hub port-planner">
+  <div class="content-layer">
+<!-- seadays-site-shell:header -->
+        <header class="header site-header">
+            <a class="header-brand" href="/" aria-label="SeaDays home">
+                <img src="/press/logos/seadays-logo-dark.png" alt="SeaDays" width="160" height="36" decoding="async">
+            </a>
+            <a class="header-cta" href="/download/?utm_source=seadays_web&amp;utm_medium=nav&amp;utm_campaign=organic_nav">Get SeaDays</a>
+            <nav class="header-nav" aria-label="Main navigation">
+                <a href="/blog/">Blog</a>
+                <a href="/#cruise-planning-tools">Features</a>
+                <a href="/ships/">Ships</a>
+                <a href="/ports/">Ports</a>
+                <a href="/press/">Press</a>
+            </nav>
+        </header>
+        <!-- seadays-site-shell:header-end seadays-site-shell -->
+
+    <main class="checklist-main" id="main-content">
+      <nav class="port-links" aria-label="Saili’s tools">
+        <a href="/meet-saili/#saili-checklists-title">Back to Meet Saili</a>
+        <a href="/checklist/port/">Port-day checklist</a>
+      </nav>
+
+      <section class="cl-packing" aria-labelledby="port-title">
+        <header class="cl-hero cl-pack-hero">
+          <div class="cl-hero-text">
+            <h1 id="port-title">Saili’s Port-Day Planner</h1>
+            <p class="cl-sub">See what fits between arrival and all aboard using your own estimates.</p>
+          </div>
+          <img class="cl-hero-saili" src="/checklist/img/saili-explorer.webp" width="369" height="480" alt="" decoding="async">
+        </header>
+
+        <p id="port-load" class="cl-pack-note">Enable JavaScript to calculate and save a plan in this browser.</p>
+
+        <form class="cl-pack-workspace port-workspace" id="port-plan" novalidate hidden>
+          <div class="port-editor">
+            <fieldset>
+              <legend>Ship schedule</legend>
+              <label class="port-field">Port <span>(optional)</span>
+                <input id="port-name" type="text" maxlength="80" autocomplete="off">
+              </label>
+              <p class="port-help" id="port-clock-help">Confirm times on board. Use one ship clock unless the offset changes. For overnight calls, enter the actual date for each time.</p>
+              <div class="port-dates" aria-describedby="port-clock-help" role="group" aria-label="Ship dates and times">
+                <label class="port-field">Arrival
+                  <input id="arrival" type="datetime-local" required aria-describedby="port-clock-help">
+                </label>
+                <label class="port-field">All aboard
+                  <input id="allAboard" type="datetime-local" required aria-describedby="port-clock-help">
+                </label>
+                <label class="port-field">Departure
+                  <input id="departure" type="datetime-local" required aria-describedby="port-clock-help">
+                </label>
+              </div>
+
+              <label class="port-clock-toggle">
+                <input id="useOffsets" type="checkbox" aria-controls="port-offsets">
+                My schedule uses different UTC offsets
+              </label>
+              <div id="port-offsets" hidden>
+                <p class="port-help" id="port-offset-help">Use the confirmed offset at each event, including any clock change. Enter a signed offset such as +02:00 or −05:00.</p>
+                <div class="port-dates">
+                  <label class="port-field">Arrival UTC offset
+                    <input id="arrivalOffset" type="text" placeholder="+00:00" autocomplete="off" aria-describedby="port-offset-help" disabled>
+                  </label>
+                  <label class="port-field">All-aboard UTC offset
+                    <input id="allAboardOffset" type="text" placeholder="+00:00" autocomplete="off" aria-describedby="port-offset-help" disabled>
+                  </label>
+                  <label class="port-field">Departure UTC offset
+                    <input id="departureOffset" type="text" placeholder="+00:00" autocomplete="off" aria-describedby="port-offset-help" disabled>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Travel and return buffer</legend>
+              <p class="port-help">Use your own estimates. Include time to get ashore, waiting for transport and getting back on board. Enter 0 for travel only if no time is needed.</p>
+              <div class="port-dates">
+                <label class="port-field">Outbound travel (min)
+                  <input id="outbound" type="text" inputmode="numeric" autocomplete="off" required>
+                </label>
+                <label class="port-field">Return travel (min)
+                  <input id="returnTravel" type="text" inputmode="numeric" autocomplete="off" required>
+                </label>
+                <label class="port-field">Return buffer (min)
+                  <input id="buffer" type="text" inputmode="numeric" autocomplete="off" required>
+                </label>
+              </div>
+              <p class="port-help">The buffer is extra time before all aboard. Enter at least 1 minute and allow for delays on your route.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Activities</legend>
+              <p class="port-help">Add stops in the order you plan to visit them. Include travel between stops separately.</p>
+              <div id="port-activities"></div>
+              <button id="port-add" class="cl-pack-button" type="button">Add activity</button>
+              <p class="port-help" id="port-limit" hidden>You’ve reached the 20-activity limit.</p>
+            </fieldset>
+
+            <button type="submit" class="cl-pack-button cl-pack-primary port-check">Check itinerary</button>
+          </div>
+
+          <section class="port-results" aria-labelledby="port-results-title">
+            <h2 id="port-results-title">Return plan</h2>
+            <p id="port-status" class="port-status" role="status" tabindex="-1">Enter your ship schedule and estimates, then check the itinerary.</p>
+            <div id="port-projection" hidden>
+              <p id="port-basis" class="port-help"></p>
+              <dl class="port-times">
+                <div><dt>Leave last stop by</dt><dd id="port-leave"></dd></div>
+                <div><dt>Estimated ship return</dt><dd id="port-return"></dd></div>
+                <div><dt>Be back by, with buffer</dt><dd id="port-target"></dd></div>
+              </dl>
+              <div id="port-timeline" hidden>
+                <h3>Estimated activity times</h3>
+                <ol id="port-stops"></ol>
+              </div>
+            </div>
+            <p class="port-help">Conditions can change. Follow the ship’s latest instructions and recheck transport, queues and tender times on the day.</p>
+            <div class="port-save">
+              <p id="port-storage" class="port-help" role="status">Edits are saved in this browser.</p>
+              <button id="port-clear" class="cl-pack-button" type="button">Clear plan</button>
+            </div>
+          </section>
+        </form>
+
+        <template id="port-stop-template">
+          <fieldset class="port-stop">
+            <legend></legend>
+            <label class="port-field">Activity name
+              <input data-field="name" type="text" maxlength="80" autocomplete="off" required>
+            </label>
+            <div class="port-stop-times">
+              <label class="port-field">Time at stop (min)
+                <input data-field="duration" type="text" inputmode="numeric" autocomplete="off" required>
+              </label>
+              <label class="port-field">Travel from previous stop (min)
+                <input data-field="transfer" type="text" inputmode="numeric" autocomplete="off">
+              </label>
+            </div>
+            <button type="button" class="cl-pack-button" data-remove>Remove activity</button>
+          </fieldset>
+        </template>
+      </section>
+
+      <section class="port-guides" aria-labelledby="port-guides-title">
+        <h2 id="port-guides-title">Research your port</h2>
+        <p class="port-help">Check the arrival and transport sections in SeaDays’ port guides. Confirm the terminal and travel times for your sailing before entering estimates.</p>
+        <ul class="port-links">
+          <li><a href="/ports/aalborg-denmark/#getting-there">Aalborg</a></li>
+          <li><a href="/ports/halifax-ns-canada/#getting-there">Halifax</a></li>
+          <li><a href="/ports/helsinki-finland/#getting-there">Helsinki</a></li>
+          <li><a href="/ports/">Browse all port guides</a></li>
+        </ul>
+      </section>
+    </main>
+
+<!-- seadays-site-shell:footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-shell">
+                    <div class="footer-brand">
+                        <a class="footer-brand-logo" href="/" aria-label="SeaDays home">
+                            <img src="/press/logos/seadays-logo-dark.png" alt="SeaDays" width="180" height="40" decoding="async">
+                        </a>
+                        <p class="footer-brand-desc">SeaDays is a cruise planning and community app for smarter voyages.</p>
+                        <p class="footer-brand-desc">Some illustrations and characters, including Saili, are created with AI tools.</p>
+                        <p class="footer-brand-desc">SeaDays is independent and not affiliated with or endorsed by any cruise line. Ship and cruise line names are trademarks of their owners.</p>
+                        <p class="footer-brand-meta">made with love from the port city of <span class="footer-hamburg">Hamburg <span aria-hidden="true">⚓</span></span></p>
+                        <ul class="footer-social">
+                            <li><a href="https://www.instagram.com/seadaysapp/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                            <li><a href="https://www.tiktok.com/@seadaysapp" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                            <li><a href="https://x.com/SeadaysApp" target="_blank" rel="noopener noreferrer">X</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-content">
+                        <div class="footer-section">
+                            <h4>Explore</h4>
+                            <ul>
+                                <li><a href="/ships/">Ships</a></li>
+                                <li><a href="/ports/">Ports</a></li>
+                                <li><a href="/blog/">Blog</a></li>
+                                <li><a href="/press/">Press</a></li>
+                                <li><a href="/#blog">From the blog</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Plan</h4>
+                            <ul>
+                                <li><a href="/cruise-planner/">Cruise Planner</a></li>
+                                <li><a href="/cruise-roll-calls/">Roll Calls</a></li>
+                                <li><a href="/cruise-community/">Cruise Community</a></li>
+                                <li><a href="/#cruise-passport">Cruise Passport</a></li>
+                                <li><a href="/download/?utm_source=seadays_web&amp;utm_medium=footer&amp;utm_campaign=organic_web">Get SeaDays</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section">
+                            <h4>SeaDays</h4>
+                            <ul>
+                                <li><a href="/about.html">About</a></li>
+                                <li><a href="/help.html">Help</a></li>
+                                <li><a href="/faq.html">FAQ</a></li>
+                                <li><a href="/contact.html">Contact</a></li>
+                                <li><a href="/meet-saili/">Meet Saili</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section">
+                            <h4>Sustainability</h4>
+                            <ul>
+                                <li><a href="/co2/">CO₂ Contribution</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-section footer-section--legal">
+                            <h4>Legal</h4>
+                            <ul>
+                                <li><a href="/privacy.html">Privacy</a></li>
+                                <li><a href="/security.html">Security</a></li>
+                                <li><a href="/terms.html">Terms</a></li>
+                                <li><a href="/cookies.html">Cookie Policy</a></li>
+                                <li><a href="/gdpr.html">GDPR</a></li>
+                                <li><a href="/impressum.html">Impressum</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-mobile-brand">
+                    <a class="footer-logo-mobile" href="/" aria-label="SeaDays home">
+                        <img src="/press/logos/seadays-logo-dark.png" alt="SeaDays" width="160" height="36" decoding="async">
+                    </a>
+                    <p class="footer-brand-desc">SeaDays is a cruise planning and community app for smarter voyages.</p>
+                    <p class="footer-brand-desc">Some illustrations and characters, including Saili, are created with AI tools.</p>
+                    <p class="footer-brand-desc">SeaDays is independent and not affiliated with or endorsed by any cruise line. Ship and cruise line names are trademarks of their owners.</p>
+                    <p class="footer-brand-meta">made with love from the port city of <span class="footer-hamburg">Hamburg <span aria-hidden="true">⚓</span></span></p>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>© 2026 SeaDays. All rights reserved.</p>
+                    <p class="footer-developer">Developed and built by <a href="https://semprog.de" target="_blank" rel="noopener">SEMPROG</a></p>
+                </div>
+            </div>
+        </footer>
+        <!-- seadays-site-shell:footer-end seadays-site-shell -->
+  </div>
+</body>
+</html>
