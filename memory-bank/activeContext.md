@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## GR-19 contextual planning links, 11 December 2026
+
+The existing packing and itinerary article overrides link to Saili’s Packing Assistant and Port-Day Planner at the relevant instructions. Five indexable entry pages were checked using the August and April Search Console records and the December Aalborg inspection. The app download CTAs, budget calculator link, and Aalborg excursion link and disclosure are preserved. The candidate is based on PR200 production `be378d97` and stops at independent draft review.
+
 ## GR-12 Saili’s Port-Day Planner, 11 December 2026
 
 The noindex planner is linked from Meet Saili. Dated ship times, optional per-event UTC offsets, user estimates and a return buffer determine whether the ordered activities fit. One draft stays in the browser. The planner links to existing verified guides without importing trip-specific estimates. The [desktop and mobile evidence](../qa-evidence/gr-12-port-day-planner/) accompanies independent review against PR199 production `1f3f450a`.
