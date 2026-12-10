@@ -1,5 +1,10 @@
 # Landing photography handoff
 
+## GR-11 scheduled blog reconciliation, 10 December 2026
+
+The [path ledger](../qa-evidence/gr-11-cruise-budget/generated-reconciliation.json) reconciles the 102 generated paths in `e07cc5ad` against verified production `0fc5dbbd`. It retains corroborated title, reading-time, image-label and canonical-navigation corrections and restores reviewed recommendation rankings, homepage copy and sitemap bytes. The calculator, packing assistant and review screenshots are preserved. PR199 returns to independent technical review.
+
+
 ## GR-11 Saili’s Cruise Budget Calculator, 10 December 2026
 
 The existing budget planner route now has a locally saved calculator. Each verified expense category can be entered for the whole party, per person or marked as included in another price. The calculator uses integer currency minor units, shows party and average totals and prints a breakdown. The feature generator and analytics postprocessor preserve the ad-free route. The [desktop and mobile evidence](../qa-evidence/gr-11-cruise-budget/) accompanies independent technical and visual review on verified production base `0fc5dbbd`.
