@@ -5,6 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const legacyReportStems = [
+  'PR81_FINAL_REVIEW',
   'STAGE44_BLOCKER_DIAGNOSIS',
   'STAGE49_RELEASE_REVIEW',
   'STAGE50_BUNDLE_RECONCILIATION',
@@ -34,6 +35,8 @@ const internalPaths = [
   'AGENTS.md',
   'AGENTS.html',
   'data/blog-body-overrides',
+  'blog-content-batch-29-seo-2026.md',
+  'blog-content-batch-29-seo-2026.html',
   'data/publish-gate-index-restore-manifest.json',
   'research/ports/v2026-11-09-repair48/README.md',
   'research/ports/v2026-11-09-repair48/index.html',

@@ -8,7 +8,7 @@ const { test } = require('node:test')
 const { validatePagesInternalDocs } = require('./validate-pages-internal-docs')
 const {
   reportsAndResearch,
-  editorialBuildInputs,
+  editorialSources,
 } = require('../../qa-evidence/legacy-internal-packaging/removed-artifact-paths.json')
 
 function makeFixture(t, files) {
@@ -31,7 +31,7 @@ for (const [file, blocked] of [
   ['AGENTS.html', 'AGENTS.html'],
   ['data/publish-gate-index-restore-manifest.json', 'data/publish-gate-index-restore-manifest.json'],
   ...reportsAndResearch.map(file => [file, file]),
-  ...editorialBuildInputs.map(file => [file, 'data/blog-body-overrides']),
+  ...editorialSources.map(file => [file, file.startsWith('data/blog-body-overrides/') ? 'data/blog-body-overrides' : file]),
   ['data/blog-body-overrides/future-fragment.html', 'data/blog-body-overrides'],
 ]) {
   test(`blocks an artifact containing ${file}`, (t) => {

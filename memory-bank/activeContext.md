@@ -2,7 +2,7 @@
 
 ## Legacy internal packaging correction, 10 December 2026
 
-The [packaging ledger](../qa-evidence/legacy-internal-packaging/README.md) binds 44 confirmed legacy report and research paths plus 69 blog generator inputs to the PR195 production archive. Jekyll exclusions and pre-upload regression checks remove the 113 paths from the review artifact. Source materials stay in Git. Passenger pages, public data, assets, advertising and the 171-URL indexing state are protected. Stop at independent technical review.
+The [packaging ledger](../qa-evidence/legacy-internal-packaging/README.md) binds 46 confirmed legacy report and research paths plus 71 editorial sources to the PR195 production archive. Jekyll exclusions and pre-upload regression checks remove the 117 paths from the review artifact. Source materials stay in Git. Passenger pages, public data, assets, advertising and the 171-URL indexing state are protected. Stop at independent technical review.
 
 ## GR-05 two-page indexing pilot, 10 December 2026
 
