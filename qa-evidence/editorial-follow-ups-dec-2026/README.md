@@ -1,0 +1,14 @@
+# December editorial follow-ups
+
+The draft starts at verified PR196 production `4fa2eba92ba3400763dec4029caa0d3ae30e6e2d`. It addresses the four deferred corrections from the GR-05 readiness report. [PR196 release evidence](https://github.com/semprog25/seadays-landing/pull/196#issuecomment-7595849284) · [GR-05 readiness report](https://github.com/semprog25/seadays-landing/pull/194#issuecomment-7575024070) · [Editorial quality standard](../../docs/editorial-quality-standard.md)
+
+| Target | Scoped correction |
+| --- | --- |
+| Tokyo / Yokohama | The authoritative quick fact reads “Yokohama: Osanbashi. Tokyo: Tokyo International Cruise Terminal (Aomi) or Harumi.” The Batch 04 lead, terminal transport, FAQ and indexing denial remain bound to the prior clearance. |
+| Edinburgh / South Queensferry | Entry guidance tells readers to check their nationality, travel document and itinerary with GOV.UK and their line. Keep the Hawes Pier, X99 and tender advice. [GOV.UK checker](https://www.gov.uk/check-uk-visa) |
+| Kiel | Replace generic documents copy with Germany’s official visa guidance and line instructions. Link the port’s terminal overview and directions next to the existing terminal cards. Keep Kiel in reserve with its existing indexing restriction. [German Federal Foreign Office](https://www.auswaertiges-amt.de/en/visa-service/215870-215870) · [Port of Kiel terminals](https://www.portofkiel.com/harbours-terminals.html) · [Port of Kiel directions](https://www.portofkiel.com/approach-connections.html) |
+| Cruise savings article | Use “Practical Ways to Check and Reduce Cruise Costs” at the existing canonical and legacy redirect. Remove promised savings amounts and broad cost claims. The drink-package example uses stated hypothetical figures and compares total charges. Publish the same headline across the article, search and social metadata, structured data, blog index, related cards and title-based links. |
+
+The three port records retain their research metadata and restrictions. The article’s authoritative title and reviewed body take precedence over stale CMS text. The existing card refresh updates referring pages and preserves their destination URLs. The scoped link rule updates only the previous title used as a label for this exact destination. Seven reviewed source fragments contain updated labels.
+
+The candidate preserves the same 171 unique sitemap URLs and updates only the savings article’s modification date in the sitemap. Its flat redirect, ads and existing CTA links stay in place. The source fragment remains excluded by PR196’s Pages rules. Verify the three ports and article through repeat regeneration, the visibility of the official links, structured metadata, the exact changed-path guard and full hosted artifact comparison before technical review.

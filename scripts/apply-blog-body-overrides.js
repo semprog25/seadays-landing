@@ -8,7 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
+const { extractArticleBodyFromPage, refreshReviewedBlogLinkTitles, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
 const { applyBlogStoreCtasToHtml } = require('./lib/blogStoreCta');
 
 const ROOT = path.join(__dirname, '..');
@@ -27,7 +27,7 @@ function escapeHtml(s) {
     .replace(/>/g, '&gt;');
 }
 
-function applyVisibleTitle(html, title) {
+function applyVisibleTitle(html, title, previousTitle) {
   const attr = escapeAttr(title);
   const text = escapeHtml(title);
   let next = html.replace(/<title>[^<]*<\/title>/, `<title>${text} | SeaDays</title>`);
@@ -38,6 +38,9 @@ function applyVisibleTitle(html, title) {
     /(<nav class="article-breadcrumbs"[\s\S]*?<span>)[^<]*(<\/span><\/nav>)/,
     `$1${text}$2`
   );
+  if (previousTitle) {
+    next = next.replace(`alt="${escapeAttr(previousTitle)}"`, () => `alt="${attr}"`);
+  }
   return next;
 }
 
@@ -172,7 +175,7 @@ function applyOverride(slug, meta) {
       : html.replace(/(<span>\d+ min read<\/span>)/, (_, readTime) => `${updated}\n            ${readTime}`);
   }
   if (meta && meta.title) {
-    html = applyVisibleTitle(html, String(meta.title));
+    html = applyVisibleTitle(html, String(meta.title), meta.previousTitle);
   }
   html = applyStructuredEditorialFields(html, meta || {}, plain);
   html = applyBlogStoreCtasToHtml(html, slug);
@@ -233,6 +236,22 @@ function refreshRelatedCards(metaAll, only) {
       // The blog index can carry reviewed card copy distinct from the article metadata.
       if (meta.indexCard && file === path.join(blogDir, 'index.html')) continue;
       html = refreshCardsForSlug(html, slug, meta.title || '', meta.description || '', meta.readMins);
+      if (meta.previousTitle) {
+        const originalBody = extractArticleBodyFromPage(html);
+        const refreshed = refreshReviewedBlogLinkTitles(html, { [slug]: meta });
+        if (originalBody && extractArticleBodyFromPage(refreshed)?.body !== originalBody.body) {
+          html = refreshed.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (tag, raw) => {
+            const data = JSON.parse(raw);
+            if (data['@type'] !== 'Article' || typeof data.articleBody !== 'string' || !data.articleBody.includes(meta.previousTitle)) {
+              return tag;
+            }
+            data.articleBody = data.articleBody.replaceAll(meta.previousTitle, meta.title);
+            return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+          });
+        } else {
+          html = refreshed;
+        }
+      }
     }
     if (html !== before) {
       fs.writeFileSync(file, html);

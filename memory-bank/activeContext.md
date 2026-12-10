@@ -1,8 +1,12 @@
 # Landing photography handoff
 
+## Four editorial follow-ups, 10 December 2026
+
+The [draft ledger](../qa-evidence/editorial-follow-ups-dec-2026/README.md) records the Tokyo quick fact, authoritative Edinburgh and Kiel entry guidance, Kiel terminal links and the corrected savings article title and claims. Sources, generated referring labels and the exact release scope are recorded for independent technical review. The 171 existing sitemap URLs and the three port publication restrictions are protected.
+
 ## Legacy internal packaging correction, 10 December 2026
 
-The [packaging ledger](../qa-evidence/legacy-internal-packaging/README.md) binds 46 confirmed legacy report and research paths plus 71 editorial sources to the PR195 production archive. Jekyll exclusions and pre-upload regression checks remove the 117 paths from the review artifact. Source materials stay in Git. Passenger pages, public data, assets, advertising and the 171-URL indexing state are protected. Stop at independent technical review.
+[PR196 production verification](https://github.com/semprog25/seadays-landing/pull/196#issuecomment-7595849284) records merge `4fa2eba92ba3400763dec4029caa0d3ae30e6e2d`. All 117 named Pages exclusions return HTTP 404. The production artifact matches the reviewed inventory and retains the 171-URL sitemap, pilot guides, Aalborg, protected publication states, 86 ad placements and disabled CMP.
 
 ## GR-05 two-page indexing pilot, 10 December 2026
 

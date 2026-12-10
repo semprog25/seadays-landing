@@ -87,3 +87,49 @@ test('disclosures and eligible sitemap URLs stay protected, including against a 
   assertSitemapTransition(old, '', () => false);
   assertSitemapTransition(old, old + '<url><loc>https://seadays.app/blog/new/</loc></url>', () => true);
 });
+
+test('reviewed title replaces stale contextual labels for the exact canonical destination', () => {
+  const slug = 'cruise-hacks-nobody-talks-about-that-save-you-hundreds';
+  const record = review[slug];
+  const href = `/blog/${slug}/`;
+  const fixture = [
+    `<a href="${href}" class="contextual-link">${record.previousTitle}</a>`,
+    `<a href="${href}">Compare expenses</a>`,
+    `<a href="/blog/other/">${record.previousTitle}</a>`,
+  ].join(' ');
+  const article = { id: 'existing-story', slug: 'existing-story', title: 'Cruise planning' };
+  const rendered = prepareBlogBodyForRender(article, fixture, [article], [], [], [], root);
+  assert.equal(rendered, fixture.replace(record.previousTitle, record.title));
+});
+
+test('scoped port changes preserve publication controls and render the authoritative arrival and entry guidance', () => {
+  const guides = require('../data/public-port-guides.json').byAppPortId;
+  const sitemap = read('sitemap.xml');
+  const page = (slug) => {
+    const html = read(`ports/${slug}/index.html`);
+    assert.match(html, /<meta name="robots" content="noindex,\s*follow">/);
+    assert.ok(html.includes(`<link rel="canonical" href="https://seadays.app/ports/${slug}/">`));
+    assert.ok(!sitemap.includes(`/ports/${slug}/`));
+    return html;
+  };
+  const section = (html, id) => html.match(new RegExp(`<section[^>]*id="${id}"[^>]*>[\\s\\S]*?</section>`))?.[0] || '';
+  const tokyo = page('tokyo-yokohama-japan');
+  const facts = section(tokyo, 'quick-facts');
+  assert.ok(facts.includes(guides.yokohama.gettingThere.quickFactSummary));
+  assert.doesNotMatch(facts, /Tokyo International Cruise…/);
+  assert.equal(guides.yokohama.researchImport.owner_indexing_authorized, false);
+  for (const [id, slug, repeat] of [
+    ['edinburgh', 'edinburgh-south-queensferry-united-kingdom', 'For Edinburgh,'],
+    ['kiel', 'kiel-germany', 'For Kiel,'],
+  ]) {
+    const entry = section(page(slug), 'entry-requirements');
+    const { entrySourceUrl, entrySourceLabel } = guides[id].politics;
+    assert.ok(entry.includes(`<a href="${entrySourceUrl}">${entrySourceLabel}</a>`));
+    assert.ok(!entry.includes(repeat));
+  }
+  const kiel = section(page('kiel-germany'), 'getting-there');
+  for (const field of ['terminalSource', 'transportSource']) {
+    const { label, url } = guides.kiel.gettingThere[field];
+    assert.ok(kiel.includes(`<a href="${url}">${label}</a>`));
+  }
+});

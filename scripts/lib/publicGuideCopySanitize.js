@@ -200,7 +200,7 @@ function preparePassengerGuideText(text, opts = {}) {
 function quickFactGettingSummary(guide) {
   const g = guide && guide.gettingThere;
   if (!g) return '';
-  const preferred = preparePassengerGuideText(g.distanceToCity || g.walkingTime || '', { label: 'quickFact' });
+  const preferred = preparePassengerGuideText(g.quickFactSummary || g.distanceToCity || g.walkingTime || '', { label: 'quickFact' });
   if (preferred && preferred.length <= MAX_QUICK_FACT_CHARS) return preferred;
   if (preferred) return `${preferred.slice(0, MAX_QUICK_FACT_CHARS - 1).replace(/\s+\S*$/, '').trim()}…`;
   const fallback = preparePassengerGuideText(g.fromTerminal || '', { label: 'quickFact' });
