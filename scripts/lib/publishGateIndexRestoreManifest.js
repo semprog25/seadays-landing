@@ -23,8 +23,7 @@ function loadApprovedRestoreManifest(repoRoot) {
   if (!fs.existsSync(p)) return null;
   try {
     const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-    const entries = Array.isArray(raw.entries) ? raw.entries : [];
-    return { ...raw, entries };
+    return hasOwnerApproval(raw) && Array.isArray(raw.entries) ? raw : null;
   } catch {
     return null;
   }
@@ -37,22 +36,23 @@ function findManifestEntry(manifest, kind, slug) {
   return manifest.entries.find((e) => e && e.kind === k && e.slug === s) || null;
 }
 
-/**
- * Fail-closed: no automatic restore from indexability or Oct audit CSV alone.
- */
-function isExplicitlyApprovedForIndexRestore(kind, slug, manifest) {
-  if (!isRestoreApplyEnabled()) return false;
-  if (typeof manifest?.approvedBy !== 'string' || !manifest.approvedBy.trim()) return false;
-  if (typeof manifest.approvedAt !== 'string' || !Number.isFinite(Date.parse(manifest.approvedAt))) return false;
-  return hasEligibleRestoreEntry(kind, slug, manifest);
+function hasOwnerApproval(manifest) {
+  return typeof manifest?.approvedBy === 'string' && Boolean(manifest.approvedBy.trim()) &&
+    typeof manifest.approvedAt === 'string' && Number.isFinite(Date.parse(manifest.approvedAt));
 }
 
-function hasEligibleRestoreEntry(kind, slug, manifest) {
+/** Restore only with the explicit apply setting and an owner-approved entry. */
+function isExplicitlyApprovedForIndexRestore(kind, slug, manifest) {
+  if (!isRestoreApplyEnabled() || !hasOwnerApproval(manifest)) return false;
   const entry = findManifestEntry(manifest, kind, slug);
-  if (!entry) return false;
-  const auditClass = String(entry.auditClass || '').trim();
-  if (!RESTORE_ALLOWED_AUDIT_CLASSES.has(auditClass)) return false;
-  return true;
+  return Boolean(entry && RESTORE_ALLOWED_AUDIT_CLASSES.has(entry.auditClass));
+}
+
+function restoreEntryLastmod(entry) {
+  const value = entry?.lastmod;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value ? value : '';
 }
 
 function loadOct27AuditClassMap(repoRoot) {
@@ -104,10 +104,10 @@ module.exports = {
   RESTORE_ALLOWED_AUDIT_CLASSES,
   classifySlugForRestoreProposal,
   findManifestEntry,
-  hasEligibleRestoreEntry,
   isExplicitlyApprovedForIndexRestore,
   isRestoreApplyEnabled,
   loadApprovedRestoreManifest,
   loadOct27AuditClassMap,
   manifestPath,
+  restoreEntryLastmod,
 };

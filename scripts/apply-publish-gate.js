@@ -1,12 +1,18 @@
 #!/usr/bin/env node
 'use strict';
 
+const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { evaluatePublishGate } = require('./lib/publishGate');
 const { replaceRobotsMeta } = require('./lib/adsenseIndexability');
 const { isPortSeoRedirectSlug } = require('./lib/portSeoRedirects');
-const { findManifestEntry } = require('./lib/publishGateIndexRestoreManifest');
+const {
+  isRestoreApplyEnabled,
+  loadOct27AuditClassMap,
+  restoreEntryLastmod,
+} = require('./lib/publishGateIndexRestoreManifest');
+const { isNoindexHtml } = require('./lib/sitemapIndexability');
 const { buildRestoreContext, mayRestorePageToIndex } = require('./lib/publishGateRestoreEligibility');
 const { assertHistoricalPolicyPublicationGate } = require('./lib/bulkPortPublication/historicalPolicyPublicationGate');
 
@@ -56,6 +62,61 @@ function addSitemapUrls(xml, urls) {
   return xml.replace('</urlset>', `${lines.join('\n')}\n</urlset>`);
 }
 
+function pageUrl({ kind, slug }) {
+  return `${BASE}/${kind === 'ship' ? 'ships' : 'ports'}/${slug}/`;
+}
+
+function restoreApprovedPages(repoRoot, ctx, pages, byFile) {
+  assert.ok(ctx.manifest?.entries.length, 'Explicit apply requires a signed, nonempty restore manifest');
+  const pagesByKey = new Map(pages.map((page) => [`${page.kind}:${page.slug}`, page]));
+  const auditClasses = loadOct27AuditClassMap(repoRoot);
+  const seen = new Set();
+
+  // Validate the entire manifest before touching any outputs.
+  const restores = ctx.manifest.entries.map((entry) => {
+    const key = `${entry?.kind}:${entry?.slug}`;
+    assert.ok(!seen.has(key), `Duplicate restore entry ${key}`);
+    seen.add(key);
+    const page = pagesByKey.get(key);
+    assert.ok(page && auditClasses.get(key) === entry.auditClass, `Invalid restore entry ${key}`);
+    const gateIssues = byFile.get(page.file)?.issues || ['missing'];
+    const eligible = mayRestorePageToIndex(page, { ...ctx, gateIssues, html: page.html });
+    assert.ok(eligible, `Ineligible restore entry ${key}${gateIssues.length ? `: ${gateIssues.join(', ')}` : ''}`);
+
+    const url = pageUrl(page);
+    const [head] = page.html.split(/<\/head>/i, 1);
+    const canonicals = [...head.matchAll(/<link rel="canonical" href="([^"]+)">/gi)];
+    assert.deepEqual(canonicals.map((match) => match[1]), [url], `Expected self-canonical for ${key}`);
+    const robots = [...head.matchAll(/<meta name="robots" content="([^"]+)">/gi)];
+    assert.equal(robots.length, 1, `Expected one robots directive for ${key}`);
+    assert.match(robots[0][1], /^(noindex|index),\s*follow$/i, `Unexpected robots directive for ${key}`);
+    const html = replaceRobotsMeta(page.html, 'index, follow');
+    assert.ok(!isNoindexHtml(html), `Conflicting noindex for ${key}`);
+
+    const lastmod = restoreEntryLastmod(entry);
+    assert.ok(entry.lastmod === undefined || lastmod, `Invalid lastmod for ${key}`);
+    return { page, html, url, lastmod: lastmod || undefined };
+  });
+
+  const sitemapPath = path.join(repoRoot, 'sitemap.xml');
+  const before = fs.readFileSync(sitemapPath, 'utf8');
+  assert.match(before, /<\/urlset>\s*$/, 'Missing sitemap URL set');
+  const existingUrls = [...before.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(new Set(existingUrls).size, existingUrls.length, 'Duplicate URL in existing sitemap');
+  const after = addSitemapUrls(before, restores);
+  const expectedUrls = new Set([...existingUrls, ...restores.map(({ url }) => url)]);
+  const actualUrls = [...after.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(actualUrls.length, expectedUrls.size, 'Unexpected restore sitemap count');
+  assert.deepEqual(new Set(actualUrls), expectedUrls, 'Unexpected restore sitemap URLs');
+
+  for (const { page, html } of restores) {
+    if (html !== page.html) fs.writeFileSync(page.file, html, 'utf8');
+  }
+  if (after !== before) fs.writeFileSync(sitemapPath, after, 'utf8');
+  console.log(`[publish-gate] approved restore entries=${restores.length} sitemap=${actualUrls.length}`);
+  for (const { url } of restores) console.log(`[publish-gate] approved ${url}`);
+}
+
 function main() {
   const repoRoot = path.join(__dirname, '..');
   const { isBannerOnlyPortsRegenScope } = require('./lib/portsRegenScope');
@@ -68,10 +129,13 @@ function main() {
   const pages = [...listPages(repoRoot, 'port'), ...listPages(repoRoot, 'ship')];
   const results = evaluatePublishGate(pages);
   const byFile = new Map(results.map((row) => [row.file, row]));
+  if (isRestoreApplyEnabled()) {
+    assert.ok(!preserveSitemap, 'Cannot apply an index restore in banner-only scope');
+    return restoreApprovedPages(repoRoot, ctx, pages, byFile);
+  }
+
   const drop = new Set();
-  const restore = [];
   let downgraded = 0;
-  let restored = 0;
   let failing = 0;
 
   for (const page of pages) {
@@ -85,40 +149,28 @@ function main() {
       html = replaceRobotsMeta(html, 'noindex, follow');
       fs.writeFileSync(page.file, html, 'utf8');
       downgraded += 1;
-    } else if (
-      isNoindex(html) &&
-      mayRestorePageToIndex(page, { ...ctx, gateIssues, html: page.html })
-    ) {
-      html = replaceRobotsMeta(html, 'index, follow');
-      fs.writeFileSync(page.file, html, 'utf8');
-      restored += 1;
-      const { lastmod } = findManifestEntry(ctx.manifest, page.kind, page.slug);
-      restore.push({
-        url: `${BASE}/${page.kind === 'ship' ? 'ships' : 'ports'}/${page.slug}/`,
-        lastmod: typeof lastmod === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : undefined,
-      });
     }
     if (isNoindex(html) || refresh) {
-      drop.add(`${BASE}/${page.kind === 'ship' ? 'ships' : 'ports'}/${page.slug}/`);
+      drop.add(pageUrl(page));
     }
   }
 
   if (!preserveSitemap) {
     const sitemapPath = path.join(repoRoot, 'sitemap.xml');
     const before = fs.readFileSync(sitemapPath, 'utf8');
-    const after = addSitemapUrls(dropSitemapUrls(before, drop), restore);
+    const after = dropSitemapUrls(before, drop);
     if (after !== before) fs.writeFileSync(sitemapPath, after, 'utf8');
     const locs = (after.match(/<loc>/g) || []).length;
     console.log(
-      `[publish-gate] pages=${pages.length} failing=${failing} downgraded=${downgraded} restored=${restored} sitemap=${locs} droppedCandidates=${drop.size}`
+      `[publish-gate] pages=${pages.length} failing=${failing} downgraded=${downgraded} restored=0 sitemap=${locs} droppedCandidates=${drop.size}`
     );
   } else {
     console.log(
-      `[publish-gate] pages=${pages.length} failing=${failing} downgraded=${downgraded} restored=${restored} sitemap=unchanged droppedCandidates=${drop.size}`
+      `[publish-gate] pages=${pages.length} failing=${failing} downgraded=${downgraded} restored=0 sitemap=unchanged droppedCandidates=${drop.size}`
     );
   }
 }
 
 if (require.main === module) main();
 
-module.exports = { addSitemapUrls, dropSitemapUrls, listPages };
+module.exports = { dropSitemapUrls };

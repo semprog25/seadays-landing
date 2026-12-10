@@ -1,19 +1,22 @@
 {
-  "profile": "gr-05-two-page-indexing-pilot",
+  "profile": "gr-05-two-page-indexing-release",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/scripts/prepare-gr-05-indexing-review.js",
-    ".github/workflows/pages.yml",
+    ".github/scripts/test-pages-internal-docs.js",
+    ".github/scripts/validate-pages-internal-docs.js",
+    "_config.yml",
     "data/landing-cruise-content-overrides.json",
     "data/public-port-guides.json",
+    "data/publish-gate-index-restore-manifest.json",
     "memory-bank/activeContext.md",
     "ports/halifax-ns-canada/index.html",
     "ports/helsinki-finland/index.html",
     "qa-evidence/gr-05-index-pilot/README.md",
-    "qa-evidence/gr-05-index-pilot/restore-manifest.json",
     "scripts/apply-publish-gate.js",
+    "scripts/generateBlogs.js",
     "scripts/lib/portGuideSections.js",
     "scripts/lib/publishGateIndexRestoreManifest.js",
-    "scripts/lib/publishGateRestoreEligibility.js"
+    "scripts/lib/publishGateRestoreEligibility.js",
+    "sitemap.xml"
   ]
 }

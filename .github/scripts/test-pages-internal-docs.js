@@ -44,9 +44,13 @@ test('accepts a clean artifact with similar public path names', (t) => {
   assert.equal(result.status, 0, result.stderr)
 })
 
-test('blocks a duplicate public copy of the new GR-04 article source', (t) => {
-  const file = 'data/blog-body-overrides/the-rise-of-digital-nomads-on-cruise-ships-hype-reality-and-wifi-economics.html'
-  const result = validateFixture(t, ['index.html', file])
-  assert.equal(result.status, 1, result.stderr)
-  assert.ok(result.stderr.includes(`${file} must not be served from Pages`), result.stderr)
-})
+for (const file of [
+  'data/blog-body-overrides/the-rise-of-digital-nomads-on-cruise-ships-hype-reality-and-wifi-economics.html',
+  'data/publish-gate-index-restore-manifest.json',
+]) {
+  test(`blocks an artifact containing ${file}`, (t) => {
+    const result = validateFixture(t, ['index.html', file])
+    assert.equal(result.status, 1, result.stderr)
+    assert.ok(result.stderr.includes(`${file} must not be served from Pages`), result.stderr)
+  })
+}
