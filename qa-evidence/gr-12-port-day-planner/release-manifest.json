@@ -79,11 +79,15 @@
     "meet-saili/index.html",
     "port-day-planner/css/planner.css",
     "port-day-planner/index.html",
-    "port-day-planner/js/planner.js"
+    "port-day-planner/js/planner.js",
+    "scripts/lib/analyticsSnippet.js"
   ],
   "manifestSelfHash": "The manifest is bound by the reviewed Git tree.",
   "expectedProductionPushClassification": {
     "channel": "skip",
     "generate_args": ""
-  }
+  },
+  "expectedBuildRevisionOnlyPaths": [
+    "data/catalog-image-verified-fixtures/index.html"
+  ]
 }
