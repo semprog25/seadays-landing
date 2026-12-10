@@ -1,10 +1,14 @@
 # Landing photography handoff
 
+## Legacy internal packaging correction, 10 December 2026
+
+The [packaging ledger](../qa-evidence/legacy-internal-packaging/README.md) binds 46 confirmed legacy report and research paths plus 71 editorial sources to the PR195 production archive. Jekyll exclusions and pre-upload regression checks remove the 117 paths from the review artifact. Source materials stay in Git. Passenger pages, public data, assets, advertising and the 171-URL indexing state are protected. Stop at independent technical review.
+
 ## GR-05 two-page indexing pilot, 10 December 2026
 
 [PR194 production verification](https://github.com/semprog25/seadays-landing/pull/194#issuecomment-7574774309) established base `16d817208c217ce66a362e4d109a613b7f77f13d`. The [reviewed readiness report](https://github.com/semprog25/seadays-landing/pull/194#issuecomment-7575024070) supplies the publication history, URL-level evidence and pilot recommendations.
 
-The [GR-05 pilot](../qa-evidence/gr-05-index-pilot/README.md) updates Helsinki and Halifax with official links and authoritative descriptions. Sharan approved production indexing for those two guides at 13:21 CET on 10 December 2026, subject to successful final technical review. The [signed manifest](../data/publish-gate-index-restore-manifest.json) supplies the regular explicit restore command. Both guides are indexable in the committed release candidate and the sitemap has 171 URLs. The temporary preview workflow was removed. Aalborg, the other 310 improved ports, the 17 evidence holds, five excluded aliases and existing indexing denials stay protected. Tokyo, Edinburgh, wider links, the savings headline and legacy packaging remain separate follow-ups. Stop at independent technical review.
+[PR195 production verification](https://github.com/semprog25/seadays-landing/pull/195#issuecomment-7586439062) records release `78ff0f608a02186ed74a8ace41e09b62cddb916c` with exact reviewed-tree parity and successful production workflows. Helsinki and Halifax are indexable with a 171-URL sitemap and unchanged Aalborg, holds, aliases and denials. The signed restore manifest returns HTTP 404. Search Console’s live tests passed and confirmed one queued request for each guide. Tokyo, Edinburgh, broader source links and the savings headline remain separate follow-ups.
 
 ## GR-04 blog editorial decisions, 10 December 2026
 
