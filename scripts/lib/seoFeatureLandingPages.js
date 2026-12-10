@@ -1,6 +1,7 @@
 'use strict';
 
 const { getAnalyticsHeadHtml } = require('./analyticsSnippet');
+const { buildBudgetCalculatorMarkup } = require('./budgetCalculatorMarkup');
 const { getFaviconHeadHtml } = require('./faviconHead');
 const { PLAY_STORE_URL, APP_STORE_URL, downloadPagePath } = require('./storeLinks');
 const { GUIDE_BY_SLUG } = require('./featureLandingGuideContent');
@@ -94,17 +95,14 @@ const FEATURE_PAGES_RAW = [
   },
   {
     slug: 'cruise-budget-planner',
-    title: 'Cruise Budget Planner',
-    h1: 'Track Your Cruise Budget Before and During the Voyage',
-    subtitle:
-      'See the real cost of your cruise—fare, excursions, drinks, and onboard spending—in one cruise budget planner made for vacationers.',
+    title: 'Cruise Budget Planner and Calculator',
     readingLead: [
       'The fare on the booking page is not the cost of the trip. Wi-Fi, drinks, excursions, transfers, and port-day cash sit in different places, and the cabin folio only shows the charges you put on the ship after you board.',
       'The method below separates those stacks so a calm folio does not hide a prepaid package or a single expensive port. Prices vary by line and sailing — use your own booking, not a sample total from someone else’s week.',
     ],
     primaryKeyword: 'cruise budget planner',
     metaDescription:
-      'Track cruise expenses, excursions, onboard spending, and trip budgets with SeaDays Voyage Analytics—the cruise budget planner for smarter spending.',
+      'Estimate your cruise budget with your own fares, taxes and expenses. See the party total, cost per person and cost per night, then print your breakdown.',
     ctaLabel: 'Track Your Cruise Budget',
     bullets: [
       'Trip-level and daily spending visibility',
@@ -274,6 +272,7 @@ function buildPageJsonLd(page) {
 }
 
 function buildFeatureLandingPageHtml(page) {
+  const hasBudgetCalculator = page.slug === 'cruise-budget-planner';
   const canonical = `${BASE_URL}/${page.slug}/`;
   const title = `SeaDays – ${page.title}`;
   const jsonLd = JSON.stringify(buildPageJsonLd(page));
@@ -331,7 +330,7 @@ function buildFeatureLandingPageHtml(page) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-${getAnalyticsHeadHtml()}
+${getAnalyticsHeadHtml(page.slug + '/index.html')}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="${canonical}">
@@ -354,7 +353,9 @@ ${getFaviconHeadHtml()}
   <meta name="twitter:description" content="${escapeHtml(page.metaDescription)}">
   <meta name="twitter:image" content="${OG_IMAGE}">
   <script type="application/ld+json">${jsonLd}</script>
-  ${getSiteShellCssLinkHtml()}
+  ${getSiteShellCssLinkHtml()}${hasBudgetCalculator ? `
+  <link rel="stylesheet" href="/cruise-budget-planner/css/budget.css">
+  <script src="/cruise-budget-planner/js/budget.js" defer></script>` : ''}
   <style id="site-shell-page-pad">body > .container, body > .content-layer { padding-top: 88px; }</style>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -403,12 +404,12 @@ ${getFaviconHeadHtml()}
 </head>
 <body>
   ${getSiteHeaderHtml({ page: 'default' })}
-  <div class="container">
+  ${hasBudgetCalculator ? '<main class="container budget-page" id="main-content">' : '<div class="container">'}
     <a href="/" class="back-link" aria-label="Back to SeaDays home">← Back to Home</a>
-    <header class="header">
+    ${hasBudgetCalculator ? buildBudgetCalculatorMarkup() : `<header class="header">
       <h1>${escapeHtml(page.h1)}</h1>
       <p class="subtitle">${escapeHtml(page.subtitle)}</p>
-    </header>
+    </header>`}
     <section class="reading-lead">
       ${leadHtml}
     </section>
@@ -433,12 +434,13 @@ ${getFaviconHeadHtml()}
       </ul>
     </section>
     <section class="cta-section" aria-label="SeaDays app">
-      <h2>Optional: keep this in SeaDays</h2>
-      <p>The guide above stands on its own. When you want the itinerary, notes, and roll call in one place, open the app.</p>
+      ${hasBudgetCalculator ? `<h2>Track spending in the SeaDays app</h2>
+      <p>Use Voyage Analytics to track expenses during your cruise. Your calculator entries stay in this browser.</p>` : `<h2>Optional: keep this in SeaDays</h2>
+      <p>The guide above stands on its own. When you want the itinerary, notes, and roll call in one place, open the app.</p>`}
       <p>Free to use, with optional paid upgrades.</p>
-      <p><a class="cta-text-link" href="${downloadPagePath({ source: 'seadays_web', medium: 'feature', campaign: 'feature_landing' })}">${escapeHtml(page.ctaLabel)}</a></p>
+      <p${hasBudgetCalculator ? ' class="seadays-contextual-cta"' : ''}><a class="cta-text-link" href="${downloadPagePath({ source: 'seadays_web', medium: 'feature', campaign: 'feature_landing' })}">${escapeHtml(page.ctaLabel)}</a></p>
     </section>
-  </div>
+  ${hasBudgetCalculator ? '</main>' : '</div>'}
   ${getSiteFooterHtml()}
 </body>
 </html>`;

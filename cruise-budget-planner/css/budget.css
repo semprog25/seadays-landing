@@ -1,0 +1,236 @@
+body > .container.budget-page {
+  width: min(940px, 100%);
+  padding: clamp(18px, 3vw, 36px) 16px 70px;
+}
+
+.budget-page > .back-link {
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: #eee;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
+.budget-page > .back-link:hover { text-decoration: underline; }
+
+.budget-calculator {
+  overflow: hidden;
+  margin-bottom: 28px;
+  border: 1px solid #353535;
+  border-radius: 24px;
+  background: #141414;
+  line-height: 1.45;
+}
+
+.budget-calculator [hidden],
+.budget-print-sheet { display: none; }
+
+.budget-hero {
+  position: relative;
+  padding: clamp(24px, 5vw, 40px);
+  background: linear-gradient(118deg, #7a001b 0%, #a70026 62%, #bf002b 100%);
+}
+
+.budget-hero > div { position: relative; z-index: 1; width: 76%; }
+.budget-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(27px, 6vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.budget-hero p { max-width: 380px; color: #fff; }
+
+.budget-hero img {
+  position: absolute;
+  right: clamp(2px, 4vw, 42px);
+  bottom: 0;
+  width: clamp(84px, 18vw, 142px);
+  height: auto;
+}
+
+.budget-load,
+.budget-workspace { padding: clamp(16px, 4vw, 30px); }
+
+.budget-workspace {
+  display: grid;
+  grid-template-areas: "trip" "summary" "costs";
+  gap: 20px;
+}
+
+.budget-workspace h2 { margin: 0 0 9px; font-size: 20px; line-height: 1.25; }
+.budget-trip { grid-area: trip; }
+.budget-costs { grid-area: costs; }
+
+.budget-trip-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.budget-trip-fields label:first-child { grid-column: 1 / -1; }
+.budget-trip-fields label,
+.budget-expense label { color: #eee; font-size: 14px; font-weight: 700; }
+.budget-trip-fields input,
+.budget-trip-fields select { margin-top: 5px; }
+
+.budget-workspace input,
+.budget-workspace select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #666;
+  border-radius: 10px;
+  background: #0a0a0a;
+  color: #fff;
+  color-scheme: dark;
+  font: inherit;
+  font-size: 16px;
+}
+
+.budget-workspace input { font-variant-numeric: tabular-nums; }
+.budget-workspace input:disabled { opacity: 0.45; }
+.budget-workspace [aria-invalid="true"] { border-color: #ff829b; }
+
+.budget-help,
+.budget-error {
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d3d3d3;
+}
+
+.budget-error { color: #ff9aab; }
+.budget-costs > .budget-help { margin: 0 0 10px; }
+
+.budget-expense {
+  display: grid;
+  gap: 5px 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #353535;
+}
+
+.budget-expense-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.budget-expense .budget-error { grid-column: 1 / -1; margin: 0; }
+
+.budget-summary {
+  grid-area: summary;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #454545;
+  border-radius: 15px;
+  background: #1d1b1b;
+}
+
+.budget-amounts { font-variant-numeric: tabular-nums; }
+.budget-amounts > div {
+  padding: 9px 0;
+  border-bottom: 1px solid #414141;
+}
+
+.budget-amounts dt { font-weight: 700; }
+.budget-amounts dt span { color: #c4c4c4; font-weight: 400; }
+.budget-amounts dd { margin: 0; overflow-wrap: anywhere; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.budget-amounts .budget-party dd { font-size: clamp(23px, 4vw, 32px); }
+.budget-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+.budget-button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #515151;
+  border-radius: 10px;
+  background: #222;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.budget-button:hover:enabled { background: #353535; border-color: #9c9c9c; }
+.budget-button:disabled { opacity: 0.6; cursor: default; }
+.budget-primary { border-color: #c9002b; background: #c9002b; }
+.budget-primary:hover:enabled { border-color: #ad0025; background: #ad0025; }
+
+.budget-calculator :focus-visible,
+.budget-page > .back-link:focus-visible {
+  outline: 2px solid #ff8da4;
+  outline-offset: 3px;
+}
+
+#budget-total-heading { scroll-margin-top: 100px; }
+
+.budget-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: #fff;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 700px) {
+  .budget-workspace {
+    grid-template-columns: minmax(0, 1.7fr) minmax(230px, 1fr);
+    grid-template-areas: "trip summary" "costs summary";
+    align-items: start;
+    column-gap: 26px;
+  }
+
+  .budget-summary { padding: 18px; }
+  .budget-trip-fields { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); }
+  .budget-trip-fields label:first-child { grid-column: auto; }
+  .budget-expense { grid-template-columns: minmax(78px, 0.65fr) minmax(0, 1.35fr); }
+  .budget-jump { display: none; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+
+  html, body { background: #fff !important; color: #000 !important; }
+  body:has(.budget-page) > :not(.budget-page),
+  .budget-page > :not(.budget-calculator),
+  .budget-hero p,
+  .budget-hero img,
+  .budget-load,
+  .budget-workspace { display: none !important; }
+
+  body > .container.budget-page,
+  .budget-calculator,
+  .budget-hero {
+    display: block;
+    overflow: visible;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #000;
+  }
+
+  .budget-hero > div { width: auto; }
+  .budget-hero h1 { font-size: 22pt; }
+  .budget-print-sheet:not([hidden]) { display: block; }
+  .budget-print-sheet h2 { font-size: 14pt; }
+  .budget-print-sheet dl {
+    display: grid;
+    grid-template-columns: max-content auto;
+    gap: 3px 14px;
+    margin: 8px 0 12px;
+  }
+
+  .budget-print-sheet table { width: 100%; border-collapse: collapse; }
+  .budget-print-sheet caption { text-align: left; font-weight: 700; }
+  .budget-print-sheet th,
+  .budget-print-sheet td { padding: 5px 8px; border-bottom: 1px solid #aaa; text-align: left; }
+  .budget-print-sheet :is(th, td):nth-child(n+3) { text-align: right; }
+  .budget-print-sheet tr { break-inside: avoid; }
+}

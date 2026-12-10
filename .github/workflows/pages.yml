@@ -85,10 +85,10 @@ jobs:
           node scripts/validate-pages-jekyll-output.js
           node .github/scripts/validate-pages-internal-docs.js
 
-      - name: Verify the packing assistant and ad-free pages in Chrome
+      - name: Verify the packing assistant and budget calculator in Chrome
         env:
-          PACKING_TEST_SITE: _site
-        run: node --test .github/scripts/test-packing-assistant.js
+          SEADAYS_BROWSER_TEST_SITE: _site
+        run: node --test .github/scripts/test-packing-assistant.js .github/scripts/test-budget-calculator.js
 
       - name: Upload Pages artifact for PR inspection
         if: github.event_name == 'pull_request'

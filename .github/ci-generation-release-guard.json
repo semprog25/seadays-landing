@@ -1,18 +1,19 @@
 {
-  "profile": "gr-10-saili-packing-assistant",
+  "profile": "gr-11-saili-cruise-budget-calculator",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
+    ".github/scripts/run-chrome-regression.js",
+    ".github/scripts/test-budget-calculator.js",
     ".github/scripts/test-packing-assistant.js",
     ".github/workflows/pages.yml",
-    "checklist/css/packing.css",
-    "checklist/index.html",
-    "checklist/js/packing.js",
-    "meet-saili/index.html",
+    "cruise-budget-planner/css/budget.css",
+    "cruise-budget-planner/index.html",
+    "cruise-budget-planner/js/budget.js",
     "memory-bank/activeContext.md",
-    "qa-evidence/gr-10-packing-assistant/meet-saili-desktop.png",
-    "qa-evidence/gr-10-packing-assistant/meet-saili-mobile.png",
-    "qa-evidence/gr-10-packing-assistant/packing-desktop.png",
-    "qa-evidence/gr-10-packing-assistant/packing-mobile.png",
-    "scripts/lib/analyticsSnippet.js"
+    "qa-evidence/gr-11-cruise-budget/budget-desktop.png",
+    "qa-evidence/gr-11-cruise-budget/budget-mobile.png",
+    "scripts/lib/analyticsSnippet.js",
+    "scripts/lib/budgetCalculatorMarkup.js",
+    "scripts/lib/seoFeatureLandingPages.js"
   ]
 }
