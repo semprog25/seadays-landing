@@ -2,58 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-<!-- SeaDays analytics: GA4 G-WSQDQ33QZD + Consent Mode v2 -->
-<meta name="google-adsense-account" content="ca-pub-3084834499411817">
 <meta name="apple-itunes-app" content="app-id=6759758357">
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  analytics_storage: 'denied',
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  wait_for_update: 500
-});
-</script>
-<script>
-(function(){
-  if (window.__SEADAYS_GOOGLE_CMP_INTEGRATION__ !== true) return;
-  window.__SEADAYS_GOOGLE_CMP_HEAD_BOOTSTRAP__ = true;
-  window.googlefc = window.googlefc || {};
-  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-  window.googlefc.callbackQueue.push({
-    CONSENT_MODE_DATA_READY: function () {
-      window.__SEADAYS_GOOGLE_CMP_CONSENT_MODE_READY__ = true;
-      if (typeof window.seadaysOnGoogleCmpReady === 'function') window.seadaysOnGoogleCmpReady();
-    }
-  });
-  window.adsbygoogle = window.adsbygoogle || [];
-  window.adsbygoogle.pauseAdRequests = 1;
-  if (!document.getElementById('seadays-google-cmp-bridge')) {
-    var bridge = document.createElement('script');
-    bridge.id = 'seadays-google-cmp-bridge';
-    bridge.src = '/assets/js/seadays-google-cmp.js';
-    bridge.async = false;
-    document.head.appendChild(bridge);
-  }
-  if (document.getElementById('seadays-adsense-script')) return;
-  var s = document.createElement('script');
-  s.id = 'seadays-adsense-script';
-  s.async = true;
-  s.crossOrigin = 'anonymous';
-  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent('ca-pub-3084834499411817');
-  document.head.appendChild(s);
-})();
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WSQDQ33QZD"></script>
-<script>
-gtag('js', new Date());
-gtag('config', 'G-WSQDQ33QZD');
-window.__SEADAYS_GA_READY__ = true;
-</script>
-<script src="/assets/js/seadays-analytics.js" defer></script>
-<script src="/assets/js/seadays-download.js" defer></script>
 
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -286,7 +235,7 @@ window.__SEADAYS_GA_READY__ = true;
         <div class="ms-wrap">
           <div class="ms-checklists-head ms-reveal">
             <h2 id="saili-checklists-title">Saili’s free checklists</h2>
-            <p class="ms-section-copy">Free printable tip sheets for your next cruise — download, print, or keep on your phone.</p>
+            <p class="ms-section-copy">Build a packing list for your next cruise or download a printable port-day checklist.</p>
           </div>
           <div class="ms-checklist-cards">
             <article class="ms-checklist-card ms-reveal">
@@ -314,15 +263,24 @@ window.__SEADAYS_GA_READY__ = true;
               </p>
             </article>
 
-            <article class="ms-checklist-card ms-checklist-card--soon ms-reveal" aria-disabled="true">
-              <div class="ms-checklist-card-inner">
-                <div class="ms-checklist-cover ms-checklist-cover--placeholder" aria-hidden="true"></div>
+            <article class="ms-checklist-card ms-reveal">
+              <a class="ms-checklist-card-link" href="/checklist/#packing-assistant">
+                <img
+                  class="ms-checklist-cover"
+                  src="/checklist/img/saili-explorer.webp"
+                  width="369"
+                  height="480"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
                 <div class="ms-checklist-body">
-                  <span class="ms-checklist-pill">Coming soon</span>
-                  <h3>Packing checklist</h3>
-                  <p>What to pack — and what most passengers forget.</p>
+                  <span class="ms-checklist-pill">Interactive checklist</span>
+                  <h3>Saili’s Packing Assistant</h3>
+                  <p>Build a cruise packing list, check off what’s packed and print a copy.</p>
+                  <span class="ms-checklist-cta">Start packing</span>
                 </div>
-              </div>
+              </a>
             </article>
 
             <article class="ms-checklist-card ms-checklist-card--soon ms-reveal" aria-disabled="true">

@@ -128,6 +128,12 @@ function stripAnalyticsFromHtml(html) {
 function injectAnalyticsHead(html, relativePath) {
   if (!html || typeof html !== 'string') return html;
 
+  // These pages intentionally use only first-party page scripts. In particular,
+  // the CMP bootstrap would load AdSense even when there are no ad slots.
+  if (relativePath === 'checklist/index.html' || relativePath === 'meet-saili/index.html') {
+    return ensureAppleItunesAppMeta(stripAnalyticsFromHtml(html).replace(ADSENSE_ACCOUNT_META_RE, ''));
+  }
+
   // The two dedicated disclosure pages must remain readable without consent tags.
   if (relativePath === 'privacy.html' || relativePath === 'cookies.html') {
     return ensureAppleItunesAppMeta(ensureAdsenseAccountMeta(stripAnalyticsFromHtml(html)));

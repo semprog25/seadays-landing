@@ -1,5 +1,10 @@
 # Landing photography handoff
 
+## GR-10 Saili’s Packing Assistant, 10 December 2026
+
+The checklist hub now builds and prints one browser-local list from four safe app templates. Meet Saili links to the assistant from its packing slot. Both pages omit advertising, CMP and analytics tags, and the shared head injector preserves that state. The original port-day checklist and direct app download links are available. The [desktop and mobile evidence](../qa-evidence/gr-10-packing-assistant/) accompanies independent technical and visual review on production base `e866c82b`. The two existing routes and 171 sitemap URLs are preserved.
+
+
 ## Four editorial follow-ups, 10 December 2026
 
 The [draft ledger](../qa-evidence/editorial-follow-ups-dec-2026/README.md) records the Tokyo quick fact, authoritative Edinburgh and Kiel entry guidance, Kiel terminal links and the corrected savings article title and claims. Sources, generated referring labels and the exact release scope are recorded for independent technical review. The 171 existing sitemap URLs and the three port publication restrictions are protected.
