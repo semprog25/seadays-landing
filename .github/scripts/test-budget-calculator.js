@@ -192,7 +192,9 @@ async function exerciseBudget() {
 
     input('accommodation', 'bad');
     check(amount('party-total') === '—' && q('accommodation').getAttribute('aria-invalid') && q('print').disabled, 'Invalid amount leaves a misleading total');
+    check(q('accommodation').getAttribute('aria-describedby') === 'budget-accommodation-error', 'Invalid amount has no accessible description');
     await open();
+    check(!q('accommodation').hasAttribute('aria-describedby') && !q('passengers').hasAttribute('aria-describedby'), 'Valid fields keep stale error descriptions');
     check(q('accommodation').value === '120.50', 'Invalid edit overwrote the last saved budget');
     check(q('fare').value === '400.01' && q('taxes').value === '60' && q('taxes').disabled, 'Amount or inclusion missing after reload');
     input('currency', 'EUR');

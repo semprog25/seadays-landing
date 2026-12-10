@@ -173,14 +173,15 @@
     const { digits, money } = currencyFormatter(draft.currency);
     const result = calculateBudget(draft, digits);
     const invalidCount = result.passengers === null || result.nights === null;
-    markInvalid(fields.passengers, result.passengers === null);
-    markInvalid(fields.nights, result.nights === null);
-    get('count-error').hidden = !invalidCount;
+    const countError = get('count-error');
+    markInvalid(fields.passengers, result.passengers === null, countError.id);
+    markInvalid(fields.nights, result.nights === null, countError.id);
+    countError.hidden = !invalidCount;
     for (const entry of result.entries) {
       const { input } = rows.get(entry.id);
       input.disabled = entry.mode === 'included';
       const error = get(entry.id + '-error');
-      markInvalid(input, entry.amount === null);
+      markInvalid(input, entry.amount === null, error.id);
       error.hidden = entry.amount !== null;
       if (!error.hidden) {
         error.textContent = digits === 0
@@ -204,9 +205,14 @@
     return { result, money, invalid };
   }
 
-  function markInvalid(field, invalid) {
-    if (invalid) field.setAttribute('aria-invalid', 'true');
-    else field.removeAttribute('aria-invalid');
+  function markInvalid(field, invalid, errorId) {
+    if (invalid) {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', errorId);
+    } else {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    }
   }
 
   function printBudget() {

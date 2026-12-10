@@ -23,7 +23,7 @@ function buildBudgetCalculatorMarkup() {
               <option value="person">Per person</option>
               <option value="included">Included elsewhere</option>
             </select>
-            <input id="budget-${id}" type="text" inputmode="decimal" autocomplete="off" aria-describedby="budget-${id}-error">
+            <input id="budget-${id}" type="text" inputmode="decimal" autocomplete="off">
           </div>
           <p class="budget-error" id="budget-${id}-error" hidden></p>
         </div>`);
@@ -45,10 +45,10 @@ function buildBudgetCalculatorMarkup() {
               <select id="budget-currency" aria-describedby="budget-currency-note">${options.join('')}</select>
             </label>
             <label for="budget-passengers">Passengers
-              <input id="budget-passengers" type="text" inputmode="numeric" value="1" autocomplete="off" aria-describedby="budget-count-error">
+              <input id="budget-passengers" type="text" inputmode="numeric" value="1" autocomplete="off">
             </label>
             <label for="budget-nights">Cruise nights
-              <input id="budget-nights" type="text" inputmode="numeric" value="1" autocomplete="off" aria-describedby="budget-count-error">
+              <input id="budget-nights" type="text" inputmode="numeric" value="1" autocomplete="off">
             </label>
           </div>
           <p class="budget-help" id="budget-currency-note">Changing currency keeps the numbers you entered. It applies no exchange rate.</p>
