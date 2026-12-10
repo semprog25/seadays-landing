@@ -131,6 +131,7 @@ const {
   shouldWritePortDetail,
   assertTargetedPortAffiliateWritable,
 } = require('./lib/generateMode');
+const { findManifestEntry, loadApprovedRestoreManifest, restoreEntryLastmod } = require('./lib/publishGateIndexRestoreManifest');
 const https = require('https');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -1026,6 +1027,7 @@ function buildSitemapXml(repoRoot, { articles = [], seoShips = [], seoPorts = []
     seenUrls.add(url);
     sitemap += sitemapUrlLine(url, 'monthly', '0.7', diskArticleSitemapLastmod(repoRoot, slug));
   }
+  const restoreManifest = loadApprovedRestoreManifest(repoRoot);
   const shipList = Array.isArray(seoShips) && seoShips.length
     ? seoShips.map((s) => s.slug).filter(Boolean)
     : listDirectoryIndexSlugs(repoRoot, 'ships', { skipNoindex: true });
@@ -1033,7 +1035,8 @@ function buildSitemapXml(repoRoot, { articles = [], seoShips = [], seoPorts = []
     const url = `${BASE_URL}/ships/${slug}/`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
-    sitemap += sitemapUrlLine(url, 'monthly', '0.65', fileLastmodIso(path.join(repoRoot, 'ships', slug, 'index.html')));
+    const lastmod = restoreEntryLastmod(findManifestEntry(restoreManifest, 'ship', slug));
+    sitemap += sitemapUrlLine(url, 'monthly', '0.65', lastmod || fileLastmodIso(path.join(repoRoot, 'ships', slug, 'index.html')));
   }
   const portList = Array.isArray(seoPorts) && seoPorts.length
     ? seoPorts.map((p) => p.slug).filter((slug) => slug && !isPortSeoRedirectSlug(slug))
@@ -1042,7 +1045,8 @@ function buildSitemapXml(repoRoot, { articles = [], seoShips = [], seoPorts = []
     const url = `${BASE_URL}/ports/${slug}/`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
-    sitemap += sitemapUrlLine(url, 'monthly', '0.65', fileLastmodIso(path.join(repoRoot, 'ports', slug, 'index.html')));
+    const lastmod = restoreEntryLastmod(findManifestEntry(restoreManifest, 'port', slug));
+    sitemap += sitemapUrlLine(url, 'monthly', '0.65', lastmod || fileLastmodIso(path.join(repoRoot, 'ports', slug, 'index.html')));
   }
   sitemap += '</urlset>';
   // Follow each page's own robots meta: noindex pages, redirect stubs and missing

@@ -5,6 +5,8 @@ const path = require('path');
 const { isPortDetailIndexable, isShipDetailIndexable } = require('./adsenseIndexability');
 const { isAuditNoindexPort } = require('./auditHoldback');
 const { isPortSeoRedirectSlug } = require('./portSeoRedirects');
+const { isRedirectStubHtml } = require('./sitemapIndexability');
+const { STAGE43_HARD_EXCLUDE_HISTORICAL } = require('./bulkPortPublication/stage43PublishedBaseline');
 const { loadPublicPortGuidesFile, resolveGuideIdFromSlugTokens } = require('./publicPortGuideAdapter');
 const { isExplicitlyApprovedForIndexRestore, loadApprovedRestoreManifest } = require('./publishGateIndexRestoreManifest');
 
@@ -68,14 +70,14 @@ function portPassesIndexabilityGate(slug, html, repoRoot, guidesById, portOverri
  */
 function mayRestorePageToIndex(page, ctx) {
   const { repoRoot, manifest, gateIssues, html, shipOverrides, portOverrides, guidesById } = ctx;
-  if (!page || gateIssues.length > 0) return false;
-  if (/http-equiv=["']refresh/i.test(String(html || '').slice(0, 2500))) return false;
-  if (page.kind === 'port' && isAuditNoindexPort(page.slug)) return false;
-  if (page.kind === 'port' && isPortSeoRedirectSlug(page.slug)) return false;
+  if (!page || gateIssues.length > 0 || isRedirectStubHtml(html)) return false;
   if (!isExplicitlyApprovedForIndexRestore(page.kind, page.slug, manifest)) return false;
-  if (page.kind === 'ship') {
-    return shipPassesIndexabilityGate(page.slug, shipOverrides);
-  }
+  if (page.kind === 'ship') return shipPassesIndexabilityGate(page.slug, shipOverrides);
+  if (isAuditNoindexPort(page.slug) || isPortSeoRedirectSlug(page.slug)) return false;
+  if (STAGE43_HARD_EXCLUDE_HISTORICAL.has(page.slug)) return false;
+  if (Object.values(guidesById).some(({ researchImport }) =>
+    researchImport?.landing_slug === page.slug && researchImport.owner_indexing_authorized === false
+  )) return false;
   return portPassesIndexabilityGate(page.slug, html, repoRoot, guidesById, portOverrides);
 }
 
