@@ -85,6 +85,11 @@ jobs:
           node scripts/validate-pages-jekyll-output.js
           node .github/scripts/validate-pages-internal-docs.js
 
+      - name: Verify the packing assistant and ad-free pages in Chrome
+        env:
+          PACKING_TEST_SITE: _site
+        run: node --test .github/scripts/test-packing-assistant.js
+
       - name: Upload Pages artifact for PR inspection
         if: github.event_name == 'pull_request'
         uses: actions/upload-pages-artifact@v3

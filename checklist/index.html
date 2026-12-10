@@ -2,77 +2,28 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<!-- SeaDays analytics: GA4 G-WSQDQ33QZD + Consent Mode v2 -->
-<meta name="google-adsense-account" content="ca-pub-3084834499411817">
 <meta name="apple-itunes-app" content="app-id=6759758357">
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  analytics_storage: 'denied',
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  wait_for_update: 500
-});
-</script>
-<script>
-(function(){
-  if (window.__SEADAYS_GOOGLE_CMP_INTEGRATION__ !== true) return;
-  window.__SEADAYS_GOOGLE_CMP_HEAD_BOOTSTRAP__ = true;
-  window.googlefc = window.googlefc || {};
-  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-  window.googlefc.callbackQueue.push({
-    CONSENT_MODE_DATA_READY: function () {
-      window.__SEADAYS_GOOGLE_CMP_CONSENT_MODE_READY__ = true;
-      if (typeof window.seadaysOnGoogleCmpReady === 'function') window.seadaysOnGoogleCmpReady();
-    }
-  });
-  window.adsbygoogle = window.adsbygoogle || [];
-  window.adsbygoogle.pauseAdRequests = 1;
-  if (!document.getElementById('seadays-google-cmp-bridge')) {
-    var bridge = document.createElement('script');
-    bridge.id = 'seadays-google-cmp-bridge';
-    bridge.src = '/assets/js/seadays-google-cmp.js';
-    bridge.async = false;
-    document.head.appendChild(bridge);
-  }
-  if (document.getElementById('seadays-adsense-script')) return;
-  var s = document.createElement('script');
-  s.id = 'seadays-adsense-script';
-  s.async = true;
-  s.crossOrigin = 'anonymous';
-  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent('ca-pub-3084834499411817');
-  document.head.appendChild(s);
-})();
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WSQDQ33QZD"></script>
-<script>
-gtag('js', new Date());
-gtag('config', 'G-WSQDQ33QZD');
-window.__SEADAYS_GA_READY__ = true;
-</script>
-<script src="/assets/js/seadays-analytics.js" defer></script>
-<script src="/assets/js/seadays-download.js" defer></script>
 
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index,follow">
-    <title>Free cruise checklists (PDF) | SeaDays</title>
-    <meta name="description" content="Free printable cruise checklists from Saili and SeaDays, starting with the port-day checklist: ship time, all-aboard buffers, taxis and what to carry.">
+    <title>Free cruise checklists from Saili | SeaDays</title>
+    <meta name="description" content="Build and print a cruise packing list with Saili, or download the SeaDays port-day checklist for your next cruise.">
     <link rel="canonical" href="https://seadays.app/checklist/">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://seadays.app/checklist/">
-    <meta property="og:title" content="Free cruise checklists (PDF)">
-    <meta property="og:description" content="Free printable cruise checklists from Saili and SeaDays, starting with the port-day checklist: ship time, all-aboard buffers, taxis and what to carry.">
+    <meta property="og:title" content="Free cruise checklists from Saili">
+    <meta property="og:description" content="Build and print a cruise packing list with Saili, or download the SeaDays port-day checklist for your next cruise.">
     <meta property="og:image" content="https://seadays.app/checklist/img/og-port.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/assets/css/site-shell.css">
     <link rel="stylesheet" href="/assets/css/download.css">
     <link rel="stylesheet" href="/checklist/css/checklist.css">
+    <link rel="stylesheet" href="/checklist/css/packing.css">
+    <script src="/checklist/js/packing.js" defer></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         html, body { margin: 0; }
@@ -84,7 +35,7 @@ window.__SEADAYS_GA_READY__ = true;
         }
     </style>
 </head>
-<body class="checklist-page">
+<body class="checklist-page checklist-hub">
     <div class="content-layer">
 <!-- seadays-site-shell:header -->
         <header class="header site-header">
@@ -100,12 +51,70 @@ window.__SEADAYS_GA_READY__ = true;
         <!-- seadays-site-shell:header-end seadays-site-shell -->
 
         <main class="checklist-main" id="main-content">
-            <section class="cl-hero" style="min-height:0;padding-bottom:26px">
-                <div class="cl-hero-text" style="max-width:100%">
-                    <span class="cl-pill">FREE CHECKLISTS</span>
-                    <h1>Free cruise checklists from Saili</h1>
-                    <p class="cl-sub" style="margin-bottom:0">Printable, phone-friendly and free.</p>
+            <header class="cl-hub-intro">
+                <h1>Free cruise checklists from Saili</h1>
+                <a href="/checklist/port/">Port-day checklist</a>
+            </header>
+
+            <section class="cl-packing" id="packing-assistant" aria-labelledby="packing-title">
+                <header class="cl-hero cl-pack-hero">
+                    <div class="cl-hero-text">
+                        <h2 id="packing-title">Saili’s Packing Assistant</h2>
+                        <p class="cl-sub">Build your cruise packing list, check things off and print a copy for departure day.</p>
+                    </div>
+                    <img class="cl-hero-saili" src="/checklist/img/saili-explorer.webp" width="369" height="480" alt="" decoding="async">
+                </header>
+                <p id="packing-load-note" class="cl-pack-note">Enable JavaScript to build and save a packing list in this browser.</p>
+
+                <div class="cl-pack-workspace" hidden>
+                    <div class="cl-pack-templates">
+                        <h3>Add from a template</h3>
+                        <p>Choose any templates for your trip.</p>
+                        <div class="cl-pack-options">
+                            <button type="button" class="cl-pack-button" data-packing-template="essentials">Essentials</button>
+                            <button type="button" class="cl-pack-button" data-packing-template="beach">Beach</button>
+                            <button type="button" class="cl-pack-button" data-packing-template="cold">Cold weather</button>
+                            <button type="button" class="cl-pack-button" data-packing-template="formal">Formal night</button>
+                        </div>
+                        <p class="cl-pack-guidance">Check your cruise line’s rules for restricted items and its dress code for formal night.</p>
+                        <p class="cl-pack-storage" role="status">Your list is saved in this browser.</p>
+                    </div>
+                    <div class="cl-pack-list">
+                        <div class="cl-pack-list-heading">
+                            <h3>Your packing list</h3>
+                            <button type="button" class="cl-pack-button" id="packing-print" disabled>Print list</button>
+                        </div>
+                        <p id="packing-count" role="status">0 of 0 packed</p>
+                        <progress id="packing-progress" aria-label="Packing progress" value="0" max="1"></progress>
+                        <form id="packing-add" class="cl-pack-form" novalidate>
+                            <label for="packing-name">Add an item</label>
+                            <div class="cl-pack-field">
+                                <input id="packing-name" type="text" maxlength="100" required autocomplete="off" placeholder="e.g. Reading glasses">
+                                <button type="submit" class="cl-pack-button cl-pack-primary">Add item</button>
+                            </div>
+                        </form>
+                        <p id="packing-feedback" role="status"></p>
+                        <p id="packing-empty">Your list is empty. Add a template or an item to get started.</p>
+                        <ul id="packing-items" aria-label="Packing items"></ul>
+                        <div class="cl-pack-actions">
+                            <button type="button" class="cl-pack-button" id="packing-reset" disabled>Uncheck all</button>
+                            <button type="button" class="cl-pack-button cl-pack-clear" id="packing-clear" disabled>Clear list</button>
+                        </div>
+                    </div>
                 </div>
+
+                <template id="packing-item-row">
+                    <li class="cl-pack-item">
+                        <label class="cl-pack-check">
+                            <input type="checkbox">
+                            <span></span>
+                        </label>
+                        <div class="cl-pack-item-actions">
+                            <button type="button" class="cl-pack-button" data-packing-edit>Edit</button>
+                            <button type="button" class="cl-pack-button" data-packing-remove>Remove</button>
+                        </div>
+                    </li>
+                </template>
             </section>
 
             <div class="cl-cards">
@@ -121,7 +130,7 @@ window.__SEADAYS_GA_READY__ = true;
 
             <section class="cl-app" aria-labelledby="cl-app-title">
                 <h2 id="cl-app-title">Get the free SeaDays app</h2>
-                <p>Keep this list in the free SeaDays app, with packing lists, to-dos and your trip documents in one place.</p>
+                <p>Use packing lists in the SeaDays app to plan with your crew and assign items. The list you make here stays in this browser.</p>
                 <div class="download-store-row" id="store-badges">
                     <a class="download-store-apple" data-cl-store="app_store" data-cl-checklist="hub" href="https://apps.apple.com/app/id6759758357?utm_source=seadays_web&amp;utm_medium=checklist_hub&amp;utm_campaign=lead_magnet" target="_blank" rel="noopener noreferrer">App Store</a>
                     <a class="download-store-play" data-cl-store="google_play" data-cl-checklist="hub" href="https://play.google.com/store/apps/details?id=com.seadays.app&amp;utm_source=seadays_web&amp;utm_medium=checklist_hub&amp;utm_campaign=lead_magnet" target="_blank" rel="noopener noreferrer">Google Play</a>
@@ -223,20 +232,5 @@ window.__SEADAYS_GA_READY__ = true;
         </footer>
         <!-- seadays-site-shell:footer-end seadays-site-shell -->
     </div>
-<script>
-(function () {
-  function ev(name, params) {
-    if (typeof window.gtag !== 'function') return;
-    params.send_to = 'G-WSQDQ33QZD';
-    window.gtag('event', name, params);
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a') : null;
-    if (!a) return;
-    if (a.hasAttribute('data-cl-pdf')) ev('checklist_pdf_download', { checklist: a.getAttribute('data-cl-pdf') });
-    if (a.hasAttribute('data-cl-store')) ev('checklist_store_click', { store: a.getAttribute('data-cl-store'), checklist: a.getAttribute('data-cl-checklist') || '' });
-  }, true);
-})();
-</script>
 </body>
 </html>
