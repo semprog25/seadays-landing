@@ -1,5 +1,11 @@
 # Landing photography handoff
 
+## GR-04 blog editorial decisions, 10 December 2026
+
+[PR193 production verification](https://github.com/semprog25/seadays-landing/pull/193#issuecomment-7574006862) records merge `6605e8887`, all 37 guide and hero hashes, exact reviewed tree and successful Pages and Landing deployments. The port inventory reconciles to 312 improved guides live and 17 evidence holds, with all 329 accounted for and five aliases excluded separately.
+
+The [GR-04 decision ledger](../docs/gr-04-blog-editorial-dec-2026.md) resolves the nine PR180 deferrals. Eight articles use reviewed-body records and the existing cruise-stress alias retains its target. The Pages review preserves prior bodies, publishing controls, advertising and CMP. GR-04 stops at independent draft review.
+
 ## GR-03 final port guide cohort, 10 December 2026
 
 [PR192 production verification](https://github.com/semprog25/seadays-landing/pull/192#issuecomment-7573536056) confirms deployment at `f0ef954f`, exact guide and hero hashes after a targeted Tauranga refetch, 86 ad placements, the 169-URL sitemap, the 52 public exclusions and disabled CMP.
