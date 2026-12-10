@@ -16,12 +16,19 @@ const DOWNLOAD_SCRIPT_SRC = '/assets/js/seadays-download.js';
 const ADSENSE_ACCOUNT_META_RE =
   /<meta\s+name=["']google-adsense-account["'][^>]*>\s*/gi;
 
+function isFirstPartyOnlyPage(relativePath) {
+  return relativePath === 'checklist/index.html' ||
+    relativePath === 'meet-saili/index.html' ||
+    relativePath === 'cruise-budget-planner/index.html';
+}
+
 /**
  * HTML injected once per page, as early in <head> as practical (after charset).
  * Consent defaults are denied before gtag.js loads (Consent Mode v2).
  * Includes the AdSense account meta for site association only (no ad script).
  */
-function getAnalyticsHeadHtml() {
+function getAnalyticsHeadHtml(relativePath) {
+  if (isFirstPartyOnlyPage(relativePath)) return APPLE_ITUNES_APP_META;
   const adsenseMeta = getAdsenseAccountMetaHtml();
   return `<!-- SeaDays analytics: GA4 ${GA_MEASUREMENT_ID} + Consent Mode v2 -->
 ${adsenseMeta ? `${adsenseMeta}\n` : ''}${APPLE_ITUNES_APP_META}
@@ -130,7 +137,7 @@ function injectAnalyticsHead(html, relativePath) {
 
   // These pages intentionally use only first-party page scripts. In particular,
   // the CMP bootstrap would load AdSense even when there are no ad slots.
-  if (relativePath === 'checklist/index.html' || relativePath === 'meet-saili/index.html') {
+  if (isFirstPartyOnlyPage(relativePath)) {
     return ensureAppleItunesAppMeta(stripAnalyticsFromHtml(html).replace(ADSENSE_ACCOUNT_META_RE, ''));
   }
 

@@ -1,16 +1,13 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { execFile } = require('node:child_process');
 const fs = require('node:fs/promises');
-const http = require('node:http');
-const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { promisify } = require('node:util');
+const { runInChrome } = require('./run-chrome-regression');
 const { getAnalyticsHeadHtml, injectAnalyticsHead } = require('../../scripts/lib/analyticsSnippet');
 
-const root = path.resolve(process.env.PACKING_TEST_SITE || path.join(__dirname, '../..'));
+const root = path.resolve(process.env.SEADAYS_BROWSER_TEST_SITE || process.env.PACKING_TEST_SITE || path.join(__dirname, '../..'));
 const pages = ['checklist/index.html', 'meet-saili/index.html'];
 const trackers = /googletagmanager|__SEADAYS_GOOGLE_CMP|google-adsense-account|adsbygoogle|seadays-(?:analytics|ads|google-cmp)\.js|\.seadays-ad-slot|data-ad-slot|gtag\(/i;
 
@@ -171,56 +168,5 @@ async function exercisePacking() {
 }
 
 test('Browser checklist regressions and 2-route consent matrix', async () => {
-  const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'seadays-packing-chrome-'));
-  const server = http.createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://127.0.0.1');
-    if (url.pathname === '/run-packing-tests') {
-      res.setHeader('content-type', 'text/html; charset=utf-8');
-      res.end('<!doctype html><body><script>(' + exercisePacking.toString() + ')()</script></body>');
-      return;
-    }
-    const pathname = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
-    const filename = path.resolve(root, '.' + pathname);
-    if (!filename.startsWith(root + path.sep)) {
-      res.writeHead(404).end();
-      return;
-    }
-    try {
-      let contents = await fs.readFile(filename);
-      if (pathname.endsWith('.html')) {
-        res.setHeader('content-type', 'text/html; charset=utf-8');
-        const init = ['window.packingTestAnalytics = []; window.gtag = (...args) => window.packingTestAnalytics.push(args);'];
-        if (url.searchParams.get('cmp') === 'on') init.push('window.__SEADAYS_GOOGLE_CMP_INTEGRATION__ = true;');
-        if (url.searchParams.get('storage') === 'blocked') {
-          init.push('Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } });');
-        }
-        if (url.searchParams.get('storage') === 'quota') {
-          init.push('Storage.prototype.setItem = function () { throw new Error("quota exceeded"); };');
-        }
-        contents = contents.toString().replace('<head>', '<head><script>' + init.join('\n') + '</script>');
-      }
-      if (pathname.endsWith('.js')) res.setHeader('content-type', 'text/javascript');
-      if (pathname.endsWith('.css')) res.setHeader('content-type', 'text/css');
-      res.end(contents);
-    } catch {
-      res.writeHead(404).end();
-    }
-  });
-
-  try {
-    await new Promise((resolve, reject) => {
-      server.once('error', reject);
-      server.listen(0, '127.0.0.1', resolve);
-    });
-    const { stdout } = await promisify(execFile)(process.env.CHROME_BIN || 'google-chrome', [
-      '--headless', '--no-sandbox', '--disable-dev-shm-usage', '--disable-background-networking',
-      '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-      '--user-data-dir=' + profile, '--virtual-time-budget=20000', '--dump-dom',
-      'http://127.0.0.1:' + server.address().port + '/run-packing-tests',
-    ], { timeout: 60000 });
-    assert.match(stdout, /data-result="passed"/, stdout.slice(-2000));
-  } finally {
-    server.close();
-    await fs.rm(profile, { recursive: true, force: true });
-  }
+  await runInChrome(root, exercisePacking);
 });
