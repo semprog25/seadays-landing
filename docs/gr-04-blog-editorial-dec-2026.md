@@ -29,3 +29,5 @@ The linked operator references were checked on 10 December 2026. Worked examples
 ## Local test baselines
 
 The PR180 historical suite retains its two failures from the PR193 base. Its About check still compares the old page shell with the pre-PR180 snapshot, and its cumulative change check still expects PR180 to be the last editorial release. The other five PR180 checks pass, including the four approved sources. The site-layout sweep also reproduces the PR193 failure from scanning excluded QA preview HTML as if it were public. The focused Pages validators and artifact scope checks cover the actual published paths.
+
+The shared-generator change triggers the hosted directory-photography workflow. Its first run exposed obsolete lead fixtures for Skagen and La Paz / Pichilingue. The test now verifies the published harbour-versus-Grenen and terminal-versus-city transfer distinctions from PR193 and PR191. The guide HTML, source records and photo assertions are identical to the base.

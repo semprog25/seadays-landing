@@ -128,11 +128,16 @@ assert.ok(html.includes('data-item="skagen-denmark"'), 'Skagen in directory grid
 assert.ok(html.includes('data-item="la-paz-mexico"'), 'La Paz in directory grid');
 assert.ok(!skagenPage.includes('Fossil Group'), 'Skagen guide: no watch brand bleed');
 assert.ok(
-  skagenPage.includes('northernmost cruise stop'),
-  'Skagen guide: passenger editorial northernmost cruise stop copy'
+  skagenPage.includes('From the Skagen cruise piers, the marina and centre give you a short stop.') &&
+    skagenPage.includes('Grenen is farther out at the tip of the peninsula.'),
+  'Skagen guide: preserve the approved harbour and Grenen distinction'
 );
 assert.ok(!laPazPage.includes('capital of Bolivia'), 'La Paz guide: no Bolivia bleed');
-assert.ok(laPazPage.includes('Baja California Sur'), 'La Paz guide: Baja copy');
+assert.ok(
+  laPazPage.includes('The cruise ship calls at Pichilingue, outside La Paz.') &&
+    laPazPage.includes('Choose the city’s Malecón after confirming the road trip both ways.'),
+  'La Paz guide: preserve the approved Pichilingue and city transfer distinction'
+);
 
 const gridBlockMatch = html.match(/id="directoryGrid">([\s\S]*?)<\/div>\s*<div class="directory-load-more-wrap"/i);
 const gridHtml = gridBlockMatch ? gridBlockMatch[1] : html;
