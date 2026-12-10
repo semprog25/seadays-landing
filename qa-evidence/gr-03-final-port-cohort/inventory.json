@@ -1,0 +1,1451 @@
+{
+  "originalBaseline": "1a994651fe67cce873ac635593f3894d0ed890c5",
+  "reconciliationMethod": "Original 329 browse-listed guides reconstructed from the verified PR177 324-guide remainder and its five exact edited routes. PR178 uses its verified Git release scope. PR187, PR190, PR191 and PR192 use their committed per-guide verification records. The final candidate is checked directly against the remaining generic-copy signature and directory links.",
+  "releaseBreakdown": [
+    {
+      "release": "PR177",
+      "commit": "9bfa964922fe578abd3171849327564f7e5787d4",
+      "improved": 5,
+      "remaining": 324
+    },
+    {
+      "release": "PR178",
+      "commit": "ee3f0e03813ac2f59d22268c40c118875669a666",
+      "improved": 30,
+      "remaining": 294
+    },
+    {
+      "release": "PR187",
+      "commit": "1f99582b099c83773c760dc8c4b420b8d4dd3e65",
+      "improved": 60,
+      "remaining": 234
+    },
+    {
+      "release": "PR190",
+      "commit": "106c9c62ee87a7501fbd4a4d894262ed956a5e9c",
+      "improved": 60,
+      "remaining": 174
+    },
+    {
+      "release": "PR191",
+      "commit": "6d13c026b068d670c71f20e9c9f7100dd4403b81",
+      "improved": 60,
+      "remaining": 114
+    },
+    {
+      "release": "PR192",
+      "commit": "f0ef954f6e381cad32076f0c0330a22aa9582c32",
+      "improved": 60,
+      "remaining": 54
+    }
+  ],
+  "guides": {
+    "aberdeen-united-kingdom": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "abu-dhabi-united-arab-emirates": {
+      "status": "evidence-held",
+      "holdSince": "existing",
+      "blocker": "Match a current operating call to its berth and reconcile it with official travel guidance.",
+      "evidence": [
+        "https://github.com/semprog25/seadays-landing/blob/1d5e1865119923d5620d2822357afb70969030c3/qa-evidence/gr-03-third-port-cohort/README.md"
+      ]
+    },
+    "acapulco-mexico": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "adelaide-australia": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "ajaccio-corsica-france": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "alanya-turkey": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "alesund-norway": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "alexandria-egypt": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "alghero-italy": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "alicante-spain": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "almeria-spain": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "amber-cove-puerto-plata-dominican-republic": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "ancona-italy": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "andalsnes-norway": {
+      "status": "improved",
+      "release": "PR177"
+    },
+    "angra-do-heroismo-azores-portugal": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "antalya-turkey": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "antigua-st-john-s-antigua": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "antwerp-belgium": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "arendal-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "argostoli-greece": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "ashdod-israel": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Match a current passenger sailing and its operating guidance to access at the Ashdod terminal. The port facility alone leaves the call unconfirmed.",
+      "evidence": [
+        "https://www.medcruise.com/port/ashdod",
+        "https://www.gov.uk/foreign-travel-advice/israel"
+      ]
+    },
+    "auckland-new-zealand": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "bali-benoa-indonesia": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "baltimore-md-united-states": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "bar-harbor-me-united-states": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "bar-montenegro": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "barbados-bridgetown-barbados": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "bari-italy": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "bastia-corsica-france": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "beirut-lebanon": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Confirm a current cruise passenger call, public gate and usable shore route against official area-specific travel guidance. The port tariff does not establish those facts.",
+      "evidence": [
+        "https://www.gov.uk/foreign-travel-advice/lebanon"
+      ]
+    },
+    "belfast-united-kingdom": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "belize-city-belize": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "bilbao-spain": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "bimini-bahamas": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "bod-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "bodrum-turkey": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "bonaire-bonaire": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "bonifacio-france": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "bordeaux-france": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "boston-ma-united-states": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "bremen-germany": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "bremerhaven-germany": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "brest-france": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "brindisi-italy": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "brisbane-australia": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "bruges-zeebrugge-belgium": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "cabo-san-lucas-mexico": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "cadiz-seville-spain": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "cagliari-italy": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "cairns-australia": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "calvi-corsica-france": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "cannes-france": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "cape-liberty-bayonne-nj-united-states": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "capri-italy": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "cartagena-colombia": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "cartagena-spain-spain": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "casablanca-morocco": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "castaway-cay-bahamas": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "chania-crete-greece": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "charleston-sc-united-states": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "The port authority records its final Union Pier cruise call on 30 June 2026. A replacement terminal and operating passenger call need authoritative evidence before writing an active shore plan.",
+      "evidence": [
+        "https://osa.sc.gov/wp-content/uploads/2026/10/South-Carolina-State-Ports-Authority-06-30-2026-Financial-Statements-as-issued.pdf#page=19"
+      ]
+    },
+    "charlottetown-pe-canada": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "cherbourg-france": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "chios-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "christchurch-lyttelton-new-zealand": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "colon-panama": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "corfu-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "cork-cobh-ireland": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "corner-brook-canada": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "costa-maya-mexico": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "crotone-italy": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "curacao-willemstad-curacao": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "cuxhaven-germany": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "dammam-saudi-arabia": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Match King Abdulaziz Port’s published cruise facility to a current passenger sailing and its gate. The terminal specification does not settle current operation.",
+      "evidence": [
+        "https://www.cruisesaudi.com/ports/z6b8woorp6zxsd3skp0qy8jp"
+      ]
+    },
+    "doha-qatar": {
+      "status": "evidence-held",
+      "holdSince": "existing",
+      "blocker": "Reconcile archived itinerary and current operating guidance with the responsible authority before offering a transfer plan.",
+      "evidence": [
+        "https://github.com/semprog25/seadays-landing/blob/1d5e1865119923d5620d2822357afb70969030c3/qa-evidence/gr-03-third-port-cohort/README.md"
+      ]
+    },
+    "douglas-isle-of-man": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "dover-united-kingdom": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "dubai-united-arab-emirates": {
+      "status": "evidence-held",
+      "holdSince": "existing",
+      "blocker": "Match current call evidence and official guidance to a specific passenger interface at Port Rashid or Dubai Harbour.",
+      "evidence": [
+        "https://github.com/semprog25/seadays-landing/blob/1d5e1865119923d5620d2822357afb70969030c3/qa-evidence/gr-03-third-port-cohort/README.md"
+      ]
+    },
+    "dublin-ireland": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "dunedin-new-zealand": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "durres-albania": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "edinburgh-south-queensferry-united-kingdom": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "eleuthera-bahamas": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "emden-germany": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "ensenada-mexico": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "ephesus-kusadasi-turkey": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "esbjerg-denmark": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "falmouth-united-kingdom": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "flam-norway": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "flekkefjord-norway": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "flensburg-germany": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "florence-pisa-livorno-italy": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "fort-de-france-martinique": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "fort-lauderdale-fl-united-states": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "fujairah-united-arab-emirates": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Reconcile the archived itinerary with a current cruise operator and port-confirmed call. Commercial cruise capability does not establish the sailing or assigned gate.",
+      "evidence": [
+        "https://fujairahport.ae/marine-centre/vessel-schedule/",
+        "https://brochures.rssc.com/view/994662582/12/"
+      ]
+    },
+    "fukuoka-japan": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "galveston-tx-united-states": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "galway-ireland": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "gdansk-poland": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "gdynia-poland": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "geiranger-norway": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "george-town-cayman-islands": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "gijon-spain": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "gothenburg-sweden": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "great-stirrup-cay-bahamas": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "greenock-united-kingdom": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "greifswald-germany": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Establish an itinerary and its passenger landing. The city lists local sightseeing sailings at Wieck and on the Ryck, which do not establish where a visiting cruise ship lets passengers ashore.",
+      "evidence": [
+        "https://www.greifswald.de/de/wirtschaft-wissenschaft/wirtschaft/haefen/index.html",
+        "https://www.greifswald.de/de/urlaub-kultur/erleben/segeltoern-kutterfahrten/"
+      ]
+    },
+    "grundarfjor-ur-iceland": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "gudvangen-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "half-moon-cay-bahamas": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "halifax-ns-canada": {
+      "status": "improved",
+      "release": "PR177"
+    },
+    "hammerfest-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "harstad-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "harwich-united-kingdom": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "haugesund-norway": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "hellesylt-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "helsinki-finland": {
+      "status": "improved",
+      "release": "PR177"
+    },
+    "heraklion-crete-greece": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "hilo-hi-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "ho-chi-minh-city-phu-my-vietnam": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "hobart-australia": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "honfleur-france": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "hong-kong-hong-kong": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "honningsvag-norway": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "honolulu-hi-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "horta-azores-portugal": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "huatulco-mexico": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "hurghada-egypt": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "hvar-croatia": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "hydra-greece": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "ibiza-spain": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "invergordon-loch-ness-united-kingdom": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "isafjordur-iceland": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "izmir-turkey": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "jacksonville-fl-united-states": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "jeddah-saudi-arabia": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "juneau-ak-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "kagoshima-japan": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "kalamata-greece": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "katakolon-olympia-greece": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "kauai-nawiliwili-hi-united-states": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "kavala-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "kefalonia-greece": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "ketchikan-ak-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "key-west-fl-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "kiel-germany": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "kirkenes-norway": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "kirkwall-orkney-united-kingdom": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "klaipeda-lithuania": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "kochi-india": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "kona-hi-united-states": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "koper-slovenia": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "korcula-croatia": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "kos-greece": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "kotor-montenegro": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "kristiansand-norway": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "kristiansund-norway": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "kuala-lumpur-port-klang-malaysia": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "la-coruna-spain": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "la-paz-mexico": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "la-rochelle-france": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "la-romana-dominican-republic": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "la-spezia-cinque-terre-italy": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "lanzarote-spain": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "las-palmas-spain": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "le-havre-paris-france": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "leknes-norway": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "lerwick-shetland-united-kingdom": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "lesbos-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "limassol-cyprus": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "lisbon-portugal": {
+      "status": "improved",
+      "release": "PR177"
+    },
+    "liverpool-united-kingdom": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "lofoten-islands-norway": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "london-tilbury-united-kingdom": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "long-beach-ca-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "los-angeles-ca-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "lubeck-travemunde-germany": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "madeira-funchal-portugal": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "malmo-sweden": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "manama-bahrain": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Confirm an operating passenger call and port exit at Khalifa Bin Salman Port. Archived seasonal itinerary and published port facilities do not settle current operations.",
+      "evidence": [
+        "https://www.apmterminals.com/en/bahrain",
+        "https://brochures.celestyal.com/2024-2027-arabian-gulf-itineraries-en-us/files/assets/common/downloads/Arabian%20Gulf%20Itineraries%202025-2027%20-%20English.pdf#page=3"
+      ]
+    },
+    "maui-kahului-hi-united-states": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "mazatlan-mexico": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "melbourne-australia": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "menorca-mahon-spain": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "messina-sicily-italy": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "milos-greece": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "mobile-al-united-states": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "molde-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "monaco-monaco": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "montego-bay-jamaica": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "montreal-qc-canada": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "mormugao-port-goa-india": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "motril-granada-spain": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "mumbai-india": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "muscat-oman": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "mykonos-greece": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "nafplio-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "nagasaki-japan": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "nantes-france": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "narvik-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "new-orleans-la-united-states": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "new-york-ny-united-states": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "newcastle-united-kingdom": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "nice-france": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Confirm the independently assigned Port Lympia landing for the intended sailing and establish its authoritatively mapped source record. This browse-listed page has no persisted guide with the Nice research landing slug. A Villefranche tender is a separate case.",
+      "evidence": [
+        "https://leportdenice.com/en/cruises/"
+      ]
+    },
+    "nordfjordeid-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "norfolk-va-united-states": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "ocean-cay-msc-reserve-bahamas": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "ocho-rios-jamaica": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "okinawa-naha-japan": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "olbia-italy": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "olden-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "osaka-kyoto-kobe-japan": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "oslo-norway": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "panama-city-panama": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "paros-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "patmos-greece": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "penang-malaysia": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "perfect-day-at-cococay-bahamas": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "perth-australia": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "philadelphia-pa-united-states": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "philipsburg-st-maarten": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "plymouth-united-kingdom": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "ponce-puerto-rico": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "ponta-delgada-azores-portugal": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "port-canaveral-fl-united-states": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "port-said-egypt": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "portimao-portugal": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "portland-me-united-states": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "porto-leixoes-portugal": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "porto-vecchio-france": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "portofino-italy": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "portsmouth-united-kingdom": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "princess-cays-bahamas": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "progreso-mexico": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "puerto-chiapas-mexico": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "puerto-vallarta-mexico": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "pula-croatia": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "punta-arenas-chile": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "quebec-city-qc-canada": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "ras-al-khaimah-united-arab-emirates": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Match the documented cruise facility and archived itinerary to a current operating call and its passenger access before writing a city or mountain return.",
+      "evidence": [
+        "https://www.rakports.ae/services/cruise/",
+        "https://brochures.celestyal.com/2024-2027-arabian-gulf-itineraries-en-us/files/assets/common/downloads/Arabian%20Gulf%20Itineraries%202025-2027%20-%20English.pdf#page=6"
+      ]
+    },
+    "ravenna-italy": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "reine-norway": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "reykjavik-iceland": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "rhodes-greece": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "riga-latvia": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "rio-de-janeiro-brazil": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "roatan-honduras": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "roseau-dominica": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "rotterdam-netherlands": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "rovinj-croatia": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "safaga-egypt": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "saint-john-nb-canada": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "salalah-oman": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "salerno-italy": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "salvador-de-bahia-brazil": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "samos-greece": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "san-diego-ca-united-states": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "san-francisco-ca-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "san-juan-puerto-rico": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "santander-spain": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "santiago-san-antonio-chile": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "sao-paulo-santos-brazil": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "saranda-albania": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "sassnitz-mukran-germany": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "savona-italy": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "seattle-wa-united-states": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "seward-ak-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "shanghai-china": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "sharm-el-sheikh-egypt": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "sibenik-croatia": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "sicily-catania-italy": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "sicily-palermo-italy": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "singapore-singapore": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "sir-bani-yas-island-united-arab-emirates": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Require a current confirmed island call with the actual passenger landing and transfer arrangement. The visitor information covers activities without establishing how this sailing goes ashore.",
+      "evidence": [
+        "https://www.visitabudhabi.ae/en/where-to-go/islands/sir-bani-yas-island",
+        "https://brochures.celestyal.com/2024-2027-arabian-gulf-itineraries-en-us/files/assets/common/downloads/Arabian%20Gulf%20Itineraries%202025-2027%20-%20English.pdf#page=3"
+      ]
+    },
+    "sitka-ak-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "skagen-denmark": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "skagway-ak-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "skjolden-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "sorrento-italy": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "spetses-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "split-croatia": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "st-croix-frederiksted-us-virgin-islands": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "st-george-s-grenada": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "st-kitts-basseterre-st-kitts": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "st-lucia-castries-st-lucia": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "st-thomas-charlotte-amalie-us-virgin-islands": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "st-tropez-france": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "stavanger-norway": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "stornoway-united-kingdom": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "stralsund-germany": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "suez-egypt": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "svolv-r-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "swinoujscie-poland": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "sydney-australia": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "sydney-ns-canada": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "symi-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "syracuse-italy": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "tallinn-estonia": {
+      "status": "improved",
+      "release": "PR177"
+    },
+    "tampa-fl-united-states": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "tangier-morocco": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "taormina-italy": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "tarragona-spain": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "tauranga-new-zealand": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "tel-aviv-israel": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Identify the itinerary’s actual ocean cruise landing and current passenger operations. City waterfront and local sightseeing boats do not establish a cruise berth or return route.",
+      "evidence": [
+        "https://www.telavivport.co.il/",
+        "https://www.gov.uk/foreign-travel-advice/israel"
+      ]
+    },
+    "tenerife-spain": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "thessaloniki-greece": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "tokyo-yokohama-japan": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "tortola-british-virgin-islands": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "toulon-france": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "trieste-italy": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "tromso-norway": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "trondheim-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "turku-finland": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "ulvik-norway": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "ushuaia-argentina": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "valletta-malta": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "valparaiso-chile": {
+      "status": "improved",
+      "release": "PR191"
+    },
+    "vancouver-bc-canada": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "victoria-bc-canada": {
+      "status": "improved",
+      "release": "PR178"
+    },
+    "villefranche-nice-france": {
+      "status": "evidence-held",
+      "holdSince": "existing",
+      "blocker": "Resolve the itinerary’s port, shore landing and tender arrangement with matching operator and port evidence.",
+      "evidence": [
+        "https://github.com/semprog25/seadays-landing/blob/1d5e1865119923d5620d2822357afb70969030c3/qa-evidence/gr-03-third-port-cohort/README.md"
+      ]
+    },
+    "visby-sweden": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "vlore-albania": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Identify an operating cruise itinerary and the passenger landing during port changes. The national visitor map confirms the ferry port but does not establish a cruise passenger gate.",
+      "evidence": [
+        "https://akt.gov.al/wp-content/uploads/2025/01/05-1-Harta-Turistike-anglisht.pdf#page=1"
+      ]
+    },
+    "warnemunde-berlin-germany": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "waterford-ireland": {
+      "status": "improved",
+      "release": "PR190"
+    },
+    "wellington-new-zealand": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "wilhelmshaven-germany": {
+      "status": "evidence-held",
+      "holdSince": "final",
+      "blocker": "Confirm a visiting cruise call with shore leave, its gate and approved exit from the working harbour. The port reference and historical ship notice leave passenger access unconfirmed.",
+      "evidence": [
+        "https://www.nports.de/en/ports/wilhelmshaven",
+        "https://www.wilhelmshaven.de/Aktuelles/39265-%E2%80%9EMein-Schiff-6%E2%80%9C-ist-auf-dem-Weg-nach-Wilhelmshaven.html"
+      ]
+    },
+    "wismar-germany": {
+      "status": "improved",
+      "release": "PR192"
+    },
+    "yanbu-saudi-arabia": {
+      "status": "improved",
+      "release": "Final draft"
+    },
+    "zadar-croatia": {
+      "status": "improved",
+      "release": "PR187"
+    },
+    "zakynthos-greece": {
+      "status": "improved",
+      "release": "PR191"
+    }
+  },
+  "aliasesExcludedFrom329": [
+    "gran-canaria-spain",
+    "jeddah-islamic-port-saudi-arabia",
+    "mina-salman-manama-bahrain",
+    "nordkapp-norway",
+    "rugen-germany"
+  ],
+  "totals": {
+    "original": 329,
+    "improved": 312,
+    "releasedImprovements": 275,
+    "draftImprovements": 37,
+    "evidenceHeld": 17,
+    "aliasesOutsideInventory": 5
+  }
+}
