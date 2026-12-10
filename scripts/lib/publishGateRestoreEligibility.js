@@ -67,12 +67,16 @@ function portPassesIndexabilityGate(slug, html, repoRoot, guidesById, portOverri
  * Fail-closed restore: explicit approved manifest + APPLY env + gate/indexability + holdbacks.
  */
 function mayRestorePageToIndex(page, ctx) {
-  const { repoRoot, manifest, gateIssues, html, shipOverrides, portOverrides, guidesById } = ctx;
+  return Boolean(page && isExplicitlyApprovedForIndexRestore(page.kind, page.slug, ctx.manifest)) &&
+    canRestorePageToIndex(page, ctx);
+}
+
+function canRestorePageToIndex(page, ctx) {
+  const { repoRoot, gateIssues, html, shipOverrides, portOverrides, guidesById } = ctx;
   if (!page || gateIssues.length > 0) return false;
   if (/http-equiv=["']refresh/i.test(String(html || '').slice(0, 2500))) return false;
   if (page.kind === 'port' && isAuditNoindexPort(page.slug)) return false;
   if (page.kind === 'port' && isPortSeoRedirectSlug(page.slug)) return false;
-  if (!isExplicitlyApprovedForIndexRestore(page.kind, page.slug, manifest)) return false;
   if (page.kind === 'ship') {
     return shipPassesIndexabilityGate(page.slug, shipOverrides);
   }
@@ -91,6 +95,7 @@ function buildRestoreContext(repoRoot) {
 
 module.exports = {
   buildRestoreContext,
+  canRestorePageToIndex,
   loadOverrides,
   loadGuidesByAppPortId,
   mayRestorePageToIndex,

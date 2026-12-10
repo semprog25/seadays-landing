@@ -80,6 +80,10 @@ jobs:
           source: ./
           destination: ./_site
 
+      - name: Build GR-05 two-page indexing review candidate
+        if: github.event_name == 'pull_request' && hashFiles('qa-evidence/gr-05-index-pilot/restore-manifest.json') != ''
+        run: node .github/scripts/prepare-gr-05-indexing-review.js
+
       - name: Validate Pages build output
         run: |
           node scripts/validate-pages-jekyll-output.js

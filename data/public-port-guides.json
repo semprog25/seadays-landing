@@ -10894,7 +10894,7 @@
         "entrySourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/check-visa-eta.html"
       },
       "gettingThere": {
-        "fromTerminal": "The Port of Halifax lists passenger facilities at Pavilions 20 and 22. Check your assigned arrival point, especially if the schedule shows a tender call.",
+        "fromTerminal": "The Port of Halifax lists passenger facilities at Pavilions 20 and 22. Check your assigned arrival point, especially if the schedule shows a tender call. On a tender call, use the ship’s last-tender time for your return.",
         "transportation": [
           "Waterfront boardwalk",
           "Halifax Transit bus",
@@ -10904,7 +10904,11 @@
         "walkingTime": "",
         "taxiInfo": "",
         "publicTransport": "The Harbourwalk connects the Seaport with the downtown waterfront. The Halifax Transit ferry to Alderney Landing leaves from the downtown Halifax ferry terminal.",
-        "distanceAnswer": "The cruise pavilions are on the downtown waterfront."
+        "distanceAnswer": "The cruise pavilions are on the downtown waterfront.",
+        "terminalSource": {
+          "label": "Port of Halifax berth and tender schedule",
+          "url": "https://www.porthalifax.ca/cruise/cruise-schedule/"
+        }
       },
       "thingsToDo": {
         "intro": "Use the Harbourwalk for an easy-to-follow shore plan and pick a museum near the waterfront. The Citadel climb and Dartmouth ferry are separate extensions.",
@@ -10918,7 +10922,11 @@
         "standardCall": "Follow the Harbourwalk to the Maritime Museum of the Atlantic. If you prefer the Citadel, make the hilltop site your main visit instead.",
         "longerCall": "Add a harbour crossing to Alderney Landing only after checking the Halifax Transit return ferry. Leave time to walk from the downtown ferry terminal back to your arrival point.",
         "practicalTip": "Check your arrival point and all-aboard instructions before picking a route back along the Seaport.",
-        "showDurationEstimates": false
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Halifax Harbourwalk map",
+          "url": "https://buildns.ca/wp-content/uploads/2025/06/Halifax_Harbourwalk_PDF-2025.pdf"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -11608,7 +11616,11 @@
         "walkingTime": "",
         "taxiInfo": "",
         "publicTransport": "Use the HSL journey planner from your assigned quay. The public Suomenlinna ferry leaves from Market Square and returns to the same waterfront.",
-        "distanceAnswer": "South Harbour and Katajanokka are by the central waterfront."
+        "distanceAnswer": "South Harbour and Katajanokka are by the central waterfront.",
+        "terminalSource": {
+          "label": "Port of Helsinki cruise quay map",
+          "url": "https://www.portofhelsinki.fi/en/passengers/information-for-passengers/international-cruise-ships/cruise-quays/"
+        }
       },
       "thingsToDo": {
         "intro": "Market Square, the Old Market Hall and the Esplanade make one central circuit. Treat Suomenlinna as a separate outing with a ferry back to the city.",
@@ -11622,7 +11634,11 @@
         "standardCall": "Make Suomenlinna the main visit if the HSL ferry fits your call. Check the return ferry and the transfer from Market Square back to the quay.",
         "longerCall": "After returning from Suomenlinna, add the Old Market Hall or the Esplanade only if the return transfer is comfortably within your ship’s schedule.",
         "practicalTip": "Save the name of your cruise quay and your return connection before you board the ferry.",
-        "showDurationEstimates": false
+        "showDurationEstimates": false,
+        "standardCallSource": {
+          "label": "HSL Suomenlinna ferry guidance",
+          "url": "https://www.hsl.fi/en/travelling/visitors/suomenlinna"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {

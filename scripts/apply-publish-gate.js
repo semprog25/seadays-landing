@@ -6,6 +6,7 @@ const path = require('path');
 const { evaluatePublishGate } = require('./lib/publishGate');
 const { replaceRobotsMeta } = require('./lib/adsenseIndexability');
 const { isPortSeoRedirectSlug } = require('./lib/portSeoRedirects');
+const { findManifestEntry } = require('./lib/publishGateIndexRestoreManifest');
 const { buildRestoreContext, mayRestorePageToIndex } = require('./lib/publishGateRestoreEligibility');
 const { assertHistoricalPolicyPublicationGate } = require('./lib/bulkPortPublication/historicalPolicyPublicationGate');
 
@@ -45,10 +46,10 @@ function addSitemapUrls(xml, urls) {
   if (!urls.length) return xml;
   const present = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   const lines = [];
-  for (const url of urls) {
+  for (const { url, lastmod = '2026-10-17' } of urls) {
     if (present.has(url)) continue;
     lines.push(
-      `  <url><loc>${url}</loc><lastmod>2026-10-17</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>`
+      `  <url><loc>${url}</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>`
     );
   }
   if (!lines.length) return xml;
@@ -91,7 +92,11 @@ function main() {
       html = replaceRobotsMeta(html, 'index, follow');
       fs.writeFileSync(page.file, html, 'utf8');
       restored += 1;
-      restore.push(`${BASE}/${page.kind === 'ship' ? 'ships' : 'ports'}/${page.slug}/`);
+      const { lastmod } = findManifestEntry(ctx.manifest, page.kind, page.slug);
+      restore.push({
+        url: `${BASE}/${page.kind === 'ship' ? 'ships' : 'ports'}/${page.slug}/`,
+        lastmod: typeof lastmod === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : undefined,
+      });
     }
     if (isNoindex(html) || refresh) {
       drop.add(`${BASE}/${page.kind === 'ship' ? 'ships' : 'ports'}/${page.slug}/`);
@@ -114,4 +119,6 @@ function main() {
   }
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { addSitemapUrls, dropSitemapUrls, listPages };

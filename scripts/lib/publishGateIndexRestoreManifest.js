@@ -42,7 +42,12 @@ function findManifestEntry(manifest, kind, slug) {
  */
 function isExplicitlyApprovedForIndexRestore(kind, slug, manifest) {
   if (!isRestoreApplyEnabled()) return false;
-  if (!manifest) return false;
+  if (typeof manifest?.approvedBy !== 'string' || !manifest.approvedBy.trim()) return false;
+  if (typeof manifest.approvedAt !== 'string' || !Number.isFinite(Date.parse(manifest.approvedAt))) return false;
+  return hasEligibleRestoreEntry(kind, slug, manifest);
+}
+
+function hasEligibleRestoreEntry(kind, slug, manifest) {
   const entry = findManifestEntry(manifest, kind, slug);
   if (!entry) return false;
   const auditClass = String(entry.auditClass || '').trim();
@@ -99,6 +104,7 @@ module.exports = {
   RESTORE_ALLOWED_AUDIT_CLASSES,
   classifySlugForRestoreProposal,
   findManifestEntry,
+  hasEligibleRestoreEntry,
   isExplicitlyApprovedForIndexRestore,
   isRestoreApplyEnabled,
   loadApprovedRestoreManifest,

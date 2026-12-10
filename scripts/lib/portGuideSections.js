@@ -96,11 +96,20 @@ function listItems(arr) {
     .join('');
 }
 
-function dlRow(label, value) {
+function buildGuideSourceLink(source) {
+  if (!hasText(source?.label) || !hasText(source.url) || !URL.canParse(source.url)) return '';
+  const url = new URL(source.url);
+  if (url.protocol !== 'https:' || url.username || url.password) return '';
+  return ` <a href="${escapeHtml(url.href)}">${escapeHtml(source.label)}</a>`;
+}
+
+function dlRow(label, value, source) {
   const shown = honestFactValue(value);
   if (!shown && value !== 0) return '';
   if (value === 0) return `<div class="pg-fact"><dt>${escapeHtml(label)}</dt><dd>0</dd></div>`;
-  return `<div class="pg-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(shown)}</dd></div>`;
+  const link = buildGuideSourceLink(source);
+  const reference = link ? `<span class="pg-prose">${link}</span>` : '';
+  return `<div class="pg-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(shown)}${reference}</dd></div>`;
 }
 
 function section(title, inner, id) {
@@ -229,7 +238,7 @@ function buildGettingThereBodyHtml(guide) {
   const g = guide.gettingThere;
   const transport = listItems((g.transportation || []).map((x) => scrub(x)));
   const rows =
-    dlRow('From the terminal', scrub(g.fromTerminal)) +
+    dlRow('From the terminal', scrub(g.fromTerminal), g.terminalSource) +
     dlRow('Distance to city', scrub(g.distanceToCity)) +
     dlRow('Walking', scrub(g.walkingTime)) +
     dlRow('Taxi', scrub(g.taxiInfo)) +
@@ -270,7 +279,7 @@ function buildFactsSection(guide) {
   return section('Facts', `${dl}${lists}`, 'facts');
 }
 
-function buildCallPlanCard(kind, duration, title, body) {
+function buildCallPlanCard(kind, duration, title, body, source) {
   return (
     `<article class="pg-call-plan-card pg-call-plan-card--${kind}">` +
     `<header class="pg-call-plan-head">` +
@@ -279,7 +288,7 @@ function buildCallPlanCard(kind, duration, title, body) {
     (duration ? `<p class="pg-call-plan-duration">${escapeHtml(duration)}</p>` : '') +
     `<h3 class="pg-call-plan-title">${escapeHtml(title)}</h3>` +
     `</div></header>` +
-    `<p class="pg-call-plan-body">${escapeHtml(preparePassengerGuideText(body))}</p>` +
+    `<p class="pg-call-plan-body">${escapeHtml(preparePassengerGuideText(body))}${buildGuideSourceLink(source)}</p>` +
     `</article>`
   );
 }
@@ -287,7 +296,8 @@ function buildCallPlanCard(kind, duration, title, body) {
 /**
  * Destination-specific shore-day guidance (replaces SEO template "Things to do" when present).
  * Expected guide.thingsToDo shape:
- *   { intro?, topThings[], shortCall?, standardCall?, longerCall?, practicalTip?, showDurationEstimates? }
+ *   { intro?, topThings[], shortCall?, shortCallSource?, standardCall?, standardCallSource?,
+ *     longerCall?, practicalTip?, showDurationEstimates? }
  */
 function buildThingsToDoSection(guide) {
   const t = guide && guide.thingsToDo;
@@ -301,12 +311,12 @@ function buildThingsToDoSection(guide) {
   const durationLabel = (label) => t.showDurationEstimates === false ? '' : label;
   if (hasText(t.shortCall)) {
     callPlans.push(
-      buildCallPlanCard('short', durationLabel('About 4–5 hours ashore'), 'Short call', t.shortCall)
+      buildCallPlanCard('short', durationLabel('About 4–5 hours ashore'), 'Short call', t.shortCall, t.shortCallSource)
     );
   }
   if (hasText(t.standardCall)) {
     callPlans.push(
-      buildCallPlanCard('standard', durationLabel('About 6–8 hours ashore'), 'Standard call', t.standardCall)
+      buildCallPlanCard('standard', durationLabel('About 6–8 hours ashore'), 'Standard call', t.standardCall, t.standardCallSource)
     );
   }
   if (hasText(t.longerCall)) {
