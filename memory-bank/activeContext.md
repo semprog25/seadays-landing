@@ -1,5 +1,11 @@
 # Landing photography handoff
 
+## GR-03 final port guide cohort, 10 December 2026
+
+[PR192 production verification](https://github.com/semprog25/seadays-landing/pull/192#issuecomment-7573536056) confirms deployment at `f0ef954f`, exact guide and hero hashes after a targeted Tauranga refetch, 86 ad placements, the 169-URL sitemap, the 52 public exclusions and disabled CMP.
+
+The [final GR-03 ledger](../qa-evidence/gr-03-final-port-cohort/README.md) records 37 further guide improvements and 17 evidence holds, including the four carried forward. The [329-guide inventory](../qa-evidence/gr-03-final-port-cohort/inventory.json) reconciles 275 released improvements, 37 draft improvements and the holds. Five aliases remain outside the inventory. Tokyo, Edinburgh, direct official-source links and legacy packaging remain separate follow-ups. The draft stops at independent technical review.
+
 ## GR-03 third port guide cohort, 9 December 2026
 
 [PR191 production verification](https://github.com/semprog25/seadays-landing/pull/191#issuecomment-7567429817) confirms exact-tree deployment at `6d13c026`, 60 matching guide and hero hashes, 86 unchanged ad placements, the 169-URL sitemap, the 52 public exclusions and disabled CMP.
