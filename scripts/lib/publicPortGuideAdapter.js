@@ -554,7 +554,7 @@ function isProtectedEditorialGuide(guide) {
 
 const EDITORIAL_CONTENT_FIELDS = [
   'portInfo.description', 'gettingThere', 'thingsToDo', 'shorePlansFirst', 'travelerQuestions',
-  'politics.entryRequirements', 'politics.visaRequirements', 'politics.entrySourceUrl',
+  'politics.entryRequirements', 'politics.visaRequirements', 'politics.entrySourceUrl', 'politics.entrySourceLabel',
 ];
 
 function describeEditorialGuideEdit(before, after) {

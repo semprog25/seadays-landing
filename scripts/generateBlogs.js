@@ -65,7 +65,7 @@ const {
 } = require('./lib/siteShell');
 const { EDITORIAL_LINK_CSS } = require('./lib/editorialLinkCss');
 const { applyEditorialCopyToHtml, sanitizeArticleCopy } = require('./lib/editorialCopy');
-const { applyBlogProductionHygieneToHtml, resolveRelatedReadingCardTitle, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
+const { applyBlogProductionHygieneToHtml, resolveRelatedReadingCardTitle, refreshReviewedBlogLinkTitles, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
 const {
   buildSeoShipRecords,
   buildSeoPortRecords,
@@ -2498,7 +2498,8 @@ const RUNTIME_GUARD_SCRIPT = `<script>
 </script>`;
 
 function prepareBlogBodyForRender(article, bodyHtml, articles, more, seoPorts, seoShips, repoRoot) {
-  if (loadBlogOverrideMeta(repoRoot)[article.slug]?.finalBody) return bodyHtml;
+  const review = loadBlogOverrideMeta(repoRoot);
+  if (review[article.slug]?.finalBody) return bodyHtml;
   const excludeIds = new Set([article.id, ...more.map((a) => a.id)]);
   bodyHtml = injectKeywordLinksIntoBodyHtml(bodyHtml, {
     maxShipLinks: 2,
@@ -2511,7 +2512,7 @@ function prepareBlogBodyForRender(article, bodyHtml, articles, more, seoPorts, s
   const relatedForInjection = findRelatedArticles(article, articles, excludeIds, 4);
   bodyHtml = injectContextualLinks(bodyHtml, relatedForInjection, 4);
   bodyHtml = rewriteCdnImgSrcAttributes(bodyHtml);
-  return applyBlogProductionHygieneToHtml(bodyHtml);
+  return applyBlogProductionHygieneToHtml(refreshReviewedBlogLinkTitles(bodyHtml, review));
 }
 
 async function buildArticleHtml(

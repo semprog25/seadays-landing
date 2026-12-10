@@ -242,7 +242,7 @@ function buildGettingThereBodyHtml(guide) {
     dlRow('Distance to city', scrub(g.distanceToCity)) +
     dlRow('Walking', scrub(g.walkingTime)) +
     dlRow('Taxi', scrub(g.taxiInfo)) +
-    dlRow('Public transport', scrub(g.publicTransport));
+    dlRow('Public transport', scrub(g.publicTransport), g.transportSource);
   const list = transport ? `<p class="pg-label">Transportation options</p><ul>${transport}</ul>` : '';
   if (!rows && !list) return '';
   return `<dl class="pg-facts">${rows}</dl>${list}`;
@@ -553,7 +553,13 @@ function buildTerminalsSection(terminals, opts = {}) {
   const logisticsHtml = hasText(opts.logistics) ? `<p class="pg-prose">${escapeHtml(opts.logistics)}</p>` : '';
   const transitionHtml = buildTransitioningNoticesHtml(all);
   const mapHtml = buildOsmTerminalMap(all);
-  const body = `${logisticsHtml}${transitionHtml}${mapHtml}${cards ? `<div class="pg-terminal-grid">${cards}</div>` : ''}`;
+  const arrival = opts.guide?.gettingThere;
+  const sourceLinks = [arrival?.terminalSource, arrival?.transportSource]
+    .map((source) => buildGuideSourceLink(source).trim())
+    .filter(Boolean)
+    .join(' · ');
+  const sourcesHtml = sourceLinks ? `<p class="pg-prose">${sourceLinks}</p>` : '';
+  const body = `${logisticsHtml}${sourcesHtml}${transitionHtml}${mapHtml}${cards ? `<div class="pg-terminal-grid">${cards}</div>` : ''}`;
   if (!body.replace(/\s/g, '')) {
     if (!hasText(opts.logistics)) return '';
     return section('Getting there & terminals', logisticsHtml, 'getting-there');
@@ -1159,16 +1165,19 @@ function buildEntryCollapsedSection(guide, gate, cityName, port) {
   const p = guide && guide.politics ? guide.politics : null;
   if (!p) return '';
   const city = cityLabel(cityName || '');
-  const withCity = (text) => prefixEachSentence(city, text, 'For');
+  const editorialSource = buildGuideSourceLink({ label: p.entrySourceLabel, url: p.entrySourceUrl });
+  const withCity = (text) => editorialSource ? preparePassengerGuideText(text) : prefixEachSentence(city, text, 'For');
   const visa = filter(withCity(p.visaRequirements || ''));
   const entry = filter(withCity(p.entryRequirements || ''));
   const parts = [visa, entry].filter(Boolean);
   if (!parts.length) return '';
   const body = parts.map((part) => `<p class="pg-prose">${escapeHtml(part)}</p>`).join('');
   const sourceUrl = String(p.entrySourceUrl || '').trim();
-  const sourceLink = /^https:\/\//i.test(sourceUrl)
-    ? `<p class="pg-prose"><a class="pg-editorial-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Official visa guidance</a></p>`
-    : '';
+  const sourceLink = editorialSource
+    ? `<p class="pg-prose">${editorialSource.trim()}</p>`
+    : /^https:\/\//i.test(sourceUrl)
+      ? `<p class="pg-prose"><a class="pg-editorial-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Official visa guidance</a></p>`
+      : '';
   return section(
     'Entry & documents',
     `<details class="pg-terminal-card"><summary><span>Documents and entry rules</span></summary>${body}${sourceLink}</details>`,

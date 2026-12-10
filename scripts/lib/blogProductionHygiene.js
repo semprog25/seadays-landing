@@ -166,6 +166,17 @@ function resolveRelatedReadingCardTitle(article, titleBySourceSlug) {
   return hygiened || 'SeaDays guide';
 }
 
+/** Refresh links whose text is a recorded previous title of their exact destination. */
+function refreshReviewedBlogLinkTitles(html, metaBySlug) {
+  const escapeLabel = (label) => label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return html.replace(/(<a\b[^>]*?\shref="(?:https:\/\/seadays\.app)?\/blog\/([a-z0-9-]+)\/"[^>]*>)([^<]*)(<\/a>)/gi,
+    (match, open, slug, label, close) => {
+      const { previousTitle, title } = metaBySlug[slug] || {};
+      if (!previousTitle || !title || label.trim() !== escapeLabel(previousTitle)) return match;
+      return `${open}${label.replace(escapeLabel(previousTitle), () => escapeLabel(title))}${close}`;
+    });
+}
+
 function applyBlogProductionHygieneToText(text) {
   let out = scrubInlineProductionClauses(text);
   out = stripLeakedProductionNotes(out);
@@ -351,6 +362,7 @@ module.exports = {
   scrubInlineProductionClauses,
   applyTypoFixes,
   resolveRelatedReadingCardTitle,
+  refreshReviewedBlogLinkTitles,
   repairResidualMarkdown,
   applyBlogProductionHygieneToText,
   applyBlogProductionHygieneToHtml,
