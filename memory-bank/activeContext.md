@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## WEBSITE-UX-02 directory usability, 11 December 2026
+
+[PR203 production smoke](https://github.com/semprog25/seadays-landing/pull/203#issuecomment-7630551767) verified all 11 targeted live pages, the stylesheet and nine responsive measurements at f5071fd0. The independent-review candidate repairs accent-insensitive Ships and Ports search, Ships filter semantics, and Ports combobox visibility, keyboard dismissal and query restoration. The [verification ledger](../qa-evidence/website-ux-02/README.md) records browser discovery and download journeys at 320, 390 and 1280 CSS pixels and the protected release manifest.
+
 ## Website defect reconciliation, 11 December 2026
 
 Reconciled Master Tasks 32–35, 42, 80, 94 and 95 against PR202 production and GR-01–12. The draft removes five repeated transport rows, fixes stale calculator labels on three articles, restores the static Press contact action and corrects three narrow-screen layouts. The comparison preserves 171 sitemap URLs, 86 blog placements, the website serving hold, disabled CMP, all three planning tools, approved editorial and photography, and the publication holds. The [release ledger](../qa-evidence/site-defect-reconciliation-dec-2026/README.md) records the historical fixes, read-only CMS findings and remaining evidence gates. Candidate at independent review.
