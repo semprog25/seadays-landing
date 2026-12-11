@@ -64,6 +64,21 @@ async function exerciseDirectories() {
       check(!expanded() && !results.classList.contains('is-open'), 'Tab leaves a closed popup');
       check(!search.hasAttribute('aria-activedescendant'), 'closed popup clears the active descendant');
 
+      const bookable = find('filterBookable');
+      change(bookable, 'bookable', 'change');
+      press(search, 'ArrowDown');
+      const filteredUrl = frame.location.href;
+      frame.dispatchEvent(new frame.PageTransitionEvent('pageshow', { persisted: false }));
+      check(expanded(), 'ordinary pageshow keeps an open popup');
+      frame.dispatchEvent(new frame.PageTransitionEvent('pageshow', { persisted: true }));
+      check(!expanded() && !results.classList.contains('is-open'), 'persisted pageshow dismisses the restored popup');
+      check(!search.hasAttribute('aria-activedescendant'), 'cached restoration clears the active descendant');
+      check(!results.querySelector('[aria-selected="true"]'), 'cached restoration clears the selected option');
+      check(search.value === 'Reykjavík' && bookable.value === 'bookable', 'cached restoration retains query and filter');
+      check(frame.location.href === filteredUrl, 'cached restoration leaves the URL unchanged');
+      press(search, 'ArrowDown');
+      check(expanded() && search.getAttribute('aria-activedescendant') === port.id, 'restored suggestions reopen on demand');
+
       await open('/ports/?q=Reykjav%C3%ADk');
       check(find('portSearch').value === 'Reykjavík', 'restoration retains the exact query');
       check(find('portSearch').getAttribute('aria-expanded') === 'false', 'restoration leaves the popup dismissed');

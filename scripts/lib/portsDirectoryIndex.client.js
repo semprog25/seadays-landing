@@ -847,6 +847,9 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
     if(browseAllBtn) browseAllBtn.addEventListener('click', browseAll);
     if(directoryBack) directoryBack.addEventListener('click', handleBack);
     if(loadMoreBtn) loadMoreBtn.addEventListener('click', loadMore);
+    window.addEventListener('pageshow', function(e){
+      if(e.persisted) dismissSearchDropdown();
+    });
     window.addEventListener('popstate', function(){
       readStateFromUrl();
     });

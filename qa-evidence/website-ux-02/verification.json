@@ -226,5 +226,82 @@
       "portBack": "Reykjavík",
       "portBackExpanded": "false"
     }
-  ]
+  ],
+  "reviewCorrection": {
+    "reviewedHead": "616a50d643cc0488b0ff70e0beb6a5ad6942cc6b",
+    "review": "https://github.com/semprog25/seadays-landing/pull/204#issuecomment-7633437525",
+    "genuineCachedRestore": {
+      "reviewed": {
+        "chrome": "158.0.8127.108",
+        "result": [
+          {
+            "method": "click",
+            "pageShows": [
+              false,
+              true
+            ],
+            "notRestoredReasons": null,
+            "rawQuery": "Reykjavík",
+            "bookable": "bookable",
+            "queryParam": "Reykjavík",
+            "expanded": "true",
+            "active": "portSearchOpt0",
+            "visualOpen": true,
+            "selectedOptions": 1
+          },
+          {
+            "method": "Enter",
+            "pageShows": [
+              false,
+              true
+            ],
+            "notRestoredReasons": null,
+            "rawQuery": "Reykjavík",
+            "bookable": "bookable",
+            "queryParam": "Reykjavík",
+            "expanded": "true",
+            "active": "portSearchOpt0",
+            "visualOpen": true,
+            "selectedOptions": 1
+          }
+        ]
+      },
+      "candidate": {
+        "chrome": "158.0.8127.108",
+        "result": [
+          {
+            "method": "click",
+            "pageShows": [
+              false,
+              true
+            ],
+            "notRestoredReasons": null,
+            "rawQuery": "Reykjavík",
+            "bookable": "bookable",
+            "queryParam": "Reykjavík",
+            "expanded": "false",
+            "active": null,
+            "visualOpen": false,
+            "selectedOptions": 0
+          },
+          {
+            "method": "Enter",
+            "pageShows": [
+              false,
+              true
+            ],
+            "notRestoredReasons": null,
+            "rawQuery": "Reykjavík",
+            "bookable": "bookable",
+            "queryParam": "Reykjavík",
+            "expanded": "false",
+            "active": null,
+            "visualOpen": false,
+            "selectedOptions": 0
+          }
+        ]
+      }
+    },
+    "packagingExclusion": "scripts/lib/directorySearch.js"
+  }
 }

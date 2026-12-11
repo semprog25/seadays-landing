@@ -33,6 +33,7 @@ for (const [file, blocked] of [
   ...reportsAndResearch.map(file => [file, file]),
   ...editorialSources.map(file => [file, file.startsWith('data/blog-body-overrides/') ? 'data/blog-body-overrides' : file]),
   ['data/blog-body-overrides/future-fragment.html', 'data/blog-body-overrides'],
+  ['scripts/lib/directorySearch.js', 'scripts/lib/directorySearch.js'],
 ]) {
   test(`blocks an artifact containing ${file}`, (t) => {
     const siteDir = makeFixture(t, ['index.html', file])

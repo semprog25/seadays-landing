@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## PR204 independent review correction, 11 December 2026
+
+Ports now closes search suggestions when Chrome restores a cached directory document, preserving the entered query, filters and URL. Actual Back navigation after click and Enter produced persisted pageshow events before and after the patch. Jekyll and the artifact guard keep the Node-only search helper out of Pages. The [updated evidence](../qa-evidence/website-ux-02/README.md) accompanies the existing draft for independent review. PR203's production smoke remains closed.
+
 ## WEBSITE-UX-02 directory usability, 11 December 2026
 
 [PR203 production smoke](https://github.com/semprog25/seadays-landing/pull/203#issuecomment-7630551767) verified all 11 targeted live pages, the stylesheet and nine responsive measurements at f5071fd0. The independent-review candidate repairs accent-insensitive Ships and Ports search, Ships filter semantics, and Ports combobox visibility, keyboard dismissal and query restoration. The [verification ledger](../qa-evidence/website-ux-02/README.md) records browser discovery and download journeys at 320, 390 and 1280 CSS pixels and the protected release manifest.

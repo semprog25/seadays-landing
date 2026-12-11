@@ -5,7 +5,10 @@
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
     ".github/scripts/test-directory-discovery.js",
+    ".github/scripts/test-pages-internal-docs.js",
+    ".github/scripts/validate-pages-internal-docs.js",
     ".github/workflows/pages.yml",
+    "_config.yml",
     "memory-bank/activeContext.md",
     "ports/index.html",
     "qa-evidence/website-ux-02/README.md",
@@ -23,12 +26,24 @@
       "path": ".github/ci-generation-release-guard.json",
       "status": "M",
       "productionSha256": "fe69fdc6e5d4305dd936cb1b350a0ea2ceecff9a2aa8ab0332d7a1abf101993f",
-      "candidateSha256": "5a46beb96ce6c2c464797d6dd02569e195751a597a3eec6e09a17fb9b390d5a7"
+      "candidateSha256": "ed0cd944337b0b061a02c3cea4536b5f05faf78bd029bc39e9f47acdb9bb4f38"
     },
     {
       "path": ".github/scripts/test-directory-discovery.js",
       "status": "A",
-      "candidateSha256": "0818ffc7f9184b3095231635a78a5b77f166e8f20994cae017f975c3767f3e7d"
+      "candidateSha256": "30c8c2b5eccf9abd32264739c4492d91d11a7a7424fe1f51a2fd609a1af7365d"
+    },
+    {
+      "path": ".github/scripts/test-pages-internal-docs.js",
+      "status": "M",
+      "productionSha256": "246b53c69c1a04912d99aabb38ef47a28a8a5b0013e53cb0ad15a8f6a8940682",
+      "candidateSha256": "bece8af9cc3d5276e31681b393a92d9624eb022aba01381f4b611fb8be136275"
+    },
+    {
+      "path": ".github/scripts/validate-pages-internal-docs.js",
+      "status": "M",
+      "productionSha256": "7b94fab843c057eebc8da15697261677f87f47034afa30705bbe7b75709508dc",
+      "candidateSha256": "9eb8b5a74a3b81edc4b75aadf07e943b826362cb3fb165c0cbaa40f43381b46c"
     },
     {
       "path": ".github/workflows/pages.yml",
@@ -37,21 +52,27 @@
       "candidateSha256": "9f525e231355e1f61c5ac92c525cef50730c3b920b9706702230add50d1946e4"
     },
     {
+      "path": "_config.yml",
+      "status": "M",
+      "productionSha256": "ac45607e57b6c7ffdc727a7fe5d40dd957f7549101e8c0963985aaafc9ee939a",
+      "candidateSha256": "cd4e48ef0f8656ae1dd6a6ea47a44160fddec822425cb2f16b52d1555564a0f8"
+    },
+    {
       "path": "memory-bank/activeContext.md",
       "status": "M",
       "productionSha256": "1a23a445898aadbffd8177012b0456b6004b54291cbd0ab53d082f5a174c7e8d",
-      "candidateSha256": "acd03ac9959437632f91552087eea275375e34bbec90479dc5a2bda27d4135ce"
+      "candidateSha256": "d60ad6a316cf729029536bb4e60d7f9573646bb027f4e28a04ff1c138e985627"
     },
     {
       "path": "ports/index.html",
       "status": "M",
       "productionSha256": "2a6517d2a918fed17bdfd5714a90fa667e39d87c11de9ae46e36c382b833e461",
-      "candidateSha256": "6638a8fa92b746d009c6d44114fd1365290b00188817a2593c321b6108f74aeb"
+      "candidateSha256": "7bdcc9e66c554549ef8444a3f1df919fc835f0d38059589a2bca12462fd9a4bd"
     },
     {
       "path": "qa-evidence/website-ux-02/README.md",
       "status": "A",
-      "candidateSha256": "f32f05224a88504fa718f498cc07cf6a6aff17fcefaca16513caedc35c6d3d33"
+      "candidateSha256": "dc261fe2644d43fc79c4d66ca3cf707f6a38fd504a99af0ecb3c4464e642b85f"
     },
     {
       "path": "qa-evidence/website-ux-02/release-manifest.json",
@@ -61,7 +82,7 @@
     {
       "path": "qa-evidence/website-ux-02/verification.json",
       "status": "A",
-      "candidateSha256": "106077ca914618916c267e0c2c1f54e2a61de815218854d014cd0b976d82b888"
+      "candidateSha256": "96c4cd6dcb8f3149bde36260facc9be94fa26b5485e4ed8109f844693486a9b9"
     },
     {
       "path": "scripts/generateBlogs.js",
@@ -78,7 +99,7 @@
       "path": "scripts/lib/portsDirectoryIndex.client.js",
       "status": "M",
       "productionSha256": "86742e8122a40acb2c3b62af6bd99b45ae2a1ce84a657c9d3f2b9b92514d10aa",
-      "candidateSha256": "2786549edce29e5c96d6230d7df6ed471bc5e468f9b3ec26bf55ca8b2b415508"
+      "candidateSha256": "e164515663faac6eceb47389f2e7899b76d43adb630b423fab838f7e1e1eb4bc"
     },
     {
       "path": "scripts/lib/portsDirectoryIndex.js",

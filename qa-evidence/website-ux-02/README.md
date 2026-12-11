@@ -17,6 +17,12 @@ Before opening the directory work, [the fresh PR203 smoke](https://github.com/se
 
 The only published directory HTML edits are the two generated inline client blocks and the Ships filter-group role. Both inline blocks match their source builders byte for byte. Catalogue content, guide and download hrefs, images, credits, canonicals, robots directives, structured data and all guide files match the verified base outside that scope.
 
+## Independent review correction
+
+The [independent review](https://github.com/semprog25/seadays-landing/pull/204#issuecomment-7633437525) identified cached document restoration as a separate path from the earlier fresh-document checks. Real Chrome Back navigation after both a suggestion click and Enter produced pageshow.persisted=true on the reviewed head, with the popup still open. On the corrected candidate both restores still reported persisted=true, and the popup, ARIA active descendant and selected option were cleared. The accented query, bookable filter and URL were preserved. The hosted regression also exercises persisted and ordinary pageshow events, including reopening suggestions on demand.
+
+The shared directory search helper is a Node build input already embedded in both generated clients. Its source file is excluded from Jekyll and guarded by the existing artifact validator. The correction targets that one helper path.
+
 ## Acceptance and evidence
 
 - The [browser record](verification.json) includes the fresh PR203 hashes, discovery baseline and candidate results. Candidate journeys passed in Chrome at 320, 390 and 1280 CSS pixels. Ships operator plus text search and Ports search led to the existing guides and their existing SeaDays download destination. Mobile used taps and desktop Ports used Enter. Back restored the results in a fresh document. The test deliberately disabled back/forward caching and declined consent within isolated browser contexts. External requests were blocked.
