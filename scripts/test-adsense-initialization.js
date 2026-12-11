@@ -6,10 +6,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { test } = require('node:test');
-const { ADSENSE_CLIENT_ID, ADSENSE_ARTICLE_MID_SLOT } = require('./lib/adsenseConfig');
+const { ADSENSE_CLIENT_ID, ADSENSE_ARTICLE_MID_SLOT, ADSENSE_CO2_SLOT } = require('./lib/adsenseConfig');
 
 const root = path.join(__dirname, '..');
 const ads = fs.readFileSync(path.join(root, 'assets/js/seadays-ads.js'), 'utf8');
+const enabledAds = ads.replace('var WEBSITE_AD_SERVING_ENABLED = false;', 'var WEBSITE_AD_SERVING_ENABLED = true;');
 const analytics = fs.readFileSync(path.join(root, 'assets/js/seadays-analytics.js'), 'utf8');
 const scriptId = 'seadays-adsense-script';
 const loaderUrl = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`;
@@ -47,7 +48,10 @@ function slot(client = ADSENSE_CLIENT_ID, unit = ADSENSE_ARTICLE_MID_SLOT) {
   return aside;
 }
 
-function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp = false, analyticsConsent = false } = {}) {
+function harness({
+  blocked = false, existing = false, alreadyLoaded = false, cmp = false, analyticsConsent = false,
+  servingEnabled = true, storedAdsGrant = false,
+} = {}) {
   const slots = [slot()];
   const scripts = [];
   const timers = new Map();
@@ -57,6 +61,9 @@ function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp
   let vendorPush = (args) => { requests.push(args); };
   const domReady = element();
   const mem = new Map();
+  if (storedAdsGrant) {
+    mem.set('seadays_consent_prefs_v2', JSON.stringify({ analytics: 'denied', advertising: 'granted' }));
+  }
   let timeId = 0;
   let consent = true;
   let cmpAdvertising = true;
@@ -126,7 +133,7 @@ function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp
       vendorPush = push;
       return previous;
     },
-    start() { vm.runInContext(ads, context); },
+    start() { vm.runInContext(servingEnabled ? enabledAds : ads, context); },
     consent(next) { consent = next; },
     approveCmp(next) { cmpAdvertising = next; window.seadaysOnGoogleCmpReady(); },
     sync() { window.seadaysSyncAdSlots(); },
@@ -140,6 +147,41 @@ function harness({ blocked = false, existing = false, alreadyLoaded = false, cmp
     },
   };
 }
+
+test('the shipped website hold blocks both placement types despite a stored local advertising grant', async () => {
+  const h = harness({ servingEnabled: false, analyticsConsent: true, storedAdsGrant: true });
+  h.slots.push(slot(ADSENSE_CLIENT_ID, ADSENSE_CO2_SLOT));
+
+  assert.equal(h.window.seadaysHasAdvertisingConsent(), true);
+  h.start();
+  h.sync();
+  await flush();
+
+  assert.equal(h.scripts.length, 0);
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.timers.size, 0);
+  for (const placement of h.slots) {
+    assert.equal(placement.getAttribute('data-ad-filled'), null);
+    assert.ok(placement.classList.contains('seadays-ad-slot--inactive'));
+  }
+});
+
+test('the shipped website hold cannot unpause a ready CMP loader after consent', async () => {
+  const h = harness({
+    servingEnabled: false, cmp: true, analyticsConsent: true, existing: true, alreadyLoaded: true,
+  });
+
+  h.start();
+  h.approveCmp(true);
+  await flush();
+
+  assert.equal(h.window.seadaysHasAdvertisingConsent(), true);
+  assert.equal(h.scripts.length, 1);
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.preference('pauseAdRequests'), 1);
+  assert.equal(h.slots[0].getAttribute('data-ad-filled'), null);
+  assert.ok(h.slots[0].classList.contains('seadays-ad-slot--inactive'));
+});
 
 test('correction reproduction: a loader-managed push API works without a loaded marker', async () => {
   const h = harness();

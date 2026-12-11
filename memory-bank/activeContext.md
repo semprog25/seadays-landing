@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Website ad serving hold, 11 December 2026
+
+The draft site-only runtime hold blocks manual ad initialization and resumption even if advertising consent is granted. The existing ownership tag, seller file, placements, and CMP policy are outside the patch. The candidate starts from verified PR201 production `b170454c` and awaits independent draft review.
+
 ## GR-19 contextual planning links, 11 December 2026
 
 The existing packing and itinerary article overrides link to Saili’s Packing Assistant and Port-Day Planner at the relevant instructions. Five indexable entry pages were checked using the August and April Search Console records and the December Aalborg inspection. The app download CTAs, budget calculator link, and Aalborg excursion link and disclosure are preserved. The candidate is based on PR200 production `be378d97` and stops at independent draft review.
