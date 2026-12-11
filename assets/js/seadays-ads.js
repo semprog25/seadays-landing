@@ -1,6 +1,7 @@
 /**
  * SeaDays AdSense runtime (manual units only — no Auto Ads).
  * Loads only when:
+ *  - website ad serving is enabled
  *  - page contains .seadays-ad-slot
  *  - advertising consent is granted (Consent Mode ad_* signals)
  *  - slot has data-ad-client + data-ad-slot
@@ -12,6 +13,8 @@
   if (window.__SEADAYS_ADS_RUNTIME__) return;
   window.__SEADAYS_ADS_RUNTIME__ = true;
 
+  // Hold serving until the website is cleared to show ads.
+  var WEBSITE_AD_SERVING_ENABLED = false;
   var SCRIPT_ID = 'seadays-adsense-script';
   var SCRIPT_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
   var LOAD_TIMEOUT_MS = 8000;
@@ -169,7 +172,7 @@
 
   function syncAdSlots() {
     var slots = getSlots();
-    if (!hasAdvertisingConsent()) {
+    if (!WEBSITE_AD_SERVING_ENABLED || !hasAdvertisingConsent()) {
       stopInitialization(slots);
       if (cmpRequestsResumed) {
         cmpRequestsResumed = false;

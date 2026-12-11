@@ -8,7 +8,9 @@ const cmp = require('./lib/seadaysGoogleCmp');
 
 const { test } = require('node:test');
 const { TCModel, Segment, SegmentEncoder, PurposeRestriction } = require('@iabtechlabtcf/core');
-const ads = fs.readFileSync(path.join(__dirname, '../assets/js/seadays-ads.js'), 'utf8');
+// Exercise the consent lifecycle with website serving enabled in this fixture.
+const ads = fs.readFileSync(path.join(__dirname, '../assets/js/seadays-ads.js'), 'utf8')
+  .replace('var WEBSITE_AD_SERVING_ENABLED = false;', 'var WEBSITE_AD_SERVING_ENABLED = true;');
 
 // Encode real, service-specific TCF v2.3 segments without a network-backed GVL.
 function tcEvent(eventStatus = 'tcloaded', configure = () => {}) {
