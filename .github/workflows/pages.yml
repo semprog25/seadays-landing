@@ -90,6 +90,11 @@ jobs:
           SEADAYS_BROWSER_TEST_SITE: _site
         run: node --test .github/scripts/test-packing-assistant.js .github/scripts/test-budget-calculator.js .github/scripts/test-port-day-planner.js
 
+      - name: Verify Ships and Ports directory discovery in Chrome
+        env:
+          SEADAYS_BROWSER_TEST_SITE: _site
+        run: node --test .github/scripts/test-directory-discovery.js
+
       - name: Upload Pages artifact for PR inspection
         if: github.event_name == 'pull_request'
         uses: actions/upload-pages-artifact@v3

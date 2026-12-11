@@ -1,0 +1,144 @@
+{
+  "base": "f5071fd0f9c8840cf15efc1422c63e3df6584a21",
+  "baseTree": "100cdee6d727417f097a1b8e6e9a37ea3aab1ca7",
+  "productionEvidence": "https://github.com/semprog25/seadays-landing/pull/203#issuecomment-7630551767",
+  "exactPaths": [
+    ".github/ci-generation-release-guard.json",
+    ".github/scripts/test-directory-discovery.js",
+    ".github/scripts/test-pages-internal-docs.js",
+    ".github/scripts/validate-pages-internal-docs.js",
+    ".github/workflows/pages.yml",
+    "_config.yml",
+    "memory-bank/activeContext.md",
+    "ports/index.html",
+    "qa-evidence/website-ux-02/README.md",
+    "qa-evidence/website-ux-02/release-manifest.json",
+    "qa-evidence/website-ux-02/verification.json",
+    "scripts/generateBlogs.js",
+    "scripts/lib/directorySearch.js",
+    "scripts/lib/portsDirectoryIndex.client.js",
+    "scripts/lib/portsDirectoryIndex.js",
+    "scripts/lib/shipsDirectoryClient.js",
+    "ships/index.html"
+  ],
+  "changes": [
+    {
+      "path": ".github/ci-generation-release-guard.json",
+      "status": "M",
+      "productionSha256": "fe69fdc6e5d4305dd936cb1b350a0ea2ceecff9a2aa8ab0332d7a1abf101993f",
+      "candidateSha256": "ed0cd944337b0b061a02c3cea4536b5f05faf78bd029bc39e9f47acdb9bb4f38"
+    },
+    {
+      "path": ".github/scripts/test-directory-discovery.js",
+      "status": "A",
+      "candidateSha256": "30c8c2b5eccf9abd32264739c4492d91d11a7a7424fe1f51a2fd609a1af7365d"
+    },
+    {
+      "path": ".github/scripts/test-pages-internal-docs.js",
+      "status": "M",
+      "productionSha256": "246b53c69c1a04912d99aabb38ef47a28a8a5b0013e53cb0ad15a8f6a8940682",
+      "candidateSha256": "bece8af9cc3d5276e31681b393a92d9624eb022aba01381f4b611fb8be136275"
+    },
+    {
+      "path": ".github/scripts/validate-pages-internal-docs.js",
+      "status": "M",
+      "productionSha256": "7b94fab843c057eebc8da15697261677f87f47034afa30705bbe7b75709508dc",
+      "candidateSha256": "9eb8b5a74a3b81edc4b75aadf07e943b826362cb3fb165c0cbaa40f43381b46c"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "status": "M",
+      "productionSha256": "00bc4963bfa5cc16a5c209087a5a88f61dea572d7a181af2ac4144e07f27bd67",
+      "candidateSha256": "9f525e231355e1f61c5ac92c525cef50730c3b920b9706702230add50d1946e4"
+    },
+    {
+      "path": "_config.yml",
+      "status": "M",
+      "productionSha256": "ac45607e57b6c7ffdc727a7fe5d40dd957f7549101e8c0963985aaafc9ee939a",
+      "candidateSha256": "cd4e48ef0f8656ae1dd6a6ea47a44160fddec822425cb2f16b52d1555564a0f8"
+    },
+    {
+      "path": "memory-bank/activeContext.md",
+      "status": "M",
+      "productionSha256": "1a23a445898aadbffd8177012b0456b6004b54291cbd0ab53d082f5a174c7e8d",
+      "candidateSha256": "d60ad6a316cf729029536bb4e60d7f9573646bb027f4e28a04ff1c138e985627"
+    },
+    {
+      "path": "ports/index.html",
+      "status": "M",
+      "productionSha256": "2a6517d2a918fed17bdfd5714a90fa667e39d87c11de9ae46e36c382b833e461",
+      "candidateSha256": "7bdcc9e66c554549ef8444a3f1df919fc835f0d38059589a2bca12462fd9a4bd"
+    },
+    {
+      "path": "qa-evidence/website-ux-02/README.md",
+      "status": "A",
+      "candidateSha256": "dc261fe2644d43fc79c4d66ca3cf707f6a38fd504a99af0ecb3c4464e642b85f"
+    },
+    {
+      "path": "qa-evidence/website-ux-02/release-manifest.json",
+      "status": "A",
+      "candidateSha256": null
+    },
+    {
+      "path": "qa-evidence/website-ux-02/verification.json",
+      "status": "A",
+      "candidateSha256": "96c4cd6dcb8f3149bde36260facc9be94fa26b5485e4ed8109f844693486a9b9"
+    },
+    {
+      "path": "scripts/generateBlogs.js",
+      "status": "M",
+      "productionSha256": "1dc9546d75db23b4a8c5479bc9457fdf8940a7e55a5fe8a30ec8ff782077ccca",
+      "candidateSha256": "b6bb926fee5585d2954b209d7f54046b11877b4fb82a4dac584c059a92c4a813"
+    },
+    {
+      "path": "scripts/lib/directorySearch.js",
+      "status": "A",
+      "candidateSha256": "88ece8d9b5d2bb72b9c11614359e621ab86097bd6e0bfc7839b2041e59059fab"
+    },
+    {
+      "path": "scripts/lib/portsDirectoryIndex.client.js",
+      "status": "M",
+      "productionSha256": "86742e8122a40acb2c3b62af6bd99b45ae2a1ce84a657c9d3f2b9b92514d10aa",
+      "candidateSha256": "e164515663faac6eceb47389f2e7899b76d43adb630b423fab838f7e1e1eb4bc"
+    },
+    {
+      "path": "scripts/lib/portsDirectoryIndex.js",
+      "status": "M",
+      "productionSha256": "81a71a2c236f78eba0d430ca7e32ff2afd1e3239269062be06f80824ccc1b109",
+      "candidateSha256": "19cd7cdd810bcbd1f61aa8d3b3286c9ff99cbdcafc9901c53418837e239eb4ee"
+    },
+    {
+      "path": "scripts/lib/shipsDirectoryClient.js",
+      "status": "M",
+      "productionSha256": "9b5215a0358660e05ec2be5960eece455b405bba471cb45551a14cd4b0d1b241",
+      "candidateSha256": "9bba3f9c947e25b9b689b5f63007cbd887fc95e42d661cac9beb4187ea101b2c"
+    },
+    {
+      "path": "ships/index.html",
+      "status": "M",
+      "productionSha256": "786a81ed6431a5b4f7651d7edd1da658c85613634c6c81981b83282804ddf2b2",
+      "candidateSha256": "b6309ff59a5f534a2838a7ed2431d2009831817bb3cc52a6b4760e7f8c179bf0"
+    }
+  ],
+  "protected": {
+    "sitemapUrls": 171,
+    "blogAdPlacements": 86,
+    "shipDirectoryLinks": 293,
+    "portDirectoryLinks": 391,
+    "paths": [
+      "sitemap.xml",
+      "robots.txt",
+      "ads.txt",
+      "data/",
+      "blog/",
+      "assets/",
+      "checklist/",
+      "cruise-budget-planner/",
+      "port-day-planner/",
+      "meet-saili/",
+      "download/",
+      "cookies.html",
+      "press/"
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 'use strict';
 
+const normalizeDirectorySearch = require('./directorySearch');
+
 const { buildHorizontalScrollWheelHelperSource } = require('./horizontalScrollWheel');
 const { SEADAYS_NO_PHOTO_WEBP_PATH, SEADAYS_BACK_TO_REGIONS_CARD_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 
@@ -66,7 +68,8 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
       return Array.prototype.slice.call(searchResults.querySelectorAll('[role="option"]'));
     }
     function setSearchExpanded(isOpen){
-      if(!search) return;
+      if(!search || !searchResults) return;
+      searchResults.classList.toggle('is-open', isOpen);
       search.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       if(!isOpen) search.removeAttribute('aria-activedescendant');
     }
@@ -90,7 +93,6 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
     }
     function dismissSearchDropdown(){
       if(!searchResults) return;
-      searchResults.classList.remove('is-open');
       searchActiveIndex = -1;
       setSearchExpanded(false);
       getSearchOptions().forEach(function(el){
@@ -248,9 +250,7 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
         scrollToSection(countryBrowseSection || directoryResults || grid);
       }
     }
-    function norm(s){
-      return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    }
+    ${normalizeDirectorySearch.toString()}
     function setPressed(container, attr, activeValue){
       if(!container) return;
       Array.prototype.slice.call(container.querySelectorAll('[' + attr + ']')).forEach(function(btn){
@@ -273,7 +273,7 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
       if(!q) return true;
       var name = card.getAttribute('data-name') || '';
       var country = card.getAttribute('data-country') || '';
-      var region = norm(card.getAttribute('data-region') || card.getAttribute('data-group') || '');
+      var region = normalizeDirectorySearch(card.getAttribute('data-region') || card.getAttribute('data-group') || '');
       var aliases = card.getAttribute('data-aliases') || '';
       var item = card.getAttribute('data-item') || '';
       var title = ((card.querySelector('.seo-grid-card-title') || {}).textContent || '').toLowerCase();
@@ -408,7 +408,7 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
     function syncHistory(){
       if(state.syncingHistory) return;
       var params = new URLSearchParams();
-      if(state.query) params.set('q', state.query);
+      if(state.query) params.set('q', search.value.trim());
       if(state.view === 'browse') params.set('view', 'browse');
       if(state.regions && state.regions.length === 1) params.set('region', state.regions[0]);
       else if(state.regions && state.regions.length > 1){
@@ -500,7 +500,7 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
           label = '0 ports';
         }
         if(portsResultsActive() && state.view === 'browse' && !isActiveFilter()) label += ' · all ports';
-        if(portsResultsActive() && q) label += ' matching “' + q + '”';
+        if(portsResultsActive() && q) label += ' matching “' + search.value.trim() + '”';
         else if(portsResultsActive() && state.regions && state.regions.length) label += ' in selected region';
         if(portsResultsActive() && state.country && state.country !== '__all__') label += ' · filtered by country';
         resultsMeta.textContent = label;
@@ -509,11 +509,10 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
       updateDrillChrome();
       if(opts.scrollAfter) scrollAfterFilter(opts.scrollAfter);
     }
-    function renderSearchResults(){
+    function renderSearchResults(show = true){
       if(!searchResults) return;
       var q = state.query;
       if(!q){
-        searchResults.classList.remove('is-open');
         searchResults.innerHTML = '';
         searchActiveIndex = -1;
         setSearchExpanded(false);
@@ -522,9 +521,8 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
       var hits = sortCards(cards.filter(function(card){ return cardMatchesQuery(card, q); })).slice(0, 8);
       if(!hits.length){
         searchResults.innerHTML = '<div class="search-empty" role="status">No ports found. Try a city, port, or country name.</div>';
-        searchResults.classList.add('is-open');
         searchActiveIndex = -1;
-        setSearchExpanded(true);
+        setSearchExpanded(show);
         return;
       }
       searchResults.innerHTML = hits.map(function(card, idx){
@@ -535,9 +533,9 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
           '<span class="search-result-name">' + name + '</span>' +
           '<span class="search-result-meta">' + meta + '</span></a>';
       }).join('');
-      searchResults.classList.add('is-open');
-      setSearchExpanded(true);
-      setSearchActiveIndex(0);
+      setSearchExpanded(show);
+      if(show) setSearchActiveIndex(0);
+      else searchActiveIndex = -1;
     }
     function clearRegionSelection(){
       document.querySelectorAll('[data-region-key]').forEach(function(el){
@@ -658,7 +656,7 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
       }
       var q = params.get('q');
       if(q){
-        state.query = norm(q);
+        state.query = normalizeDirectorySearch(q);
         if(search) search.value = q;
         state.view = 'filter';
       }
@@ -692,11 +690,11 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
       }
       var country = params.get('country');
       if(country){
-        state.country = norm(country);
+        state.country = normalizeDirectorySearch(country);
         if(filterCountry) filterCountry.value = state.country;
         state.view = 'filter';
       }
-      renderSearchResults();
+      renderSearchResults(false);
       apply({ skipHistory: true });
       state.syncingHistory = false;
       suppressAutoScroll = false;
@@ -803,7 +801,7 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
     }
     if(search){
       search.addEventListener('input', function(){
-        state.query = norm(search.value || '');
+        state.query = normalizeDirectorySearch(search.value || '');
         if(state.query){
           clearRegionSelection();
           state.country = '__all__';
@@ -815,20 +813,20 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
       });
       search.addEventListener('keydown', function(e){
         var options = getSearchOptions();
-        if(e.key === 'Escape'){
-          e.preventDefault();
+        if(e.key === 'Escape' || e.key === 'Tab'){
+          if(e.key === 'Escape') e.preventDefault();
           dismissSearchDropdown();
           return;
         }
         if(e.key === 'ArrowDown' && options.length){
           e.preventDefault();
-          if(!searchResults.classList.contains('is-open')) searchResults.classList.add('is-open');
+          setSearchExpanded(true);
           setSearchActiveIndex(searchActiveIndex < 0 ? 0 : searchActiveIndex + 1);
           return;
         }
         if(e.key === 'ArrowUp' && options.length){
           e.preventDefault();
-          if(!searchResults.classList.contains('is-open')) searchResults.classList.add('is-open');
+          setSearchExpanded(true);
           setSearchActiveIndex(searchActiveIndex < 0 ? options.length - 1 : searchActiveIndex - 1);
           return;
         }
@@ -849,6 +847,9 @@ module.exports = function buildPortsDirectoryClientScriptSource() {
     if(browseAllBtn) browseAllBtn.addEventListener('click', browseAll);
     if(directoryBack) directoryBack.addEventListener('click', handleBack);
     if(loadMoreBtn) loadMoreBtn.addEventListener('click', loadMore);
+    window.addEventListener('pageshow', function(e){
+      if(e.persisted) dismissSearchDropdown();
+    });
     window.addEventListener('popstate', function(){
       readStateFromUrl();
     });

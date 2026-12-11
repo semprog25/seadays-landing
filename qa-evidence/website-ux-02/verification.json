@@ -1,0 +1,307 @@
+{
+  "productionSmoke": {
+    "production": "f5071fd0f9c8840cf15efc1422c63e3df6584a21",
+    "pages": [
+      {
+        "route": "/ports/jeddah-islamic-port-saudi-arabia/",
+        "status": 200,
+        "sha256": "c79bb81b41d7bea06faf871bbb1f0adfae01e4624842059083ff520a9b836115"
+      },
+      {
+        "route": "/ports/mina-salman-manama-bahrain/",
+        "status": 200,
+        "sha256": "d3915f1fafa13484f5041e67116c71cfc52a6491c1bb1c8924a0ef665efef884"
+      },
+      {
+        "route": "/ports/ras-al-khaimah-united-arab-emirates/",
+        "status": 200,
+        "sha256": "2e23310ad6b43e0b61b5d15c18c1c0534f23f3ba7c62a8c7e6059bfc8a49e799"
+      },
+      {
+        "route": "/ports/tel-aviv-israel/",
+        "status": 200,
+        "sha256": "8fe03e08be32edaf52b5fbb78bf1c858bd2a46a2f06ebf7d0ce44a3d7ee7b818"
+      },
+      {
+        "route": "/ports/wilhelmshaven-germany/",
+        "status": 200,
+        "sha256": "5b3266bfb7be7960cdcf401b37c0ab2203c51d0c270cf452a8cc5384645f5de5"
+      },
+      {
+        "route": "/blog/how-to-build-a-shared-packing-list-in-seadays-plan-that-ends-duplicate-suitcases-for-good/",
+        "status": 200,
+        "sha256": "a1dafaafb56b3cb6a6b3dbd694030148dded45907148e345afc98782bb891e67"
+      },
+      {
+        "route": "/blog/the-hidden-costs-of-not-using-a-cruise-planning-app/",
+        "status": 200,
+        "sha256": "ccff1740ebff93d356b7ddcff80dcb5d947a53f72e21cbe0b813239fb697e872"
+      },
+      {
+        "route": "/blog/what-happens-if-you-miss-your-cruise-ship/",
+        "status": 200,
+        "sha256": "6922496d221d1241c40f86d438b5d76157dc22372b4aeec9c18a4ceb543133c1"
+      },
+      {
+        "route": "/press/",
+        "status": 200,
+        "sha256": "b22e607794f8db89759b5075e343319b5f96248f3920279075511f7f0a4efaa3"
+      },
+      {
+        "route": "/cookies.html",
+        "status": 200,
+        "sha256": "cecf3a0c2b137c0c5137024bd495463857037802af01304bb7fdd2fa93176572"
+      },
+      {
+        "route": "/blog/cruise-itinerary-planning-how-to-choose-the-perfect-route/",
+        "status": 200,
+        "sha256": "c92b4c4497319f10636fe5c8344956382ecedf0cd31517cfcfea9e00ad003961"
+      },
+      {
+        "route": "/assets/css/site-shell.css",
+        "status": 200,
+        "sha256": "8c1f7a480f766b20b8f4e692bb95faba65d8f7e7b0863e0db441f27bade9ea4a"
+      }
+    ],
+    "ports": 5,
+    "labels": 3,
+    "cards": 1,
+    "staticPress": "mailto:press@seadays.app",
+    "mobile": [
+      {
+        "route": "/ports/wilhelmshaven-germany/",
+        "width": 320,
+        "documentWidth": 320
+      },
+      {
+        "route": "/blog/cruise-itinerary-planning-how-to-choose-the-perfect-route/",
+        "width": 320,
+        "documentWidth": 320
+      },
+      {
+        "route": "/cookies.html",
+        "width": 320,
+        "documentWidth": 320
+      },
+      {
+        "route": "/ports/wilhelmshaven-germany/",
+        "width": 390,
+        "documentWidth": 390
+      },
+      {
+        "route": "/blog/cruise-itinerary-planning-how-to-choose-the-perfect-route/",
+        "width": 390,
+        "documentWidth": 390
+      },
+      {
+        "route": "/cookies.html",
+        "width": 390,
+        "documentWidth": 390
+      },
+      {
+        "route": "/ports/wilhelmshaven-germany/",
+        "width": 768,
+        "documentWidth": 768
+      },
+      {
+        "route": "/blog/cruise-itinerary-planning-how-to-choose-the-perfect-route/",
+        "width": 768,
+        "documentWidth": 768
+      },
+      {
+        "route": "/cookies.html",
+        "width": 768,
+        "documentWidth": 768
+      }
+    ]
+  },
+  "productionDirectoryChecks": [
+    {
+      "width": 320,
+      "shipMatches": 0,
+      "shipRole": "tablist",
+      "shipLayout": [
+        320,
+        320
+      ],
+      "matched": 0,
+      "reopen": "false",
+      "openAfterTab": true,
+      "blurExpanded": "false",
+      "portsLayout": [
+        320,
+        320
+      ]
+    },
+    {
+      "width": 390,
+      "shipMatches": 0,
+      "shipRole": "tablist",
+      "shipLayout": [
+        390,
+        390
+      ],
+      "matched": 0,
+      "reopen": "false",
+      "openAfterTab": true,
+      "blurExpanded": "false",
+      "portsLayout": [
+        390,
+        390
+      ]
+    },
+    {
+      "width": 1280,
+      "shipMatches": 0,
+      "shipRole": "tablist",
+      "shipLayout": [
+        1280,
+        1280
+      ],
+      "matched": 0,
+      "reopen": "false",
+      "openAfterTab": true,
+      "blurExpanded": "false",
+      "portsLayout": [
+        1280,
+        1280
+      ]
+    }
+  ],
+  "candidateJourneys": [
+    {
+      "width": 320,
+      "shipMatches": 1,
+      "shipRole": "group",
+      "shipLayout": [
+        320,
+        320
+      ],
+      "matched": 1,
+      "reopen": "true",
+      "openAfterTab": false,
+      "blurExpanded": "false",
+      "portsLayout": [
+        320,
+        320
+      ],
+      "portBack": "Reykjavík",
+      "portBackExpanded": "false"
+    },
+    {
+      "width": 390,
+      "shipMatches": 1,
+      "shipRole": "group",
+      "shipLayout": [
+        390,
+        390
+      ],
+      "matched": 1,
+      "reopen": "true",
+      "openAfterTab": false,
+      "blurExpanded": "false",
+      "portsLayout": [
+        390,
+        390
+      ],
+      "portBack": "Reykjavík",
+      "portBackExpanded": "false"
+    },
+    {
+      "width": 1280,
+      "shipMatches": 1,
+      "shipRole": "group",
+      "shipLayout": [
+        1280,
+        1280
+      ],
+      "matched": 1,
+      "reopen": "true",
+      "openAfterTab": false,
+      "blurExpanded": "false",
+      "portsLayout": [
+        1280,
+        1280
+      ],
+      "portBack": "Reykjavík",
+      "portBackExpanded": "false"
+    }
+  ],
+  "reviewCorrection": {
+    "reviewedHead": "616a50d643cc0488b0ff70e0beb6a5ad6942cc6b",
+    "review": "https://github.com/semprog25/seadays-landing/pull/204#issuecomment-7633437525",
+    "genuineCachedRestore": {
+      "reviewed": {
+        "chrome": "158.0.8127.108",
+        "result": [
+          {
+            "method": "click",
+            "pageShows": [
+              false,
+              true
+            ],
+            "notRestoredReasons": null,
+            "rawQuery": "Reykjavík",
+            "bookable": "bookable",
+            "queryParam": "Reykjavík",
+            "expanded": "true",
+            "active": "portSearchOpt0",
+            "visualOpen": true,
+            "selectedOptions": 1
+          },
+          {
+            "method": "Enter",
+            "pageShows": [
+              false,
+              true
+            ],
+            "notRestoredReasons": null,
+            "rawQuery": "Reykjavík",
+            "bookable": "bookable",
+            "queryParam": "Reykjavík",
+            "expanded": "true",
+            "active": "portSearchOpt0",
+            "visualOpen": true,
+            "selectedOptions": 1
+          }
+        ]
+      },
+      "candidate": {
+        "chrome": "158.0.8127.108",
+        "result": [
+          {
+            "method": "click",
+            "pageShows": [
+              false,
+              true
+            ],
+            "notRestoredReasons": null,
+            "rawQuery": "Reykjavík",
+            "bookable": "bookable",
+            "queryParam": "Reykjavík",
+            "expanded": "false",
+            "active": null,
+            "visualOpen": false,
+            "selectedOptions": 0
+          },
+          {
+            "method": "Enter",
+            "pageShows": [
+              false,
+              true
+            ],
+            "notRestoredReasons": null,
+            "rawQuery": "Reykjavík",
+            "bookable": "bookable",
+            "queryParam": "Reykjavík",
+            "expanded": "false",
+            "active": null,
+            "visualOpen": false,
+            "selectedOptions": 0
+          }
+        ]
+      }
+    },
+    "packagingExclusion": "scripts/lib/directorySearch.js"
+  }
+}
