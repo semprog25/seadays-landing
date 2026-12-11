@@ -4,7 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 const { runInChrome } = require('./run-chrome-regression');
 
-const site = process.env.SEADAYS_BROWSER_TEST_SITE || path.join(__dirname, '../..');
+const site = path.resolve(process.env.SEADAYS_BROWSER_TEST_SITE || path.join(__dirname, '../..'));
 
 async function exerciseDirectories() {
   const iframe = document.createElement('iframe');
