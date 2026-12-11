@@ -538,6 +538,19 @@ button.seadays-brand-cta:hover,
   border-radius: 4px;
 }
 
+@media (max-width: 600px) {
+  .seo-detail h1,
+  .article-body th,
+  .article-body td,
+  .more-card-excerpt {
+    overflow-wrap: anywhere;
+  }
+  .article-body th,
+  .article-body td {
+    padding: 8px;
+  }
+}
+
 /* SD-34: blog hero crop — overrides legacy 160px strip in per-page inline styles */
 .article-hero-image {
   width: 100% !important;

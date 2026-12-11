@@ -155,12 +155,15 @@ function scrubSd28TemplateDebris(input) {
  * Visible title for ship/port related-reading cards (slug + approved corrections unchanged).
  * @param {{ slug?: string, title?: string }} article
  * @param {Record<string, string>} [titleBySourceSlug]
+ * @param {Record<string, {title?: string}>} [reviewedMetaBySlug]
  * @returns {string}
  */
-function resolveRelatedReadingCardTitle(article, titleBySourceSlug) {
+function resolveRelatedReadingCardTitle(article, titleBySourceSlug, reviewedMetaBySlug) {
   const slug = String(article?.slug || '').trim();
   const map = titleBySourceSlug && typeof titleBySourceSlug === 'object' ? titleBySourceSlug : {};
   if (slug && map[slug]) return String(map[slug]).trim();
+  const reviewedTitle = reviewedMetaBySlug?.[slug]?.title?.trim();
+  if (reviewedTitle) return reviewedTitle;
   const raw = String(article?.title || '').trim();
   const hygiened = applyTypoFixes(raw).trim();
   return hygiened || 'SeaDays guide';

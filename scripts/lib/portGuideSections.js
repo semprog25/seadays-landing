@@ -232,6 +232,16 @@ function hasGuideArrivalCopy(guide) {
   return Array.isArray(g.transportation) && g.transportation.some((x) => hasText(x));
 }
 
+function dedupeArrivalTransportRows(html) {
+  const distance = html.match(/<div class="pg-fact"><dt>Distance to city<\/dt><dd>([^<]+)<\/dd><\/div>/);
+  // Compare complete values and retain any source link on the transportation row.
+  const transport = html.match(
+    /<div class="pg-fact"><dt>Public transport<\/dt><dd>([^<]+)(?:<span class="pg-prose"> <a href="[^"]+">[^<]+<\/a><\/span>)?<\/dd><\/div>/
+  );
+  if (!distance || !transport || distance[1].trim() !== transport[1].trim()) return html;
+  return html.replace(distance[0], '');
+}
+
 function buildGettingThereBodyHtml(guide) {
   if (!guide || !guide.gettingThere) return '';
   const scrub = (text) => preparePassengerGuideText(cleanPortCopy(text));
@@ -245,7 +255,7 @@ function buildGettingThereBodyHtml(guide) {
     dlRow('Public transport', scrub(g.publicTransport), g.transportSource);
   const list = transport ? `<p class="pg-label">Transportation options</p><ul>${transport}</ul>` : '';
   if (!rows && !list) return '';
-  return `<dl class="pg-facts">${rows}</dl>${list}`;
+  return `<dl class="pg-facts">${dedupeArrivalTransportRows(rows)}</dl>${list}`;
 }
 
 function buildGettingThereSection(guide) {
@@ -1288,6 +1298,7 @@ function buildBreadcrumbJsonLd(port, canonical) {
 }
 
 module.exports = {
+  dedupeArrivalTransportRows,
   clipFaqAnswer,
   escapeHtml,
   PORT_GUIDE_STYLES,

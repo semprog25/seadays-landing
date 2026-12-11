@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Website defect reconciliation, 11 December 2026
+
+Reconciled Master Tasks 32–35, 42, 80, 94 and 95 against PR202 production and GR-01–12. The draft removes five repeated transport rows, fixes stale calculator labels on three articles, restores the static Press contact action and corrects three narrow-screen layouts. The comparison preserves 171 sitemap URLs, 86 blog placements, the website serving hold, disabled CMP, all three planning tools, approved editorial and photography, and the publication holds. The [release ledger](../qa-evidence/site-defect-reconciliation-dec-2026/README.md) records the historical fixes, read-only CMS findings and remaining evidence gates. Candidate at independent review.
+
 ## Website ad serving hold, 11 December 2026
 
 The draft site-only runtime hold blocks manual ad initialization and resumption even if advertising consent is granted. The existing ownership tag, seller file, placements, and CMP policy are outside the patch. The candidate starts from verified PR201 production `b170454c` and awaits independent draft review.
