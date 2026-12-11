@@ -11,7 +11,26 @@ const {
   extractJsonLdScriptTagByType,
 } = require('./lib/publishedPortHtmlPreserve');
 
+const { dedupeArrivalTransportRows } = require('./lib/portGuideSections');
+
 const root = path.join(__dirname, '..');
+
+const transportValue = 'Use the shuttle from this terminal.';
+const distanceRow = '<div class="pg-fact"><dt>Distance to city</dt><dd>' + transportValue + '</dd></div>';
+const linkedTransportRow = '<div class="pg-fact"><dt>Public transport</dt><dd>' +
+  transportValue + '<span class="pg-prose"> <a href="https://example.test/port">Port authority</a></span></dd></div>';
+assert.equal(dedupeArrivalTransportRows(distanceRow + linkedTransportRow), linkedTransportRow);
+const distinctTransportRow = linkedTransportRow.replace(transportValue, transportValue + ' Allow extra return time.');
+assert.equal(dedupeArrivalTransportRows(distanceRow + distinctTransportRow), distanceRow + distinctTransportRow);
+
+const arrival = rows => '<section class="pg-section" id="getting-there"><h2>Getting there</h2>' +
+  '<dl class="pg-facts">' + rows + '</dl></section>';
+const callPlanCards = '<article class="pg-call-plan-card"></article>'.repeat(3);
+const previous = '<main>' + callPlanCards + arrival(distanceRow + linkedTransportRow) + '</main>';
+assert.equal(
+  mergePublishedPortHtmlPreservation('<main>' + arrival('') + '</main>', previous),
+  '<main>' + arrival(linkedTransportRow) + '</main>'
+);
 
 const OLD_BOOK =
   '<section class="pg-section pg-booking" id="bookable-experiences"><a href="https://www.viator.com/searchResults/all?text=Halifax&amp;campaign=seadays-web-phalifax">Browse</a></section>';

@@ -1,6 +1,7 @@
 'use strict';
 
 const { replaceRobotsMeta } = require('./adsenseIndexability');
+const { dedupeArrivalTransportRows } = require('./portGuideSections');
 
 const BOOKABLE_SECTION_RE =
   /<section class="pg-section pg-booking" id="bookable-experiences"[\s\S]*?<\/section>/i;
@@ -343,7 +344,7 @@ function mergePassengerEditorialBodyPreservation(generatedHtml, existingHtml, po
   if (preserveAll) {
     for (const [re, existingBlock, keepExisting] of [
       [THINGS_TO_DO_SECTION_RE, extractFirstMatch(existingHtml, THINGS_TO_DO_SECTION_RE), () => true],
-      [GETTING_THERE_SECTION_RE, extractFirstMatch(existingHtml, GETTING_THERE_SECTION_RE), () => true],
+      [GETTING_THERE_SECTION_RE, dedupeArrivalTransportRows(extractFirstMatch(existingHtml, GETTING_THERE_SECTION_RE)), () => true],
       [
         TRAVELER_QUESTIONS_SECTION_RE,
         extractFirstMatch(existingHtml, TRAVELER_QUESTIONS_SECTION_RE),

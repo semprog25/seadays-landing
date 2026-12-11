@@ -1,11 +1,27 @@
 {
-  "profile": "gr-19-contextual-planning-links",
+  "profile": "site-defect-reconciliation-dec-2026",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    "blog/cruise-itinerary-planning-how-to-choose-the-perfect-route/index.html",
-    "blog/cruise-packing-list-what-to-bring-and-what-to-leave-home/index.html",
-    "data/blog-body-overrides/cruise-itinerary-planning-how-to-choose-the-perfect-route.html",
-    "data/blog-body-overrides/cruise-packing-list-what-to-bring-and-what-to-leave-home.html",
-    "memory-bank/activeContext.md"
+    "assets/css/site-shell.css",
+    "blog/how-to-build-a-shared-packing-list-in-seadays-plan-that-ends-duplicate-suitcases-for-good/index.html",
+    "blog/the-hidden-costs-of-not-using-a-cruise-planning-app/index.html",
+    "blog/what-happens-if-you-miss-your-cruise-ship/index.html",
+    "cookies.html",
+    "memory-bank/activeContext.md",
+    "ports/jeddah-islamic-port-saudi-arabia/index.html",
+    "ports/mina-salman-manama-bahrain/index.html",
+    "ports/ras-al-khaimah-united-arab-emirates/index.html",
+    "ports/tel-aviv-israel/index.html",
+    "ports/wilhelmshaven-germany/index.html",
+    "press/index.html",
+    "qa-evidence/site-defect-reconciliation-dec-2026/README.md",
+    "qa-evidence/site-defect-reconciliation-dec-2026/cms-comparison.json",
+    "qa-evidence/site-defect-reconciliation-dec-2026/release-manifest.json",
+    "scripts/generateBlogs.js",
+    "scripts/lib/blogProductionHygiene.js",
+    "scripts/lib/portGuideSections.js",
+    "scripts/lib/publishedPortHtmlPreserve.js",
+    "scripts/test-generated-publication.js",
+    "scripts/test-published-port-html-preserve.js"
   ]
 }

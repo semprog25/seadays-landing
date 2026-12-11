@@ -41,6 +41,19 @@ test('stale CMS bodies and card text yield the final editorial source on each re
   }
 });
 
+test('article navigation and recommendation labels honor reviewed metadata before the CMS title', async () => {
+  const slug = 'the-seadays-drink-package-calculator-math-that-tells-you-when-to-skip-the-package-entirely';
+  const thumbnailUrl = 'https://auth.seadays.app/storage/v1/object/public/SeadaysPublic/blog-images/test.jpg';
+  const article = { id: 'existing-story', slug: 'existing-story', title: 'Cruise planning', thumbnailUrl };
+  const related = { slug, title: 'Stale CMS reference title', thumbnailUrl, excerpt: 'A practical guide to cruise budgets.' };
+  const page = await buildArticleHtml(article, '<p>Reviewed body.</p>', related, null, [related]);
+  const { title } = review[slug];
+  assert.ok(page.includes('<span>' + title + '</span>'));
+  assert.ok(page.includes('class="more-card-title">' + title + '</h3>'));
+  assert.ok(page.includes('alt="' + title + '"'));
+  assert.doesNotMatch(page, /Stale CMS reference title/);
+});
+
 test('generated shell whitespace is immaterial and source edits must agree with the rendered body', () => {
   const page = body => '<main>\n   <div class="article-body">' + body + '</div>\n</main>';
   const updated = '<p>Gratuities</p>';

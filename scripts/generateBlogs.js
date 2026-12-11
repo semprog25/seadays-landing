@@ -2527,7 +2527,8 @@ async function buildArticleHtml(
   const slugForUrls = publishSlug || article.slug;
   const repoRoot = path.join(__dirname, '..');
   const titleBySourceSlug = loadBlogArticleCorrections(repoRoot).titleBySourceSlug;
-  const overrideMeta = loadBlogOverrideMeta(repoRoot)[article.slug] || {};
+  const reviewedMetaBySlug = loadBlogOverrideMeta(repoRoot);
+  const overrideMeta = reviewedMetaBySlug[article.slug] || {};
   const rawTitle = titleOverride || overrideMeta.title || article.seoTitle || article.title || 'Article';
   const title = escapeHtml(rawTitle);
   const rawDescription = (
@@ -2547,11 +2548,11 @@ async function buildArticleHtml(
 
   let navHtml = '';
   if (prevArticle) {
-    const prevLabel = resolveRelatedReadingCardTitle(prevArticle, titleBySourceSlug) || 'Previous';
+    const prevLabel = resolveRelatedReadingCardTitle(prevArticle, titleBySourceSlug, reviewedMetaBySlug) || 'Previous';
     navHtml += `<a href="${blogRelPath(prevArticle.slug)}" class="article-nav-prev"><span class="article-nav-label">Previous</span><span>${escapeHtml(prevLabel)}</span></a>`;
   }
   if (nextArticle) {
-    const nextLabel = resolveRelatedReadingCardTitle(nextArticle, titleBySourceSlug) || 'Next';
+    const nextLabel = resolveRelatedReadingCardTitle(nextArticle, titleBySourceSlug, reviewedMetaBySlug) || 'Next';
     navHtml += `<a href="${blogRelPath(nextArticle.slug)}" class="article-nav-next"><span class="article-nav-label">Next</span><span>${escapeHtml(nextLabel)}</span></a>`;
   }
 
@@ -2563,7 +2564,7 @@ async function buildArticleHtml(
       const { url: moreImgUrl, source: moreSource, type: moreType } = await pickCardImage(a, 'more-' + i);
       const relatedMeta = loadBlogOverrideMeta(repoRoot)[a.slug] || {};
       const relatedTitle =
-        resolveRelatedReadingCardTitle(a, titleBySourceSlug) ||
+        resolveRelatedReadingCardTitle(a, titleBySourceSlug, reviewedMetaBySlug) ||
         relatedMeta.title ||
         a.title ||
         'Untitled';
