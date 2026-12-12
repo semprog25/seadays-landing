@@ -35,6 +35,7 @@ const internalPaths = [
   'AGENTS.md',
   'AGENTS.html',
   'data/blog-body-overrides',
+  'scripts/lib/directorySearch.js',
   'blog-content-batch-29-seo-2026.md',
   'blog-content-batch-29-seo-2026.html',
   'data/publish-gate-index-restore-manifest.json',

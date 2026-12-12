@@ -1,11 +1,13 @@
 'use strict';
 
 const { buildHorizontalScrollWheelHelperSource } = require('./horizontalScrollWheel');
+const normalizeDirectorySearch = require('./directorySearch');
 const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 
 module.exports = function buildShipsDirectoryClientScriptSource() {
   return `(function(){
     ${buildHorizontalScrollWheelHelperSource().trim()}
+    ${normalizeDirectorySearch.toString()}
     var SHIP_PAGE_SIZE = 6;
     var grid = document.getElementById('directoryGrid');
     var shipSearch = document.getElementById('shipSearch');
@@ -28,14 +30,14 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     }
     function matchedCatalog(){
-      var q = state.query.trim().toLowerCase();
+      var q = normalizeDirectorySearch(state.query);
       return catalog.filter(function(ship){
         var line = ship.line || '';
         var slug = ship.slug || '';
-        var name = (ship.name || '').toLowerCase();
+        var name = normalizeDirectorySearch(ship.name);
         if(state.line && state.line !== '__all__' && line !== state.line) return false;
         if(!q) return true;
-        return name.indexOf(q) >= 0 || line.toLowerCase().indexOf(q) >= 0 || slug.indexOf(q) >= 0;
+        return name.indexOf(q) >= 0 || normalizeDirectorySearch(line).indexOf(q) >= 0 || normalizeDirectorySearch(slug).indexOf(q) >= 0;
       });
     }
     function buildCardElement(ship, index){

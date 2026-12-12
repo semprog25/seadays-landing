@@ -2187,7 +2187,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
         <div class="ships-filter-row">
           <button type="button" class="pill pill--reset" id="shipsReset" aria-pressed="true">All ships</button>
           <div class="ships-popular-lines-wrap">
-          <div class="ships-popular-lines" id="popularLinePills" role="tablist" aria-label="Popular cruise lines">
+          <div class="ships-popular-lines" id="popularLinePills" role="group" aria-label="Popular cruise lines">
             ${popularLineButtons}
           </div>
           </div>

@@ -363,7 +363,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
         <div class="ships-filter-row">
           <button type="button" class="pill pill--reset" id="shipsReset" aria-pressed="true">All ships</button>
           <div class="ships-popular-lines-wrap">
-          <div class="ships-popular-lines" id="popularLinePills" role="tablist" aria-label="Popular cruise lines">
+          <div class="ships-popular-lines" id="popularLinePills" role="group" aria-label="Popular cruise lines">
             <button type="button" class="pill pill--line" data-line="Royal Caribbean" aria-pressed="false">Royal Caribbean</button><button type="button" class="pill pill--line" data-line="Carnival Cruise Line" aria-pressed="false">Carnival Cruise Line</button><button type="button" class="pill pill--line" data-line="MSC Cruises" aria-pressed="false">MSC Cruises</button><button type="button" class="pill pill--line" data-line="Norwegian Cruise Line" aria-pressed="false">Norwegian Cruise Line</button><button type="button" class="pill pill--line" data-line="Princess Cruises" aria-pressed="false">Princess Cruises</button><button type="button" class="pill pill--line" data-line="Celebrity Cruises" aria-pressed="false">Celebrity Cruises</button><button type="button" class="pill pill--line" data-line="Silversea Cruises" aria-pressed="false">Silversea Cruises</button><button type="button" class="pill pill--line" data-line="Viking" aria-pressed="false">Viking</button><button type="button" class="pill pill--line" data-line="AIDA Cruises" aria-pressed="false">AIDA Cruises</button><button type="button" class="pill pill--line" data-line="Holland America Line" aria-pressed="false">Holland America Line</button>
           </div>
           </div>
@@ -796,6 +796,14 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
     function bindHorizontalWheelScroll(el, canScrollFn){
     /* Intentionally empty: native horizontal trackpad/touch scrolling; preserve vertical page scroll. */
   }
+    function normalizeDirectorySearch(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
     var SHIP_PAGE_SIZE = 6;
     var grid = document.getElementById('directoryGrid');
     var shipSearch = document.getElementById('shipSearch');
@@ -818,14 +826,14 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     }
     function matchedCatalog(){
-      var q = state.query.trim().toLowerCase();
+      var q = normalizeDirectorySearch(state.query);
       return catalog.filter(function(ship){
         var line = ship.line || '';
         var slug = ship.slug || '';
-        var name = (ship.name || '').toLowerCase();
+        var name = normalizeDirectorySearch(ship.name);
         if(state.line && state.line !== '__all__' && line !== state.line) return false;
         if(!q) return true;
-        return name.indexOf(q) >= 0 || line.toLowerCase().indexOf(q) >= 0 || slug.indexOf(q) >= 0;
+        return name.indexOf(q) >= 0 || normalizeDirectorySearch(line).indexOf(q) >= 0 || normalizeDirectorySearch(slug).indexOf(q) >= 0;
       });
     }
     function buildCardElement(ship, index){

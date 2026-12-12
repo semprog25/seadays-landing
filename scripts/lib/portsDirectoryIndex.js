@@ -18,6 +18,7 @@ const {
   NO_PHOTO_OBJECT_FIT_CSS,
 } = require('./seadaysNoPhotoAsset');
 const buildPortsDirectoryClientScriptSource = require('./portsDirectoryIndex.client');
+const normalizeSearch = require('./directorySearch');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
 const { assessPortDirectoryThumbnail, ownerPortsDirectoryAssetExists } = require('./directoryThumbnailQuality');
 const { loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl } = require('./portsDirectoryImageResolve');
@@ -267,15 +268,6 @@ function buildDirectoryRatingVisualHtml(displayStr, numeric) {
 
 function normalizeKey(value) {
   return String(value || '').trim();
-}
-
-function normalizeSearch(value) {
-  return String(value || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
 }
 
 function stripTrailingCountry(name, country) {
