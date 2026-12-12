@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## PR204 scheduled release reconciliation, 12 December 2026
+
+The draft incorporates scheduled main 0995e563 and reconciles its 95 generated paths against deployed f5071fd0. Four corroborated calculator title and alt corrections are retained. The candidate restores reviewed rankings, metadata summaries, sitemap bytes, homepage punctuation and Flåm spelling. The cached Back and packaging fixes retain their reviewed bytes. Hosted evidence and the exact release scope are on PR204 for independent review.
+
 ## PR204 independent review correction, 11 December 2026
 
 Ports now closes search suggestions when Chrome restores a cached directory document, preserving the entered query, filters and URL. Actual Back navigation after click and Enter produced persisted pageshow events before and after the patch. Jekyll and the artifact guard keep the Node-only search helper out of Pages. The [updated evidence](../qa-evidence/website-ux-02/README.md) accompanies the existing draft for independent review. PR203's production smoke remains closed.

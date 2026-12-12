@@ -23,6 +23,14 @@ The [independent review](https://github.com/semprog25/seadays-landing/pull/204#i
 
 The shared directory search helper is a Node build input already embedded in both generated clients. Its source file is excluded from Jekyll and guarded by the existing artifact validator. The correction targets that one helper path.
 
+## Scheduled generation reconciliation, 12 December 2026
+
+The two scheduled runs advanced Git main to 0995e563. Pages deployment 8479491081 and 98 fresh HTTPS responses identify f5071fd0 as the deployed baseline. The responses match the saved PR203 review archive byte for byte. GitHub lists zero downloadable artifacts on the production deployment run.
+
+The [path and hash ledger](verification.json) accounts for all 95 scheduled paths. Four existing recommendations retain the generated calculator title and image alt because both match the canonical article heading. Their targets, images, excerpts and order are identical to the deployed recommendations. The reconciliation restores the verified inline and More to Read rankings, structured summaries, homepage excerpt, Flåm spelling and sitemap bytes. It preserves the PR203 navigation, existing canonical and robots values, and the 171-URL sitemap.
+
+The two directory outputs, runtime code, tests and packaging correction from the last reviewed head retain their exact bytes. The release manifest binds the 112-path diff from Git main and the 21-path Git diff from deployed production. Hosted check and artifact comparisons are recorded on PR204.
+
 ## Acceptance and evidence
 
 - The [browser record](verification.json) includes the fresh PR203 hashes, discovery baseline and candidate results. Candidate journeys passed in Chrome at 320, 390 and 1280 CSS pixels. Ships operator plus text search and Ports search led to the existing guides and their existing SeaDays download destination. Mobile used taps and desktop Ports used Enter. Back restored the results in a fresh document. The test deliberately disabled back/forward caching and declined consent within isolated browser contexts. External requests were blocked.
