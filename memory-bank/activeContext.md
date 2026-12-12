@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## WEBSITE-UX-03 production smoke and Viator disclosure pilot, 13 December 2026
+
+The [PR204 production smoke](https://github.com/semprog25/seadays-landing/pull/204#issuecomment-7661892751) matched 19 live responses to the `91fbe66d` deployment and verified real cached Back after click and Enter. The [three-port candidate](../qa-evidence/website-ux-03/README.md) moves the existing Viator disclosure before the action and exposes it as the link's accessible description. The deployed destination links and consent integration are preserved. Partner product capability, attribution and revenue remain unverified. The draft stops at independent review.
+
 ## PR204 scheduled release reconciliation, 12 December 2026
 
 The draft incorporates scheduled main 0995e563 and reconciles its 95 generated paths against deployed f5071fd0. Four corroborated calculator title and alt corrections are retained. The candidate restores reviewed rankings, metadata summaries, sitemap bytes, homepage punctuation and Flåm spelling. The cached Back and packaging fixes retain their reviewed bytes. Hosted evidence and the exact release scope are on PR204 for independent review.
