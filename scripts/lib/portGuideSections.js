@@ -137,7 +137,14 @@ function buildAppCommunityCta(opts = {}) {
   );
 }
 
-function buildBookableExperiencesBanner(affiliate, portName) {
+// Limit the disclosure pilot to the three reviewed canonical port guides.
+const VIATOR_DISCLOSURE_PILOT_PORTS = new Set([
+  'aalborg-denmark',
+  'helsinki-finland',
+  'halifax-ns-canada',
+]);
+
+function buildBookableExperiencesBanner(affiliate, portName, portSlug) {
   if (!affiliate || !affiliate.show) return '';
   const hasUrl = hasText(affiliate.url);
   const searchLabel = hasText(affiliate.destinationLabel) ? String(affiliate.destinationLabel).trim() : '';
@@ -146,7 +153,9 @@ function buildBookableExperiencesBanner(affiliate, portName) {
   const href = hasUrl
     ? affiliate.url
     : downloadPagePath({ source: 'seadays_web', medium: 'port_guide', campaign: 'port_guide' });
-  const ctaLabel = hasUrl ? 'Browse Experiences →' : 'Continue in SeaDays →';
+  const disclosureInBanner = hasUrl && VIATOR_DISCLOSURE_PILOT_PORTS.has(portSlug);
+  const partnerLabel = disclosureInBanner ? 'Browse on Viator →' : 'Browse Experiences →';
+  const ctaLabel = hasUrl ? partnerLabel : 'Continue in SeaDays →';
   const rel = hasUrl ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
   const target = hasUrl ? '_blank' : '_self';
   const eyebrow = hasUrl ? 'Bookable Experiences' : 'Port day planning';
@@ -161,8 +170,10 @@ function buildBookableExperiencesBanner(affiliate, portName) {
   const note = hasUrl
     ? 'Secure checkout \u00b7 Partner handled'
     : 'Checkout and excursion booking are not handled on this page.';
+  const disclosureId = disclosureInBanner ? ' id="viator-affiliate-disclosure"' : '';
+  const describedBy = disclosureInBanner ? ' aria-describedby="viator-affiliate-disclosure"' : '';
   const disclosure = hasUrl
-    ? `<p class="pg-affiliate-note">SeaDays may earn a commission from qualifying bookings made through partner links. Checkout, payment, and support are handled by the partner.</p>`
+    ? `<p class="pg-affiliate-note"${disclosureId}>SeaDays may earn a commission from qualifying bookings made through partner links. Checkout, payment, and support are handled by the partner.</p>`
     : '';
   return (
     `<section class="pg-section pg-booking" id="bookable-experiences" aria-label="${escapeHtml(aria)}">` +
@@ -173,10 +184,11 @@ function buildBookableExperiencesBanner(affiliate, portName) {
     `<h2>${headline}</h2>` +
     `<p>${escapeHtml(body)}</p>` +
     `<p class="pg-booking-trust">${escapeHtml(note)}</p>` +
+    (disclosureInBanner ? disclosure : '') +
     `</div>` +
-    `<a class="pg-booking-cta" href="${escapeHtml(href)}" target="${target}" rel="${rel}">${escapeHtml(ctaLabel)}</a>` +
+    `<a class="pg-booking-cta" href="${escapeHtml(href)}" target="${target}" rel="${rel}"${describedBy}>${escapeHtml(ctaLabel)}</a>` +
     `</div>` +
-    disclosure +
+    (disclosureInBanner ? '' : disclosure) +
     `</section>`
   );
 }
@@ -1059,9 +1071,9 @@ function buildPrivateIslandNote() {
   );
 }
 
-function buildExperiencesSection(affiliate, portName) {
+function buildExperiencesSection(affiliate, portName, portSlug) {
   if (affiliate && affiliate.privateIsland) return buildPrivateIslandNote();
-  return buildBookableExperiencesBanner(affiliate, portName);
+  return buildBookableExperiencesBanner(affiliate, portName, portSlug);
 }
 
 const THINGS_PROSE_WORD_CAP = 80;
@@ -1252,7 +1264,7 @@ function buildPhase1GuideHtml({ port, guide, terminals, affiliate }) {
     shoreFirst ? things : '',
     buildQuickFactsSection({ port, guide, terminals, isHomeport, gate }),
     buildGuestReviewsSectionHtml(port),
-    buildExperiencesSection(affiliate, city),
+    buildExperiencesSection(affiliate, city, port?.slug),
     buildTerminalsSection(terminals, { gate, logistics, portAppId: port?.appPortId || '', guide }),
     shoreFirst ? '' : things,
     buildWeatherMergedSection(guide, port, gate),

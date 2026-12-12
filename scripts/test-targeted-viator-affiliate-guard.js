@@ -5,6 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const { parseGenerateMode, assertTargetedPortAffiliateWritable } = require('./lib/generateMode');
 const { resolvePortAffiliateCta } = require('./lib/viatorAffiliate');
+const { buildBookableExperiencesBanner, buildPortGuideSectionsHtml } = require('./lib/portGuideSections');
+const { extractBookableExperiencesSection } = require('./lib/publishedPortHtmlPreserve');
 
 const root = path.join(__dirname, '..');
 const VIATOR = { pid: 'P00314321', mcid: '42383', medium: 'link', configured: true };
@@ -80,6 +82,43 @@ test('halifax patch touches only bookable experiences block', () => {
   const stripped = before.replace(block[0], '');
   assert.ok(stripped.includes('id="quick-facts"'));
   assert.ok(stripped.includes('id="getting-there"'));
+});
+
+const disclosurePilot = [
+  ['aalborg-denmark', 'Aalborg'],
+  ['helsinki-finland', 'Helsinki'],
+  ['halifax-ns-canada', 'Halifax'],
+];
+
+for (const [slug, city] of disclosurePilot) {
+  test(`${slug} discloses the commission before and on the Viator link`, () => {
+    const portId = city.toLowerCase();
+    const affiliate = resolvePortAffiliateCta({ slug, name: city, appPortId: portId }, {
+      knownPortIds: new Set([portId]), config: VIATOR,
+    });
+    const guide = fs.readFileSync(path.join(root, 'ports', slug, 'index.html'), 'utf8');
+    const booking = extractBookableExperiencesSection(guide);
+    const rendered = buildPortGuideSectionsHtml({ port: { slug, name: city }, affiliate });
+    assert.strictEqual(booking, extractBookableExperiencesSection(rendered));
+    const disclosure = booking.indexOf('id="viator-affiliate-disclosure"');
+    const link = booking.indexOf('class="pg-booking-cta"');
+    assert.ok(disclosure >= 0 && disclosure < link, 'disclosure precedes link in reading order');
+    assert.match(booking, /aria-describedby="viator-affiliate-disclosure">Browse on Viator →<\/a>/);
+    assert.strictEqual((booking.match(/SeaDays may earn a commission/g) || []).length, 1);
+    const url = new URL(affiliate.url);
+    assert.strictEqual(url.searchParams.get('text'), city);
+    assert.strictEqual(url.searchParams.get('campaign'), `seadays-web-p${portId}`);
+  });
+}
+
+test('no disclosure pilot for unrelated slugs or the SeaDays fallback', () => {
+  const viator = resolvePortAffiliateCta({ slug: 'barcelona-spain', name: 'Barcelona' }, { config: VIATOR });
+  const normal = buildBookableExperiencesBanner(viator, 'Barcelona', 'barcelona-spain');
+  assert.match(normal, /Browse Experiences →/);
+  assert.doesNotMatch(normal, /aria-describedby="viator-affiliate-disclosure"/);
+  const fallback = buildBookableExperiencesBanner({ show: true }, 'Aalborg', 'aalborg-denmark');
+  assert.match(fallback, /Continue in SeaDays →/);
+  assert.doesNotMatch(fallback, /affiliate-disclosure|pg-affiliate-note|Browse on Viator/);
 });
 
 console.log('targeted viator affiliate guard ok');
