@@ -111,10 +111,39 @@ else
 fi
 
 # ---------- Test 3: never force-pushes (script source check) ----------
-if rg -n 'push --force|push -f|force-with-lease' "${SCRIPT}" >/dev/null; then
-  bad "script contains force push"
+check_no_force_push() {
+  local status=0
+  grep -En '(^|[[:blank:]])push([[:blank:]]+[^[:blank:]]+)*[[:blank:]]+(-f|--force|--force-with-lease)([[:blank:]=]|$)' "$1" || status=$?
+  case "${status}" in
+    0) return 1 ;; # A forbidden option matched.
+    1) return 0 ;; # grep completed successfully without a match.
+    *) echo "Force-push scan failed (grep exit ${status}): $1" >&2; return 2 ;;
+  esac
+}
+
+scan_status=0
+check_no_force_push "${SCRIPT}" || scan_status=$?
+case "${scan_status}" in
+  0) ok "no force push in script" ;;
+  1) bad "script contains force push" ;;
+  *) bad "could not verify no force push in script" ;;
+esac
+
+scan_status=0
+printf '%s\n' 'git push origin --force-with-lease main' > "${TMP}/forbidden-force.sh"
+check_no_force_push "${TMP}/forbidden-force.sh" > "${TMP}/forbidden-force.log" || scan_status=$?
+if [[ "${scan_status}" -eq 1 ]]; then
+  ok "force-push scan detects a forbidden option"
 else
-  ok "no force push in script"
+  bad "force-push scan missed a forbidden option (status=${scan_status})"
+fi
+
+scan_status=0
+check_no_force_push "${TMP}/missing-script.sh" > "${TMP}/scan-error.log" 2>&1 || scan_status=$?
+if [[ "${scan_status}" -eq 2 ]]; then
+  ok "force-push scan rejects a grep error"
+else
+  bad "force-push scan treated a grep error as a valid result (status=${scan_status})"
 fi
 
 # ---------- Test 4: conflict aborts without overwriting ----------
