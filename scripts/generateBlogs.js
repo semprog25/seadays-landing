@@ -205,12 +205,11 @@ const FEATURE_LANDING_SLUGS = [
   'cruise-community',
 ];
 
-function featureLandingUrls(repoRoot) {
+function featureLandingUrls() {
   return FEATURE_LANDING_SLUGS.map((slug) => ({
     loc: `${BASE_URL}/${slug}/`,
     changefreq: 'monthly',
     priority: '0.88',
-    lastmod: fileLastmodIso(path.join(repoRoot, slug, 'index.html')),
   }));
 }
 
@@ -975,43 +974,52 @@ function noindexDuplicateBlogFolders(repoRoot) {
   return changed;
 }
 
+function sitemapEntries(xml) {
+  return [...xml.matchAll(/^[ \t]*<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>\r?\n?/gm)].map(
+    ([block, loc, fields]) => ({ loc, block, lastmod: fields.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] })
+  );
+}
+
 function buildSitemapXml(repoRoot, { articles = [], seoShips = [], seoPorts = [] } = {}) {
-  const indexLastmod = fileLastmodIso(path.join(repoRoot, 'index.html'));
+  const sitemapPath = path.join(repoRoot, 'sitemap.xml');
+  const previous = fs.existsSync(sitemapPath) ? sitemapEntries(fs.readFileSync(sitemapPath, 'utf8')) : [];
+  const previousOrder = new Map(previous.map(({ loc }, index) => [loc, index]));
+  // Checkout and regeneration mtimes are build times. Keep published dates for
+  // routes without an explicit editorial, CMS or catalogue date.
+  const existingDate = new Map(previous.map(({ loc, lastmod }) => [loc, lastmod]));
+  const previousLastmod = loc => existingDate.get(escapeXml(loc));
   const staticUrls = [
-    { loc: BASE_URL + '/', changefreq: 'weekly', priority: '1.0', lastmod: indexLastmod },
-    ...featureLandingUrls(repoRoot),
+    { loc: BASE_URL + '/', changefreq: 'weekly', priority: '1.0' },
+    ...featureLandingUrls(),
     {
       loc: BASE_URL + '/blog/',
       changefreq: 'daily',
       priority: '0.9',
-      lastmod: fileLastmodIso(path.join(repoRoot, 'blog', 'index.html')),
     },
     {
       loc: BASE_URL + '/ships/',
       changefreq: 'weekly',
       priority: '0.85',
-      lastmod: fileLastmodIso(path.join(repoRoot, 'ships', 'index.html')),
     },
     {
       loc: BASE_URL + '/ports/',
       changefreq: 'weekly',
       priority: '0.85',
-      lastmod: fileLastmodIso(path.join(repoRoot, 'ports', 'index.html')),
     },
     {
       loc: BASE_URL + '/co2/',
       changefreq: 'weekly',
       priority: '0.8',
-      lastmod: fileLastmodIso(path.join(repoRoot, 'co2', 'index.html')),
     },
     ...publicStaticSitemapUrls(repoRoot),
   ];
-  let sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+  const header = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+  let sitemap = header;
   const seenUrls = new Set();
   for (const u of staticUrls) {
     if (!u.loc || seenUrls.has(u.loc)) continue;
     seenUrls.add(u.loc);
-    sitemap += sitemapUrlLine(u.loc, u.changefreq, u.priority, u.lastmod);
+    sitemap += sitemapUrlLine(u.loc, u.changefreq, u.priority, previousLastmod(u.loc));
   }
   for (const a of articles) {
     if (!a || !a.slug) continue;
@@ -1036,7 +1044,7 @@ function buildSitemapXml(repoRoot, { articles = [], seoShips = [], seoPorts = []
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
     const lastmod = restoreEntryLastmod(findManifestEntry(restoreManifest, 'ship', slug));
-    sitemap += sitemapUrlLine(url, 'monthly', '0.65', lastmod || fileLastmodIso(path.join(repoRoot, 'ships', slug, 'index.html')));
+    sitemap += sitemapUrlLine(url, 'monthly', '0.65', lastmod || previousLastmod(url));
   }
   const portList = Array.isArray(seoPorts) && seoPorts.length
     ? seoPorts.map((p) => p.slug).filter((slug) => slug && !isPortSeoRedirectSlug(slug))
@@ -1046,7 +1054,7 @@ function buildSitemapXml(repoRoot, { articles = [], seoShips = [], seoPorts = []
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
     const lastmod = restoreEntryLastmod(findManifestEntry(restoreManifest, 'port', slug));
-    sitemap += sitemapUrlLine(url, 'monthly', '0.65', lastmod || fileLastmodIso(path.join(repoRoot, 'ports', slug, 'index.html')));
+    sitemap += sitemapUrlLine(url, 'monthly', '0.65', lastmod || previousLastmod(url));
   }
   sitemap += '</urlset>';
   // Follow each page's own robots meta: noindex pages, redirect stubs and missing
@@ -1061,7 +1069,10 @@ function buildSitemapXml(repoRoot, { articles = [], seoShips = [], seoPorts = []
         Object.entries(byReason).map(([k, v]) => `${k}=${v}`).join(', ')
     );
   }
-  return { xml: filtered, count: seenUrls.size - dropped.length, dropped };
+  // Keep the relative order of published URLs and append newly eligible URLs.
+  const order = ({ loc }) => previousOrder.get(loc) ?? previous.length;
+  const entries = sitemapEntries(filtered).sort((a, b) => order(a) - order(b));
+  return { xml: header + entries.map(({ block }) => block).join('') + '</urlset>', count: entries.length, dropped };
 }
 
 function writeSitemapSnapshotFromDisk(repoRoot) {
@@ -1347,16 +1358,6 @@ function resolveArticlePublicationDates(article, overrideMeta) {
   return { publishedIso, modifiedIso };
 }
 
-function fileLastmodIso(filePath) {
-  try {
-    const d = fs.statSync(filePath).mtime;
-    if (!d || isNaN(d.getTime())) return '';
-    return d.toISOString().split('T')[0];
-  } catch {
-    return '';
-  }
-}
-
 function extractArticleLastmodFromHtml(html) {
   if (!html) return '';
   const blocks = String(html).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi) || [];
@@ -1545,7 +1546,6 @@ function publicStaticSitemapUrls(repoRoot) {
       loc: BASE_URL + page.loc,
       changefreq: 'monthly',
       priority: '0.55',
-      lastmod: fileLastmodIso(filePath),
     });
   }
   return out;
@@ -1682,6 +1682,7 @@ function injectContextualLinks(bodyHtml, relatedArticles, maxLinks = 4) {
 function httpsGet(url, headers = {}) {
   return new Promise((resolve, reject) => {
     const req = https.get(url, { headers }, (res) => {
+      res.setEncoding('utf8');
       let body = '';
       res.on('data', (chunk) => { body += chunk; });
       res.on('end', () => {
@@ -1717,6 +1718,7 @@ function httpsPostJson(url, body, headers = {}) {
       },
     };
     const req = https.request(opts, (res) => {
+      res.setEncoding('utf8');
       let data = '';
       res.on('data', (chunk) => { data += chunk; });
       res.on('end', () => {
@@ -2719,14 +2721,16 @@ function selectHomepageBlogArticles(articles) {
   return picked;
 }
 
-async function buildHomePageBlogCards(articles) {
+async function buildHomePageBlogCards(articles, repoRoot) {
   if (articles.length === 0) return '<div id="blogGrid" class="blog-section-grid" style="display:none;"></div>\n                <div id="blogEmpty" class="blog-empty" style="display:block;">No posts yet. Check back soon for stories and tips.</div>';
+  const reviewedMeta = loadBlogOverrideMeta(repoRoot);
   const cards = [];
   for (let i = 0; i < articles.length; i++) {
     const a = articles[i];
     const { url: imgUrl, source, type } = await pickCardImage(a, 'home-' + i);
     logImageResolution(a, source, type, imgUrl);
-    const excerpt = (a.excerpt || (a.content ? String(a.content).replace(/<[^>]+>/g, '').slice(0, 140) : '') || '') + (a.excerpt || a.content ? '...' : '');
+    const sourceExcerpt = a.excerpt || (a.content ? String(a.content).replace(/<[^>]+>/g, '').slice(0, 140) : '');
+    const excerpt = reviewedMeta[a.slug]?.homepageExcerpt || (sourceExcerpt ? sourceExcerpt + '...' : '');
     // First 2 home-page cards are above the fold → eager-load for perceived performance
     const imgTag = buildImgTag(imgUrl, source, type, a.title || 'Article', 'blog-card-image', { eager: i < 2, width: 400, height: 230 });
     cards.push(`<a href="${BASE_URL}/blog/${a.slug}/" class="blog-card">
@@ -3827,7 +3831,7 @@ async function main() {
 
   const indexPath = path.join(repoRoot, 'index.html');
   if (fs.existsSync(indexPath)) {
-    const homeCardsHtml = await buildHomePageBlogCards(selectHomepageBlogArticles(articles));
+    const homeCardsHtml = await buildHomePageBlogCards(selectHomepageBlogArticles(articles), repoRoot);
     let homeHtml = fs.readFileSync(indexPath, 'utf8');
     const startMarker = '<!-- INJECT_BLOG_CARDS_START -->';
     const endMarker = '<!-- INJECT_BLOG_CARDS_END -->';
@@ -3933,6 +3937,9 @@ if (require.main === module) {
 }
 
 module.exports = {
+  buildHomePageBlogCards,
+  httpsGet,
+  httpsPostJson,
   prepareBlogBodyForRender,
   buildArticleHtml,
   getArticleBodyHtml,

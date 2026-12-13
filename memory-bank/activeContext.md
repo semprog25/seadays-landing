@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## WEBSITE-RELEASE-01 live pilot and release verification, 13 December 2026
+
+[The release ledger](../qa-evidence/website-release-01/README.md) records sixteen fresh responses matching the PR205 production archive at `6d66f81e`, plus nine intercepted Chrome disclosure and accessible-description cases across Aalborg, Helsinki, and Halifax. Only the live disclosure pilot is verified closed. The draft fixes the missing-ripgrep false-positive and prevents recurring sitemap, homepage punctuation and split UTF-8 drift. Recommendation and structured-summary drift still requires a reviewed source contract. The draft awaits independent review.
+
 ## WEBSITE-UX-03 production smoke and Viator disclosure pilot, 13 December 2026
 
 The [PR204 production smoke](https://github.com/semprog25/seadays-landing/pull/204#issuecomment-7661892751) matched 19 live responses to the `91fbe66d` deployment and verified real cached Back after click and Enter. The [three-port candidate](../qa-evidence/website-ux-03/README.md) moves the existing Viator disclosure before the action and exposes it as the link's accessible description. The deployed destination links and consent integration are preserved. Partner product capability, attribution and revenue remain unverified. The draft stops at independent review.

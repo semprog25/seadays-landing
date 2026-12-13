@@ -4,8 +4,13 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
+const https = require('node:https');
+const { EventEmitter } = require('node:events');
+const { PassThrough } = require('node:stream');
 const {
   getArticleBodyHtml, prepareBlogBodyForRender, buildArticleHtml, buildIndexArticleCardHtml,
+  buildHomePageBlogCards, buildSitemapXml, httpsGet, httpsPostJson,
 } = require('./generateBlogs');
 const { buildCountryImagesManifest } = require('./lib/portsDirectoryIndex');
 const { pickBlogArticlesForEntity, buildPortRelatedReadingHtml } = require('./lib/seoShipPortPages');
@@ -145,4 +150,84 @@ test('scoped port changes preserve publication controls and render the authorita
     const { label, url } = guides.kiel.gettingThere[field];
     assert.ok(kiel.includes(`<a href="${url}">${label}</a>`));
   }
+});
+
+
+test('PR199 and PR204 sitemap regeneration preserves released dates and ordering on a fresh checkout', () => {
+  const published = read('sitemap.xml');
+  const slugs = [...published.matchAll(/<loc>https:\/\/seadays\.app\/blog\/([^/]+)\//g)].map(match => match[1]);
+  const sourceOrder = slugs.reverse().map(slug => ({ slug }));
+  const fromDisk = buildSitemapXml(root);
+  assert.equal(fromDisk.count, [...published.matchAll(/<loc>/g)].length);
+  assert.equal(fromDisk.xml, published);
+  assert.equal(buildSitemapXml(root, { articles: sourceOrder }).xml, published);
+});
+
+test('sitemap generation adds eligible articles, updates real source dates and still drops a publication hold', t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'seadays-sitemap-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const write = (file, contents) => {
+    const target = path.join(tmp, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, contents);
+    fs.utimesSync(target, new Date('2026-12-13T00:00:00Z'), new Date('2026-12-13T00:00:00Z'));
+  };
+  const old = 'https://seadays.app/blog/old/';
+  const held = 'https://seadays.app/blog/held/';
+  const home = 'https://seadays.app/';
+  const fresh = 'https://seadays.app/blog/new/';
+  const entry = (loc, date) => `  <url><loc>${loc}</loc><lastmod>${date}</lastmod></url>\n`;
+  write('sitemap.xml', '<urlset>\n' + entry(old, '2026-12-09') + entry(held, '2026-12-09') + entry(home, '2026-12-09') + '</urlset>');
+  write('index.html', '<head></head>');
+  write('blog/old/index.html', '<head></head>');
+  write('blog/new/index.html', '<head></head>');
+  write('blog/held/index.html', '<head><meta name="robots" content="noindex"></head>');
+  write('about.html', '<head></head>');
+  const articles = [
+    { slug: 'new', publishedAt: '2026-12-12' },
+    { slug: 'held', updatedAt: '2026-12-12' },
+    { slug: 'old', updatedAt: '2026-12-11' },
+  ];
+  const { xml, count, dropped } = buildSitemapXml(tmp, { articles });
+  assert.equal(count, 4);
+  assert.deepEqual(dropped.filter(item => item.reason === 'noindex'), [{ loc: held, reason: 'noindex' }]);
+  assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>(?:<lastmod>(.*?)<\/lastmod>)?/g)].map(([, loc, date]) => [loc, date]), [
+    [old, '2026-12-11'], [home, '2026-12-09'], ['https://seadays.app/about.html', undefined], [fresh, '2026-12-12'],
+  ]);
+  write('sitemap.xml', xml);
+  assert.equal(buildSitemapXml(tmp, { articles }).xml, xml);
+});
+
+test('the PR204 homepage excerpt keeps reviewed punctuation and ordinary cards still render CMS excerpts', async () => {
+  const slug = 'cruise-drink-calculator-when-the-beverage-package-actually-loses-money';
+  const thumbnailUrl = 'https://auth.seadays.app/storage/v1/object/public/SeadaysPublic/blog-images/test.jpg';
+  const article = { slug, thumbnailUrl, title: review[slug].title, excerpt: review[slug].description };
+  const rendered = await buildHomePageBlogCards([article, { ...article, slug: 'new-story', excerpt: 'A new CMS excerpt' }], root);
+  assert.ok(read('index.html').includes('class="blog-card-excerpt">' + review[slug].description + '</p>'));
+  assert.ok(rendered.includes('class="blog-card-excerpt">' + review[slug].description + '</p>'));
+  assert.match(rendered, /class="blog-card-excerpt">A new CMS excerpt\.\.\.<\/p>/);
+});
+
+test('CMS JSON keeps Flåm and Ålesund across response chunk boundaries', async t => {
+  const fixture = { excerpt: 'Ports like Bergen, Flåm, Geiranger, Ålesund, Stavanger, and Olden offer alternatives.' };
+  const bytes = Buffer.from(JSON.stringify(fixture));
+  const split = bytes.indexOf(Buffer.from('å')) + 1;
+  const chunks = [bytes.subarray(0, split), bytes.subarray(split)];
+  assert.match(chunks.join(''), /Fl��m/);
+  const request = (_url, _options, callback) => {
+    const req = new EventEmitter();
+    req.setTimeout = req.write = req.end = () => {};
+    queueMicrotask(() => {
+      const response = new PassThrough();
+      response.statusCode = 200;
+      callback(response);
+      response.write(chunks[0]);
+      response.end(chunks[1]);
+    });
+    return req;
+  };
+  t.mock.method(https, 'get', request);
+  t.mock.method(https, 'request', (options, callback) => request('', options, callback));
+  assert.deepEqual(await httpsGet('https://example.test/'), fixture);
+  assert.deepEqual(await httpsPostJson('https://example.test/', {}), fixture);
 });
