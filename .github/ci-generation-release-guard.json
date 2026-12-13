@@ -1,15 +1,13 @@
 {
-  "profile": "website-ux-03-viator-disclosure-pilot",
+  "profile": "website-release-01-source-only",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/workflows/pages.yml",
+    "data/blog-body-overrides/meta.json",
     "memory-bank/activeContext.md",
-    "ports/aalborg-denmark/index.html",
-    "ports/halifax-ns-canada/index.html",
-    "ports/helsinki-finland/index.html",
-    "qa-evidence/website-ux-03/README.md",
-    "qa-evidence/website-ux-03/release-manifest.json",
-    "scripts/lib/portGuideSections.js",
-    "scripts/test-targeted-viator-affiliate-guard.js"
+    "qa-evidence/website-release-01/README.md",
+    "qa-evidence/website-release-01/production-verification.json",
+    "scripts/generateBlogs.js",
+    "scripts/test-ci-safe-push.sh",
+    "scripts/test-generated-publication.js"
   ]
 }
