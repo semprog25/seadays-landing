@@ -19,6 +19,7 @@ const {
 } = require('./seadaysNoPhotoAsset');
 const buildPortsDirectoryClientScriptSource = require('./portsDirectoryIndex.client');
 const normalizeSearch = require('./directorySearch');
+const guestReviews = require('./guestReviewsSection');
 const { isApprovedDestinationPhotographyUrl } = require('./destinationImageSourcePolicy');
 const { assessPortDirectoryThumbnail, ownerPortsDirectoryAssetExists } = require('./directoryThumbnailQuality');
 const { loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl } = require('./portsDirectoryImageResolve');
@@ -239,30 +240,6 @@ function buildNoScriptCrawlLinksHtml(directoryPorts) {
   return (
     `<noscript><section class="directory-crawl-fallback" aria-label="All cruise port guides">` +
     `<h2>All port guides</h2><ul class="directory-crawl-list">${links}</ul></section></noscript>`
-  );
-}
-
-function formatDirectoryRating(rating) {
-  const n = typeof rating === 'number' ? rating : Number(String(rating || '').trim());
-  if (!Number.isFinite(n) || n <= 0) return { display: null, numeric: null };
-  return { display: (Math.round(n * 10) / 10).toFixed(1), numeric: n };
-}
-
-function buildStarGlyphsFromRating(numeric) {
-  const n = Number(numeric);
-  const rounded = !Number.isFinite(n) ? 0 : Math.min(5, Math.max(0, Math.round(n)));
-  let s = '';
-  for (let i = 1; i <= 5; i++) s += i <= rounded ? '★' : '☆';
-  return s;
-}
-
-function buildDirectoryRatingVisualHtml(displayStr, numeric) {
-  const stars = buildStarGlyphsFromRating(numeric);
-  return (
-    `<span class="rating-visual" role="img" aria-label="Average rating ${escapeHtml(displayStr)} out of 5 stars">` +
-    `<span class="rating-stars" aria-hidden="true">${stars}</span>` +
-    `<span class="rating-num">${escapeHtml(displayStr)} / 5</span>` +
-    `</span>`
   );
 }
 
@@ -508,23 +485,17 @@ function buildPortCardsHtml(directoryPorts, repoRoot) {
       return compareLabelsAz(a.displayName, b.displayName);
     })
     .map((port) => {
-      const fr = formatDirectoryRating(port.rating);
-      const reviewCountNum = Number(port.reviewCount);
-      const ratingHtml =
-        fr.display && Number.isFinite(reviewCountNum) && reviewCountNum > 0
-          ? `<span class="rating-pill">${escapeHtml(fr.display)} ★ · ${escapeHtml(String(Math.round(reviewCountNum)))} review${reviewCountNum === 1 ? '' : 's'}</span>`
-          : '';
+      const aggregate = guestReviews.validateGuestReviewAggregate(guestReviews.getPublicGuestReviewAggregate(port));
+      const ratingHtml = aggregate
+        ? `<span class="rating-pill">${aggregate.rating.toFixed(1)} ★ · ${aggregate.reviewCount} review${aggregate.reviewCount === 1 ? '' : 's'}</span>`
+        : '';
       const featured = DEFAULT_FEATURED_SLUGS.includes(port.slug) ? '1' : '0';
       const blurbHtml = '';
       const bookableHtml = port.hasBookableExperiences
         ? `<span class="seo-grid-card-bookable">Bookable experiences available</span>`
         : '';
-      const ratingVal =
-        typeof port.rating === 'number' && Number.isFinite(port.rating) ? String(port.rating) : '';
-      const reviewCount =
-        typeof port.reviewCount === 'number' && Number.isFinite(port.reviewCount)
-          ? String(port.reviewCount)
-          : '0';
+      const ratingVal = aggregate ? String(aggregate.rating) : '';
+      const reviewCount = aggregate ? String(aggregate.reviewCount) : '0';
       const resolved = resolveVerifiedPortDirectoryImageUrl(port, root);
       const hasVerifiedPhoto = resolved.hasVerifiedPhoto;
       const imgUrl = resolved.imgUrl;

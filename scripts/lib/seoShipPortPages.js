@@ -54,7 +54,7 @@ const {
   pickPortsForShipPage,
   pickShipsForPortPage,
 } = require('./shipPortRelevance');
-const { buildGuestReviewsSectionHtml, GUEST_REVIEWS_SECTION_CSS } = require('./guestReviewsSection');
+const guestReviews = require('./guestReviewsSection');
 const fs = require('fs');
 const path = require('path');
 const {
@@ -109,12 +109,6 @@ function parseOptionalNumber(value) {
   const n = typeof value === 'number' ? value : Number(String(value).trim());
   if (!Number.isFinite(n)) return null;
   return n;
-}
-
-function parseOptionalInt(value) {
-  const n = parseOptionalNumber(value);
-  if (n == null) return null;
-  return Math.max(0, Math.round(n));
 }
 
 /** Avoid "Kiel, Germany, Germany" when dataset names already include the country. */
@@ -264,26 +258,13 @@ function applyPortGeoFromApiRows(seoPorts, rawPorts, slugToReviewKey) {
   return seoPorts;
 }
 
-function clampAggregateRatingValue(n) {
-  if (n == null || !Number.isFinite(n)) return null;
-  return Math.min(5, Math.max(1, n));
-}
-
-/**
- * Product + AggregateRating for Google Rich Results: use numeric fields and a clear scale
- * (see Google Product snippet / aggregateRating guidelines).
- */
-function buildShipAggregateRatingJsonLd(ship) {
-  const ratingVal = ship.rating;
-  const countVal = ship.reviewCount;
-  if (ratingVal == null || !Number.isFinite(ratingVal) || ratingVal <= 0) return null;
-  if (countVal == null || !Number.isFinite(countVal) || countVal < 1) return null;
-  const rv = clampAggregateRatingValue(ratingVal);
-  if (rv == null) return null;
+function buildShipAggregateRatingJsonLd(aggregate) {
+  const validated = guestReviews.validateGuestReviewAggregate(aggregate);
+  if (!validated) return null;
   return {
     '@type': 'AggregateRating',
-    ratingValue: Math.round(rv * 10) / 10,
-    reviewCount: Math.max(1, Math.round(countVal)),
+    ratingValue: Number(validated.rating.toFixed(1)),
+    reviewCount: validated.reviewCount,
     bestRating: 5,
     worstRating: 1,
   };
@@ -658,8 +639,6 @@ function buildSeoShipRecords(rawList) {
     const description = raw.description || raw.about || raw.summary || '';
     const highlights = normalizeHighlights(raw.highlights || raw.categories);
     const image_url = raw.image_url || raw.imageUrl || raw.thumbnailUrl || raw.photoUrl || '';
-    const rating = pickFirstFiniteNumber(raw.rating, raw.avgRating, raw.averageRating, raw.stars);
-    const reviewCount = parseOptionalInt(raw.reviewCount ?? raw.reviewsCount ?? raw.totalReviews ?? raw.count);
     const metaDescription = raw.metaDescription || raw.meta_description || '';
     const confidenceScore = pickFirstFiniteNumber(raw.confidenceScore, raw.confidence);
     out.push({
@@ -676,8 +655,6 @@ function buildSeoShipRecords(rawList) {
       metaDescription: String(metaDescription).trim(),
       hasContentOverride: Boolean(raw.hasContentOverride),
       confidenceScore: Number.isFinite(confidenceScore) ? confidenceScore : undefined,
-      rating,
-      reviewCount,
       // Pass-2 verified catalog specs (optional; Key facts / JSON-LD)
       capacity: pickFirstFiniteNumber(raw.capacity, raw.passengers),
       capacityMax: pickFirstFiniteNumber(raw.capacityMax),
@@ -772,8 +749,6 @@ function buildSeoPortRecords(rawList) {
     const image_url = raw.image_url || raw.imageUrl || raw.thumbnailUrl || '';
     const region = raw.region || '';
     const popularMonths = Array.isArray(raw.popularMonths) ? raw.popularMonths : [];
-    const rating = pickFirstFiniteNumber(raw.rating, raw.avgRating, raw.averageRating, raw.stars);
-    const reviewCount = parseOptionalInt(raw.reviewCount ?? raw.reviewsCount ?? raw.totalReviews ?? raw.count);
     const latitude = pickFirstFiniteNumber(raw.latitude, raw.lat, raw?.geo?.latitude);
     const longitude = pickFirstFiniteNumber(raw.longitude, raw.lng, raw.lon, raw?.geo?.longitude);
     const metaDescription = raw.metaDescription || raw.meta_description || '';
@@ -789,8 +764,6 @@ function buildSeoPortRecords(rawList) {
       popularMonths,
       metaDescription: String(metaDescription).trim(),
       hasContentOverride: Boolean(raw.hasContentOverride),
-      rating,
-      reviewCount,
       latitude: latitude ?? undefined,
       longitude: longitude ?? undefined,
     });
@@ -1404,7 +1377,7 @@ ${PORT_DESTINATION_HERO_CSS}
 .seo-faq-item p { margin: 10px 0 0; color: rgba(255,255,255,0.86); line-height: 1.65; }
 /* Site chrome header/footer styles come from /assets/css/site-shell.css */
 @media (max-width: 720px) { .seo-visual-panel, .seo-article-grid { grid-template-columns: 1fr; } .seo-visual-copy { padding: 0 20px 22px; } .seo-visual-img, .seo-visual-art { min-height: 190px; height: 190px; } }
-` + GUEST_REVIEWS_SECTION_CSS + PORT_GUIDE_STYLES + EDITORIAL_LINK_CSS;
+` + guestReviews.GUEST_REVIEWS_SECTION_CSS + PORT_GUIDE_STYLES + EDITORIAL_LINK_CSS;
 
 function buildDirectoryHeaderNav() {
   return getSiteHeaderHtml({ page: 'default' });
@@ -1539,7 +1512,8 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   if (additionalProperty.length) vehicle.additionalProperty = additionalProperty;
 
   const jsonLdDesc = editorialOverview?.description || (introParas.join(' ') || metaDesc).slice(0, 500);
-  const aggregateRating = buildShipAggregateRatingJsonLd(ship);
+  const guestReviewAggregate = guestReviews.getPublicGuestReviewAggregate(ship);
+  const aggregateRating = buildShipAggregateRatingJsonLd(guestReviewAggregate);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -1607,7 +1581,7 @@ ${getFaviconHeadHtml()}
       <dl class="seo-keyfacts">
         ${buildShipKeyFactsHtml(ship)}
       </dl>
-      ${buildGuestReviewsSectionHtml(ship)}
+      ${guestReviews.buildGuestReviewsSectionHtml(ship, guestReviewAggregate)}
       ${highlightsHtml}
       ${buildShipFaqHtml(faqItems)}
       ${moreOnSeaDaysInline('ship')}

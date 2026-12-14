@@ -15,7 +15,7 @@ const {
   loadWikipediaAttribution,
   wikipediaAttributionHtml,
 } = require('./portCopyHygiene');
-const { buildGuestReviewsSectionHtml } = require('./guestReviewsSection');
+const guestReviews = require('./guestReviewsSection');
 const { resolveTerminalVerifiedImage, buildTerminalCardPhotoHtml } = require('./terminalVerifiedImages');
 const {
   filterActiveTerminalsForDisplay,
@@ -848,25 +848,6 @@ function buildTravelerQuestionsSection(guide, portName, opts = {}) {
   return section('Traveler questions', `<div class="pg-qa-grid">${cards}</div>`, 'traveler-questions');
 }
 
-function buildReviewsSection(port) {
-  const rating = Number(port?.rating);
-  const count = Number(port?.reviewCount);
-  const hasAgg = Number.isFinite(rating) && rating > 0 && Number.isFinite(count) && count > 0;
-  const summary = hasAgg
-    ? `<p class="pg-prose"><strong>${escapeHtml(rating.toFixed(1))}/5</strong> from ${escapeHtml(String(Math.round(count)))} public review${count === 1 ? '' : 's'}.</p>` +
-      `<p class="pg-prose">Preview: cruisers rate shore-day logistics, walkability, and overall port experience for ${escapeHtml(port.name || 'this port')}.</p>`
-    : `<p class="pg-prose">Public community reviews for ${escapeHtml(port.name || 'this port')} live in the SeaDays app.</p>`;
-  return section(
-    'Reviews',
-    summary +
-      buildAppCommunityCta({
-        title: 'Continue in SeaDays',
-        body: 'Download the app to read full reviews, share your experience, and join the conversation.',
-      }),
-    'reviews'
-  );
-}
-
 function buildGuideOverviewLead(guide) {
   if (!guide?.portInfo?.description) return '';
   return `<p class="pg-prose pg-lead-guide">${escapeHtml(guide.portInfo.description)}</p>`;
@@ -1263,7 +1244,7 @@ function buildPhase1GuideHtml({ port, guide, terminals, affiliate }) {
     attribution,
     shoreFirst ? things : '',
     buildQuickFactsSection({ port, guide, terminals, isHomeport, gate }),
-    buildGuestReviewsSectionHtml(port),
+    guestReviews.buildGuestReviewsSectionHtml(port, guestReviews.getPublicGuestReviewAggregate(port)),
     buildExperiencesSection(affiliate, city, port?.slug),
     buildTerminalsSection(terminals, { gate, logistics, portAppId: port?.appPortId || '', guide }),
     shoreFirst ? '' : things,

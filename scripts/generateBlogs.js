@@ -106,10 +106,9 @@ const {
 } = require('./lib/landingCruiseContentOverrides');
 const {
   getAppRepoRoot,
-  buildShipSlugToReviewKeyMap,
   buildPortSlugToReviewKeyMap,
-  buildReviewAggregateByIdMap,
 } = require('./lib/reviewAggregateMerge');
+const guestReviews = require('./lib/guestReviewsSection');
 const {
   loadPublicPortGuidesFile,
   buildSlugToAppPortIdMap,
@@ -1860,85 +1859,25 @@ async function fetchFullArticle(articleId) {
   }
 }
 
-let reviewsShipsPortsCache = null;
-async function fetchReviewsShipsPorts() {
-  if (reviewsShipsPortsCache) return reviewsShipsPortsCache;
+// Preserve the existing optional port coordinates lookup separately from reviews.
+async function fetchPortGeoRows() {
   const key = process.env.SUPABASE_ANON_KEY;
-  if (!key) {
-    reviewsShipsPortsCache = { ships: [], ports: [] };
-    return reviewsShipsPortsCache;
-  }
+  if (!key) return [];
   try {
-    const [shipsRes, portsRes] = await Promise.all([
-      httpsGet(EDGE_BASE + '/reviews/ships', { Authorization: 'Bearer ' + key, apikey: key }),
-      httpsGet(EDGE_BASE + '/reviews/ports', { Authorization: 'Bearer ' + key, apikey: key }),
-    ]);
-    reviewsShipsPortsCache = {
-      ships: Array.isArray(shipsRes.ships) ? shipsRes.ships : [],
-      ports: Array.isArray(portsRes.ports) ? portsRes.ports : [],
-    };
-    return reviewsShipsPortsCache;
+    const response = await httpsGet(EDGE_BASE + '/reviews/ports', { Authorization: 'Bearer ' + key, apikey: key });
+    return Array.isArray(response.ports) ? response.ports : [];
   } catch (e) {
-    console.warn('[generateBlogs] ships/ports API:', e?.message || e);
-    reviewsShipsPortsCache = { ships: [], ports: [] };
-    return reviewsShipsPortsCache;
+    console.warn('[generateBlogs] port coordinates API:', e?.message || e);
+    return [];
   }
-}
-
-/**
- * Local QA only: merge fixture aggregates when --only= is set (never on full/catalogue bulk).
- */
-function applyReviewAggregatesFixture(base, mode) {
-  if (!isTargetedCatalogueMode(mode)) return base;
-  const fixturePath = String(process.env.SEADAYS_LANDING_REVIEW_FIXTURE || '').trim();
-  if (!fixturePath) return base;
-  let fixture;
-  try {
-    fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
-  } catch (e) {
-    throw new Error(`[generateBlogs] SEADAYS_LANDING_REVIEW_FIXTURE unreadable: ${e?.message || e}`);
-  }
-  const ships = Array.isArray(base.ships) ? [...base.ships] : [];
-  const ports = Array.isArray(base.ports) ? [...base.ports] : [];
-  const onlySet = new Set(mode.onlySlugs.map((s) => String(s).trim()).filter(Boolean));
-  for (const row of Array.isArray(fixture.ships) ? fixture.ships : []) {
-    const id = String(row.id || row.slug || '').trim();
-    const slug = String(row.slug || row.id || '').trim();
-    if (!id || (!onlySet.has(id) && !onlySet.has(slug))) continue;
-    ships.push(row);
-  }
-  for (const row of Array.isArray(fixture.ports) ? fixture.ports : []) {
-    const id = String(row.id || row.slug || '').trim();
-    const slug = String(row.slug || row.id || '').trim();
-    if (!id || (!onlySet.has(id) && !onlySet.has(slug))) continue;
-    ports.push(row);
-  }
-  console.log(
-    `[generateBlogs] merged review fixture for targeted slugs (${mode.onlySlugs.join(', ')}) from ${fixturePath}`
-  );
-  return { ships, ports };
 }
 
 function buildDirectoryHeaderNav() {
   return getSiteHeaderHtml({ page: 'default' });
 }
 
-function formatDirectoryRating(rating) {
-  const n = typeof rating === 'number' ? rating : Number(String(rating || '').trim());
-  if (!Number.isFinite(n) || n <= 0) return { display: null, numeric: null };
-  return { display: (Math.round(n * 10) / 10).toFixed(1), numeric: n };
-}
-
-function buildStarGlyphsFromRating(numeric) {
-  const n = Number(numeric);
-  const rounded = !Number.isFinite(n) ? 0 : Math.min(5, Math.max(0, Math.round(n)));
-  let s = '';
-  for (let i = 1; i <= 5; i++) s += i <= rounded ? '★' : '☆';
-  return s;
-}
-
 function buildDirectoryRatingVisualHtml(displayStr, numeric) {
-  const stars = buildStarGlyphsFromRating(numeric);
+  const stars = guestReviews.buildStarGlyphsFromRating(numeric);
   return (
     `<span class="rating-visual" role="img" aria-label="Average rating ${escapeHtml(displayStr)} out of 5 stars">` +
     `<span class="rating-stars" aria-hidden="true">${stars}</span>` +
@@ -1947,12 +1886,10 @@ function buildDirectoryRatingVisualHtml(displayStr, numeric) {
   );
 }
 
-/** Public ships directory: show ratings only when aggregate data exists (matches ports index). */
 function buildShipDirectoryRatingHtml(ship) {
-  const fr = formatDirectoryRating(ship && ship.rating);
-  const reviewCountNum = Number(ship && ship.reviewCount);
-  if (!fr.display || !Number.isFinite(reviewCountNum) || reviewCountNum <= 0) return '';
-  return buildDirectoryRatingVisualHtml(fr.display, fr.numeric);
+  const aggregate = guestReviews.validateGuestReviewAggregate(guestReviews.getPublicGuestReviewAggregate(ship));
+  if (!aggregate) return '';
+  return buildDirectoryRatingVisualHtml(aggregate.rating.toFixed(1), aggregate.rating);
 }
 
 function buildShipsIndexHtml({ ships, articles, featuredGuideCardsHtml }) {
@@ -1975,10 +1912,7 @@ function buildShipsIndexHtml({ ships, articles, featuredGuideCardsHtml }) {
   }
 
   const linePills = [...lineGroups.entries()]
-    .map(([line, list]) => {
-      const score = list.reduce((sum, s) => sum + (Number.isFinite(s.reviewCount) ? s.reviewCount : 0), 0);
-      return { line, score, count: list.length };
-    })
+    .map(([line, list]) => ({ line, count: list.length }))
     .sort((a, b) => a.line.localeCompare(b.line));
 
   const totalShips = safeShips.length;
@@ -3348,38 +3282,12 @@ async function main() {
     await mergePortsideThumbnailsIntoArticles(articles);
   }
 
-  let rawShips = [];
-  let rawPorts = [];
-  if (mode.ships || mode.ports) {
-    console.log('Fetching ships & ports for programmatic SEO pages...');
-    const fetched = await fetchReviewsShipsPorts();
-    const merged = applyReviewAggregatesFixture(fetched, mode);
-    rawShips = merged.ships || [];
-    rawPorts = merged.ports || [];
-  } else {
-    console.log('[generateBlogs] skipping live ship/port review fetch');
-  }
-  const reviewByShipId = buildReviewAggregateByIdMap(Array.isArray(rawShips) ? rawShips : []);
-  const reviewByPortId = buildReviewAggregateByIdMap(Array.isArray(rawPorts) ? rawPorts : []);
+  const portGeoRows = mode.ports ? await fetchPortGeoRows() : [];
   const appRoot = getAppRepoRoot();
-  const shipSlugToReviewKey = buildShipSlugToReviewKeyMap(
-    appRoot,
-    Array.isArray(APP_ALL_SHIPS) && APP_ALL_SHIPS.length ? APP_ALL_SHIPS : FALLBACK_SHIP_GRID,
-  );
   const portSlugToReviewKey = buildPortSlugToReviewKeyMap(
     appRoot,
     Array.isArray(APP_ALL_PORTS) && APP_ALL_PORTS.length ? APP_ALL_PORTS : FALLBACK_PORT_GRID,
   );
-
-  function pickShipReviewAggregate(slug) {
-    const s = String(slug || '').trim();
-    return reviewByShipId.get(s) || reviewByShipId.get(shipSlugToReviewKey.get(s) || '') || null;
-  }
-
-  function pickPortReviewAggregate(slug) {
-    const s = String(slug || '').trim();
-    return reviewByPortId.get(s) || reviewByPortId.get(portSlugToReviewKey.get(s) || '') || null;
-  }
 
   const cruiseContentOverrides = loadLandingCruiseContentOverrides();
   const overrideShipCount = Object.keys(cruiseContentOverrides.ships || {}).length;
@@ -3392,10 +3300,6 @@ async function main() {
 
   const fullShipRawList = (Array.isArray(APP_ALL_SHIPS) && APP_ALL_SHIPS.length ? APP_ALL_SHIPS : FALLBACK_SHIP_GRID).map((s) => {
     const slug = String(s.slug || '').trim() || slugify(s.name || 'ship');
-    const agg = pickShipReviewAggregate(slug);
-    const ratingVal = agg?.rating;
-    const rating = typeof ratingVal === 'number' && ratingVal > 0 ? ratingVal : null;
-    const reviewCount = typeof agg?.reviewCount === 'number' ? agg.reviewCount : null;
     const base = {
       id: slug,
       slug,
@@ -3404,8 +3308,6 @@ async function main() {
       lineId: s.lineId || '',
       description: s.description || '',
       highlights: [],
-      rating,
-      reviewCount,
       shipClass: s.shipClass || '',
       capacity: s.capacity,
       capacityMax: s.capacityMax,
@@ -3428,10 +3330,6 @@ async function main() {
     const portName = country && label.toLowerCase().endsWith(`, ${String(country).toLowerCase()}`)
       ? label.slice(0, -2 - String(country).length).trim()
       : label || slug;
-    const agg = pickPortReviewAggregate(slug);
-    const ratingVal = agg?.rating;
-    const rating = typeof ratingVal === 'number' && ratingVal > 0 ? ratingVal : null;
-    const reviewCount = typeof agg?.reviewCount === 'number' ? agg.reviewCount : null;
     const base = {
       id: slug,
       slug,
@@ -3440,15 +3338,13 @@ async function main() {
       region: p.region || '',
       description: '',
       highlights: [],
-      rating,
-      reviewCount,
     };
     return applyPortContentOverride(base, cruiseContentOverrides.ports[slug]);
   });
 
   const seoShips = buildSeoShipRecords(fullShipRawList);
   const seoPorts = buildSeoPortRecords(fullPortRawList);
-  applyPortGeoFromApiRows(seoPorts, rawPorts, portSlugToReviewKey);
+  applyPortGeoFromApiRows(seoPorts, portGeoRows, portSlugToReviewKey);
 
   const shipSlugSet = new Set(seoShips.map((s) => String(s.slug || '').trim()).filter(Boolean));
   const portSlugSet = new Set(seoPorts.map((p) => String(p.slug || '').trim()).filter(Boolean));
@@ -3671,11 +3567,8 @@ async function main() {
       lineGroups.get(line).push(ship);
     }
     const linePills = [...lineGroups.entries()]
-      .map(([line, list]) => {
-        const score = list.reduce((sum, s) => sum + (Number.isFinite(s.reviewCount) ? s.reviewCount : 0), 0);
-        return { line, score, count: list.length };
-      })
-      .sort((a, b) => (b.score - a.score) || (b.count - a.count) || a.line.localeCompare(b.line));
+      .map(([line, list]) => ({ line, count: list.length }))
+      .sort((a, b) => b.count - a.count || a.line.localeCompare(b.line));
     const topLineTokens = linePills.slice(0, 6).map((x) => x.line);
     return pickBlogArticlesForEntity(articles, ['cruise ships', 'cruise lines', ...topLineTokens], 6).slice(0, 6);
   }

@@ -22,11 +22,8 @@ test('rating without review count is not shown', () => {
   assert.strictEqual(html, '');
 });
 
-test('valid rating and reviews render visual rating', () => {
-  const html = buildShipDirectoryRatingHtml({ rating: 4.2, reviewCount: 12 });
-  assert.ok(html.includes('rating-visual'));
-  assert.ok(html.includes('4.2 / 5'));
-  assert.ok(!html.includes('In-app rating'));
+test('rating and count on a ship record cannot publish a directory rating', () => {
+  assert.strictEqual(buildShipDirectoryRatingHtml({ rating: 4.2, reviewCount: 12 }), '');
 });
 
 test('ships index cards keep navigation without placeholder', () => {
@@ -41,7 +38,7 @@ test('ships index cards keep navigation without placeholder', () => {
   assert.ok(html.includes('shipsDirectoryCatalog'));
   assert.ok(html.includes('id="shipSearch"'));
   assert.ok(!html.includes('In-app rating'));
-  assert.ok(html.includes('rating-visual') || html.includes('\\u003cspan class=\\"rating-visual\\"'), 'rated ships in catalog JSON');
+  assert.doesNotMatch(html, /Average rating [0-9]/);
 });
 
 const indexPath = path.join(__dirname, '..', 'ships', 'index.html');
