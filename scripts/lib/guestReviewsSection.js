@@ -10,39 +10,32 @@ function escapeHtml(s) {
     .replace(/'/g, '&#39;');
 }
 
-function hasRatedGuestReviews(entity) {
-  const rating = typeof entity?.rating === 'number' ? entity.rating : Number(entity?.rating);
-  const reviewCount =
-    typeof entity?.reviewCount === 'number' ? entity.reviewCount : Number(entity?.reviewCount);
-  if (!Number.isFinite(rating) || rating <= 0) return false;
-  if (!Number.isFinite(reviewCount) || reviewCount <= 0) return false;
-  return true;
+function validateGuestReviewAggregate(aggregate) {
+  const { rating, reviewCount } = aggregate ?? {};
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5) return null;
+  if (!Number.isSafeInteger(reviewCount) || reviewCount <= 0) return null;
+  return { rating, reviewCount };
 }
 
-function formatGuestReviewRating(rating) {
-  const n = typeof rating === 'number' ? rating : Number(rating);
-  if (!Number.isFinite(n) || n <= 0) return null;
-  return (Math.round(Math.min(5, n) * 10) / 10).toFixed(1);
+function getPublicGuestReviewAggregate() {
+  // GR-14: the current source cannot establish publication eligibility, canonical
+  // identity, freshness or removal. Catalogue records never authorize display.
+  return null;
 }
 
-function buildStarGlyphsFromRating(numeric) {
-  const n = Number(numeric);
-  const rounded = !Number.isFinite(n) ? 0 : Math.min(5, Math.max(0, Math.round(n)));
-  let s = '';
-  for (let i = 1; i <= 5; i++) s += i <= rounded ? '★' : '☆';
-  return s;
+function buildStarGlyphsFromRating(rating) {
+  const rounded = Math.round(rating);
+  return '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
 }
 
-/**
- * Guest Reviews block for ship/port detail pages. Uses live aggregate fields only; never invents data.
- */
-function buildGuestReviewsSectionHtml(entity) {
-  if (!hasRatedGuestReviews(entity)) return '';
+function buildGuestReviewsSectionHtml(entity, aggregate) {
+  const validated = validateGuestReviewAggregate(aggregate);
+  if (!validated) return '';
 
   const labelName = String(entity?.name || 'this page').trim();
-  const display = formatGuestReviewRating(entity.rating);
-  const count = Math.round(Number(entity.reviewCount));
-  const stars = buildStarGlyphsFromRating(entity.rating);
+  const { rating, reviewCount: count } = validated;
+  const display = rating.toFixed(1);
+  const stars = buildStarGlyphsFromRating(rating);
   const reviewLabel = count === 1 ? '1 guest review' : `${count} guest reviews`;
   return (
     `<section class="guest-reviews" id="guest-reviews" aria-labelledby="guest-reviews-heading">` +
@@ -51,7 +44,7 @@ function buildGuestReviewsSectionHtml(entity) {
     `<span class="guest-reviews-stars" role="img" aria-label="Average rating ${escapeHtml(display)} out of 5 from ${count} guest reviews on ${escapeHtml(labelName)}">${stars}</span>` +
     `<span class="guest-reviews-meta"><strong>${escapeHtml(display)}</strong> · ${escapeHtml(reviewLabel)}</span>` +
     `</p>` +
-    `<p class="guest-reviews-note">Ratings come from verified guest submissions in the SeaDays app.</p>` +
+    `<p class="guest-reviews-note">Ratings from SeaDays app reviews.</p>` +
     `</section>`
   );
 }
@@ -70,7 +63,8 @@ const GUEST_REVIEWS_SECTION_CSS = `
 
 module.exports = {
   buildGuestReviewsSectionHtml,
-  hasRatedGuestReviews,
-  formatGuestReviewRating,
+  buildStarGlyphsFromRating,
+  getPublicGuestReviewAggregate,
+  validateGuestReviewAggregate,
   GUEST_REVIEWS_SECTION_CSS,
 };

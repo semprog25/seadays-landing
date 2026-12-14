@@ -1,13 +1,17 @@
 {
-  "profile": "website-release-01-source-only",
+  "profile": "gr-15a-review-display-safety-source-only",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    "data/blog-body-overrides/meta.json",
+    ".github/scripts/test-review-display-safety.js",
+    ".github/workflows/pages.yml",
     "memory-bank/activeContext.md",
-    "qa-evidence/website-release-01/README.md",
-    "qa-evidence/website-release-01/production-verification.json",
     "scripts/generateBlogs.js",
-    "scripts/test-ci-safe-push.sh",
-    "scripts/test-generated-publication.js"
+    "scripts/lib/guestReviewsSection.js",
+    "scripts/lib/portGuideSections.js",
+    "scripts/lib/portsDirectoryIndex.js",
+    "scripts/lib/reviewAggregateMerge.js",
+    "scripts/lib/seoShipPortPages.js",
+    "scripts/test-guest-reviews-section.js",
+    "scripts/test-ships-directory-ratings.js"
   ]
 }

@@ -63,6 +63,12 @@ jobs:
           node scripts/test-targeted-viator-affiliate-guard.js
           bash scripts/test-ci-safe-push.sh
 
+      - name: Verify guest review display safety
+        run: |
+          node --test .github/scripts/test-review-display-safety.js
+          node scripts/test-guest-reviews-section.js
+          node scripts/test-ships-directory-ratings.js
+
       - name: Jekyll publication scope
         run: |
           node scripts/test-jekyll-qa-evidence-exclude.js

@@ -4,7 +4,7 @@
 const assert = require('assert');
 const {
   buildGuestReviewsSectionHtml,
-  hasRatedGuestReviews,
+  validateGuestReviewAggregate,
 } = require('./lib/guestReviewsSection');
 const { buildShipDetailHtml, buildPortDetailHtml } = require('./lib/seoShipPortPages');
 
@@ -63,17 +63,9 @@ test('absent or invalid review aggregates render no section', () => {
     { rating: null, reviewCount: 2 },
     { rating: Infinity, reviewCount: 1 },
   ]) {
-    assert.strictEqual(hasRatedGuestReviews(ratings), false);
-    assert.strictEqual(buildGuestReviewsSectionHtml({ name: 'Test', ...ratings }), '');
+    assert.strictEqual(validateGuestReviewAggregate(ratings), null);
+    assert.strictEqual(buildGuestReviewsSectionHtml({ name: 'Test' }, ratings), '');
   }
-});
-
-test('rated aggregate shows stars and count', () => {
-  const html = buildGuestReviewsSectionHtml({ name: 'Rated Ship', rating: 4.2, reviewCount: 12 });
-  assert.ok(html.includes('★'));
-  assert.ok(html.includes('4.2'));
-  assert.ok(html.includes('12 guest reviews'));
-  assert.ok(!html.includes('No guest reviews yet'));
 });
 
 test('unrated ship stays without guest reviews or aggregateRating on repeat rendering', () => {
@@ -86,21 +78,10 @@ test('unrated ship stays without guest reviews or aggregateRating on repeat rend
   assert.doesNotMatch(html, /aggregateRating/);
 });
 
-test('rated ship keeps its section and valid aggregateRating after key facts', () => {
+test('rating and count on a ship record cannot publish a review section or schema', () => {
   const html = buildShipDetailHtml({ ...ship, rating: 4.2, reviewCount: 12 }, [], [], [], pageOpts);
-  assert.strictEqual((html.match(/id="guest-reviews"/g) || []).length, 1);
-  const keyFactsIdx = html.indexOf('<h2>Key facts</h2>');
-  const guestIdx = html.indexOf('id="guest-reviews"');
-  assert.ok(keyFactsIdx >= 0 && guestIdx > keyFactsIdx);
-  assert.ok(html.includes('12 guest reviews'));
-  const aggregate = readStructuredData(html).find((row) => row['@type'] === 'WebPage')?.about.aggregateRating;
-  assert.deepStrictEqual(aggregate, {
-    '@type': 'AggregateRating',
-    ratingValue: 4.2,
-    reviewCount: 12,
-    bestRating: 5,
-    worstRating: 1,
-  });
+  assertNoGuestReviews(html);
+  assert.doesNotMatch(html, /aggregateRating/);
 });
 
 test('unrated port keeps its jump menu without a review link on repeat rendering', () => {
@@ -114,16 +95,11 @@ test('unrated port keeps its jump menu without a review link on repeat rendering
   assert.doesNotMatch(html, /aggregateRating/);
 });
 
-test('rated port keeps one review section after quick facts and its jump link', () => {
+test('rating and count on a port record cannot publish a section or jump link', () => {
   const html = buildPortDetailHtml({ ...port, rating: 3.8, reviewCount: 2 }, [], [], [], portOpts);
-  assert.strictEqual((html.match(/id="guest-reviews"/g) || []).length, 1);
-  const quickIdx = html.indexOf('id="quick-facts"');
-  const guestIdx = html.indexOf('id="guest-reviews"');
-  assert.ok(quickIdx >= 0 && guestIdx > quickIdx);
-  assert.ok(html.includes('2 guest reviews'));
-  assert.ok(html.includes('<a href="#guest-reviews">Guest reviews</a>'));
+  assertNoGuestReviews(html);
+  assert.match(html, /<a href="#quick-facts">Quick facts<\/a>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/seadays\.app\/ports\/test-port\/">/);
-  assert.ok(readStructuredData(html).length > 0);
 });
 
 console.log('guest reviews section tests: ok');

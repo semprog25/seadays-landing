@@ -1,5 +1,11 @@
 # Landing photography handoff
 
+## GR-15A review display safety, 14 December 2026
+
+The [GR-15A handoff](https://github.com/semprog25/seadays-landing/pull/206#issuecomment-7668810078) prepares one rating and count contract for website review surfaces. The public gate supplies no review data. Catalogue builds drop raw ratings and counts, including the former targeted fixture input. The focused Pages check uses in-memory fixtures. Eligibility, authorisation, canonical identity, freshness, moderation and removal remain separate publication gates. The six baseline app recovery failures remain in GR-14.
+
+The [first natural post-PR206 run](https://github.com/semprog25/seadays-landing/actions/runs/49163690439) succeeded and pushed 93 blog HTML changes as `6442b70b`. This is the draft base. PR206 `bd5f040e` is the latest successful Pages deployment and its catalogue and protected controls match the draft base. The exact source-only manifest leaves the scheduled edits outside the draft diff. Awaiting independent review.
+
 ## WEBSITE-RELEASE-01 live pilot and release verification, 13 December 2026
 
 [The release ledger](../qa-evidence/website-release-01/README.md) records sixteen fresh responses matching the PR205 production archive at `6d66f81e`, plus nine intercepted Chrome disclosure and accessible-description cases across Aalborg, Helsinki, and Halifax. Only the live disclosure pilot is verified closed. The draft fixes the missing-ripgrep false-positive and prevents recurring sitemap, homepage punctuation and split UTF-8 drift. Recommendation and structured-summary drift still requires a reviewed source contract. The draft awaits independent review.

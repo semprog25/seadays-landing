@@ -142,29 +142,8 @@ function buildPortSlugToReviewKeyMap(appRoot, allPortsFromDataset) {
   return map;
 }
 
-/**
- * @param {Array<{ id?: string, rating?: number, reviewCount?: number }>} rows
- * @returns {Map<string, { rating: number, reviewCount: number }>}
- */
-function buildReviewAggregateByIdMap(rows) {
-  const map = new Map();
-  if (!Array.isArray(rows)) return map;
-  for (const row of rows) {
-    const id = typeof row?.id === 'string' ? row.id.trim() : '';
-    if (!id) continue;
-    const rating = Number(row?.rating);
-    const reviewCount = Number(row?.reviewCount);
-    map.set(id, {
-      rating: Number.isFinite(rating) ? rating : 0,
-      reviewCount: Number.isFinite(reviewCount) ? reviewCount : 0,
-    });
-  }
-  return map;
-}
-
 module.exports = {
   getAppRepoRoot,
   buildShipSlugToReviewKeyMap,
   buildPortSlugToReviewKeyMap,
-  buildReviewAggregateByIdMap,
 };
