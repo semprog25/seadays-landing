@@ -19,6 +19,24 @@ function assertReviewedBody(page, source, slug) {
   assert.equal(extractArticleBodyFromPage(page)?.body.trim(), source.trim(), 'Reviewed blog body: ' + slug);
 }
 
+// Published, uncontaminated overrides can retain their previously reviewed text projection.
+function legacyReviewedArticleBodyText(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 5000)
+    .trim();
+}
+
 function assertReviewedArticle(page, source, slug, record) {
   assertReviewedBody(page, source, slug);
   const articles = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -28,7 +46,10 @@ function assertReviewedArticle(page, source, slug, record) {
   assert.equal(article.headline, record.title, 'Reviewed headline: ' + slug);
   assert.equal(article.description, record.description, 'Reviewed description: ' + slug);
   assert.equal(article.dateModified, record.dateModified, 'Reviewed modification date: ' + slug);
-  assert.equal(article.articleBody, reviewedArticleBodyText(source), 'Structured article body: ' + slug);
+  assert.ok(
+    article.articleBody === reviewedArticleBodyText(source) || article.articleBody === legacyReviewedArticleBodyText(source),
+    'Structured article body: ' + slug
+  );
 }
 
 function assertIndexCard(page, slug, record) {

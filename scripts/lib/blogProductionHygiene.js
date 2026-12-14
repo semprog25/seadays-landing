@@ -1,5 +1,7 @@
 'use strict';
 
+const { parse } = require('node-html-parser');
+
 /**
  * SD-25 / SD-26: strip leaked production copy and repair common markdown defects
  * before blog HTML is written or patched on disk.
@@ -336,25 +338,60 @@ function patchArticleHeroImageCss(html) {
   );
 }
 
-function reviewedArticleBodyText(html, max = 5000) {
-  const text = String(html || '')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!max || text.length <= max) return text;
-  return text.slice(0, max).trim();
+const ARTICLE_TEXT_CHROME = [
+  'head', 'script', 'style', 'noscript', 'template', '[hidden]', '[aria-hidden="true"]',
+  '.article-breadcrumbs', '.article-nav', '.more-to-read', '.same-topic-section', '.related-inline',
+  '.explore-seadays', '.app-download-cta', '.get-seadays-cta', '.seadays-ad-slot', '.adsbygoogle',
+].join(', ');
+const CONSENT_SCRIPT_TEXT = /\b(?:window\.dataLayer\s*=|window\.__SEADAYS_(?:GOOGLE_CMP|CMP)_|gtag\('consent',\s*'default')/;
+
+function passengerArticleText(root) {
+  root.querySelectorAll(ARTICLE_TEXT_CHROME).forEach((element) => element.remove());
+  // The parser separates data cells in structuredText but joins adjacent header cells.
+  root.querySelectorAll('th').forEach((cell) => cell.insertAdjacentHTML('afterend', ' '));
+  return root.structuredText.replace(/\s+/gu, ' ').trim();
+}
+
+function reviewedArticleBodyText(html) {
+  const root = parse(String(html || ''));
+  return passengerArticleText(root.querySelector('article > .article-body') || root);
+}
+
+// Preserve every byte outside the contaminated JSON string when patching published HTML.
+function patchContaminatedArticleBody(html) {
+  return html.replace(
+    /(<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script\s*>)/gi,
+    (block, open, raw, close) => {
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        return block;
+      }
+      if (data?.['@type'] !== 'Article' || typeof data.articleBody !== 'string' ||
+          !CONSENT_SCRIPT_TEXT.test(data.articleBody)) return block;
+
+      const bodies = parse(html).querySelectorAll('article > .article-body');
+      const text = bodies.length === 1 ? passengerArticleText(bodies[0]) : '';
+      if (!text || CONSENT_SCRIPT_TEXT.test(text)) {
+        throw new Error('Cannot recover clean passenger article body from published HTML');
+      }
+
+      const values = [...raw.matchAll(/"articleBody"\s*:\s*("(?:\\.|[^"\\])*")/g)];
+      if (values.length !== 1 || JSON.parse(values[0][1]) !== data.articleBody) {
+        throw new Error('Cannot locate a unique JSON-LD article body field');
+      }
+      const [match, value] = values[0];
+      const start = values[0].index + match.length - value.length;
+      const encoded = JSON.stringify(text).replace(/</g, '\\u003c');
+      return open + raw.slice(0, start) + encoded + raw.slice(start + value.length) + close;
+    }
+  );
 }
 
 module.exports = {
   reviewedArticleBodyText,
+  patchContaminatedArticleBody,
   LEAKED_EDITORIAL_PATTERNS,
   LEAKED_EDITORIAL_TEST_RE,
   SD28_TEMPLATE_MARKERS,

@@ -65,7 +65,13 @@ const {
 } = require('./lib/siteShell');
 const { EDITORIAL_LINK_CSS } = require('./lib/editorialLinkCss');
 const { applyEditorialCopyToHtml, sanitizeArticleCopy } = require('./lib/editorialCopy');
-const { applyBlogProductionHygieneToHtml, resolveRelatedReadingCardTitle, refreshReviewedBlogLinkTitles, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
+const {
+  applyBlogProductionHygieneToHtml,
+  resolveRelatedReadingCardTitle,
+  refreshReviewedBlogLinkTitles,
+  reviewedArticleBodyText,
+  patchContaminatedArticleBody,
+} = require('./lib/blogProductionHygiene');
 const {
   buildSeoShipRecords,
   buildSeoPortRecords,
@@ -1389,7 +1395,7 @@ function patchArticleHtmlPublicationMetadata(html) {
   const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"/i);
   const canonicalUrl = canonicalMatch ? canonicalMatch[1] : '';
 
-  let next = html.replace(
+  let next = patchContaminatedArticleBody(html).replace(
     /<span class="author">(?:By |Published by )?(?:Seadays|SeaDays|Anonymous|SeaStories|Portside|Admin|Editor|Staff)<\/span>/gi,
     `<span class="author">Published by ${PUBLISHER_NAME}</span>`
   );
@@ -1402,7 +1408,7 @@ function patchArticleHtmlPublicationMetadata(html) {
   const replacements = [];
   let articleJson = null;
   let match;
-  while ((match = blockRe.exec(html)) !== null) {
+  while ((match = blockRe.exec(next)) !== null) {
     const raw = match[1];
     let replacement = match[0];
     try {
@@ -1410,7 +1416,7 @@ function patchArticleHtmlPublicationMetadata(html) {
       if (data['@type'] === 'Article') {
         if (!articleJson) {
           articleJson = fixArticleJsonLdObject(data, canonicalUrl || data.mainEntityOfPage || '');
-          replacement = `<script type="application/ld+json">${JSON.stringify(articleJson)}</script>`;
+          replacement = `<script type="application/ld+json">${JSON.stringify(articleJson).replace(/</g, '\\u003c')}</script>`;
         } else {
           replacement = '';
         }
@@ -2520,7 +2526,7 @@ async function buildArticleHtml(
   const authorJsonLd = buildArticleAuthorJsonLd(article);
   const authorByline = articleAuthorBylineLabel(article);
   const readTime = (overrideMeta.finalBody && overrideMeta.readMins) || article.readTime;
-  const articleBodyText = overrideMeta.finalBody ? reviewedArticleBodyText(bodyHtml) : stripHtmlToPlainText(bodyHtml, 5000);
+  const articleBodyText = reviewedArticleBodyText(bodyHtml);
   const keywords = Array.isArray(article.tags) && article.tags.length
     ? article.tags.map((t) => (typeof t === 'string' ? t : t?.name)).filter(Boolean)
     : (article.keywords && Array.isArray(article.keywords) ? article.keywords : []);
@@ -2539,7 +2545,7 @@ async function buildArticleHtml(
     ...(keywords.length ? { keywords: keywords.slice(0, 10).join(', ') } : {}),
   };
   Object.keys(jsonLd).forEach((k) => { if (jsonLd[k] === undefined || jsonLd[k] === null) delete jsonLd[k]; });
-  const jsonLdStr = JSON.stringify(jsonLd);
+  const jsonLdStr = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

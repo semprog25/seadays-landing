@@ -58,7 +58,7 @@ jobs:
 
       - name: Reviewed generation and automatic push regressions
         run: |
-          node --test scripts/test-generated-publication.js scripts/test-generated-catalogue-editorial.js
+          node --test scripts/test-generated-publication.js scripts/test-generated-catalogue-editorial.js .github/scripts/test-blog-structured-text.js
           node scripts/assert-generated-publication.js
           node scripts/test-targeted-viator-affiliate-guard.js
           bash scripts/test-ci-safe-push.sh
