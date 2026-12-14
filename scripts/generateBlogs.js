@@ -73,6 +73,14 @@ const {
   patchContaminatedArticleBody,
 } = require('./lib/blogProductionHygiene');
 const {
+  MORE_CARD_VISIBILITY_RULE,
+  inlineWithReviewedBlock,
+  loadBlogArticleCorrections,
+  loadBlogCanonicalMap,
+  loadBlogOverrideMeta,
+  loadReviewedRecommendations,
+} = require('./lib/blogRecommendations');
+const {
   buildSeoShipRecords,
   buildSeoPortRecords,
   buildShipDetailHtml,
@@ -853,58 +861,9 @@ function listDirectoryIndexSlugs(repoRoot, segment, { skipNoindex = false } = {}
   return slugs.sort();
 }
 
-/**
- * Blog folder slugs for sitemap: includes on-disk posts not necessarily returned by CMS fetch.
- * Omits `*-1` duplicates when the primary slug folder exists (canonical consolidation).
- */
-function loadBlogOverrideMeta(repoRoot) {
-  const file = path.join(repoRoot, 'data', 'blog-body-overrides', 'meta.json');
-  if (!fs.existsSync(file)) return {};
-  try {
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return parsed && typeof parsed === 'object' ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-function loadBlogArticleCorrections(repoRoot) {
-  const file = path.join(repoRoot, 'data', 'blog-article-corrections.json');
-  if (!fs.existsSync(file)) return { slugRenames: {}, titleBySourceSlug: {} };
-  try {
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return {
-      slugRenames: parsed.slugRenames && typeof parsed.slugRenames === 'object' ? parsed.slugRenames : {},
-      titleBySourceSlug:
-        parsed.titleBySourceSlug && typeof parsed.titleBySourceSlug === 'object' ? parsed.titleBySourceSlug : {},
-    };
-  } catch {
-    return { slugRenames: {}, titleBySourceSlug: {} };
-  }
-}
-
 function resolveBlogPublishSlug(sourceSlug, corrections) {
   const s = String(sourceSlug || '').trim();
   return corrections.slugRenames[s] || s;
-}
-
-function loadBlogCanonicalMap(repoRoot) {
-  const mapPath = path.join(repoRoot, 'data', 'blog-canonical-clusters.json');
-  if (!fs.existsSync(mapPath)) return {};
-  try {
-    const raw = JSON.parse(fs.readFileSync(mapPath, 'utf8'));
-    const out = {};
-    if (!raw || typeof raw !== 'object') return out;
-    for (const [from, to] of Object.entries(raw)) {
-      const src = String(from || '').trim();
-      const dest = String(to || '').trim();
-      if (!src || !dest || src === dest) continue;
-      out[src] = dest;
-    }
-    return out;
-  } catch {
-    return {};
-  }
 }
 
 function isBlogCanonicalRedirectSlug(slug, repoRoot) {
@@ -1570,6 +1529,14 @@ function extractKeywords(article) {
   (article.tags || []).forEach((t) => add(typeof t === 'string' ? t : t?.name));
   (article.keywords || []).forEach(add);
   return words;
+}
+
+function compareBlogRecency(a, b) {
+  const ta = a.publishedAt || a.timestamp || a.updatedAt || 0;
+  const tb = b.publishedAt || b.timestamp || b.updatedAt || 0;
+  const ma = typeof ta === 'number' ? ta : (ta < 10000000000 ? ta * 1000 : Date.parse(ta) || 0);
+  const mb = typeof tb === 'number' ? tb : (tb < 10000000000 ? tb * 1000 : Date.parse(tb) || 0);
+  return mb - ma;
 }
 
 function findRelatedArticles(article, allArticles, excludeIds, maxCount = 4) {
@@ -2258,6 +2225,7 @@ ${getAdSlotCss()}
 .more-to-read { padding: 48px 0 80px; }
 .more-to-read h2 { font-size: 28px; font-weight: 800; margin-bottom: 24px; text-align: center; }
 .more-to-read-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+${MORE_CARD_VISIBILITY_RULE}
 .more-card { background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(255, 255, 255, 0.05); border-radius: 20px; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: inherit; display: block; }
 .more-card:hover { border-color: var(--neon-red); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(255, 0, 51, 0.15); }
 .more-card-image { width: 100%; height: 160px; object-fit: cover; object-position: top center; background: rgba(255, 255, 255, 0.05); }
@@ -2439,9 +2407,11 @@ const RUNTIME_GUARD_SCRIPT = `<script>
 })();
 </script>`;
 
-function prepareBlogBodyForRender(article, bodyHtml, articles, more, seoPorts, seoShips, repoRoot) {
+function prepareBlogBodyForRender(article, bodyHtml, articles, more, seoPorts, seoShips, repoRoot, recommendations) {
   const review = loadBlogOverrideMeta(repoRoot);
-  if (review[article.slug]?.finalBody) return bodyHtml;
+  if (review[article.slug]?.finalBody) {
+    return recommendations ? inlineWithReviewedBlock(bodyHtml, recommendations.inline) : bodyHtml;
+  }
   const excludeIds = new Set([article.id, ...more.map((a) => a.id)]);
   bodyHtml = injectKeywordLinksIntoBodyHtml(bodyHtml, {
     maxShipLinks: 2,
@@ -2451,10 +2421,13 @@ function prepareBlogBodyForRender(article, bodyHtml, articles, more, seoPorts, s
     portLinks: buildPortLinksFromSeoPorts(seoPorts),
     shipLinks: buildShipLinksFromSeoShips(seoShips),
   });
-  const relatedForInjection = findRelatedArticles(article, articles, excludeIds, 4);
-  bodyHtml = injectContextualLinks(bodyHtml, relatedForInjection, 4);
+  if (!recommendations) {
+    const relatedForInjection = findRelatedArticles(article, articles, excludeIds, 4);
+    bodyHtml = injectContextualLinks(bodyHtml, relatedForInjection, 4);
+  }
   bodyHtml = rewriteCdnImgSrcAttributes(bodyHtml);
-  return applyBlogProductionHygieneToHtml(refreshReviewedBlogLinkTitles(bodyHtml, review));
+  const cleaned = applyBlogProductionHygieneToHtml(refreshReviewedBlogLinkTitles(bodyHtml, review));
+  return recommendations ? inlineWithReviewedBlock(cleaned, recommendations.inline) : cleaned;
 }
 
 async function buildArticleHtml(
@@ -2464,7 +2437,7 @@ async function buildArticleHtml(
   nextArticle,
   moreArticles,
   sameTagArticles = [],
-  { publishSlug = '', sourceSlug = '', titleOverride = '' } = {}
+  { publishSlug = '', sourceSlug = '', titleOverride = '', recommendations } = {}
 ) {
   const slugForUrls = publishSlug || article.slug;
   const repoRoot = path.join(__dirname, '..');
@@ -2498,8 +2471,8 @@ async function buildArticleHtml(
     navHtml += `<a href="${blogRelPath(nextArticle.slug)}" class="article-nav-next"><span class="article-nav-label">Next</span><span>${escapeHtml(nextLabel)}</span></a>`;
   }
 
-  let moreHtml = '';
-  if (moreArticles.length > 0) {
+  let moreHtml = recommendations?.cards || '';
+  if (!recommendations && moreArticles.length > 0) {
     const moreCards = [];
     for (let i = 0; i < moreArticles.length; i++) {
       const a = moreArticles[i];
@@ -2514,11 +2487,11 @@ async function buildArticleHtml(
       const relatedExcerpt = relatedMeta.description || a.excerpt || (a.content ? String(a.content).replace(/<[^>]+>/g, '').slice(0, 180) : '') || '';
       moreCards.push(`<a href="${blogRelPath(a.slug)}" class="more-card">${imgTag}<div class="more-card-body"><h3 class="more-card-title">${escapeHtml(relatedTitle)}</h3><p class="more-card-excerpt">${escapeHtml(relatedExcerpt)}</p></div></a>`);
     }
-    moreHtml = '<section class="more-to-read"><h2>More to Read</h2><div class="more-to-read-grid" data-shuffle-more>' + moreCards.join('') + '</div></section>';
+    moreHtml = '<section class="more-to-read"><h2>More to Read</h2><div class="more-to-read-grid">' + moreCards.join('') + '</div></section>';
   }
 
   const navSection = navHtml ? `<nav class="article-nav" aria-label="Article navigation">${navHtml}</nav>` : '';
-  const sameTopicHtml = buildSameTopicSection(article, sameTagArticles);
+  const sameTopicHtml = recommendations?.topic ?? buildSameTopicSection(article, sameTagArticles);
   const exploreHtml = buildExploreSeaDaysSection();
   const bodyWithAdSlot = overrideMeta.finalBody ? bodyHtml : insertArticleMidAdSlot(bodyHtml);
 
@@ -2616,7 +2589,6 @@ ${getFaviconHeadHtml()}
   </div>
   <script>
     (function(){var sf=document.getElementById('starfield');if(sf){for(var i=0;i<40;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sf.appendChild(s);}}})();
-    (function(){var g=document.querySelector('.more-to-read-grid[data-shuffle-more]');if(!g)return;var cards=[].slice.call(g.querySelectorAll('.more-card'));if(cards.length<=6)return;for(var i=cards.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=cards[i];cards[i]=cards[j];cards[j]=t;}g.innerHTML='';cards.forEach(function(c,i){g.appendChild(c);if(i>=6)c.style.display='none';});})();
   </script>
   ${RUNTIME_GUARD_SCRIPT}
 </body>
@@ -3230,6 +3202,11 @@ async function main() {
   }
   const canonicalRedirects = loadBlogCanonicalMap(repoRoot);
   const overrideMetaBySlug = loadBlogOverrideMeta(repoRoot);
+  const blogCorrections = loadBlogArticleCorrections(repoRoot);
+  const reviewedRecommendations = mode.blogs
+    ? loadReviewedRecommendations(repoRoot, canonicalRedirects, blogCorrections, overrideMetaBySlug)
+    : new Map();
+  const renderedBlogSlugs = new Set();
   const rawArticles = (data?.articles || []).filter(a => {
     if (!a || a.isDraft === true || a.showOnWebsite === false) return false;
     const slug = String(a.slug || '').trim();
@@ -3270,13 +3247,7 @@ async function main() {
       }),
     });
   }
-  articles.sort((a, b) => {
-    const ta = a.publishedAt || a.timestamp || a.updatedAt || 0;
-    const tb = b.publishedAt || b.timestamp || b.updatedAt || 0;
-    const ma = typeof ta === 'number' ? ta : (ta < 10000000000 ? ta * 1000 : Date.parse(ta) || 0);
-    const mb = typeof tb === 'number' ? tb : (tb < 10000000000 ? tb * 1000 : Date.parse(tb) || 0);
-    return mb - ma;
-  });
+  articles.sort(compareBlogRecency);
   if (skipBlogRewrite && articles.length === 0) {
     const stubs = loadArticleStubsFromDisk(repoRoot);
     articles.push(...stubs);
@@ -3645,11 +3616,12 @@ async function main() {
     );
   }
 
-  if (skipBlogRewrite) {
-    if (mode.blogs) rewritePublicationMetadataOnDisk(repoRoot);
-  } else {
-  const blogCorrections = loadBlogArticleCorrections(repoRoot);
+  if (!skipBlogRewrite) {
   for (const article of articles) sanitizeArticleCopy(article);
+  const recommendationCandidates = articles.filter(({ slug }) =>
+    !/-1$/.test(slug) && !canonicalRedirects[slug] && !blogCorrections.slugRenames[slug] &&
+    !Object.hasOwn(blogCorrections.retiredRecommendations, slug)
+  ).sort((a, b) => compareBlogRecency(a, b) || a.slug.localeCompare(b.slug));
   for (let i = 0; i < articles.length; i++) {
     const article = articles[i];
     const sourceSlug = article.slug;
@@ -3685,14 +3657,16 @@ async function main() {
     article._processedBodyHtml = bodyHtml;
     const prev = i > 0 ? articles[i - 1] : null;
     const next = i < articles.length - 1 ? articles[i + 1] : null;
-    const more = selectMoreToReadArticles(article, articles, 12);
-    bodyHtml = prepareBlogBodyForRender(article, bodyHtml, articles, more, seoPorts, seoShips, repoRoot);
-    const sameTagArticles = findSameTagArticles(article, articles, 6);
+    const recommendations = reviewedRecommendations.get(publishSlug);
+    const more = recommendations ? [] : selectMoreToReadArticles(article, recommendationCandidates, 12);
+    bodyHtml = prepareBlogBodyForRender(article, bodyHtml, recommendationCandidates, more, seoPorts, seoShips, repoRoot, recommendations);
+    const sameTagArticles = recommendations ? [] : findSameTagArticles(article, recommendationCandidates, 6);
     const html = replaceSignedStorageImgSrcInHtml(
       await buildArticleHtml(article, bodyHtml, prev, next, more, sameTagArticles, {
         publishSlug,
         sourceSlug,
         titleOverride,
+        recommendations,
       })
     );
     const articleDir = path.join(blogDir, publishSlug);
@@ -3700,6 +3674,7 @@ async function main() {
     const redirectPath = path.join(blogDir, publishSlug + '.html');
     fs.mkdirSync(articleDir, { recursive: true });
     fs.writeFileSync(indexPath, html, 'utf8');
+    renderedBlogSlugs.add(publishSlug);
     fs.writeFileSync(redirectPath, buildRedirectPage(publishSlug), 'utf8');
     if (publishSlug !== sourceSlug) {
       const stub = buildBlogDuplicateRedirectHtml(publishSlug, titleOverride || article.title || publishSlug);
@@ -3747,6 +3722,20 @@ async function main() {
     }
   }
   }
+
+  for (const [slug, recommendation] of reviewedRecommendations) {
+    if (!renderedBlogSlugs.has(slug) && recommendation.html !== recommendation.original) {
+      // Approved decisions also apply to articles outside the bounded CMS feed.
+      const file = path.join(blogDir, slug, 'index.html');
+      const current = fs.readFileSync(file, 'utf8');
+      if (current !== recommendation.original) {
+        throw new Error('Article changed while applying reviewed recommendations: ' + slug);
+      }
+      fs.writeFileSync(file, recommendation.html, 'utf8');
+    }
+  }
+
+  if (skipBlogRewrite && mode.blogs) rewritePublicationMetadataOnDisk(repoRoot);
 
   console.log(`\nImage stats: ${imageStats.uploaded} uploaded, ${imageStats.removed} removed (base64)`);
   const total = imageQualityStats.supabase + imageQualityStats.external + imageQualityStats.fallback;

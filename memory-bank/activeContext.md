@@ -1,5 +1,14 @@
 # Landing photography handoff
 
+## WEBSITE-SEO-02, 14 December 2026
+
+[PR208 production verification](https://github.com/semprog25/seadays-landing/pull/208#issuecomment-7695443633) confirmed the exact approved Pages tree and 103 live responses. All 49 repaired Article text fields, 171 sitemap URLs and 86 placements matched. The serving hold and disabled CMP were verified.
+
+The [recommendation record](../qa-evidence/website-seo-02/README.md) binds the approved card, inline and same-topic order for 112 articles to PR208. Generation retains reviewed sections when the feed is incomplete and requires a recorded publication decision to retire or replace a target. The first six reviewed cards display in order without the shuffle. The candidate awaits independent review.
+
+The [final output review correction](../qa-evidence/website-seo-02/README.md#final-output-validation) reuses the same resolver in the publication assertion after the generated tree is exported. A clean local rebase onto a newer retirement decision was rejected before push. All 112 reviewed article files remain byte-identical.
+
+
 ## WEBSITE-SEO-01, 14 December 2026
 
 [PR207 production verification](https://github.com/semprog25/seadays-landing/pull/207#issuecomment-7694768343) closed GR-15A display safety at `05221f70`. All 35 targeted live responses matched the review artifact. Its 708 catalogue pages have no public rating markup, guest-review links or review schema. The sitemap retains 171 URLs and all 86 blog ad placements match. CMP is off and the website ad serving hold is active. GR-14/15 public eligibility remains blocked.
