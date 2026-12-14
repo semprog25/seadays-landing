@@ -130,6 +130,7 @@
     "qa-evidence/website-seo-02/README.md",
     "qa-evidence/website-seo-02/pr208-production-smoke.json",
     "qa-evidence/website-seo-02/verification.json",
+    "scripts/assert-generated-publication.js",
     "scripts/generateBlogs.js",
     "scripts/lib/blogRecommendations.js"
   ],
@@ -258,6 +259,7 @@
     "qa-evidence/website-seo-02/README.md",
     "qa-evidence/website-seo-02/pr208-production-smoke.json",
     "qa-evidence/website-seo-02/verification.json",
+    "scripts/assert-generated-publication.js",
     "scripts/generateBlogs.js",
     "scripts/lib/blogRecommendations.js"
   ],
@@ -375,6 +377,7 @@
     "blog/why-joining-a-roll-call-in-seadays-changes-how-you-book-shore-excursions-on-day-one/index.html",
     "blog/why-last-minute-cruise-decisions-cost-more-money/index.html",
     "data/catalog-image-verified-fixtures/index.html",
+    "scripts/assert-generated-publication.js",
     "scripts/generateBlogs.js"
   ],
   "pagesArtifactRevisionOnly": "data/catalog-image-verified-fixtures/index.html",
@@ -1049,5 +1052,15 @@
       "candidateSha256": "84c2e2bf4db2f9b6882c2d46253254ee22d7cf43040846fa773eba788972b02b",
       "canonicalLinks": []
     }
+  },
+  "finalOutputReview": {
+    "previousReviewedHead": "e2808e4900cb85fd8c1dbb390ca356aa3a3dcd2d",
+    "reviewFinding": "https://github.com/semprog25/seadays-landing/pull/209#issuecomment-7695917618",
+    "articleOutputsIdenticalToPreviousHead": 112,
+    "expectedPagesDeltaFromPreviousReview": [
+      "data/catalog-image-verified-fixtures/index.html",
+      "scripts/assert-generated-publication.js",
+      "scripts/generateBlogs.js"
+    ]
   }
 }

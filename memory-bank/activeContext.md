@@ -6,6 +6,8 @@
 
 The [recommendation record](../qa-evidence/website-seo-02/README.md) binds the approved card, inline and same-topic order for 112 articles to PR208. Generation retains reviewed sections when the feed is incomplete and requires a recorded publication decision to retire or replace a target. The first six reviewed cards display in order without the shuffle. The candidate awaits independent review.
 
+The [final output review correction](../qa-evidence/website-seo-02/README.md#final-output-validation) reuses the same resolver in the publication assertion after the generated tree is exported. A clean local rebase onto a newer retirement decision was rejected before push. All 112 reviewed article files remain byte-identical.
+
 
 ## WEBSITE-SEO-01, 14 December 2026
 

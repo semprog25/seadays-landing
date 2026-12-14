@@ -17,3 +17,11 @@ node .github/scripts/capture-blog-recommendations.js <approved-publication-commi
 ```
 
 The targeted tests cover partial and reordered feeds, ambiguous titles, approved label and alt changes, canonical replacement, retirement without replacement, unresolved routes, repeat rendering and new articles. The Pages browser check opens a reviewed page twice each at mobile and desktop widths and compares the six visible hrefs with the approved order.
+
+## Final output validation
+
+The [independent review](https://github.com/semprog25/seadays-landing/pull/209#issuecomment-7695917618) found a gap between pre-generation validation and the later safe-push. The existing final publication assertion now uses the same recommendation resolver and decision sources on the exported candidate, including after rebase. It checks canonical eligibility and order, requires the deterministic card layout, and fails if any approved recommendation change would still rewrite the final page. The check is read-only.
+
+A local replay showed that the previous final assertion accepted an article whose reordered cards already failed the generation resolver. The revised CLI rejects reordered cards, missing card limits, restored shuffle markup, held targets and outstanding canonical, title or alt decisions. A separate local Git fixture passes generation validation and rebases cleanly onto a newly approved retirement. The actual safe-push rejects the rebased tree and leaves the fixture remote at the newer main commit.
+
+All 112 article files match the previous reviewed head byte for byte. The refresh adds only the existing publication assertion to the exact Git path list and records the expected three-file artifact delta from the previous review build. [Exact manifests](verification.json)

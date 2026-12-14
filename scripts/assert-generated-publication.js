@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const { assertFinalBlogRecommendations } = require('./lib/blogRecommendations');
 const { extractArticleBodyFromPage, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
 const { loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl, loadDestinationOwnerCandidatesBySlug } = require('./lib/portsDirectoryImageResolve');
 const { createCatalogueEditorialGuard } = require('./lib/generatedCatalogueEditorial');
@@ -110,6 +111,7 @@ function assertDisclosure(page, file) {
 }
 
 function assertGeneratedPublication() {
+  assertFinalBlogRecommendations(root);
   const meta = readJson('data/blog-body-overrides/meta.json');
   const index = read('blog/index.html');
   for (const [slug, record] of Object.entries(meta)) {

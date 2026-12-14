@@ -7,6 +7,7 @@ const { parse } = require('node-html-parser');
 const { isNoindexHtml, isRedirectStubHtml } = require('./sitemapIndexability');
 
 const BASELINE = 'data/blog-body-overrides/recommendations.json';
+const MORE_CARD_VISIBILITY_RULE = '.more-to-read-grid > .more-card:nth-child(n + 7) { display: none; }';
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LINK = /\bhref="\/blog\/([a-z0-9-]+)\/"/;
 const SECTIONS = {
@@ -75,14 +76,75 @@ function rewriteItem(item, type, from, to, { title, alt, image, excerpt }) {
     if (type === 'inline' && from === to && !item.includes('class="contextual-link"')) return item;
     return title ? item.replace(/(>)[^<>]*(<\/a>)/, (_, a, b) => a + escape(title) + b) : item;
   }
-  if (title) item = item.replace(/(<h3 class="more-card-title">).*?(<\/h3>)/s, (_, a, b) => a + escape(title) + b);
-  if (alt || title) item = item.replace(/(<img\b[^>]*?\balt=")[^"]*"/, (_, start) => start + escape(alt || title) + '"');
+  if (title) {
+    const heading = /(<h3 class="more-card-title">).*?(<\/h3>)/s;
+    if (!heading.test(item)) fail('missing card title for ' + to);
+    item = item.replace(heading, (_, a, b) => a + escape(title) + b);
+  }
+  if ((alt || title) && /<img\b/.test(item)) {
+    const attribute = /(<img\b[^>]*?\balt=")[^"]*"/;
+    if (!attribute.test(item)) fail('missing card image alt for ' + to);
+    item = item.replace(attribute, (_, start) => start + escape(alt || title) + '"');
+  }
   if (image) item = item.replace(/(<img\b[^>]*?\bsrc=")[^"]*"/, (_, start) => start + escape(image) + '"');
   if (excerpt !== undefined) item = item.replace(/(<p class="more-card-excerpt">).*?(<\/p>)/s, (_, a, b) => a + escape(excerpt) + b);
   return item;
 }
 
-function loadReviewedRecommendations(repoRoot, redirects, corrections, meta) {
+function loadBlogOverrideMeta(repoRoot) {
+  const file = path.join(repoRoot, 'data', 'blog-body-overrides', 'meta.json');
+  if (!fs.existsSync(file)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function loadBlogArticleCorrections(repoRoot) {
+  const file = path.join(repoRoot, 'data', 'blog-article-corrections.json');
+  if (!fs.existsSync(file)) return { slugRenames: {}, titleBySourceSlug: {}, recommendationAltBySlug: {}, retiredRecommendations: {} };
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return {
+      recommendationAltBySlug: parsed.recommendationAltBySlug || {},
+      retiredRecommendations: parsed.retiredRecommendations || {},
+      slugRenames: parsed.slugRenames && typeof parsed.slugRenames === 'object' ? parsed.slugRenames : {},
+      titleBySourceSlug:
+        parsed.titleBySourceSlug && typeof parsed.titleBySourceSlug === 'object' ? parsed.titleBySourceSlug : {},
+    };
+  } catch {
+    return { slugRenames: {}, titleBySourceSlug: {}, recommendationAltBySlug: {}, retiredRecommendations: {} };
+  }
+}
+
+function loadBlogCanonicalMap(repoRoot) {
+  const mapPath = path.join(repoRoot, 'data', 'blog-canonical-clusters.json');
+  if (!fs.existsSync(mapPath)) return {};
+  try {
+    const raw = JSON.parse(fs.readFileSync(mapPath, 'utf8'));
+    const out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    for (const [from, to] of Object.entries(raw)) {
+      const src = String(from || '').trim();
+      const dest = String(to || '').trim();
+      if (!src || !dest || src === dest) continue;
+      out[src] = dest;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function loadReviewedRecommendations(
+  repoRoot,
+  canonicalRedirects = loadBlogCanonicalMap(repoRoot),
+  corrections = loadBlogArticleCorrections(repoRoot),
+  meta = loadBlogOverrideMeta(repoRoot)
+) {
+  const redirects = { ...corrections.slugRenames, ...canonicalRedirects };
   const snapshot = JSON.parse(fs.readFileSync(path.join(repoRoot, BASELINE), 'utf8'));
   const { slugs, articles, approvals, publication } = snapshot;
   if (snapshot.version !== 1 || !/^[0-9a-f]{40}$/.test(publication?.commit) ||
@@ -175,7 +237,17 @@ function loadReviewedRecommendations(repoRoot, redirects, corrections, meta) {
   return reviewed;
 }
 
+function assertFinalBlogRecommendations(repoRoot) {
+  for (const [slug, { cards, html, original }] of loadReviewedRecommendations(repoRoot)) {
+    if (html !== original) fail(slug + ' has unapplied recommendation decisions');
+    if (cards && (!original.includes(MORE_CARD_VISIBILITY_RULE) || original.includes('data-shuffle-more'))) {
+      fail(slug + ' has invalid visible card order');
+    }
+  }
+}
+
 module.exports = {
-  BASELINE, approvalHash, approvedFields, inlineWithReviewedBlock, isCanonicalArticle, loadReviewedRecommendations,
-  recommendationTargets,
+  BASELINE, MORE_CARD_VISIBILITY_RULE, approvalHash, approvedFields, assertFinalBlogRecommendations,
+  inlineWithReviewedBlock, isCanonicalArticle, loadBlogArticleCorrections, loadBlogCanonicalMap,
+  loadBlogOverrideMeta, loadReviewedRecommendations, recommendationTargets,
 };

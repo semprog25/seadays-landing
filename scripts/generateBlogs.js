@@ -72,7 +72,14 @@ const {
   reviewedArticleBodyText,
   patchContaminatedArticleBody,
 } = require('./lib/blogProductionHygiene');
-const { inlineWithReviewedBlock, loadReviewedRecommendations } = require('./lib/blogRecommendations');
+const {
+  MORE_CARD_VISIBILITY_RULE,
+  inlineWithReviewedBlock,
+  loadBlogArticleCorrections,
+  loadBlogCanonicalMap,
+  loadBlogOverrideMeta,
+  loadReviewedRecommendations,
+} = require('./lib/blogRecommendations');
 const {
   buildSeoShipRecords,
   buildSeoPortRecords,
@@ -854,60 +861,9 @@ function listDirectoryIndexSlugs(repoRoot, segment, { skipNoindex = false } = {}
   return slugs.sort();
 }
 
-/**
- * Blog folder slugs for sitemap: includes on-disk posts not necessarily returned by CMS fetch.
- * Omits `*-1` duplicates when the primary slug folder exists (canonical consolidation).
- */
-function loadBlogOverrideMeta(repoRoot) {
-  const file = path.join(repoRoot, 'data', 'blog-body-overrides', 'meta.json');
-  if (!fs.existsSync(file)) return {};
-  try {
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return parsed && typeof parsed === 'object' ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-function loadBlogArticleCorrections(repoRoot) {
-  const file = path.join(repoRoot, 'data', 'blog-article-corrections.json');
-  if (!fs.existsSync(file)) return { slugRenames: {}, titleBySourceSlug: {}, recommendationAltBySlug: {}, retiredRecommendations: {} };
-  try {
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return {
-      recommendationAltBySlug: parsed.recommendationAltBySlug || {},
-      retiredRecommendations: parsed.retiredRecommendations || {},
-      slugRenames: parsed.slugRenames && typeof parsed.slugRenames === 'object' ? parsed.slugRenames : {},
-      titleBySourceSlug:
-        parsed.titleBySourceSlug && typeof parsed.titleBySourceSlug === 'object' ? parsed.titleBySourceSlug : {},
-    };
-  } catch {
-    return { slugRenames: {}, titleBySourceSlug: {}, recommendationAltBySlug: {}, retiredRecommendations: {} };
-  }
-}
-
 function resolveBlogPublishSlug(sourceSlug, corrections) {
   const s = String(sourceSlug || '').trim();
   return corrections.slugRenames[s] || s;
-}
-
-function loadBlogCanonicalMap(repoRoot) {
-  const mapPath = path.join(repoRoot, 'data', 'blog-canonical-clusters.json');
-  if (!fs.existsSync(mapPath)) return {};
-  try {
-    const raw = JSON.parse(fs.readFileSync(mapPath, 'utf8'));
-    const out = {};
-    if (!raw || typeof raw !== 'object') return out;
-    for (const [from, to] of Object.entries(raw)) {
-      const src = String(from || '').trim();
-      const dest = String(to || '').trim();
-      if (!src || !dest || src === dest) continue;
-      out[src] = dest;
-    }
-    return out;
-  } catch {
-    return {};
-  }
 }
 
 function isBlogCanonicalRedirectSlug(slug, repoRoot) {
@@ -2269,7 +2225,7 @@ ${getAdSlotCss()}
 .more-to-read { padding: 48px 0 80px; }
 .more-to-read h2 { font-size: 28px; font-weight: 800; margin-bottom: 24px; text-align: center; }
 .more-to-read-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.more-to-read-grid > .more-card:nth-child(n + 7) { display: none; }
+${MORE_CARD_VISIBILITY_RULE}
 .more-card { background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(255, 255, 255, 0.05); border-radius: 20px; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: inherit; display: block; }
 .more-card:hover { border-color: var(--neon-red); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(255, 0, 51, 0.15); }
 .more-card-image { width: 100%; height: 160px; object-fit: cover; object-position: top center; background: rgba(255, 255, 255, 0.05); }
@@ -3248,7 +3204,7 @@ async function main() {
   const overrideMetaBySlug = loadBlogOverrideMeta(repoRoot);
   const blogCorrections = loadBlogArticleCorrections(repoRoot);
   const reviewedRecommendations = mode.blogs
-    ? loadReviewedRecommendations(repoRoot, { ...blogCorrections.slugRenames, ...canonicalRedirects }, blogCorrections, overrideMetaBySlug)
+    ? loadReviewedRecommendations(repoRoot, canonicalRedirects, blogCorrections, overrideMetaBySlug)
     : new Map();
   const renderedBlogSlugs = new Set();
   const rawArticles = (data?.articles || []).filter(a => {
