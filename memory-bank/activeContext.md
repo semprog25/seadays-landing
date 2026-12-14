@@ -1,5 +1,13 @@
 # Landing photography handoff
 
+## WEBSITE-SEO-01, 14 December 2026
+
+[PR207 production verification](https://github.com/semprog25/seadays-landing/pull/207#issuecomment-7694768343) closed GR-15A display safety at `05221f70`. All 35 targeted live responses matched the review artifact. Its 708 catalogue pages have no public rating markup, guest-review links or review schema. The sitemap retains 171 URLs and all 86 blog ad placements match. CMP is off and the website ad serving hold is active. GR-14/15 public eligibility remains blocked.
+
+The [verification ledger](../qa-evidence/website-seo-01/verification.json) binds 49 metadata-only Article text repairs to PR207 production. It includes the original 44 findings and five additional instances of the same defect. Chrome matched all 49 structured text values to the visible passenger prose. The generator and publication metadata fallback use the repaired text path. The candidate stops at independent draft review.
+
+Recommendation order still requires authoritative retirement evidence and a reviewed ordered baseline independent of scheduled output. The preferred source rule also needs to account for the existing runtime shuffle. The approved title and alt corrections are preserved in the draft.
+
 ## GR-15A scheduled blog release reconciliation, 14 December 2026
 
 [PR207's independent technical review](https://github.com/semprog25/seadays-landing/pull/207#issuecomment-7691624231) passed the GR-15A implementation. Release review now uses the [two-baseline path and hash ledger](../qa-evidence/gr-15a-release/reconciliation.json). The first natural PR206 run succeeded and safely pushed the 93 scheduled blog pages on Git main. All 93 fresh article responses matched deployed PR206 and its saved review archive.
