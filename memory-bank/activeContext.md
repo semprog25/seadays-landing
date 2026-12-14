@@ -1,5 +1,13 @@
 # Landing photography handoff
 
+## GR-15A scheduled blog release reconciliation, 14 December 2026
+
+[PR207's independent technical review](https://github.com/semprog25/seadays-landing/pull/207#issuecomment-7691624231) passed the GR-15A implementation. Release review now uses the [two-baseline path and hash ledger](../qa-evidence/gr-15a-release/reconciliation.json). The first natural PR206 run succeeded and safely pushed the 93 scheduled blog pages on Git main. All 93 fresh article responses matched deployed PR206 and its saved review archive.
+
+The candidate restores reviewed related reading or structured text as applicable. Eighty pages match live exactly. Thirteen keep only scheduled blank-line cleanup. The 106-path current-main manifest uses the existing classifier guard. The live-production manifest has 26 paths, including 13 whitespace-only article deltas. All 171 sitemap entries and 86 ad placements are preserved. The GR-15A implementation and test files match the independently reviewed head.
+
+Recommendation ranking and structured-summary source rules remain open. The existing Article JSON-LD script-text contamination was observed on 44 affected pages in both baselines and is recorded as a separate editorial metadata defect. GR-14 and public rating publication remain blocked. The draft returns to independent release review.
+
 ## GR-15A review display safety, 14 December 2026
 
 The [GR-15A handoff](https://github.com/semprog25/seadays-landing/pull/206#issuecomment-7668810078) prepares one rating and count contract for website review surfaces. The public gate supplies no review data. Catalogue builds drop raw ratings and counts, including the former targeted fixture input. The focused Pages check uses in-memory fixtures. Eligibility, authorisation, canonical identity, freshness, moderation and removal remain separate publication gates. The six baseline app recovery failures remain in GR-14.
