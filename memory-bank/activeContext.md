@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Meet Saili Phase 1, 16 December 2026
+
+The local review branch adds a browser-only countdown, five self-reported preparation steps, links to the existing tools, a printable embarkation list and manual navigation for all eight Saili illustrations under `meet-saili/`. Chromium checks covered five widths, calendar boundaries, keyboard use, printing and independent saved progress. The serving hold and consent configuration remain unchanged. Quizzes, shareable cards, trivia and daily discovery are future Phase 2 ideas only.
+
 ## WEBSITE-SEO-02, 14 December 2026
 
 [PR208 production verification](https://github.com/semprog25/seadays-landing/pull/208#issuecomment-7695443633) confirmed the exact approved Pages tree and 103 live responses. All 49 repaired Article text fields, 171 sitemap URLs and 86 placements matched. The serving hold and disabled CMP were verified.
