@@ -1,5 +1,11 @@
 # Landing photography handoff
 
+## Signed-out account deletion warning · 16 December 2026
+
+Separate interim draft from main `934918463`. The account page directs users to **Keep account**, explains what to do after a prior attempt and offers two visible, signed-out email links. A review message or opening email submits nothing. Acknowledgment does not confirm deletion. The Terms and GDPR pages now point to the same instructions. The separate data page, privacy policy, navigation, shared styles and PR210 remain unchanged. No form, status lookup, withdrawal interface or analytics script on the warning.
+
+Localhost only. Seventeen content and link checks passed. Desktop Chromium showed no horizontal overflow at 320, 390, 568, 768 and 1280 CSS pixels. Skip link, visible keyboard focus and both contact targets checked without sending mail. Recheck the rendered page, links and absence of tracking during any later approved Pages validation. Keep PR210 separate until its services are ready. Draft for independent review only. No build, publication or deployment.
+
 ## WEBSITE-SEO-02, 14 December 2026
 
 [PR208 production verification](https://github.com/semprog25/seadays-landing/pull/208#issuecomment-7695443633) confirmed the exact approved Pages tree and 103 live responses. All 49 repaired Article text fields, 171 sitemap URLs and 86 placements matched. The serving hold and disabled CMP were verified.
