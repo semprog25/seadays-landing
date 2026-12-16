@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Meet Saili introduction button, 16 December 2026
+
+Moved the planner entry beneath the introduction in meet-saili/index.html and removed the hero overrides in planner.css. Chromium hero captures at 390 and 1440 px matched 9349184636 pixel for pixel. The existing dialog and saved progress logic are unchanged. Local visual review only.
+
 ## Meet Saili optional planner, 16 December 2026
 
 This revision supersedes the dashboard presentation in db67ad7744. The page retains the 9349184636 design, original hero video and carousel. The Plan with Saili button opens a native dialog with seven choices. Countdown and checklist storage keys are unchanged. Existing packing, budget and port planning pages remain canonical. Chromium checks covered five widths, focus and scroll restoration, persistence and A4 printing. Local visual review only.

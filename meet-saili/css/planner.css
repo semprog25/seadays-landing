@@ -1,4 +1,3 @@
-/* Keep the original hero's action rows at their existing height. */
 #plan-open[hidden], #planner [hidden] { display: none; }
 #plan-open svg, #planner svg {
   flex: none;
@@ -9,34 +8,16 @@
   stroke-linejoin: round;
 }
 #plan-open {
-  background: white;
-  color: #141414;
-  padding-inline: 21px;
+  margin-top: 26px;
+  padding: 15px 28px;
   font-family: inherit;
-  white-space: nowrap;
-  box-shadow: 0 4px 18px #0002;
+  background: #d6002b;
+  box-shadow: 0 6px 24px #ff00332e;
 }
-#plan-open:hover { background: #fff1f4; }
-@media (min-width: 1100px) {
-  .ms-hero-actions:has(#plan-open:not([hidden])) { width: max-content; }
-}
-@media (min-width: 861px) and (max-width: 1099px) {
-  .ms-hero-actions:has(#plan-open:not([hidden])) { width: max-content; gap: 8px; }
-  .ms-hero-actions:has(#plan-open:not([hidden])) > * { padding-inline: 12px; }
-}
-@media (max-width: 860px) {
-  .ms-hero-actions:has(#plan-open:not([hidden])) {
-    display: grid;
-    grid-template-columns: 1fr 1.14fr;
-    column-gap: 10px;
-  }
-  .ms-hero-actions:has(#plan-open:not([hidden])) .btn-primary:first-child { grid-column: 1 / -1; }
-  .ms-hero-actions:has(#plan-open:not([hidden])) .btn-secondary,
-  #plan-open { padding-inline: 6px; gap: 6px; }
-}
-@media (max-width: 365px) {
-  #plan-open, .ms-hero-actions:has(#plan-open:not([hidden])) .btn-secondary { font-size: 14px; }
-  #plan-open svg { width: 17px; }
+#plan-open:hover { background: #e0002d; }
+#plan-open:focus-visible { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  #plan-open::before { display: none; }
 }
 
 html:has(#planner[open]) { overflow: hidden; }
