@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Meet Saili optional planner, 16 December 2026
+
+This revision supersedes the dashboard presentation in db67ad7744. The page retains the 9349184636 design, original hero video and carousel. The Plan with Saili button opens a native dialog with seven choices. Countdown and checklist storage keys are unchanged. Existing packing, budget and port planning pages remain canonical. Chromium checks covered five widths, focus and scroll restoration, persistence and A4 printing. Local visual review only.
+
 ## Meet Saili Phase 1, 16 December 2026
 
 The local review branch adds a browser-only countdown, five self-reported preparation steps, links to the existing tools, a printable embarkation list and manual navigation for all eight Saili illustrations under `meet-saili/`. Chromium checks covered five widths, calendar boundaries, keyboard use, printing and independent saved progress. The serving hold and consent configuration remain unchanged. Quizzes, shareable cards, trivia and daily discovery are future Phase 2 ideas only.

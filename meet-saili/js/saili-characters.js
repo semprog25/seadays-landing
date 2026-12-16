@@ -16,11 +16,9 @@
    *   alt: string,
    *   eyebrow: string,
    *   title: string,
-   *   action: string,
-   *   href: string,
    *   body: string
    * }>} */
-  /** Countdown portrait. */
+  /** Intro portrait used in the “Okay, but who is Saili?” section (not a chapter). */
   var sailiIntro = {
     id: 'meet',
     name: 'Meet Saili',
@@ -29,7 +27,7 @@
     alt: 'Saili, the SeaDays travel companion, waving in a branded hoodie and cap'
   };
 
-  /** App download portrait. */
+  /** Journey section portrait below the four stages (not a chapter). */
   var sailiJourneyVisual = {
     id: 'cute',
     name: 'Cute Saili',
@@ -45,8 +43,6 @@
       file: 'saili-explorer.png',
       image: SAILI_PUBLIC_BASE + '/saili-explorer.png',
       alt: 'Saili dressed as a cruise explorer',
-      action: 'Browse ports',
-      href: '/ports/',
       eyebrow: 'Explore',
       title: 'Always looking past the horizon.',
       body: 'Binoculars up and curiosity on — Explorer Saili is ready for the next deck, destination, and discovery.'
@@ -57,8 +53,6 @@
       file: 'saili-planner.png',
       image: SAILI_PUBLIC_BASE + '/saili-planner.png',
       alt: 'Saili planning a cruise with a map',
-      action: 'Plan a port day',
-      href: '/port-day-planner/',
       eyebrow: 'Plan',
       title: 'Every great voyage starts on the map.',
       body: 'Culture, beach, history, adventure — Planner Saili helps turn a pile of ideas into a cruise you can actually sail.'
@@ -69,8 +63,6 @@
       file: 'saili-packing.png',
       image: SAILI_PUBLIC_BASE + '/saili-packing.png',
       alt: 'Saili preparing for a cruise',
-      action: 'Start packing',
-      href: '/checklist/#packing-assistant',
       eyebrow: 'Pack',
       title: 'Embarkation day, handled.',
       body: 'Suitcase open, checklist ticking — Packing Saili makes sure the little things are ready before the big adventure begins.'
@@ -81,8 +73,6 @@
       file: 'saili-port.png',
       image: SAILI_PUBLIC_BASE + '/saili-port.png?v=20260822',
       alt: 'Saili at a cruise port with a map, PORT flag, and explore signpost',
-      action: 'Print a port checklist',
-      href: '/checklist/port/',
       eyebrow: 'Port',
       title: 'First steps ashore.',
       body: 'Map in hand and eyes on the pier — Port Saili lives for that first moment when the cruise becomes real.'
@@ -93,8 +83,6 @@
       file: 'saili-captain.png',
       image: SAILI_PUBLIC_BASE + '/saili-captain.png',
       alt: 'Saili dressed as a cruise captain',
-      action: 'Find your ship',
-      href: '/ships/',
       eyebrow: 'Captain',
       title: 'Steady hands on the voyage.',
       body: 'Uniform sharp and smile wider — Captain Saili is the confident side of SeaDays that keeps the journey on course.'
@@ -105,8 +93,6 @@
       file: 'saili-relaxed.png',
       image: SAILI_PUBLIC_BASE + '/saili-relaxed.png',
       alt: 'Saili relaxing on a cruise',
-      action: 'Compare drink costs',
-      href: '/cruise-drink-calculator/',
       eyebrow: 'Sea day',
       title: 'Soft landings between the adventures.',
       body: 'Yawn accepted. Pillow approved. Relaxed Saili reminds you that sea days are for comfort, not just the itinerary.'
@@ -117,8 +103,6 @@
       file: 'saili-sustainable.png',
       image: SAILI_PUBLIC_BASE + '/saili-sustainable.png',
       alt: 'Saili holding a CO2 neutral cruising sign',
-      action: 'Explore CO₂ contributions',
-      href: '/co2/',
       eyebrow: 'Sustain',
       title: 'Cruising with a lighter footprint.',
       body: 'Reusable bottle, recycling ready — Sustainable Saili stands for CO₂-aware voyages and choices that travel better.'
@@ -129,8 +113,6 @@
       file: 'saili-celebration.png',
       image: SAILI_PUBLIC_BASE + '/saili-celebration.png',
       alt: 'Saili celebrating with cruise rewards',
-      action: 'Discover Cruise Passport',
-      href: '/#cruise-passport',
       eyebrow: 'Celebrate',
       title: 'Memories worth cheering for.',
       body: 'Confetti up, flag high — Celebration Saili is every milestone, reward, and “we actually did this” moment at sea.'
@@ -170,24 +152,34 @@
     }
   }
 
-  function buildChapterSlide(c, index) {
+  var AUTO_MS = 4500;
+  var TRANSITION_MS = 700;
+
+  function buildChapterSlide(c, index, isClone) {
     var article = document.createElement('article');
     article.className = 'ms-chapter ms-chapters-slide';
     article.setAttribute('data-slide-index', String(index));
-    article.id = 'saili-' + c.id;
-    article.setAttribute('aria-roledescription', 'slide');
-    article.setAttribute('aria-label', c.name + ' (' + (index + 1) + ' of ' + sailiCharacters.length + ')');
+    if (isClone) {
+      article.setAttribute('aria-hidden', 'true');
+    } else {
+      article.id = 'saili-' + c.id;
+      article.setAttribute('aria-labelledby', 'saili-chapter-' + c.id);
+      article.setAttribute('aria-roledescription', 'slide');
+      article.setAttribute('aria-label', c.name + ' (' + (index + 1) + ' of ' + sailiCharacters.length + ')');
+    }
 
     var media = document.createElement('div');
     media.className = 'ms-chapter-media';
 
     var img = document.createElement('img');
     img.src = c.image;
-    img.alt = c.alt;
+    img.alt = isClone ? '' : c.alt;
     img.width = 1024;
     img.height = 1024;
     img.decoding = 'async';
-    img.loading = 'lazy';
+    img.loading = index === 0 && !isClone ? 'eager' : 'lazy';
+    if (index === 0 && !isClone) img.setAttribute('fetchpriority', 'high');
+    if (isClone) img.setAttribute('aria-hidden', 'true');
     media.appendChild(img);
 
     var copy = document.createElement('div');
@@ -198,7 +190,7 @@
     eyebrow.textContent = c.eyebrow;
 
     var title = document.createElement('h3');
-    title.id = 'saili-chapter-' + c.id;
+    if (!isClone) title.id = 'saili-chapter-' + c.id;
     title.textContent = c.title;
 
     var body = document.createElement('p');
@@ -207,10 +199,6 @@
     copy.appendChild(eyebrow);
     copy.appendChild(title);
     copy.appendChild(body);
-    var link = document.createElement('a');
-    link.href = c.href;
-    link.textContent = c.action + ' →';
-    copy.appendChild(link);
 
     article.appendChild(media);
     article.appendChild(copy);
@@ -218,7 +206,7 @@
   }
 
   /**
-   * Render “Every side of Saili” as one carousel block with manual controls.
+   * Render “Every side of Saili” as one carousel block with smooth auto-loop.
    */
   function renderSailiChapters(mount) {
     if (!mount) return;
@@ -238,8 +226,10 @@
     track.className = 'ms-chapters-track';
 
     for (var i = 0; i < total; i++) {
-      track.appendChild(buildChapterSlide(sailiCharacters[i], i));
+      track.appendChild(buildChapterSlide(sailiCharacters[i], i, false));
     }
+    // Clone of first slide for seamless loop
+    track.appendChild(buildChapterSlide(sailiCharacters[0], 0, true));
 
     viewport.appendChild(track);
 
@@ -260,7 +250,7 @@
 
     var dots = document.createElement('div');
     dots.className = 'ms-chapters-dots';
-    dots.setAttribute('role', 'group');
+    dots.setAttribute('role', 'tablist');
     dots.setAttribute('aria-label', 'Saili slides');
 
     var dotButtons = [];
@@ -268,11 +258,13 @@
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'ms-chapters-dot';
+      dot.setAttribute('role', 'tab');
       dot.setAttribute('aria-label', 'Show ' + sailiCharacters[d].name);
-      dot.setAttribute('aria-pressed', d === 0 ? 'true' : 'false');
+      dot.setAttribute('aria-selected', d === 0 ? 'true' : 'false');
       (function (idx) {
         dot.addEventListener('click', function () {
-          goTo(idx);
+          goTo(idx, true);
+          restartAuto();
         });
       })(d);
       dots.appendChild(dot);
@@ -293,25 +285,116 @@
     mount.appendChild(live);
 
     var index = 0;
+    var animating = false;
+    var autoTimer = 0;
+    var reduceMotion =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function logicalIndex() {
+      return index >= total ? 0 : index;
+    }
+
     function updateDots() {
-      var active = index;
+      var active = logicalIndex();
       for (var i = 0; i < dotButtons.length; i++) {
         var on = i === active;
-        track.children[i].inert = !on;
         dotButtons[i].classList.toggle('is-active', on);
-        dotButtons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        dotButtons[i].setAttribute('aria-selected', on ? 'true' : 'false');
       }
       live.textContent = sailiCharacters[active].name;
     }
 
-    function goTo(next) {
-      index = (next + total) % total;
+    function setTrack(instant) {
+      if (instant) track.classList.add('is-instant');
       track.style.transform = 'translate3d(-' + index * 100 + '%, 0, 0)';
+      if (instant) {
+        // Force reflow so the next transition works
+        void track.offsetWidth;
+        track.classList.remove('is-instant');
+      }
+    }
+
+    function goTo(next, userDriven) {
+      if (animating && !userDriven) return;
+      if (reduceMotion) {
+        index = ((next % total) + total) % total;
+        setTrack(true);
+        updateDots();
+        return;
+      }
+      animating = true;
+      index = next;
+      setTrack(false);
       updateDots();
     }
 
-    nextBtn.addEventListener('click', function () { goTo(index + 1); });
-    prevBtn.addEventListener('click', function () { goTo(index - 1); });
+    function onTransitionEnd(event) {
+      if (event.target !== track) return;
+      if (event.propertyName && event.propertyName.indexOf('transform') === -1) return;
+      if (index >= total) {
+        index = 0;
+        setTrack(true);
+        updateDots();
+      }
+      animating = false;
+    }
+
+    function next() {
+      goTo(index + 1, false);
+    }
+
+    function prev() {
+      if (animating) return;
+      if (index <= 0) {
+        // Jump to clone position visually at end, then animate back one
+        index = total;
+        setTrack(true);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            goTo(total - 1, true);
+          });
+        });
+        return;
+      }
+      goTo(index - 1, true);
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        window.clearInterval(autoTimer);
+        autoTimer = 0;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (reduceMotion) return;
+      autoTimer = window.setInterval(next, AUTO_MS);
+    }
+
+    function restartAuto() {
+      stopAuto();
+      startAuto();
+    }
+
+    track.addEventListener('transitionend', onTransitionEnd);
+    nextBtn.addEventListener('click', function () {
+      if (index >= total - 1) goTo(total, true);
+      else goTo(index + 1, true);
+      restartAuto();
+    });
+    prevBtn.addEventListener('click', function () {
+      prev();
+      restartAuto();
+    });
+
+    mount.addEventListener('mouseenter', stopAuto);
+    mount.addEventListener('mouseleave', startAuto);
+    mount.addEventListener('focusin', stopAuto);
+    mount.addEventListener('focusout', function (e) {
+      if (!mount.contains(e.relatedTarget)) startAuto();
+    });
 
     // Touch swipe
     var touchX = 0;
@@ -324,6 +407,7 @@
         touching = true;
         touchX = e.touches[0].clientX;
         touchY = e.touches[0].clientY;
+        stopAuto();
       },
       { passive: true }
     );
@@ -333,16 +417,42 @@
         if (!touching) return;
         touching = false;
         var t = e.changedTouches && e.changedTouches[0];
-        if (!t) return;
+        if (!t) {
+          startAuto();
+          return;
+        }
         var dx = t.clientX - touchX;
         var dy = t.clientY - touchY;
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
-          goTo(index + (dx < 0 ? 1 : -1));
+          if (dx < 0) {
+            if (index >= total - 1) goTo(total, true);
+            else goTo(index + 1, true);
+          } else {
+            prev();
+          }
         }
+        startAuto();
       },
       { passive: true }
     );
 
+    // Pause when off-screen
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          var entry = entries[0];
+          if (!entry) return;
+          if (entry.isIntersecting) startAuto();
+          else stopAuto();
+        },
+        { threshold: 0.35 }
+      );
+      io.observe(mount);
+    } else {
+      startAuto();
+    }
+
+    setTrack(true);
     updateDots();
   }
 

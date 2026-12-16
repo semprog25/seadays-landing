@@ -149,7 +149,7 @@ body.meet-saili-page {
 }
 
 .btn-secondary:hover {
-  border-color: #ff8296;
+  border-color: var(--neon-red);
   color: #fff;
   box-shadow: 0 0 24px rgba(255, 0, 51, 0.35);
   transform: translateY(-2px);
@@ -283,6 +283,14 @@ body.meet-saili-page {
   color: rgba(255, 255, 255, 0.95);
 }
 
+.ms-hero-body {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 32px;
+  max-width: 42ch;
+}
+
 .ms-hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -360,7 +368,306 @@ body.meet-saili-page {
   }
 }
 
-/* ===== Saili character carousel (manual navigation) ===== */
+/* Intro */
+.ms-intro {
+  background: var(--dark-bg);
+}
+
+.ms-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+/* Intro storytelling — readable measure, clear hierarchy */
+.ms-intro-copy {
+  min-width: 0;
+}
+
+.ms-intro-copy h2 {
+  margin-bottom: clamp(18px, 2.5vw, 28px);
+}
+
+.ms-intro-prose {
+  max-width: 38rem;
+}
+
+.ms-intro-prose p {
+  margin: 0 0 clamp(1.05rem, 2.2vw, 1.45rem);
+  color: var(--text-gray);
+  font-size: clamp(1rem, 1.05vw + 0.85rem, 1.125rem);
+  line-height: 1.7;
+}
+
+.ms-intro-prose .ms-intro-lead {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(1.06rem, 1.15vw + 0.9rem, 1.22rem);
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.ms-intro-prose .ms-intro-closing {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.ms-intro-prose .ms-intro-lead::before {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--neon-red);
+  margin-bottom: 1rem;
+  box-shadow: 0 0 18px rgba(255, 0, 51, 0.45);
+}
+
+.ms-visual--saili {
+  background: transparent;
+  box-shadow: 0 24px 80px rgba(255, 0, 51, 0.14);
+}
+
+.ms-visual--saili::after {
+  display: none;
+}
+
+.ms-visual--saili img {
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 860px) {
+  .ms-intro-prose {
+    max-width: none;
+  }
+
+  .ms-intro-prose p {
+    font-size: 1.02rem;
+    line-height: 1.68;
+    margin-bottom: 1.1rem;
+  }
+
+  .ms-intro-prose .ms-intro-lead {
+    font-size: 1.08rem;
+    line-height: 1.62;
+  }
+
+  .ms-intro-grid .ms-visual--saili {
+    width: min(88vw, 420px);
+    max-width: min(88vw, 420px);
+  }
+}
+
+
+.ms-visual {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--neon-red);
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 24px 80px rgba(255, 0, 51, 0.18);
+}
+
+.ms-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  display: block;
+}
+
+.ms-visual::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -30% -20%;
+  height: 55%;
+  background: radial-gradient(ellipse at center, rgba(255, 0, 51, 0.45), transparent 70%);
+  pointer-events: none;
+}
+
+/* Personality */
+.ms-personality {
+  background: linear-gradient(180deg, #0a0a0a 0%, #101010 100%);
+}
+
+.ms-personality-head {
+  max-width: 620px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.ms-traits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ms-trait {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  min-height: 100%;
+}
+
+.ms-trait:hover {
+  border-color: rgba(255, 0, 51, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(255, 0, 51, 0.12);
+}
+
+.ms-trait-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--neon-red);
+  margin-bottom: 12px;
+}
+
+.ms-trait p {
+  margin: 0;
+  color: var(--text-gray);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* Journey */
+.ms-journey {
+  background: var(--dark-bg);
+}
+
+.ms-journey-head {
+  margin-bottom: clamp(36px, 5vw, 56px);
+  max-width: 560px;
+}
+
+.ms-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+
+/* No cross-card timeline rule — a ::before line showed through translucent
+   stage badges as a red strike-through on 01–04 (desktop only). */
+
+.ms-stage {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 28px 22px 30px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ms-stage:hover {
+  border-color: rgba(255, 0, 51, 0.4);
+  transform: translateY(-2px);
+}
+
+.ms-stage-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 0, 51, 0.12);
+  border: 1px solid rgba(255, 0, 51, 0.45);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.ms-stage h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+.ms-stage p {
+  margin: 0;
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ms-journey-visual {
+  margin-top: clamp(36px, 5vw, 56px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--neon-red);
+  max-height: 420px;
+}
+
+.ms-journey-visual img {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  object-position: 70% center;
+  display: block;
+}
+
+/* Emotional */
+.ms-moment {
+  background: #050505;
+  text-align: center;
+  padding: clamp(88px, 12vw, 140px) 0;
+}
+
+.ms-moment-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ms-moment-statement {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+
+.ms-moment-statement span {
+  color: var(--neon-red);
+}
+
+.ms-moment-sub {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--text-gray);
+  margin: 0 auto 36px;
+  max-width: 36ch;
+}
+
+.ms-moment-visual {
+  width: min(220px, 48vw);
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--neon-red);
+  aspect-ratio: 1;
+  box-shadow: 0 0 60px rgba(255, 0, 51, 0.28);
+}
+
+.ms-moment-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% center;
+  display: block;
+}
+
+
+
+/* ===== Saili character carousel (one block, auto-loop) ===== */
 .ms-chapters {
   background: linear-gradient(180deg, #0a0a0a 0%, #101010 55%, #0a0a0a 100%);
 }
@@ -393,6 +700,10 @@ body.meet-saili-page {
   width: 100%;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.ms-chapters-track.is-instant {
+  transition: none;
 }
 
 .ms-chapters-slide {
@@ -447,7 +758,7 @@ body.meet-saili-page {
   text-wrap: balance;
 }
 
-.ms-chapter-copy p:not(.ms-chapter-eyebrow) {
+.ms-chapter-copy p:last-child {
   margin: 0;
   color: var(--text-gray);
   font-size: 1.05rem;
@@ -492,21 +803,28 @@ body.meet-saili-page {
 
 .ms-chapters-dots {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 44px;
 }
 
 .ms-chapters-dot {
-  width: 26px;
-  height: 40px;
+  width: 8px;
+  height: 8px;
   padding: 0;
   border: none;
-  background: radial-gradient(circle, #aaa 4px, transparent 5px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
   cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
 }
 
 .ms-chapters-dot.is-active {
-  background: radial-gradient(circle, var(--neon-red) 7px, transparent 8px);
+  width: 22px;
+  background: var(--neon-red);
+  box-shadow: 0 0 14px rgba(255, 0, 51, 0.55);
 }
 
 .ms-chapters-dot:focus-visible {
@@ -568,9 +886,151 @@ body.meet-saili-page {
   }
 }
 
+
+/* Free checklists (lead magnets) */
+.ms-checklists {
+  background: linear-gradient(180deg, #0a0a0a 0%, #101010 100%);
+}
+
+.ms-checklists-head {
+  max-width: 620px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.ms-checklist-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.ms-checklist-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ms-checklist-card:not(.ms-checklist-card--soon):hover {
+  border-color: rgba(255, 0, 51, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(255, 0, 51, 0.12);
+}
+
+.ms-checklist-card-link,
+.ms-checklist-card-inner {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+}
+
+.ms-checklist-cover {
+  width: 88px;
+  height: auto;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ms-checklist-cover--placeholder {
+  aspect-ratio: 640 / 905;
+  background:
+    linear-gradient(145deg, rgba(255, 0, 51, 0.18), rgba(255, 255, 255, 0.04));
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.ms-checklist-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.ms-checklist-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neon-red);
+  margin-bottom: 8px;
+}
+
+.ms-checklist-card--soon .ms-checklist-pill {
+  color: var(--text-muted);
+}
+
+.ms-checklist-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+  letter-spacing: 0.02em;
+  color: var(--text-light);
+}
+
+.ms-checklist-card p {
+  margin: 0 0 14px;
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ms-checklist-cta {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--neon-red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.ms-checklist-pdf {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.ms-checklist-pdf a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ms-checklist-pdf a:hover {
+  color: var(--neon-red);
+}
+
+.ms-checklist-card--soon {
+  opacity: 0.72;
+}
+
+.ms-checklist-card--soon .ms-checklist-card-inner {
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .ms-checklist-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-checklist-card:not(.ms-checklist-card--soon):hover {
+    transform: none;
+  }
+}
+
 /* Final CTA */
 .ms-cta {
-  background: #bd0028;
+  background: var(--neon-red);
   text-align: center;
   padding: clamp(80px, 11vw, 130px) 0;
 }
@@ -597,6 +1057,12 @@ body.meet-saili-page {
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+  .ms-traits,
+  .ms-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 860px) {
   body.meet-saili-page #main-content {
@@ -770,6 +1236,10 @@ body.meet-saili-page {
     box-sizing: border-box;
   }
 
+  .ms-hero-body {
+    display: none;
+  }
+
   .ms-hero-actions {
     margin-top: auto;
     padding-top: 20px;
@@ -794,6 +1264,18 @@ body.meet-saili-page {
     z-index: 1;
   }
 
+  .ms-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ms-intro-grid .ms-visual {
+    order: -1;
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
   .ms-hero-actions {
     flex-direction: column;
     align-items: stretch;
@@ -816,6 +1298,10 @@ body.meet-saili-page {
 }
 
 @media (max-width: 560px) {
+  .ms-traits,
+  .ms-stages {
+    grid-template-columns: 1fr;
+  }
 
   .ms-wrap {
     width: min(var(--max), calc(100% - 32px));
@@ -827,129 +1313,8 @@ body.meet-saili-page {
     padding-right: max(16px, env(safe-area-inset-right));
   }
 
-}
-
-/* Cruise planning */
-.hub {
-  background: var(--dark-bg);
-  scroll-margin-top: 56px;
-  padding: clamp(44px, 6vw, 84px) 0;
-}
-#tools { background: var(--dark-bg-alt); }
-.hub p {
-  line-height: 1.55;
-  color: #ccc;
-  margin: 10px 0;
-}
-.hub .ms-eyebrow, .hub .score { color: #ff8296; font-weight: 700; }
-.hub h3 { font-size: 1.28rem; line-height: 1.3; margin: 0; }
-.plan-grid, .tools, .boarding-grid {
-  display: grid;
-  gap: 20px;
-  margin: 28px 0;
-}
-.panel {
-  position: relative;
-  min-width: 0;
-  padding: clamp(20px, 3vw, 36px);
-  border: 1px solid #ffffff24;
-  border-radius: var(--radius-lg);
-  background: #191919;
-}
-.countdown {
-  background: radial-gradient(ellipse at top right, #612133, transparent 70%), #191919;
-  overflow-wrap: anywhere;
-}
-.panel img, .ms-cta img { border-radius: 18px; }
-.ms-cta img { margin-bottom: 20px; }
-.countdown img { margin-left: 12px; float: right; width: 35%; max-width: 148px; height: auto; }
-#remaining { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 800; color: white; line-height: 1.1; }
-.countdown form, #saved { clear: both; padding-top: 12px; }
-.hub label { display: block; font-weight: 600; line-height: 1.45; }
-.countdown input {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin: 7px 0 16px;
-  padding: 12px;
-  font: inherit;
-  font-weight: 400;
-  color-scheme: dark;
-  color: white;
-  background: #101010;
-  border: 1px solid #888;
-  border-radius: 10px;
-}
-.hub button {
-  min-height: 46px;
-  padding: 10px 16px;
-  border-radius: 24px;
-  background: transparent;
-  border: 1px solid #888;
-  color: white;
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-  margin-top: 6px;
-}
-.hub .btn-primary, #print { background: #c9002c; border-color: #ef3158; }
-.hub button:hover { border-color: white; }
-.hub a, .ms-chapter-copy a {
-  color: white;
-  font-weight: 700;
-  text-decoration: underline #ff5575 2px;
-  text-underline-offset: 4px;
-}
-#next, .ms-chapter-copy a { display: inline-block; padding: 16px 0; }
-.hub :focus-visible, .ms-chapter-copy a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-.hub progress { color-scheme: dark; display: block; width: 100%; height: 14px; margin-bottom: 16px; accent-color: var(--neon-red); }
-#readiness label, #boarding label {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  border-top: 1px solid #ffffff24;
-  padding: 14px 0;
-  font-weight: 450;
-  cursor: pointer;
-}
-.hub input[type=checkbox] {
-  flex: none;
-  width: 21px;
-  height: 21px;
-  margin: 1px 0 0;
-  accent-color: #ca0029;
-}
-.tools h3 { margin-top: 12px; }
-.tools h3 a { text-decoration: none; }
-.tools span { color: #ff8296; }
-.tools h3 a::after { content: ""; position: absolute; inset: 0; }
-.tools a[download] { position: relative; display: inline-block; padding: 12px 0; }
-.tools article { transition: border-color .2s; }
-.tools article:is(:hover, :focus-within) { border-color: #ff5575; }
-.boarding-grid h3 { margin-bottom: 10px; }
-@media (min-width: 680px) {
-  .plan-grid, .boarding-grid, .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .boarding-grid { column-gap: 48px; }
-}
-@media (min-width: 1000px) {
-  .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 860px) {
-  .ms-hero h1 { font-size: clamp(1.95rem, 8vw, 3rem); margin-bottom: 10px; }
-  .ms-hero-lede { font-size: 1rem; }
-  .ms-hero-actions a { padding: 12px; }
-}
-@media (max-width: 390px) {
-  .ms-chapters-controls { flex-wrap: wrap; }
-  .ms-chapters-dots { order: 1; width: 100%; }
-}
-@media print {
-  body.meet-saili-page, .content-layer, #boarding { background: white; color: black; overflow: visible; }
-  .content-layer > :not(main), main > :not(#boarding), .starfield, .grid-overlay,
-  .skip-link, #boarding button, #boarding progress { display: none !important; }
-  #boarding { padding: 0; font-size: 11pt; }
-  #boarding :is(p, a, h2, h3) { color: black; margin: 4pt 0; }
-  #boarding .boarding-grid { display: block; margin: 8pt 0; }
-  .boarding-grid > div { break-inside: avoid; }
-  #boarding label { padding: 3pt 0; }
+  .ms-visual,
+  .ms-journey-visual {
+    border-radius: 18px;
+  }
 }

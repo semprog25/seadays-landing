@@ -52,6 +52,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/meet-saili/css/planner.css">
 </head>
 <body class="meet-saili-page">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -96,11 +97,13 @@
           <div class="ms-hero-inner">
             <div class="ms-hero-copy">
               <p class="ms-eyebrow">Meet Saili</p>
-              <h1 id="saili-hero-title">Your cruise companion.</h1>
-              <p class="ms-hero-lede">Count down, pack and plan each port with Saili.</p>
+              <h1 id="saili-hero-title">Your new cruise companion.</h1>
+              <p class="ms-hero-lede">Every great voyage needs a little adventure buddy.</p>
+              <p class="ms-hero-body">Meet Saili — the little SeaDays explorer who’s always ready for the next adventure.</p>
               <div class="ms-hero-actions">
-                <a class="btn-primary" href="#plan">Start planning with Saili</a>
+                <a class="btn-primary" href="/">Explore SeaDays</a>
                 <a class="btn-secondary" href="/download/?utm_source=seadays_web&amp;utm_medium=meet_saili&amp;utm_campaign=organic_web">Get SeaDays</a>
+                <button id="plan-open" class="btn-primary" aria-haspopup="dialog" aria-controls="planner" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-0"/></svg> Plan with Saili</button>
               </div>
             </div>
             <div class="ms-hero-spacer" aria-hidden="true"></div>
@@ -108,147 +111,217 @@
         </div>
       </section>
 
-      <section class="ms-section hub" id="plan" tabindex="-1" aria-labelledby="plan-title">
-        <div class="ms-wrap">
-          <p class="ms-eyebrow">My voyage</p>
-          <h2 id="plan-title">Your cruise countdown</h2>
-          <p id="storage" role="status">Saved in this browser only. No account needed. Keep personal document details private.</p>
-          <noscript>Enable JavaScript for your countdown and saved checklists.</noscript>
-          <div class="plan-grid">
-            <div class="panel countdown">
-              <img data-saili="meet" width="180" height="180" alt="Saili waving">
-              <div role="status">
-                <h3 id="voyage">When do we sail?</h3>
-                <p id="remaining"></p>
-                <p id="sailing-date"></p>
-                <p id="tip">Pick a date and I’ll count down with you.</p>
-              </div>
-              <form id="trip">
-                <label>Cruise name (optional)
-                  <input id="nickname" maxlength="48" autocomplete="off" placeholder="Summer in the Med">
-                </label>
-                <label>Departure date
-                  <input type="date" id="departure" required min="0001-01-01" max="9999-12-31">
-                </label>
-                <button class="btn-primary">Save countdown</button>
-                <button type="button" id="cancel" hidden>Cancel</button>
-              </form>
-              <div id="saved" hidden>
-                <button id="edit">Edit cruise</button>
-                <button id="clear">Reset countdown</button>
-              </div>
+            <section class="ms-section ms-intro" aria-labelledby="saili-intro-title">
+        <div class="ms-wrap ms-intro-grid">
+          <div class="ms-intro-copy ms-reveal">
+            <h2 id="saili-intro-title">Okay, but who is Saili?</h2>
+            <div class="ms-intro-prose">
+              <p class="ms-intro-lead">Saili is SeaDays’ curious little travel companion. He loves ships, discovering new places, and being part of the journey — from the moment you start planning to the moment you step back ashore.</p>
+              <p>He’s the kind of companion who gets excited about finding a new port, enjoys exploring every corner of a ship, and somehow always remembers the little things that are easy to forget before a holiday. A packing list, a port you wanted to explore, a place you wanted to visit, or a memory worth keeping — Saili is there for all of it.</p>
+              <p>But Saili isn’t here to tell you how to cruise. He’s here to help you make your cruise your own. Whether you’re carefully planning every day, travelling with family, discovering your first ship, or simply enjoying a quiet sea day with nowhere to be, Saili is along for the ride.</p>
+              <p>That’s what Saili represents at SeaDays: curiosity, preparation, discovery and a little bit of fun. Because a cruise is more than an itinerary. It’s the places you discover, the moments you share, the things you learn along the way — and the memories you bring home.</p>
+              <p class="ms-intro-closing">Wherever your next voyage takes you, Saili is ready to come along.</p>
             </div>
-            <div class="panel" id="readiness">
-              <h3>Cruise readiness</h3>
-              <p>Tick each step yourself. This tracks preparation only. It can’t verify documents or confirm permission to board.</p>
-              <p role="status" class="score"></p>
-              <progress aria-label="Preparation progress"></progress>
-              <label><input type="checkbox" value="documents">Check document requirements for every stop</label>
-              <label><input type="checkbox" value="packing">Pack for the weather and dress codes</label>
-              <label><input type="checkbox" value="budget">Set a spending limit for the trip</label>
-              <label><input type="checkbox" value="ports">Plan your return to ship in each port</label>
-              <label><input type="checkbox" value="boarding">Work through the embarkation checklist</label>
-              <a id="next"></a>
-            </div>
+          </div>
+          <div class="ms-visual ms-visual--saili ms-reveal">
+            <img
+              data-saili="meet"
+              data-saili-eager="true"
+              alt="Saili, the SeaDays travel companion, waving in a branded hoodie and cap"
+              width="1024"
+              height="1024"
+              decoding="async"
+            >
           </div>
         </div>
       </section>
 
-      <section class="ms-section hub" id="tools" aria-labelledby="tools-title">
+<section class="ms-section ms-personality" aria-labelledby="saili-personality-title">
         <div class="ms-wrap">
-          <p class="ms-eyebrow">Free tools &amp; guides</p>
-          <h2 id="tools-title">Plan with Saili</h2>
-          <div class="tools">
-            <article class="panel">
-              <img data-saili="packing" width="108" height="108" alt="">
-              <h3><a href="/checklist/#packing-assistant">Saili’s Packing Assistant <span aria-hidden="true">↗</span></a></h3>
-              <p>Choose a packing template and add the things you always forget.</p>
+          <div class="ms-personality-head ms-reveal">
+            <h2 id="saili-personality-title">He’s got a few things figured out.</h2>
+            <p class="ms-section-copy">A little curious. A little excited. Always ready for the next port — and the stories that come with it.</p>
+          </div>
+          <div class="ms-traits">
+            <article class="ms-trait ms-reveal">
+              <span class="ms-trait-label">Curious</span>
+              <p>Always looking for the next port, hidden corner and unforgettable view.</p>
             </article>
-            <article class="panel">
-              <img data-saili="port" width="108" height="108" alt="">
-              <h3><a href="/port-day-planner/">Port-Day Planner <span aria-hidden="true">↗</span></a></h3>
-              <p>Work back from all aboard to choose when to leave for the pier.</p>
+            <article class="ms-trait ms-reveal">
+              <span class="ms-trait-label">Excited</span>
+              <p>Because a cruise should feel like an adventure, not an itinerary.</p>
             </article>
-            <article class="panel">
-              <img data-saili="planner" width="108" height="108" alt="">
-              <h3><a href="/cruise-budget-planner/">Cruise Budget Calculator <span aria-hidden="true">↗</span></a></h3>
-              <p>Add fares, transfers and onboard extras to estimate the full cost.</p>
+            <article class="ms-trait ms-reveal">
+              <span class="ms-trait-label">Helpful</span>
+              <p>Always ready to help you make sense of the journey.</p>
             </article>
-            <article class="panel">
-              <img data-saili="explorer" width="108" height="108" alt="">
-              <h3><a href="/checklist/port/?utm_source=seadays_web&amp;utm_medium=meet_saili&amp;utm_campaign=checklist_port">Printable Port-Day Checklist <span aria-hidden="true">↗</span></a></h3>
-              <p>Keep a paper reminder of what to take ashore.</p>
-              <a href="/checklist/pdf/seadays-port-day-checklist.pdf" download>Download PDF</a>
-            </article>
-            <article class="panel">
-              <img data-saili="relaxed" width="108" height="108" alt="">
-              <h3><a href="/cruise-drink-calculator/">Drink package guide <span aria-hidden="true">↗</span></a></h3>
-              <p>Use the worked examples and worksheet to compare a package with paying per drink.</p>
-            </article>
-            <article class="panel">
-              <img data-saili="captain" width="108" height="108" alt="">
-              <h3><a href="#boarding">Embarkation checklist <span aria-hidden="true">↗</span></a></h3>
-              <p>From baggage tags to your first hour aboard, tick off each step below.</p>
+            <article class="ms-trait ms-reveal">
+              <span class="ms-trait-label">Adventurous</span>
+              <p>Ships, ports, new places — Saili is happiest when he’s exploring.</p>
             </article>
           </div>
-          <p>Want to track spending on board? <a href="/download/?utm_source=seadays_web&amp;utm_medium=meet_saili&amp;utm_campaign=organic_web">Get the SeaDays app</a>. Website plans stay in this browser.</p>
         </div>
       </section>
 
-      <section class="ms-section hub" id="boarding" aria-labelledby="boarding-title">
-        <div class="ms-wrap">
-          <p class="ms-eyebrow">From terminal to cabin</p>
-          <h2 id="boarding-title">Embarkation checklist</h2>
-          <p>Follow your cruise line’s latest instructions. Read the <a href="/blog/embarkation-day-timeline-what-actually-happens-from-terminal-to-cabin/">embarkation day timeline</a> for a walk through the day.</p>
-          <p role="status" class="score"></p>
-          <progress aria-label="Embarkation tasks"></progress>
-          <div class="boarding-grid">
-            <div>
-              <h3>Documents</h3>
-              <label><input type="checkbox" value="docs-0">Confirm passport, visa and entry rules with official sources.</label>
-              <label><input type="checkbox" value="docs-1">Keep required originals and an offline boarding pass within reach.</label>
-            </div>
-            <div>
-              <h3>Luggage</h3>
-              <label><input type="checkbox" value="bags-0">Attach the line’s tags and check your cabin number.</label>
-              <label><input type="checkbox" value="bags-1">Carry medicines, valuables and a change of clothes in case bags arrive late.</label>
-            </div>
-            <div>
-              <h3>Travel arrangements</h3>
-              <label><input type="checkbox" value="travel-0">Save the exact terminal address and transfer details offline.</label>
-              <label><input type="checkbox" value="travel-1">Allow extra time for traffic and queues within your arrival plan.</label>
-            </div>
-            <div>
-              <h3>Boarding preparation</h3>
-              <label><input type="checkbox" value="checkin-0">Finish online check-in and confirm your arrival window.</label>
-              <label><input type="checkbox" value="checkin-1">Check restricted items before handing over bags.</label>
-            </div>
-            <div>
-              <h3>First day aboard</h3>
-              <label><input type="checkbox" value="aboard-0">Find your muster station and complete the required safety briefing as directed.</label>
-              <label><input type="checkbox" value="aboard-1">Check cabin opening times and find a lunch spot while you wait.</label>
-            </div>
-          </div>
-          <button id="print">Print checklist</button>
-          <button id="reset">Reset checklist</button>
-        </div>
-      </section>
 
       <section class="ms-section ms-chapters" aria-labelledby="saili-chapters-title">
         <div class="ms-wrap">
           <div class="ms-chapters-head ms-reveal">
             <h2 id="saili-chapters-title">Every side of Saili</h2>
-            <p class="ms-section-copy">Choose a Saili to find a tool or explore SeaDays.</p>
+            <p class="ms-section-copy">Eight moods. One curious cruise companion — from the first plan to the celebration at sea.</p>
           </div>
           <div id="saili-chapters-mount" class="ms-chapters-list"></div>
         </div>
       </section>
 
+      <section class="ms-section ms-journey" aria-labelledby="saili-journey-title">
+        <div class="ms-wrap">
+          <div class="ms-journey-head ms-reveal">
+            <h2 id="saili-journey-title">Saili on the journey</h2>
+            <p class="ms-section-copy">From the first plan to the last memory, Saili fits naturally into the SeaDays experience.</p>
+          </div>
+          <div class="ms-stages">
+            <article class="ms-stage ms-reveal">
+              <span class="ms-stage-num" aria-hidden="true">01</span>
+              <h3>Plan</h3>
+              <p>Saili helps you get ready for the voyage.</p>
+            </article>
+            <article class="ms-stage ms-reveal">
+              <span class="ms-stage-num" aria-hidden="true">02</span>
+              <h3>Explore</h3>
+              <p>Discover your ship and the places waiting beyond the horizon.</p>
+            </article>
+            <article class="ms-stage ms-reveal">
+              <span class="ms-stage-num" aria-hidden="true">03</span>
+              <h3>Experience</h3>
+              <p>Keep track of the moments that make your cruise yours.</p>
+            </article>
+            <article class="ms-stage ms-reveal">
+              <span class="ms-stage-num" aria-hidden="true">04</span>
+              <h3>Remember</h3>
+              <p>Because the best journeys deserve to be remembered.</p>
+            </article>
+          </div>
+          <div class="ms-journey-visual ms-journey-visual--saili ms-reveal">
+            <img
+              data-saili="cute"
+              alt="Saili resting in a SeaDays hoodie and cap"
+              width="1024"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="ms-section ms-moment" aria-labelledby="saili-moment-title">
+        <div class="ms-wrap ms-moment-inner ms-reveal">
+          <h2 id="saili-moment-title" class="ms-moment-statement">Every journey needs a little <span>Saili</span>.</h2>
+          <p class="ms-moment-sub">From your first cruise to your fiftieth, he’s coming along for the ride.</p>
+          <div class="ms-moment-visual ms-moment-visual--saili">
+            <img
+              data-saili="celebration"
+              alt="Saili celebrating with cruise rewards"
+              width="1024"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </section>
+
+
+      <section class="ms-section ms-checklists" aria-labelledby="saili-checklists-title">
+        <div class="ms-wrap">
+          <div class="ms-checklists-head ms-reveal">
+            <h2 id="saili-checklists-title">Saili’s free planning tools</h2>
+            <p class="ms-section-copy">Plan a day ashore, build a cruise packing list or download a printable port-day checklist.</p>
+          </div>
+          <div class="ms-checklist-cards">
+            <article class="ms-checklist-card ms-reveal">
+              <a class="ms-checklist-card-link" href="/checklist/port/?utm_source=seadays_web&amp;utm_medium=meet_saili&amp;utm_campaign=checklist_port">
+                <img
+                  class="ms-checklist-cover"
+                  src="/checklist/img/cover-port.webp"
+                  width="640"
+                  height="905"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="ms-checklist-body">
+                  <span class="ms-checklist-pill">Free PDF</span>
+                  <h3>Port-day checklist</h3>
+                  <p>Ship time, all-aboard buffers, taxis and what to carry.</p>
+                  <span class="ms-checklist-cta">Get the checklist</span>
+                </div>
+              </a>
+              <p class="ms-checklist-pdf">
+                <a href="/checklist/pdf/seadays-port-day-checklist.pdf" download target="_blank" rel="noopener">Download PDF</a>
+                <span aria-hidden="true"> · </span>
+                <span>2 pages · A4 / US Letter</span>
+              </p>
+            </article>
+
+            <article class="ms-checklist-card ms-reveal">
+              <a class="ms-checklist-card-link" href="/checklist/#packing-assistant">
+                <img
+                  class="ms-checklist-cover"
+                  src="/checklist/img/saili-explorer.webp"
+                  width="369"
+                  height="480"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="ms-checklist-body">
+                  <span class="ms-checklist-pill">Interactive checklist</span>
+                  <h3>Saili’s Packing Assistant</h3>
+                  <p>Build a cruise packing list, check off what’s packed and print a copy.</p>
+                  <span class="ms-checklist-cta">Start packing</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="ms-checklist-card ms-reveal">
+              <a class="ms-checklist-card-link" href="/port-day-planner/">
+                <img
+                  class="ms-checklist-cover"
+                  src="/checklist/img/saili-explorer.webp"
+                  width="369"
+                  height="480"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+                <div class="ms-checklist-body">
+                  <h3>Saili’s Port-Day Planner</h3>
+                  <p>Fit your activities and travel around all aboard, with time set aside for delays.</p>
+                  <span class="ms-checklist-cta">Plan a port day</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="ms-checklist-card ms-checklist-card--soon ms-reveal" aria-disabled="true">
+              <div class="ms-checklist-card-inner">
+                <div class="ms-checklist-cover ms-checklist-cover--placeholder" aria-hidden="true"></div>
+                <div class="ms-checklist-body">
+                  <span class="ms-checklist-pill">Coming soon</span>
+                  <h3>Embarkation checklist</h3>
+                  <p>Documents, timing and day-one ship tips.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="ms-section ms-cta" aria-labelledby="saili-cta-title">
         <div class="ms-wrap ms-reveal">
-          <img data-saili="cute" width="160" height="160" alt="Saili resting">
-          <h2 id="saili-cta-title">Take Saili on board</h2>
-          <p>Record your voyages in Cruise Passport in the SeaDays app.</p>
+          <h2 id="saili-cta-title">Ready to meet Saili at sea?</h2>
+          <p>Plan your next adventure with SeaDays.</p>
           <a class="btn-primary" href="/download/?utm_source=seadays_web&amp;utm_medium=meet_saili&amp;utm_campaign=organic_web">Get SeaDays</a>
         </div>
       </section>
@@ -343,6 +416,131 @@
         <!-- seadays-site-shell:footer-end seadays-site-shell -->
   </div>
 
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="plan-icon-0"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></g>
+      <g id="plan-icon-1"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></g>
+      <g id="plan-icon-2"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></g>
+      <g id="plan-icon-3"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></g>
+      <g id="plan-icon-4"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></g>
+      <g id="plan-icon-5"><path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></g>
+      <g id="plan-icon-6"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></g>
+      <g id="plan-icon-7"><path d="m9 18 6-6-6-6"/></g>
+      <g id="plan-icon-8"><path d="m15 18-6-6 6-6"/></g>
+      <g id="plan-icon-9"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+    </defs>
+  </svg>
+
+  <dialog id="planner" aria-labelledby="plan-title">
+    <div class="plan-bar">
+      <button id="plan-back" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-8"/></svg> All tools</button>
+      <button id="plan-close" aria-label="Close planner"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-9"/></svg></button>
+    </div>
+    <div class="plan-body">
+      <div class="plan-heading">
+        <img data-saili="meet" width="80" height="80" alt="">
+        <div>
+          <h2 id="plan-title" tabindex="-1" autofocus>Plan with Saili</h2>
+          <p id="plan-subtitle">What shall we tackle today?</p>
+        </div>
+      </div>
+      <div id="tools">
+        <button data-tool="countdown"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-0"/></svg><span>Cruise Countdown</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="readiness"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-1"/></svg><span>Cruise Readiness</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="packing"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-2"/></svg><span>Packing Assistant</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="budget"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-3"/></svg><span>Budget Calculator</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="port-day"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-4"/></svg><span>Port-Day Planner</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="boarding"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-5"/></svg><span>Embarkation Checklist</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="printables"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-6"/></svg><span>Printable Checklists</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+      </div>
+      <div id="countdown" hidden>
+        <div role="status">
+          <h3 id="voyage">When do we sail?</h3>
+          <p id="remaining"></p>
+          <p id="sailing-date"></p>
+          <p id="tip">Pick a date and I’ll count down with you.</p>
+        </div>
+        <form id="trip">
+          <label>Cruise name (optional)
+            <input id="nickname" maxlength="48" autocomplete="off" placeholder="Summer in the Med">
+          </label>
+          <label>Departure date
+            <input type="date" id="departure" required min="0001-01-01" max="9999-12-31">
+          </label>
+          <button class="btn-primary">Save countdown</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+        </form>
+        <div id="saved" hidden>
+          <button id="edit">Edit cruise</button>
+          <button id="clear">Reset countdown</button>
+        </div>
+      </div>
+      <div id="readiness" hidden>
+        <p>Tick each step yourself. This tracks preparation only. It can’t verify documents or confirm permission to board.</p>
+        <p role="status" class="score"></p>
+        <progress aria-label="Preparation progress"></progress>
+        <label><input type="checkbox" value="documents">Check document requirements for every stop</label>
+        <label><input type="checkbox" value="packing">Pack for the weather and dress codes</label>
+        <label><input type="checkbox" value="budget">Set a spending limit for the trip</label>
+        <label><input type="checkbox" value="ports">Plan your return to ship in each port</label>
+        <label><input type="checkbox" value="boarding">Work through the embarkation checklist</label>
+        <a id="next"></a>
+      </div>
+      <div id="packing" hidden>
+        <p>Choose a template, add your own essentials and tick them off as you pack. You can print your list, too.</p>
+        <a class="plan-action" href="/checklist/#packing-assistant">Open Packing Assistant →</a>
+      </div>
+      <div id="budget" hidden>
+        <p>Estimate the trip total and cost per person, including transfers, fares and onboard extras.</p>
+        <a class="plan-action" href="/cruise-budget-planner/">Open Budget Calculator →</a>
+        <p>Deciding on a drinks package? Try the <a href="/cruise-drink-calculator/">drink package guide and worksheet</a>.</p>
+      </div>
+      <div id="port-day" hidden>
+        <p>Enter your ship’s schedule and travel times to work out when to head back to the pier.</p>
+        <a class="plan-action" href="/port-day-planner/">Open Port-Day Planner →</a>
+      </div>
+      <div id="boarding" hidden>
+        <p>Follow your cruise line’s latest instructions. Read the <a href="/blog/embarkation-day-timeline-what-actually-happens-from-terminal-to-cabin/">embarkation day timeline</a> for a walk through the day.</p>
+        <p role="status" class="score"></p>
+        <progress aria-label="Embarkation tasks"></progress>
+        <div class="boarding-grid">
+          <div>
+            <h3>Documents</h3>
+            <label><input type="checkbox" value="docs-0">Confirm passport, visa and entry rules with official sources.</label>
+            <label><input type="checkbox" value="docs-1">Keep required originals and an offline boarding pass within reach.</label>
+          </div>
+          <div>
+            <h3>Luggage</h3>
+            <label><input type="checkbox" value="bags-0">Attach the line’s tags and check your cabin number.</label>
+            <label><input type="checkbox" value="bags-1">Carry medicines, valuables and a change of clothes in case bags arrive late.</label>
+          </div>
+          <div>
+            <h3>Travel arrangements</h3>
+            <label><input type="checkbox" value="travel-0">Save the exact terminal address and transfer details offline.</label>
+            <label><input type="checkbox" value="travel-1">Allow extra time for traffic and queues within your arrival plan.</label>
+          </div>
+          <div>
+            <h3>Boarding preparation</h3>
+            <label><input type="checkbox" value="checkin-0">Finish online check-in and confirm your arrival window.</label>
+            <label><input type="checkbox" value="checkin-1">Check restricted items before handing over bags.</label>
+          </div>
+          <div>
+            <h3>First day aboard</h3>
+            <label><input type="checkbox" value="aboard-0">Find your muster station and complete the required safety briefing as directed.</label>
+            <label><input type="checkbox" value="aboard-1">Check cabin opening times and find a lunch spot while you wait.</label>
+          </div>
+        </div>
+        <button id="print">Print checklist</button>
+        <button id="reset">Reset checklist</button>
+      </div>
+      <div id="printables" hidden>
+        <p><a href="/checklist/port/">Port-day checklist</a> · <a href="/checklist/pdf/seadays-port-day-checklist.pdf" download>Download PDF</a></p>
+        <p><a href="/checklist/#packing-assistant">Customize and print a packing list</a></p>
+        <button class="plan-action" data-tool="boarding">Review and print embarkation list</button>
+      </div>
+      <p id="storage" role="status">Progress stays in this browser. No account needed.</p>
+    </div>
+  </dialog>
   <script src="/meet-saili/js/hub.js" defer></script>
   <script src="/meet-saili/js/saili-characters.js"></script>
   <script>

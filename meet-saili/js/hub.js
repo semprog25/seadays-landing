@@ -1,6 +1,51 @@
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
+  const dialog = byId('planner');
+  const opener = byId('plan-open');
+  const back = byId('plan-back');
+  const title = byId('plan-title');
+  const menu = byId('tools');
+  const choices = Array.from(menu.querySelectorAll('[data-tool]'));
+  let panel = menu;
+
+  function selectTool(id) {
+    const choice = choices.find(button => button.dataset.tool === id);
+    const previous = choices.find(button => button.dataset.tool === panel.id);
+    panel.hidden = true;
+    panel = choice ? byId(id) : menu;
+    panel.hidden = false;
+    title.textContent = choice ? choice.textContent : 'Plan with Saili';
+    back.hidden = !choice;
+    byId('plan-subtitle').hidden = !!choice;
+    dialog.querySelector('.plan-body').scrollTop = 0;
+    if (dialog.open) (choice ? title : previous || title).focus();
+  }
+
+  opener.hidden = false;
+  opener.onclick = () => {
+    selectTool('tools');
+    dialog.showModal();
+  };
+  byId('plan-close').onclick = () => dialog.close();
+  back.onclick = () => selectTool('tools');
+  dialog.addEventListener('click', event => {
+    const button = event.target.closest('[data-tool]');
+    if (button) selectTool(button.dataset.tool);
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    }
+  });
+  byId('next').onclick = event => {
+    const hash = event.currentTarget.hash;
+    if (hash === '#boarding' || hash === '#tools') {
+      event.preventDefault();
+      selectTool(hash.slice(1));
+    }
+  };
+
   const prefix = 'seadays.meet-saili.v1.';
   function unavailable() {
     byId('storage').textContent = 'Browser storage unavailable. Changes may be lost when you leave this page.';
