@@ -20,6 +20,18 @@
   #plan-open::before { display: none; }
 }
 
+/* Let the whole card activate its native button without hiding the heading. */
+.ms-checklist-card-inner:has(#boarding-open) { position: relative; }
+#boarding-open {
+  border: 0;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+#boarding-open[hidden] { display: none; }
+#boarding-open::after { content: ""; position: absolute; inset: 0; }
+#boarding-open:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
 html:has(#planner[open]) { overflow: hidden; }
 #planner {
   color-scheme: dark;

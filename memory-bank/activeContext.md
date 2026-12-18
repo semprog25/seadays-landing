@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Meet Saili embarkation card
+
+The lower card in meet-saili/index.html now opens the existing boarding panel directly. Both entry points in hub.js restore focus to the originating button. Targeted desktop and mobile Chromium checks passed for keyboard, touch, navigation and shared saved progress.
+
 ## Meet Saili introduction button, 16 December 2026
 
 Moved the planner entry beneath the introduction in meet-saili/index.html and removed the hero overrides in planner.css. Chromium hero captures at 390 and 1440 px matched 9349184636 pixel for pixel. The existing dialog and saved progress logic are unchanged. Local visual review only.

@@ -2,7 +2,6 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const dialog = byId('planner');
-  const opener = byId('plan-open');
   const back = byId('plan-back');
   const title = byId('plan-title');
   const menu = byId('tools');
@@ -22,11 +21,17 @@
     if (dialog.open) (choice ? title : previous || title).focus();
   }
 
-  opener.hidden = false;
-  opener.onclick = () => {
-    selectTool('tools');
-    dialog.showModal();
-  };
+  function bindOpener(opener, tool) {
+    opener.hidden = false;
+    opener.onclick = () => {
+      selectTool(tool);
+      // Native dialog dismissal restores the focused control, including on touch.
+      opener.focus({ preventScroll: true });
+      dialog.showModal();
+    };
+  }
+  bindOpener(byId('plan-open'), 'tools');
+  bindOpener(byId('boarding-open'), 'boarding');
   byId('plan-close').onclick = () => dialog.close();
   back.onclick = () => selectTool('tools');
   dialog.addEventListener('click', event => {
