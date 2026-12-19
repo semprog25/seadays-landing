@@ -10,6 +10,7 @@ const { pilot, external, writePreview } = require('./preview');
 
 const checks = require('./review');
 const batch = require('./batch');
+const ports = require('./port-review');
 const { checkCoverage } = require('./coverage');
 // Exact replay of the immutable pre-correction input, never a new batch.
 const original003A = '06a3b1fd8dbc2eead4790599010f4641ea5d31626783954b8ba2f2334d9a75bf';
@@ -137,7 +138,8 @@ function renderReplacement(row, plan, source, evidence, review) {
   const original = read(row.route.slice(1) + 'index.html');
   assert.equal(sha(original), plan.before, 'Baseline drift');
   const dom = parse(original), main = dom.querySelector('main');
-  const input = groups(main, row.kind);
+  const split = row.route === ports.splitRoute;
+  const input = split ? ports.splitBody(dom) : groups(main, row.kind);
   assert.deepEqual(Object.keys(plan.sections).sort(), Object.keys(input).sort(), 'Section mismatch');
   const edits = [], comparison = [], seen = new Set();
   const patch = (el, value) => edits.push({ start: el.range[0], end: el.range[1], value });
@@ -182,9 +184,17 @@ function renderReplacement(row, plan, source, evidence, review) {
     assert.equal(JSON.stringify(before) === JSON.stringify(after), status === 'retained', 'Incorrect disposition ' + section);
     comparison.push({ section, status, reason, sources, before, after });
   }
+  const overlay = review?.approval?.overlay;
+  const catalogue = [];
+  if (overlay) {
+    ports.applyOverlay(dom, overlay, review.approval.inventory, edits, (el, value) => {
+      catalogue.push({ before: text(el), after: value });
+      patch(el, replaceText(el, value, original));
+    });
+  }
   const visible = parse(applyEdits(original, edits));
   assert(comparison.some(c => c.status !== 'retained'), 'No editorial changes');
-  const rendered = groups(visible.querySelector('main'), row.kind);
+  const rendered = split ? ports.splitBody(visible) : groups(visible.querySelector('main'), row.kind);
   for (const item of comparison) {
     const nodes = rendered[item.section];
     const actual = item.section === 'overview' ? nodes[0].querySelectorAll('p') : nodes;
@@ -217,13 +227,17 @@ function renderReplacement(row, plan, source, evidence, review) {
     const value = JSON.stringify(data).replaceAll('<', '\\u003c');
     patch(node, exact(node, original).replace(node.innerHTML, () => value));
   }
-  assert.equal(schemaChanges.length, (row.kind === 'ships' ? 0 : 1) + Number(Boolean(review)));
+  assert.equal(schemaChanges.length, split ? 0 : (row.kind === 'ships' ? 0 : 1) + Number(Boolean(review)));
   const citations = review && checks.planReview(dom, original, edits, row, review.options, comparison, evidence, reading, review.approval?.hosts);
+  if (review?.approval?.evidence) {
+    assert.equal(sha(JSON.stringify(citations)), review.approval.evidence, 'Unreviewed source revision');
+  }
   const html = applyEdits(original, edits);
   restore(html, edits, plan.before);
   const assessment = review && checks.verifyReview({ ...review, row, original, html, comparison, citations, reading });
   const count = key => comparison.reduce((n, c) => n + words(c[key].join(' ')), 0);
   return { original, edits, html, report: { route: row.route, baseline: plan.before, preview: sha(html),
+    ...(overlay ? { catalogue, overlay } : {}),
     beforeWords: count('before'), afterWords: count('after'), comparison, schemaChanges,
     ...(review ? { review: assessment } : {}),
     preserved: plan.preserved, proposed: plan.proposed, missing: plan.missing, status: 'private review only' } };
@@ -240,7 +254,16 @@ function run([prior, master, decisions, dest, ...extra]) {
   const scope = Object.hasOwn(plan, 'scope')
     ? batch.selectBatch(manifest.records, plan.scope, plan.manifestSHA256) : null;
   const routes = scope ? scope.map(item => item.row.route) : pilot;
-  fields(plan, scope ? 'manifestSHA256 pages evidence review scope findings' :
+  const overlays = scope?.filter(item => item.digest);
+  if (overlays?.length) {
+    assert.deepEqual(Object.keys(plan.overlays).sort(), overlays.map(item => item.row.route).sort());
+    for (const approval of overlays) {
+      const route = approval.row.route;
+      approval.overlay = plan.overlays[route];
+      approval.inventory = ports.approvedOverlay(approval, route, approval.overlay, plan.evidence);
+    }
+  }
+  fields(plan, scope ? 'manifestSHA256 pages evidence review scope findings' + (overlays.length ? ' overlays' : '') :
     plan.review ? 'manifestSHA256 pages evidence review' : 'manifestSHA256 pages evidence');
   if (scope) assert.deepEqual(Object.keys(plan.findings).sort(), [...routes].sort());
   if (plan.review) {
@@ -285,6 +308,7 @@ function run([prior, master, decisions, dest, ...extra]) {
       const internal = links(page.html);
       assert.deepEqual(internal, links(page.original), 'Internal link drift');
       const sourceIds = page.report.comparison.flatMap(c => c.sources).filter(id => id !== 'baseline');
+      if (approval.overlay) assert(sourceIds.includes(approval.overlay.citation), 'Missing port citation');
       batch.checkFindings(approval.row, plan.findings[route], sourceIds);
       page.report.findings = plan.findings[route];
       page.report.internalLinksChecked = internal.length;

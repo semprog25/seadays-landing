@@ -33,6 +33,9 @@ const scopes = new Map([['CONTENT-003A', {
     [1, 'fcde4452bb63ed9aa4eb81903d587363b2678d821036306dfa5a2fa701bd491a'],
     [2, 'bb5fb0592963f8b5cd80b598481463f679b54652ec99171630625d8b06eb9911'],
   ]),
+}], ['CONTENT-003B', {
+  digest: '70fc95266a4866bf9b9026e118e8040fb89dc4ef5f7518f68c4573396d0e86ed',
+  first: 21, last: 40, policies: require('./routes-003b.json'),
 }]]);
 
 function ranked(records, first, last) {
@@ -48,11 +51,13 @@ function selectBatch(records, name, digest) {
   const scope = scopes.get(name);
   assert(scope && scope.digest === digest, 'Unapproved scope or inventory');
   return ranked(records, scope.first, scope.last).map(row => {
-    assert(row.batch === scope.batch && row.publicationAllowed === false &&
+    const policy = scope.policies?.[row.route];
+    if (scope.policies) assert(policy?.rank === row.priority, 'Wrong reviewed route');
+    assert(row.batch === (policy?.batch || scope.batch) && row.publicationAllowed === false &&
       ['preview-only', 'hold'].includes(row.status), 'Unexpected batch or publication state');
-    return { row, hosts: new Set(scope.hosts[row.priority - scope.first].split(' ')),
-      inventory: scope.inventories?.get(row.route),
-      expected: scope.reuse.get(row.priority) };
+    return { row, hosts: new Set(policy?.hosts || scope.hosts[row.priority - scope.first].split(' ')),
+      digest: policy?.overlay, evidence: policy?.evidence,
+      expected: scope.reuse?.get(row.priority) };
   });
 }
 

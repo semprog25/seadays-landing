@@ -1,5 +1,6 @@
 'use strict';
 
+const { splitRoute } = require('./port-review');
 const assert = require('node:assert/strict');
 const { parse } = require('node-html-parser');
 const { sha, read } = require('./inventory');
@@ -139,7 +140,7 @@ function planReview(dom, original, edits, row, options, comparison, evidence, re
   assert(typeof options.note === 'string' && Array.isArray(options.links));
   assert(row.kind === 'blog' || !Object.keys(options.anchors).length, 'Unsupported section anchors');
   const position = { ports: '.pg-app-cta', ships: '.seo-faq', blog: '.article-body' };
-  const nodes = dom.querySelectorAll(position[row.kind]);
+  const nodes = dom.querySelectorAll(row.route === splitRoute ? 'body > ul + p' : position[row.kind]);
   assert.equal(nodes.length, 1);
   const start = nodes[0].range[row.kind === 'ports' ? 0 : 1];
   edits.push({ start, end: start, value: researchPanel(records, options.note) });
@@ -172,8 +173,12 @@ function verifyReview({ row, original, html, comparison, options, records, citat
   assert.deepEqual(dom.querySelectorAll('[data-research] a').map(a => a.getAttribute('href')), citations.map(s => s.url));
   const schemas = dom.querySelectorAll('script[type="application/ld+json"]').map(s => JSON.parse(s.innerHTML));
   const primary = schemas.filter(o => o['@type'] === schemaType[row.kind]);
-  assert.equal(primary.length, 1);
-  checkDescription(primary[0], paragraphs[0], dom.querySelector('main').textContent.replace(/\s+/g, ' '));
+  if (row.route === splitRoute) {
+    assert.equal(schemas.length, 0);
+  } else {
+    assert.equal(primary.length, 1);
+    checkDescription(primary[0], paragraphs[0], dom.querySelector('main').textContent.replace(/\s+/g, ' '));
+  }
   if (reading) {
     assert.equal(dom.querySelectorAll('.article-meta span').filter(n => n.text === reading.minutes + ' min read').length, 1);
     assert.deepEqual(readingTime(primary[0].articleBody), reading);
