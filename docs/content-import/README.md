@@ -42,3 +42,16 @@ The plan records the prior manifest SHA-256, evidence and five route decisions. 
 Supply text per existing paragraph or list item. Use @0, @1 and subsequent markers for existing inline elements in order. The ship overview takes an ordered array of title and paragraphs records. For a profile without a narrative overview, the lead is rewritten and the overview is created before Key facts. For a profile with one, the article is replaced in place. The website's structured specifications remain separate. Only the matching FAQ answer or article body mirrors in JSON-LD change.
 
 The renderer checks the exact source line hashes, templates, DOM text and order. The reviewer must still establish factual support and resolve semantic overlap. The command renders twice, verifies exact equality, tests inverse edits on temporary files and then writes isolated copies. A visible report of missing or withheld material is required even if everything passes. No output from either importer is a publication decision.
+
+## Reviewed private previews
+
+For the second review pass, add a top-level `review` object keyed by every pilot route to the external plan. Each entry supplies the following fields.
+
+- `holds` lists unresolved claims with status `hold`, a reason and excluded phrases. An optional `preserve` string must remain in the original quantity in the HTML.
+- `note` contains an optional reader-facing caveat, or an empty string.
+- `anchors` maps existing article headings to new fragment IDs. Use an empty object for other templates.
+- `links` is an ordered list of proposed self-links, including related links outside the article. Each rule records the current href, label and placement in `current`, a `future` fragment or canonical sitemap route, and a reason. No links are retargeted and no redirects are created.
+
+The renderer lists cited primary evidence by check date, synchronises the main structured description with the first paragraph and estimates article reading time at 200 words per minute including headings. Author and publication dates stay unchanged. Review source hosts before extending the allowlist. Section citations may refer to preserved baseline guidance. Each page must also cite primary evidence. Reviewers must check the actual claims, dates and response digests independently. Phrase checks catch listed holds and repeated ten-word sequences, including across pages. They cannot establish factual accuracy or detect every paraphrase.
+
+Omitting the entire review object reproduces the original replacement run for comparison. Keep both plans and all outputs outside the checkout.

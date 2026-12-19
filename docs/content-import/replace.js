@@ -8,6 +8,8 @@ const { parse } = require('node-html-parser');
 const { root, git, sha, read } = require('./inventory');
 const { pilot, external, writePreview } = require('./preview');
 
+const checks = require('./review');
+
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const words = s => (s.match(/[\p{L}\p{N}]+(?:[’'.,–-][\p{L}\p{N}]+)*/gu) || []).length;
 const text = el => el.textContent.trim().replace(/\s+/g, ' ');
@@ -110,7 +112,7 @@ function checkSource(row, source, decisions) {
   assert.deepEqual(covered, required, 'Missing or repeated source lines');
 }
 
-function renderReplacement(row, plan, source, evidence) {
+function renderReplacement(row, plan, source, evidence, review) {
   assert(pilot.includes(row.route) && row.publicationAllowed === false && row.status === 'preview-only');
   fields(plan, 'before sections proposed preserved missing');
   assert(plan.preserved.length && plan.preserved.every(r => r.status === 'retained' && r.section && r.reason));
@@ -176,12 +178,14 @@ function renderReplacement(row, plan, source, evidence) {
 
   // Sync only visible body mirrors, preserving identities, metadata and dates.
   const schemaChanges = [];
+  let reading = null;
   for (const node of dom.querySelectorAll('script[type="application/ld+json"]')) {
     const data = JSON.parse(node.innerHTML);
     if (row.kind === 'blog' && data['@type'] === 'Article') {
       data.articleBody = visible.querySelectorAll('.article-body h2,.article-body p,.article-body li')
         .filter(n => !n.closest('aside') && !n.classList.contains('related-inline')).map(text).join('\n');
       schemaChanges.push('Article.articleBody');
+      if (review) reading = checks.readingTime(data.articleBody);
     } else if (row.kind === 'ports' && data['@type'] === 'FAQPage') {
       const cards = visible.querySelectorAll('.pg-qa-card');
       assert.equal(data.mainEntity.length, cards.length);
@@ -190,16 +194,23 @@ function renderReplacement(row, plan, source, evidence) {
         data.mainEntity[i].acceptedAnswer.text = text(card.querySelector('p'));
       });
       schemaChanges.push('FAQPage.acceptedAnswer.text');
-    } else continue;
+    } else if (!review || data['@type'] !== checks.schemaType[row.kind]) continue;
+    if (review && data['@type'] === checks.schemaType[row.kind]) {
+      data.description = comparison[0].after[0];
+      schemaChanges.push(data['@type'] + '.description');
+    }
     const value = JSON.stringify(data).replaceAll('<', '\\u003c');
     patch(node, exact(node, original).replace(node.innerHTML, () => value));
   }
-  assert.equal(schemaChanges.length, row.kind === 'ships' ? 0 : 1);
+  assert.equal(schemaChanges.length, (row.kind === 'ships' ? 0 : 1) + Number(Boolean(review)));
+  const citations = review && checks.planReview(dom, original, edits, row, review.options, comparison, evidence, reading);
   const html = applyEdits(original, edits);
   restore(html, edits, plan.before);
+  const assessment = review && checks.verifyReview({ ...review, row, original, html, comparison, citations, reading });
   const count = key => comparison.reduce((n, c) => n + words(c[key].join(' ')), 0);
   return { original, edits, html, report: { route: row.route, baseline: plan.before, preview: sha(html),
     beforeWords: count('before'), afterWords: count('after'), comparison, schemaChanges,
+    ...(review ? { review: assessment } : {}),
     preserved: plan.preserved, proposed: plan.proposed, missing: plan.missing, status: 'private review only' } };
 }
 
@@ -208,7 +219,11 @@ function run([prior, master, decisions, dest, ...extra]) {
   const manifestBytes = fs.readFileSync(external(prior));
   const manifest = JSON.parse(manifestBytes);
   const plan = JSON.parse(fs.readFileSync(external(decisions)));
-  fields(plan, 'manifestSHA256 pages evidence');
+  fields(plan, plan.review ? 'manifestSHA256 pages evidence review' : 'manifestSHA256 pages evidence');
+  if (plan.review) {
+    assert.deepEqual(Object.keys(plan.review).sort(), [...pilot].sort());
+    for (const options of Object.values(plan.review)) fields(options, 'anchors holds links note');
+  }
   for (const record of Object.values(plan.evidence)) {
     assert(/^[a-f0-9]{64}$/.test(record.sha256) && record.findings.trim() &&
       /^\d{4}-\d\d-\d\d$/.test(record.checked) && new URL(record.url).protocol === 'https:', 'Invalid evidence');
@@ -229,11 +244,13 @@ function run([prior, master, decisions, dest, ...extra]) {
   for (const route of pilot) {
     const matches = manifest.records.filter(r => r.route === route);
     assert.equal(matches.length, 1);
-    const build = () => renderReplacement(matches[0], plan.pages[route], source, plan.evidence);
+    const build = () => renderReplacement(matches[0], plan.pages[route], source, plan.evidence,
+      plan.review && { options: plan.review[route], records: manifest.records });
     const page = build();
     assert.deepEqual(page, build(), 'Nondeterministic output');
     pages.set(route, page);
   }
+  if (plan.review) checks.checkRepetition([...pages.values()].flatMap(p => p.report.comparison.flatMap(c => c.after)));
   const parent = external(path.dirname(path.resolve(dest)));
   const temp = fs.mkdtempSync(path.join(parent, 'rehearsal-'));
   try {
