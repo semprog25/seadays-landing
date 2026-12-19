@@ -23,4 +23,9 @@ function insertPortDecision(html, slug, escapeHtml) {
   return html.replace(marker, () => block + '\n' + marker);
 }
 
-module.exports = { buildDecisionGuide, insertPortDecision };
+// Improving a page does not authorize restoring it to search.
+function awaitingIndexReview(slug) {
+  return plans[slug]?.awaitingIndexReview === true;
+}
+
+module.exports = { buildDecisionGuide, insertPortDecision, awaitingIndexReview };

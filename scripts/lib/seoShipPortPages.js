@@ -6,7 +6,7 @@
  * Port pages also merge PublicPortGuide + public terminals + Viator CTA when available.
  */
 
-const { buildDecisionGuide, insertPortDecision } = require('./cruiseDecisionGuides');
+const { buildDecisionGuide, insertPortDecision, awaitingIndexReview } = require('./cruiseDecisionGuides');
 const { EDITORIAL_LINK_CSS } = require('./editorialLinkCss');
 const { getAnalyticsHeadHtml } = require('./analyticsSnippet');
 const { getFaviconHeadHtml } = require('./faviconHead');
@@ -1540,7 +1540,7 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   const highlightsHtml = whyBullets
     ? `<h2>Highlights</h2><ul>${whyBullets}</ul>`
     : '';
-  const robots = isShipDetailIndexable(ship) ? 'index, follow' : 'noindex, follow';
+  const robots = !awaitingIndexReview(ship.slug) && isShipDetailIndexable(ship) ? 'index, follow' : 'noindex, follow';
 
   return finishPublicCopyHtml(`<!DOCTYPE html>
 <html lang="en">
@@ -1817,7 +1817,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
     });
   }
   const callSummary = portCallsAsHomeport(port, terminals) ? 'Home port' : 'Port call';
-  const robots = isPortDetailIndexable(port, guide) ? 'index, follow' : 'noindex, follow';
+  const robots = !awaitingIndexReview(port.slug) && isPortDetailIndexable(port, guide) ? 'index, follow' : 'noindex, follow';
 
   return finishPublicCopyHtml(`<!DOCTYPE html>
 <html lang="en">

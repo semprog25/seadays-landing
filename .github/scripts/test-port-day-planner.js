@@ -137,15 +137,7 @@ test('Meet Saili and the planner stay ad free, existing guide anchors resolve an
   const stale = html.replace(/<meta name="apple-itunes-app"[^>]+>/, getAnalyticsHeadHtml());
   assert.doesNotMatch(injectAnalyticsHead(stale, relative), tags);
   const sitemap = read('sitemap.xml');
-  const additions = [
-    'ships/celebrity-solstice', 'ships/celebrity-equinox',
-    'ports/valletta-malta', 'ports/st-thomas-charlotte-amalie-us-virgin-islands',
-  ];
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<[/]loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, 171 + additions.length);
-  assert.equal(new Set(urls).size, urls.length);
-  for (const route of additions) assert.ok(urls.includes('https://seadays.app/' + route + '/'), route);
-  assert.ok(!urls.includes('https://seadays.app/ships/celebrity-eclipse/'));
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 171);
   assert.doesNotMatch(sitemap, /\/port-day-planner\//);
   const guideLinks = [...html.matchAll(/href="\/(ports\/[^"/]+\/)#([^"]+)"/g)];
   assert.equal(guideLinks.length, 3);

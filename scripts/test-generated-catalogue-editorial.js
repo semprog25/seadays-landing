@@ -117,9 +117,10 @@ test('voyage decisions survive publication with sources, return plans and matchi
     assert.ok(plan.links.some(([, href]) => href.startsWith('https://')), slug);
     const indexed = page.querySelector('meta[name=robots]').getAttribute('content') === 'index, follow';
     assert.equal(map.includes('<loc>' + canonical + '</loc>'), indexed, slug);
+    if (plan.awaitingIndexReview) assert.equal(indexed, false, slug);
     if (ship) {
       check(route + 'index.html', html, html);
-      assert.equal(indexed, isShipDetailIndexable({ ...ship, slug }), slug);
+      assert.equal(indexed, !plan.awaitingIndexReview && isShipDetailIndexable({ ...ship, slug }), slug);
       if (!ship.operatorSpecifications) continue;
       const { applyShipContentOverride } = require('./lib/landingCruiseContentOverrides');
       const fact = applyShipContentOverride({ slug }, ship);
