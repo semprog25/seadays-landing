@@ -685,6 +685,7 @@ function shipClassNounPhrase(ship) {
 function formatCapacityLabel(ship) {
   if (!Number.isFinite(ship.capacity)) return '';
   const n = Math.round(ship.capacity).toLocaleString('en-US');
+  if (ship.capacityBasis === 'published-occupancy') return `${n} (operator-listed occupancy)`;
   if (ship.capacityBasis === 'maximum') return `${n} (maximum)`;
   return `${n} (lower berth / double occupancy)`;
 }

@@ -120,6 +120,17 @@ test('voyage decisions survive publication with sources, return plans and matchi
     if (ship) {
       check(route + 'index.html', html, html);
       assert.equal(indexed, isShipDetailIndexable({ ...ship, slug }), slug);
+      const { applyShipContentOverride } = require('./lib/landingCruiseContentOverrides');
+      const fact = applyShipContentOverride({ slug }, ship);
+      assert.ok(plan.links.some(link => link[1] === ship.operatorSpecifications.source));
+      const data = page.querySelectorAll('script[type="application/ld+json"]').map(s => JSON.parse(s.rawText));
+      const specs = data.find(record => record['@type'] === 'WebPage').about.additionalProperty;
+      const expected = { 'Gross tonnage': fact.tonnage, 'Passenger capacity': fact.capacity, Length: fact.length, Beam: fact.beam };
+      for (const [label, value] of Object.entries(expected)) {
+        assert.equal(specs.find(prop => prop.name === label).value, value, slug + ' ' + label);
+        const field = page.querySelectorAll('.seo-keyfacts dt').find(dt => dt.textContent === label);
+        assert.ok(field.nextElementSibling.textContent.startsWith(value.toLocaleString('en-US')), label);
+      }
     } else {
       assert.ok(page.querySelector('.port-jump a[href="#trip-decision"]'), slug);
       assert.ok(decision.textContent.includes(plan.example), slug);
