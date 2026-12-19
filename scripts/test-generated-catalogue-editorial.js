@@ -95,3 +95,47 @@ test('ignore equivalent inline markup, entities, indentation and unrelated page 
   const styled = edit(ship, 'article.seo-body p', overview.replace('sea day', '<strong>sea</strong>   day'));
   check(breeze, ship, edit(styled, 'footer', 'Updated footer.'));
 });
+
+test('voyage decisions survive publication with sources, return plans and matching sitemap entries', () => {
+  const plans = require('../data/cruise-decision-guides.json');
+  const { buildDecisionGuide } = require('./lib/cruiseDecisionGuides');
+  const { isShipDetailIndexable } = require('./lib/adsenseIndexability');
+  const map = read('sitemap.xml');
+  assert.equal(buildDecisionGuide('unlisted-voyage', String), '');
+  for (const [slug, plan] of Object.entries(plans)) {
+    const ship = ships[slug];
+    const route = (ship ? 'ships/' : 'ports/') + slug + '/';
+    const html = read(route + 'index.html');
+    const page = parse(html);
+    const canonical = 'https://seadays.app/' + route;
+    assert.equal(page.querySelector('link[rel=canonical]').getAttribute('href'), canonical);
+    assert.equal(page.querySelectorAll('#trip-decision').length, 1, slug);
+    const decision = page.querySelector('#trip-decision');
+    assert.equal(decision.querySelector('h2').textContent, plan.heading);
+    assert.deepEqual(decision.querySelectorAll('li').map(li => li.textContent), plan.steps);
+    assert.deepEqual(decision.querySelectorAll('a').map(a => a.getAttribute('href')), plan.links.map(link => link[1]));
+    assert.ok(plan.links.some(([, href]) => href.startsWith('https://')), slug);
+    const indexed = page.querySelector('meta[name=robots]').getAttribute('content') === 'index, follow';
+    assert.equal(map.includes('<loc>' + canonical + '</loc>'), indexed, slug);
+    if (plan.awaitingIndexReview) assert.equal(indexed, false, slug);
+    if (ship) {
+      check(route + 'index.html', html, html);
+      assert.equal(indexed, !plan.awaitingIndexReview && isShipDetailIndexable({ ...ship, slug }), slug);
+      if (!ship.operatorSpecifications) continue;
+      const { applyShipContentOverride } = require('./lib/landingCruiseContentOverrides');
+      const fact = applyShipContentOverride({ slug }, ship);
+      assert.ok(plan.links.some(link => link[1] === ship.operatorSpecifications.source));
+      const data = page.querySelectorAll('script[type="application/ld+json"]').map(s => JSON.parse(s.rawText));
+      const specs = data.find(record => record['@type'] === 'WebPage').about.additionalProperty;
+      const expected = { 'Gross tonnage': fact.tonnage, 'Passenger capacity': fact.capacity, Length: fact.length, Beam: fact.beam };
+      for (const [label, value] of Object.entries(expected)) {
+        assert.equal(specs.find(prop => prop.name === label).value, value, slug + ' ' + label);
+        const field = page.querySelectorAll('.seo-keyfacts dt').find(dt => dt.textContent === label);
+        assert.ok(field.nextElementSibling.textContent.startsWith(value.toLocaleString('en-US')), label);
+      }
+    } else {
+      assert.ok(page.querySelector('.port-jump a[href="#trip-decision"]'), slug);
+      assert.ok(decision.textContent.includes(plan.example), slug);
+    }
+  }
+});

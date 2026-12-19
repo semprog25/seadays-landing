@@ -19,6 +19,8 @@ const {
   replaceRobotsMeta,
 } = require('./lib/adsenseIndexability');
 
+const { awaitingIndexReview } = require('./lib/cruiseDecisionGuides');
+
 const repoRoot = path.join(__dirname, '..');
 
 function applyShipIndexability() {
@@ -48,7 +50,7 @@ function applyShipIndexability() {
       confidenceScore: ov.confidenceScore,
       hasContentOverride: Boolean(ov.description),
     };
-    const indexable = isShipDetailIndexable(ship);
+    const indexable = !awaitingIndexReview(slug) && isShipDetailIndexable(ship);
     const robots = indexable ? 'index, follow' : 'noindex, follow';
     const next = replaceRobotsMeta(html, robots);
     if (next !== html) fs.writeFileSync(htmlPath, next, 'utf8');

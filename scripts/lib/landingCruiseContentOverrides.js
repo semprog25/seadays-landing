@@ -38,12 +38,25 @@ function applyShipContentOverride(record, override) {
   if (!override || typeof override !== 'object') return record;
   const description = pickString(override.description);
   const editorialOverview = pickStringArray(override.editorialOverview);
+  const specs = override.operatorSpecifications;
+  const published = {};
+  if (specs) {
+    for (const key of ['occupancy', 'grossTonnage', 'lengthFeet', 'beamFeet']) {
+      if (!Number.isFinite(specs[key]) || specs[key] <= 0) throw new Error('Invalid ship specification: ' + key);
+    }
+    published.capacity = specs.occupancy;
+    published.capacityBasis = 'published-occupancy';
+    published.tonnage = specs.grossTonnage;
+    published.length = Math.round(specs.lengthFeet * 0.3048);
+    published.beam = Math.round(specs.beamFeet * 0.3048);
+  }
   const experience = pickString(override.experience);
   const shipClass = pickString(override.shipClass);
   const metaDescription = pickString(override.metaDescription);
   const highlights = Array.isArray(override.highlights) ? pickStringArray(override.highlights) : null;
   return {
     ...record,
+    ...published,
     hasContentOverride: true,
     ...(description ? { description } : {}),
     ...(editorialOverview.length ? { editorialOverview } : {}),
