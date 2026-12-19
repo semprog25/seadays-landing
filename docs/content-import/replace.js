@@ -9,6 +9,8 @@ const { root, git, sha, read } = require('./inventory');
 const { pilot, external, writePreview } = require('./preview');
 
 const checks = require('./review');
+const batch = require('./batch');
+const batchAccess = Symbol('pinned inventory approval');
 
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const words = s => (s.match(/[\p{L}\p{N}]+(?:[’'.,–-][\p{L}\p{N}]+)*/gu) || []).length;
@@ -63,7 +65,7 @@ function groups(main, kind) {
   }
   if (kind === 'ships') return { lead: select('p.lead'), overview: select('article.seo-body') };
   assert.equal(kind, 'ports');
-  return {
+  const port = {
     lead: select('.pg-lead-guide'),
     plans: select('.pg-things-intro, .pg-call-plan-body'),
     destinations: select('#things-to-do li'),
@@ -74,6 +76,14 @@ function groups(main, kind) {
     documents: select('#entry-requirements .pg-prose'),
     questions: select('.pg-qa-card p'),
   };
+  if (!port.arrival.length && !port.terminals.length) {
+    port.transport = select('#getting-there dl.pg-facts dd');
+    assert.equal(port.transport.length, 3, 'Unexpected compact transport template');
+  }
+  for (const key of ['lead', 'plans', 'destinations', 'tip', 'questions']) {
+    assert(port[key].length, 'Missing core group ' + key);
+  }
+  return Object.fromEntries(Object.entries(port).filter(([, nodes]) => nodes.length));
 }
 
 function applyEdits(original, edits) {
@@ -113,7 +123,9 @@ function checkSource(row, source, decisions) {
 }
 
 function renderReplacement(row, plan, source, evidence, review) {
-  assert(pilot.includes(row.route) && row.publicationAllowed === false && row.status === 'preview-only');
+  assert(row.publicationAllowed === false);
+  if (review?.approval) assert(review[batchAccess] && review.approval.row === row && row.kind === 'ports');
+  else assert(pilot.includes(row.route) && row.status === 'preview-only');
   fields(plan, 'before sections proposed preserved missing');
   assert(plan.preserved.length && plan.preserved.every(r => r.status === 'retained' && r.section && r.reason));
   assert(Array.isArray(plan.missing));
@@ -203,7 +215,7 @@ function renderReplacement(row, plan, source, evidence, review) {
     patch(node, exact(node, original).replace(node.innerHTML, () => value));
   }
   assert.equal(schemaChanges.length, (row.kind === 'ships' ? 0 : 1) + Number(Boolean(review)));
-  const citations = review && checks.planReview(dom, original, edits, row, review.options, comparison, evidence, reading);
+  const citations = review && checks.planReview(dom, original, edits, row, review.options, comparison, evidence, reading, review.approval?.hosts);
   const html = applyEdits(original, edits);
   restore(html, edits, plan.before);
   const assessment = review && checks.verifyReview({ ...review, row, original, html, comparison, citations, reading });
@@ -219,20 +231,25 @@ function run([prior, master, decisions, dest, ...extra]) {
   const manifestBytes = fs.readFileSync(external(prior));
   const manifest = JSON.parse(manifestBytes);
   const plan = JSON.parse(fs.readFileSync(external(decisions)));
-  fields(plan, plan.review ? 'manifestSHA256 pages evidence review' : 'manifestSHA256 pages evidence');
+  assert.equal(sha(manifestBytes), plan.manifestSHA256);
+  const scope = Object.hasOwn(plan, 'scope')
+    ? batch.selectBatch(manifest.records, plan.scope, plan.manifestSHA256) : null;
+  const routes = scope ? scope.map(item => item.row.route) : pilot;
+  fields(plan, scope ? 'manifestSHA256 pages evidence review scope findings' :
+    plan.review ? 'manifestSHA256 pages evidence review' : 'manifestSHA256 pages evidence');
+  if (scope) assert.deepEqual(Object.keys(plan.findings).sort(), [...routes].sort());
   if (plan.review) {
-    assert.deepEqual(Object.keys(plan.review).sort(), [...pilot].sort());
+    assert.deepEqual(Object.keys(plan.review).sort(), [...routes].sort());
     for (const options of Object.values(plan.review)) fields(options, 'anchors holds links note');
   }
   for (const record of Object.values(plan.evidence)) {
     assert(/^[a-f0-9]{64}$/.test(record.sha256) && record.findings.trim() &&
       /^\d{4}-\d\d-\d\d$/.test(record.checked) && new URL(record.url).protocol === 'https:', 'Invalid evidence');
   }
-  assert.equal(sha(manifestBytes), plan.manifestSHA256);
   const raw = fs.readFileSync(external(master), 'utf8');
   assert.equal(sha(raw), manifest.masterSHA256);
   const source = raw.match(/[^\n]*\n|[^\n]+$/g);
-  assert.deepEqual(Object.keys(plan.pages).sort(), [...pilot].sort());
+  assert.deepEqual(Object.keys(plan.pages).sort(), [...routes].sort());
   assert(/^[a-f0-9]{40}$/.test(manifest.baseline));
   function check() {
     assert.equal(sha(read('sitemap.xml')), manifest.sitemapSHA256);
@@ -241,13 +258,33 @@ function run([prior, master, decisions, dest, ...extra]) {
   }
   check();
   const pages = new Map(), rollback = [];
-  for (const route of pilot) {
+  for (const route of routes) {
     const matches = manifest.records.filter(r => r.route === route);
     assert.equal(matches.length, 1);
+    const approval = scope?.find(item => item.row.route === route);
+    if (scope) assert(approval && plan.review[route], 'Missing approved review');
     const build = () => renderReplacement(matches[0], plan.pages[route], source, plan.evidence,
-      plan.review && { options: plan.review[route], records: manifest.records });
+      plan.review && { options: plan.review[route], records: manifest.records, approval, [batchAccess]: Boolean(scope) });
     const page = build();
     assert.deepEqual(page, build(), 'Nondeterministic output');
+    if (approval) {
+      if (approval.expected) assert.equal(page.report.preview, approval.expected, 'Accepted preview drift');
+      const lookup = (pathname, fragment) => {
+        const file = path.resolve(root, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''));
+        assert(file.startsWith(root + path.sep));
+        return fs.existsSync(file) && fs.statSync(file).isFile() &&
+          (fragment ? parse(fs.readFileSync(file, 'utf8')) : true);
+      };
+      const links = html => batch.checkLinks(parse(html), route, lookup);
+      const internal = links(page.html);
+      assert.deepEqual(internal, links(page.original), 'Internal link drift');
+      const sourceIds = page.report.comparison.flatMap(c => c.sources).filter(id => id !== 'baseline');
+      batch.checkFindings(approval.row, plan.findings[route], sourceIds);
+      page.report.findings = plan.findings[route];
+      page.report.internalLinksChecked = internal.length;
+      page.report.priority = approval.row.priority;
+      page.report.inventoryStatus = approval.row.status;
+    }
     pages.set(route, page);
   }
   if (plan.review) checks.checkRepetition([...pages.values()].flatMap(p => p.report.comparison.flatMap(c => c.after)));

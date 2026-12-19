@@ -55,3 +55,11 @@ For the second review pass, add a top-level `review` object keyed by every pilot
 The renderer lists cited primary evidence by check date, synchronises the main structured description with the first paragraph and estimates article reading time at 200 words per minute including headings. Author and publication dates stay unchanged. Review source hosts before extending the allowlist. Section citations may refer to preserved baseline guidance. Each page must also cite primary evidence. Reviewers must check the actual claims, dates and response digests independently. Phrase checks catch listed holds and repeated ten-word sequences, including across pages. They cannot establish factual accuracy or detect every paraphrase.
 
 Omitting the entire review object reproduces the original replacement run for comparison. Keep both plans and all outputs outside the checkout.
+
+## Ranked port batches
+
+Use the same replacement command and external paths. A batch plan additionally requires a registered scope, the full review object and findings keyed by route. The scope registry binds a prior inventory digest, a closed priority interval, expected source batch, permitted primary hosts per rank and any accepted candidate hashes. Rank only by integer priority. Never select by file or document order. The initial approval is CONTENT-003A, ranks 1–20. Existing inventory holds and publication restrictions remain in force.
+
+A finding covers one inventory note with its original line, flags and expanded counts. Record supported, partial or withheld, the reason and the cited evidence IDs. Check each amount, exception and season on lines with multiple flags. Unsupported claims must stay out of reader copy. Document catalogue conflicts and mark the affected page blocked in the private handoff even if rendering succeeds.
+
+For compact guides use the three existing transport definitions in order. Other templates retain their own terminal cards. Supply exactly the nonempty groups found in the pinned page. The importer validates all internal destinations and fragments against the checkout and rejects link changes. Test protected markup and consent in a request-intercepted browser before distributing a private review package. No production command is enabled.

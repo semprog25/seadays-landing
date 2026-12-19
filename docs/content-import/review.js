@@ -42,7 +42,7 @@ function checkHolds(holds, paragraphs, original, candidate) {
   }
 }
 
-function sourcesFor(comparison, evidence) {
+function sourcesFor(comparison, evidence, hosts = primaryHosts) {
   assert(comparison.every(c => Array.isArray(c.sources) && c.sources.length), 'Unattributed section');
   const ids = [...new Set(comparison.flatMap(c => c.sources).filter(id => id !== 'baseline'))];
   assert(ids.length, 'No primary evidence');
@@ -50,7 +50,7 @@ function sourcesFor(comparison, evidence) {
     const source = evidence[id];
     assert(source && source.findings.trim() && source.label.trim(), 'Missing evidence: ' + id);
     const url = new URL(source.url);
-    assert(url.protocol === 'https:' && primaryHosts.has(url.host) && !url.username && !url.password);
+    assert(url.protocol === 'https:' && hosts.has(url.host) && !url.username && !url.password);
     assert(/^[a-f0-9]{64}$/.test(source.sha256) && /^\d{4}-\d\d-\d\d$/.test(source.checked));
     assert.equal(new Date(source.checked).toISOString().slice(0, 10), source.checked);
     return source;
@@ -134,8 +134,8 @@ function checkLinks(dom, row, records, rules) {
 
 // Offsets refer to the unchanged baseline, so every edit uses the same inverse
 // operation as the earlier replacement pilot.
-function planReview(dom, original, edits, row, options, comparison, evidence, reading) {
-  const records = sourcesFor(comparison, evidence);
+function planReview(dom, original, edits, row, options, comparison, evidence, reading, hosts) {
+  const records = sourcesFor(comparison, evidence, hosts);
   assert(typeof options.note === 'string' && Array.isArray(options.links));
   assert(row.kind === 'blog' || !Object.keys(options.anchors).length, 'Unsupported section anchors');
   const position = { ports: '.pg-app-cta', ships: '.seo-faq', blog: '.article-body' };
