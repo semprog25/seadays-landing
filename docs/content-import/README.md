@@ -1,0 +1,29 @@
+# Offline editorial importer
+
+Use Node 22.13+ and the landing repository's locked dependencies. This tool is under `docs/` because that tree is excluded from GitHub Pages. It uses the website catalogue, alias list, canonical and robots extractors, sitemap tests and checked-in HTML. It never runs site generation, writes editorial overrides, or connects to a service. There is no production mode.
+
+## Run
+
+Keep both input files and every output in a private directory outside the checkout. Use a clean working tree at the reviewed revision or a descendant changing only this tool. Run from the repository root. Set MASTER and PLAN to the absolute paths of the reviewed Markdown and private JSON decisions. REVIEW must be an existing private directory. Use a fresh output name for every preview.
+
+```sh
+node --test docs/content-import/importer.test.js
+node docs/content-import/cli.js inventory "$MASTER" "$PLAN" > "$REVIEW/inventory.json"
+node docs/content-import/cli.js validate "$MASTER" "$PLAN" > "$REVIEW/manifest.json"
+node docs/content-import/cli.js preview "$MASTER" "$PLAN" "$REVIEW/drafts"
+node docs/content-import/cli.js rehearse "$MASTER" "$PLAN" "$REVIEW"
+```
+
+Inventory and validation emit JSON to standard output. Source positions are one-based inclusive lines. SHA-256 covers original UTF-8 bytes including line endings. Merge-map rows are distinct from article bodies. Combine every source, mapSource and nonContent span in line order to reconstruct the complete source from the original file. Never render nonContent or import raw instructions.
+
+## Decision contract
+
+Treat the plan as a trusted, independently reviewed input. Confirm its checksum and evidence before running. A hash binds bytes and cannot establish factual accuracy. For a new revision, start with the reviewed baseline SHA, deployed SHA, masterSHA256 and sitemapSHA256. Supply productionDelta as a map of divergent routes to true, openPRs as routes to PR number arrays, and blockers as routes to review reasons. Retain the F01 arithmetic hold. Inventory needs these fields. Use its source and baseline hashes to bind the five fixed pages in the plan.
+
+Validation also requires evidence and pages. Evidence keys resolve to objects containing label, url, sha256 of source response, checked date and findings. Each page has either a hold reason alone or sourceSHA256, baselineSHA256, heading, withheld and an ordered blocks array. A block binds a line and evidence keys to either an exact quote or an editor's revision. See the synthetic fixtures in importer.test.js. Only reviewed blocks render. The untouched remainder stays on hold. Never use a draft as evidence of publication approval.
+
+An explicit hold skips a page. Invalid input fails the run. Review any source update, new identity, new template marker or unsupported directive before updating the contract. The draft renderer escapes text and checks paragraph count, order and content through the DOM. It avoids the legacy capped array path. Undo removes one exact fragment and verifies the entire restored file. Rehearsal acts only on disposable copies.
+
+## Review
+
+The resulting HTML preserves the original scripts, metadata, assets and links. Keep it private. Inspect using a browser with intercepted requests that serves only the selected HTML and required static assets, blocks tracking and external scripts, and allows only reviewed image requests. Do not serve the review directory. Compare against the same baseline with identical viewport, colour preference and consent state. Check real photo dimensions after layout settles. Never enable indexing or deployment from this tool.
