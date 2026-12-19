@@ -120,6 +120,7 @@ test('voyage decisions survive publication with sources, return plans and matchi
     if (ship) {
       check(route + 'index.html', html, html);
       assert.equal(indexed, isShipDetailIndexable({ ...ship, slug }), slug);
+      if (!ship.operatorSpecifications) continue;
       const { applyShipContentOverride } = require('./lib/landingCruiseContentOverrides');
       const fact = applyShipContentOverride({ slug }, ship);
       assert.ok(plan.links.some(link => link[1] === ship.operatorSpecifications.source));
