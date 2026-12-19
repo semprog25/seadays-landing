@@ -2498,7 +2498,7 @@ async function buildArticleHtml(
   const { publishedIso, modifiedIso } = resolveArticlePublicationDates(article, overrideMeta);
   const authorJsonLd = buildArticleAuthorJsonLd(article);
   const authorByline = articleAuthorBylineLabel(article);
-  const readTime = (overrideMeta.finalBody && overrideMeta.readMins) || article.readTime;
+  const readTime = ((overrideMeta.finalBody || overrideMeta.reviewedReadTime) && overrideMeta.readMins) || article.readTime;
   const articleBodyText = reviewedArticleBodyText(bodyHtml);
   const keywords = Array.isArray(article.tags) && article.tags.length
     ? article.tags.map((t) => (typeof t === 'string' ? t : t?.name)).filter(Boolean)
@@ -2684,7 +2684,9 @@ function resolveBlogIndexCardFields(article, repoRoot) {
 function buildIndexArticleCardHtml(a, imageBundle, eager, repoRoot = path.join(__dirname, '..')) {
   const { url: imgUrl, source, type } = imageBundle;
   const fields = resolveBlogIndexCardFields(a, repoRoot);
-  const reviewed = loadBlogOverrideMeta(repoRoot)[a.slug]?.indexCard;
+  const meta = loadBlogOverrideMeta(repoRoot)[a.slug];
+  const reviewed = meta?.indexCard;
+  const readTime = (meta?.reviewedReadTime && meta.readMins) || a.readTime;
   const cardTitle = reviewed?.title || fields.cardTitle;
   const cardExcerpt = reviewed?.excerpt || fields.cardExcerpt;
   const imgTag = buildImgTag(imgUrl, source, type, cardTitle || 'Article', 'article-card-image', { eager, width: 400, height: 230 });
@@ -2696,7 +2698,7 @@ function buildIndexArticleCardHtml(a, imageBundle, eager, repoRoot = path.join(_
         <div class="article-card-meta">
           <span class="author">${escapeHtml(articleAuthorBylineLabel(a))}</span>
           <span>${formatDate(a.publishedAt || a.timestamp || a.updatedAt)}</span>
-          ${a.readTime ? '<span>' + escapeHtml(String(a.readTime)) + ' min read</span>' : ''}
+          ${readTime ? '<span>' + escapeHtml(String(readTime)) + ' min read</span>' : ''}
         </div>
       </div>
     </a>`;
@@ -2847,26 +2849,26 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
       <details id="blogSeoDetails">
         <summary>
           <div class="seo-details-summary-inner">
-            <h2 class="seo-details-summary-heading" id="seo-blog-heading">Why the SeaDays cruise blog is different</h2>
-            <p class="seo-details-summary-tagline">Independent cruise tips, ship guides, and port planning—written for real itineraries, not brochures.</p>
-            <p class="seo-details-summary-lede">Looking for trustworthy <strong>cruise tips</strong>, <strong>first-time cruise</strong> help, <strong>Mediterranean cruise</strong> and <strong>Caribbean cruise</strong> ideas, or honest answers on <strong>cruise cabins</strong>, <strong>drink packages</strong>, and <strong>sea days</strong>? This hub connects planning advice with our <a href="/ships/">cruise ships directory</a> and <a href="/ports/">cruise ports</a> guides so you can compare lines, shore time, and onboard rhythm before you book.</p>
+            <h2 class="seo-details-summary-heading" id="seo-blog-heading">Which cruise decision are you making?</h2>
+            <p class="seo-details-summary-tagline">Start with a quote, a port schedule or the bill from your last trip.</p>
+            <p class="seo-details-summary-lede">Open the guide finder for worked examples you can adapt to your own sailing.</p>
             <div class="seo-details-expand-wrap">
               <button type="button" class="seo-details-round-btn" id="blogSeoExpandBtn" aria-expanded="false" aria-controls="blogSeoDetails">
                 <svg class="seo-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
               </button>
-              <span class="seo-details-expand-hint">Tap to read more</span>
+              <span class="seo-details-expand-hint">Find a guide</span>
             </div>
           </div>
         </summary>
         <div class="seo-details-body">
-          <h3>Plan smarter cruises with expert guides</h3>
-          <p>This blog is written for people who want more than a brochure: honest trade-offs between cabin types, realistic sea-day routines, drink-package math, embarkation-day pacing, and what actually happens if you miss the ship in port. Every article is designed to be useful before you book, while you pack, and on the morning of sailing when small decisions compound.</p>
-          <p>We connect ideas across topics. When you read about <a href="/ships/">cruise ships and major lines</a>, you can cross-check itineraries against our <a href="/ports/">ports and destinations hub</a> to see whether your sailing favors short port calls, overnight stays, or scenic sea days. That pairing—ship plus geography—is how experienced cruisers avoid feeling rushed on land or bored at sea.</p>
-          <h3>Topics we cover (and how to use the filters)</h3>
-          <p>Use the topic pills above the article grid to narrow <strong>first-time cruise</strong> basics, <strong>budget cruise</strong> trade-offs, <strong>luxury cruise</strong> value questions, <strong>cruise packing</strong> lists, <strong>balcony vs inside cabins</strong>, <strong>shore excursions</strong> and port days, <strong>Wi‑Fi and remote work at sea</strong>, <strong>family cruises</strong>, and <strong>beverage package</strong> math. Posts mix short explainers with deeper guides so you can skim for decisions or read end-to-end.</p>
-          <h3>SeaDays tools behind the articles</h3>
-          <p>SeaDays is a cruise companion app with live-friendly features for tracking trips, exploring ships, and browsing ports. The blog highlights concepts you will also find inside the product, but nothing here sits behind a paywall: the goal is search-quality guidance that stands alone in your browser.</p>
-          <p>If you are new to cruising, start with first-timer explainers and packing lists below. If you are comparing lines for a family, filter by cabins, dining, and kid-friendly tips—then validate against your target region on the <a href="/ports/">ports</a> page. Cruisers comparing <strong>European cruises</strong>, <strong>Alaska cruises</strong>, or <strong>river vs ocean</strong> routes can use the same hub to stress-test marketing claims against itinerary shape and time ashore.</p>
+          <h3>Before you pay a deposit</h3>
+          <p>Start with a <a href="/blog/cruise-itinerary-planning-how-to-choose-the-perfect-route/">seven-night itinerary template</a> and <a href="/blog/the-best-cruise-ship-cabins-and-which-ones-to-avoid/">compare cabin types</a>. Then compare <a href="/blog/river-cruises-vs-ocean-cruises-which-is-right-for-you/">time ashore on river and ocean cruises</a>, then <a href="/blog/sea-days-why-cruisers-actually-love-days-at-sea/">count consecutive sea days</a>. <a href="/blog/how-to-get-the-best-cruise-cabin-location-on-any-ship/">Trace your walk from the cabin</a> and check <a href="/blog/why-cruise-ship-cabins-sometimes-feel-small/">how much cabin space is indoors</a> before paying for a larger category.</p>
+          <h3>When the fare looks cheap</h3>
+          <p>See how <a href="/blog/7-ways-planning-your-cruise-properly-saves-you-money/">a higher airfare can save €38 for two</a> or <a href="/blog/the-real-cost-of-cruise-drink-packages-is-it-worth-it/">price a drinks package for two different passengers</a>. Replace the example prices with your quotes in the <a href="/cruise-budget-planner/">cruise budget planner</a>.</p>
+          <h3>Before booking a day ashore</h3>
+          <p><a href="/blog/how-better-planning-reduces-cruise-expenses-instantly/">Work backwards from all aboard</a> before choosing a timed ticket. See how to <a href="/blog/7-days-of-pure-fun-why-a-mediterranean-cruise-is-the-ultimate-feel-good-trip/">pace a seven-night Mediterranean cruise</a>. Travelling together? Use a <a href="/blog/the-hidden-costs-of-not-using-a-cruise-planning-app/">shared booking record</a> or try a <a href="/blog/how-to-travel-with-kids-on-a-cruise-without-losing-your-mind/">family morning with a short route</a>.</p>
+          <h3>After you get home</h3>
+          <p><a href="/blog/how-to-keep-track-of-all-your-cruises-without-forgetting-the-details/">Reconcile your final bill</a> and record the details that will help you choose your next cabin, itinerary and budget.</p>
         </div>
       </details>
     </section>
