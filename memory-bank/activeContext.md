@@ -1,5 +1,21 @@
 # Landing photography handoff
 
+## Meet Saili embarkation card
+
+The lower card in meet-saili/index.html now opens the existing boarding panel directly. Both entry points in hub.js restore focus to the originating button. Targeted desktop and mobile Chromium checks passed for keyboard, touch, navigation and shared saved progress.
+
+## Meet Saili introduction button, 16 December 2026
+
+Moved the planner entry beneath the introduction in meet-saili/index.html and removed the hero overrides in planner.css. Chromium hero captures at 390 and 1440 px matched 9349184636 pixel for pixel. The existing dialog and saved progress logic are unchanged. Local visual review only.
+
+## Meet Saili optional planner, 16 December 2026
+
+This revision supersedes the dashboard presentation in db67ad7744. The page retains the 9349184636 design, original hero video and carousel. The Plan with Saili button opens a native dialog with seven choices. Countdown and checklist storage keys are unchanged. Existing packing, budget and port planning pages remain canonical. Chromium checks covered five widths, focus and scroll restoration, persistence and A4 printing. Local visual review only.
+
+## Meet Saili Phase 1, 16 December 2026
+
+The local review branch adds a browser-only countdown, five self-reported preparation steps, links to the existing tools, a printable embarkation list and manual navigation for all eight Saili illustrations under `meet-saili/`. Chromium checks covered five widths, calendar boundaries, keyboard use, printing and independent saved progress. The serving hold and consent configuration remain unchanged. Quizzes, shareable cards, trivia and daily discovery are future Phase 2 ideas only.
+
 ## WEBSITE-SEO-02, 14 December 2026
 
 [PR208 production verification](https://github.com/semprog25/seadays-landing/pull/208#issuecomment-7695443633) confirmed the exact approved Pages tree and 103 live responses. All 49 repaired Article text fields, 171 sitemap URLs and 86 placements matched. The serving hold and disabled CMP were verified.

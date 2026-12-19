@@ -52,6 +52,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/meet-saili/css/planner.css">
 </head>
 <body class="meet-saili-page">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -120,6 +121,7 @@
               <p>That’s what Saili represents at SeaDays: curiosity, preparation, discovery and a little bit of fun. Because a cruise is more than an itinerary. It’s the places you discover, the moments you share, the things you learn along the way — and the memories you bring home.</p>
               <p class="ms-intro-closing">Wherever your next voyage takes you, Saili is ready to come along.</p>
             </div>
+            <button id="plan-open" class="btn-primary ms-reveal" aria-haspopup="dialog" aria-controls="planner" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-0"/></svg> Plan with Saili</button>
           </div>
           <div class="ms-visual ms-visual--saili ms-reveal">
             <img
@@ -302,13 +304,14 @@
               </a>
             </article>
 
-            <article class="ms-checklist-card ms-checklist-card--soon ms-reveal" aria-disabled="true">
+            <article class="ms-checklist-card ms-reveal">
               <div class="ms-checklist-card-inner">
                 <div class="ms-checklist-cover ms-checklist-cover--placeholder" aria-hidden="true"></div>
                 <div class="ms-checklist-body">
-                  <span class="ms-checklist-pill">Coming soon</span>
+                  <span class="ms-checklist-pill">Interactive checklist</span>
                   <h3>Embarkation checklist</h3>
                   <p>Documents, timing and day-one ship tips.</p>
+                  <button type="button" class="ms-checklist-cta" id="boarding-open" aria-haspopup="dialog" aria-controls="planner" hidden>Open checklist</button>
                 </div>
               </div>
             </article>
@@ -414,6 +417,132 @@
         <!-- seadays-site-shell:footer-end seadays-site-shell -->
   </div>
 
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="plan-icon-0"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></g>
+      <g id="plan-icon-1"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></g>
+      <g id="plan-icon-2"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></g>
+      <g id="plan-icon-3"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></g>
+      <g id="plan-icon-4"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></g>
+      <g id="plan-icon-5"><path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></g>
+      <g id="plan-icon-6"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></g>
+      <g id="plan-icon-7"><path d="m9 18 6-6-6-6"/></g>
+      <g id="plan-icon-8"><path d="m15 18-6-6 6-6"/></g>
+      <g id="plan-icon-9"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+    </defs>
+  </svg>
+
+  <dialog id="planner" aria-labelledby="plan-title">
+    <div class="plan-bar">
+      <button id="plan-back" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-8"/></svg> All tools</button>
+      <button id="plan-close" aria-label="Close planner"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-9"/></svg></button>
+    </div>
+    <div class="plan-body">
+      <div class="plan-heading">
+        <img data-saili="meet" width="80" height="80" alt="">
+        <div>
+          <h2 id="plan-title" tabindex="-1" autofocus>Plan with Saili</h2>
+          <p id="plan-subtitle">What shall we tackle today?</p>
+        </div>
+      </div>
+      <div id="tools">
+        <button data-tool="countdown"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-0"/></svg><span>Cruise Countdown</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="readiness"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-1"/></svg><span>Cruise Readiness</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="packing"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-2"/></svg><span>Packing Assistant</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="budget"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-3"/></svg><span>Budget Calculator</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="port-day"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-4"/></svg><span>Port-Day Planner</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="boarding"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-5"/></svg><span>Embarkation Checklist</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+        <button data-tool="printables"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-6"/></svg><span>Printable Checklists</span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#plan-icon-7"/></svg></button>
+      </div>
+      <div id="countdown" hidden>
+        <div role="status">
+          <h3 id="voyage">When do we sail?</h3>
+          <p id="remaining"></p>
+          <p id="sailing-date"></p>
+          <p id="tip">Pick a date and I’ll count down with you.</p>
+        </div>
+        <form id="trip">
+          <label>Cruise name (optional)
+            <input id="nickname" maxlength="48" autocomplete="off" placeholder="Summer in the Med">
+          </label>
+          <label>Departure date
+            <input type="date" id="departure" required min="0001-01-01" max="9999-12-31">
+          </label>
+          <button class="btn-primary">Save countdown</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+        </form>
+        <div id="saved" hidden>
+          <button id="edit">Edit cruise</button>
+          <button id="clear">Reset countdown</button>
+        </div>
+      </div>
+      <div id="readiness" hidden>
+        <p>Tick each step yourself. This tracks preparation only. It can’t verify documents or confirm permission to board.</p>
+        <p role="status" class="score"></p>
+        <progress aria-label="Preparation progress"></progress>
+        <label><input type="checkbox" value="documents">Check document requirements for every stop</label>
+        <label><input type="checkbox" value="packing">Pack for the weather and dress codes</label>
+        <label><input type="checkbox" value="budget">Set a spending limit for the trip</label>
+        <label><input type="checkbox" value="ports">Plan your return to ship in each port</label>
+        <label><input type="checkbox" value="boarding">Work through the embarkation checklist</label>
+        <a id="next"></a>
+      </div>
+      <div id="packing" hidden>
+        <p>Choose a template, add your own essentials and tick them off as you pack. You can print your list, too.</p>
+        <a class="plan-action" href="/checklist/#packing-assistant">Open Packing Assistant →</a>
+      </div>
+      <div id="budget" hidden>
+        <p>Estimate the trip total and cost per person, including transfers, fares and onboard extras.</p>
+        <a class="plan-action" href="/cruise-budget-planner/">Open Budget Calculator →</a>
+        <p>Deciding on a drinks package? Try the <a href="/cruise-drink-calculator/">drink package guide and worksheet</a>.</p>
+      </div>
+      <div id="port-day" hidden>
+        <p>Enter your ship’s schedule and travel times to work out when to head back to the pier.</p>
+        <a class="plan-action" href="/port-day-planner/">Open Port-Day Planner →</a>
+      </div>
+      <div id="boarding" hidden>
+        <p>Follow your cruise line’s latest instructions. Read the <a href="/blog/embarkation-day-timeline-what-actually-happens-from-terminal-to-cabin/">embarkation day timeline</a> for a walk through the day.</p>
+        <p role="status" class="score"></p>
+        <progress aria-label="Embarkation tasks"></progress>
+        <div class="boarding-grid">
+          <div>
+            <h3>Documents</h3>
+            <label><input type="checkbox" value="docs-0">Confirm passport, visa and entry rules with official sources.</label>
+            <label><input type="checkbox" value="docs-1">Keep required originals and an offline boarding pass within reach.</label>
+          </div>
+          <div>
+            <h3>Luggage</h3>
+            <label><input type="checkbox" value="bags-0">Attach the line’s tags and check your cabin number.</label>
+            <label><input type="checkbox" value="bags-1">Carry medicines, valuables and a change of clothes in case bags arrive late.</label>
+          </div>
+          <div>
+            <h3>Travel arrangements</h3>
+            <label><input type="checkbox" value="travel-0">Save the exact terminal address and transfer details offline.</label>
+            <label><input type="checkbox" value="travel-1">Allow extra time for traffic and queues within your arrival plan.</label>
+          </div>
+          <div>
+            <h3>Boarding preparation</h3>
+            <label><input type="checkbox" value="checkin-0">Finish online check-in and confirm your arrival window.</label>
+            <label><input type="checkbox" value="checkin-1">Check restricted items before handing over bags.</label>
+          </div>
+          <div>
+            <h3>First day aboard</h3>
+            <label><input type="checkbox" value="aboard-0">Find your muster station and complete the required safety briefing as directed.</label>
+            <label><input type="checkbox" value="aboard-1">Check cabin opening times and find a lunch spot while you wait.</label>
+          </div>
+        </div>
+        <button id="print">Print checklist</button>
+        <button id="reset">Reset checklist</button>
+      </div>
+      <div id="printables" hidden>
+        <p><a href="/checklist/port/">Port-day checklist</a> · <a href="/checklist/pdf/seadays-port-day-checklist.pdf" download>Download PDF</a></p>
+        <p><a href="/checklist/#packing-assistant">Customize and print a packing list</a></p>
+        <button class="plan-action" data-tool="boarding">Review and print embarkation list</button>
+      </div>
+      <p id="storage" role="status">Progress stays in this browser. No account needed.</p>
+    </div>
+  </dialog>
+  <script src="/meet-saili/js/hub.js" defer></script>
   <script src="/meet-saili/js/saili-characters.js"></script>
   <script>
     (function () {
