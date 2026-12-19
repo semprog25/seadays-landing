@@ -1,5 +1,18 @@
 # Landing photography handoff
 
+## WEBSITE-SEO-02, 14 December 2026
+
+[PR208 production verification](https://github.com/semprog25/seadays-landing/pull/208#issuecomment-7695443633) confirmed the exact approved Pages tree and 103 live responses. All 49 repaired Article text fields, 171 sitemap URLs and 86 placements matched. The serving hold and disabled CMP were verified.
+
+The [recommendation record](../qa-evidence/website-seo-02/README.md) binds the approved card, inline and same-topic order for 112 articles to PR208. Generation retains reviewed sections when the feed is incomplete and requires a recorded publication decision to retire or replace a target. The first six reviewed cards display in order without the shuffle. The candidate awaits independent review.
+
+The [final output review correction](../qa-evidence/website-seo-02/README.md#final-output-validation) reuses the same resolver in the publication assertion after the generated tree is exported. A clean local rebase onto a newer retirement decision was rejected before push. All 112 reviewed article files remain byte-identical.
+
+
+## Interim warning verification · 19 December 2026
+
+The five changed public pages passed local signed-out checks at 320, 375, 390, 568, 768 and 1280 CSS pixels. Both addresses and subject lines were checked without sending email. The deadline regression and six navigation paths passed. Mailbox operations and publication remain separate gates. The warning notes are grouped here to preserve independent integration with the Saili branch.
+
 ## GDPR response deadlines · 16 December 2026
 
 Interim branch follow-up to `c9d9b6c45`. Use the same [Article 12(3)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/#art_12) response deadline on the account, GDPR and data-management pages. Remove the export estimate in both data management and Help. Direct Help to the GDPR page. The ordinary support estimate, breach notice, warning, contact addresses, separate requests, headings, shared shell and SEO metadata are unchanged. The export regression now checks the deadline and extension rules instead of requiring a fixed delivery estimate.
@@ -18,15 +31,6 @@ Source review only. The new targeted test ran against GitHub text in memory with
 Separate interim draft from main `934918463`. The account page directs users to **Keep account**, explains what to do after a prior attempt and offers two visible, signed-out email links. A review message or opening email submits nothing. Acknowledgment does not confirm deletion. The Terms and GDPR pages now point to the same instructions. The separate data page, privacy policy, navigation, shared styles and PR210 remain unchanged. No form, status lookup, withdrawal interface or analytics script on the warning.
 
 Localhost only. Seventeen content and link checks passed. Desktop Chromium showed no horizontal overflow at 320, 390, 568, 768 and 1280 CSS pixels. Skip link, visible keyboard focus and both contact targets checked without sending mail. Recheck the rendered page, links and absence of tracking during any later approved Pages validation. Keep PR210 separate until its services are ready. Draft for independent review only. No build, publication or deployment.
-
-## WEBSITE-SEO-02, 14 December 2026
-
-[PR208 production verification](https://github.com/semprog25/seadays-landing/pull/208#issuecomment-7695443633) confirmed the exact approved Pages tree and 103 live responses. All 49 repaired Article text fields, 171 sitemap URLs and 86 placements matched. The serving hold and disabled CMP were verified.
-
-The [recommendation record](../qa-evidence/website-seo-02/README.md) binds the approved card, inline and same-topic order for 112 articles to PR208. Generation retains reviewed sections when the feed is incomplete and requires a recorded publication decision to retire or replace a target. The first six reviewed cards display in order without the shuffle. The candidate awaits independent review.
-
-The [final output review correction](../qa-evidence/website-seo-02/README.md#final-output-validation) reuses the same resolver in the publication assertion after the generated tree is exported. A clean local rebase onto a newer retirement decision was rejected before push. All 112 reviewed article files remain byte-identical.
-
 
 ## WEBSITE-SEO-01, 14 December 2026
 
