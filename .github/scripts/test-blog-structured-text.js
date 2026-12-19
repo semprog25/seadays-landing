@@ -101,3 +101,33 @@ test('checked-in blog Article metadata contains no consent/bootstrap script text
     assert.ok(patchContaminatedArticleBody(html) === html, entry.name);
   }
 });
+
+test('guide finder points to published examples with matching article and card metadata', () => {
+  const repo = path.join(__dirname, '../..');
+  const read = file => fs.readFileSync(path.join(repo, file), 'utf8');
+  const index = read('blog/index.html');
+  const sitemap = read('sitemap.xml');
+  const meta = JSON.parse(read('data/blog-body-overrides/meta.json'));
+  const finder = index.split('id="blogSeoDetails">')[1].split('</details>')[0];
+  const guides = Object.entries(meta).filter(([, row]) => row.reviewedReadTime);
+  assert.ok(guides.length > 0);
+  for (const [slug, row] of guides) {
+    const route = '/blog/' + slug + '/';
+    assert.ok(finder.includes('href="' + route + '"'), slug);
+    const html = read('blog/' + slug + '/index.html');
+    const source = read('data/blog-body-overrides/' + slug + '.html');
+    const article = readArticle(html);
+    assert.equal(article.dateModified, row.dateModified, slug);
+    assert.ok(sitemap.includes(route + '</loc><lastmod>' + row.dateModified + '</lastmod>'), slug);
+    const minutes = '<span>' + row.readMins + ' min read</span>';
+    assert.ok(html.includes(minutes), slug);
+    for (const card of index.split('href="https://seadays.app' + route + '" class="article-card">').slice(1)) {
+      assert.ok(card.split('</a>')[0].includes(minutes), slug);
+    }
+    const headings = [...source.matchAll(/<h2>([^<]+)<[/]h2>/g)];
+    assert.ok(headings.length >= 2, slug);
+    const last = headings.at(-1);
+    assert.ok(html.split('class="article-body">')[1].includes(last[0]), slug);
+    assert.ok(article.articleBody.includes(last[1]), slug);
+  }
+});
