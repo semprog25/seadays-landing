@@ -57,7 +57,7 @@ function selectBatch(records, name, digest) {
       ['preview-only', 'hold'].includes(row.status), 'Unexpected batch or publication state');
     return { row, hosts: new Set(policy?.hosts || scope.hosts[row.priority - scope.first].split(' ')),
       digest: policy?.overlay, evidence: policy?.evidence,
-      expected: scope.reuse?.get(row.priority) };
+      historicalPreview: policy?.historicalPreview, expected: scope.reuse?.get(row.priority) };
   });
 }
 

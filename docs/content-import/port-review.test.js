@@ -22,6 +22,8 @@ test('rank interval includes the P01 split landing and binds the correct route a
   assert.equal(scope[1].row.batch, 'P01');
   assert(scope.every(a => /^[a-f0-9]{64}$/.test(a.evidence)));
   assert.equal(scope.filter(a => a.digest).length, 5);
+  assert(scope.every(a => /^[a-f0-9]{64}$/.test(a.historicalPreview)));
+  assert.equal(new Set(scope.map(a => a.historicalPreview)).size, 20);
   assert.deepEqual(scope.filter(a => a.hosts.has('malagacruiseport.com')).map(a => a.row.priority), [32]);
   const wrong = structuredClone(rows);
   wrong[1].batch = 'P03';

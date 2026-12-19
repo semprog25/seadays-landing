@@ -1,0 +1,162 @@
+{
+  "/ports/amsterdam-netherlands/": [
+    {
+      "selector": "#things-to-do li",
+      "subject": "Rijksmuseum",
+      "required": [
+        "Museumstraat 1",
+        "start time",
+        "metro 52",
+        "Vijzelgracht",
+        "under ten minutes",
+        "wheelchairs",
+        "lifts"
+      ],
+      "sources": [
+        "https://www.rijksmuseum.nl/en/visit/practical-info/address-and-directions",
+        "https://www.rijksmuseum.nl/en/visit/accessibility",
+        "https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices"
+      ]
+    },
+    {
+      "selector": "#things-to-do li",
+      "subject": "Anne Frank House",
+      "required": [
+        "Westermarkt 20",
+        "online",
+        "time slot",
+        "steep stairs",
+        "Annex",
+        "inaccessible to wheelchairs",
+        "A4",
+        "large luggage",
+        "photography",
+        "Dam Square"
+      ],
+      "sources": [
+        "https://www.annefrank.org/en/museum/practical-information/",
+        "https://www.annefrank.org/en/museum/accessibility-museum/physical-accessibility/",
+        "https://www.annefrank.org/en/museum/tickets/"
+      ]
+    },
+    {
+      "selector": "#things-to-do li",
+      "subject": "National Maritime Museum",
+      "required": [
+        "Kattenburgerplein 1",
+        "19 minutes",
+        "lifts",
+        "main deck",
+        "hold and upper deck",
+        "inaccessible to wheelchairs"
+      ],
+      "sources": [
+        "https://www.hetscheepvaartmuseum.com/visit/address-and-route",
+        "https://www.hetscheepvaartmuseum.com/planyourvisit/accessibility"
+      ]
+    },
+    {
+      "selector": "#things-to-do li",
+      "subject": "NEMO",
+      "required": [
+        "Oosterdok 2",
+        "15 minutes",
+        "city side",
+        "lifts",
+        "wheelchairs"
+      ],
+      "sources": [
+        "https://www.nemosciencemuseum.nl/en/contact",
+        "https://www.nemosciencemuseum.nl/en/plan-your-visit/getting-here",
+        "https://www.nemosciencemuseum.nl/en/plan-your-visit/accessibility"
+      ]
+    },
+    {
+      "selector": "#things-to-do li",
+      "subject": "Royal Palace",
+      "required": [
+        "Dam Square",
+        "opening calendar",
+        "state visits",
+        "wheelchair entrance",
+        "lift"
+      ],
+      "sources": [
+        "https://www.paleisamsterdam.nl/en/visit/",
+        "https://www.paleisamsterdam.nl/Accessibility/",
+        "https://www.paleisamsterdam.nl/en/about-palace/",
+        "https://www.paleisamsterdam.nl/en/contact/"
+      ]
+    }
+  ],
+  "/ports/valletta-malta/": [
+    {
+      "selector": "#getting-there dd",
+      "subject": "lower entrance",
+      "required": [
+        "queue",
+        "service notices"
+      ],
+      "sources": [
+        "https://vallettacruiseport.com/transportation/"
+      ]
+    },
+    {
+      "selector": ".pg-cruise-tip-body",
+      "subject": "16:30",
+      "required": [
+        "45 minutes",
+        "35 minutes",
+        "15:10",
+        "14:50"
+      ],
+      "sources": [
+        "https://vallettacruiseport.com/transportation/"
+      ]
+    }
+  ],
+  "/ports/malaga-spain/": [
+    {
+      "selector": "#getting-there .pg-prose",
+      "subject": "Terminal B",
+      "required": [
+        "transit",
+        "turnaround",
+        "El Palmeral",
+        "smaller"
+      ],
+      "sources": [
+        "https://malagacruiseport.com/port/",
+        "https://www.puertomalaga.com/en/cruises/"
+      ]
+    }
+  ],
+  "/ports/valencia-spain/": [
+    {
+      "selector": "#getting-there .pg-prose",
+      "subject": "Transversal",
+      "required": [
+        "Poniente",
+        "under 300 metres",
+        "TRASMED"
+      ],
+      "sources": [
+        "https://www.valenciaport.com/en/business/negocios/cruises/"
+      ]
+    },
+    {
+      "selector": "#getting-there .pg-terminal-card-desc",
+      "subject": "Dique del Este",
+      "required": [
+        "Levante",
+        "unavailable",
+        "2026",
+        "2027"
+      ],
+      "sources": [
+        "https://www.valenciaport.com/wp-content/uploads/PROCEDIMIENTO-CONFIRMACION-ESCALAS-CRUCEROS-2026_Ingles.pdf",
+        "https://www.valenciaport.com/wp-content/uploads/PROCEDIMIENTO-CONFIRMACION-ESCALAS-CRUCEROS-2027-INGLES.pdf"
+      ]
+    }
+  ]
+}

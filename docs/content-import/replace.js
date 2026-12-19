@@ -11,9 +11,12 @@ const { pilot, external, writePreview } = require('./preview');
 const checks = require('./review');
 const batch = require('./batch');
 const ports = require('./port-review');
+const { checkGuide } = require('./practical');
 const { checkCoverage } = require('./coverage');
 // Exact replay of the immutable pre-correction input, never a new batch.
 const original003A = '06a3b1fd8dbc2eead4790599010f4641ea5d31626783954b8ba2f2334d9a75bf';
+// The immutable pre-correction bundle remains replayable for before/after comparisons.
+const original003B = '682c46eda69d4091db15670b9c4174dc61683729b25f00d82a9877721b10bf84';
 const batchAccess = Symbol('pinned inventory approval');
 
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -249,7 +252,9 @@ function run([prior, master, decisions, dest, ...extra]) {
   const manifest = JSON.parse(manifestBytes);
   const decisionBytes = fs.readFileSync(external(decisions));
   const plan = JSON.parse(decisionBytes);
-  const replay = plan.scope === 'CONTENT-003A' && sha(decisionBytes) === original003A;
+  const digest = sha(decisionBytes);
+  const replay = plan.scope === 'CONTENT-003A' && digest === original003A;
+  const beforeCorrections = plan.scope === 'CONTENT-003B' && digest === original003B;
   assert.equal(sha(manifestBytes), plan.manifestSHA256);
   const scope = Object.hasOwn(plan, 'scope')
     ? batch.selectBatch(manifest.records, plan.scope, plan.manifestSHA256) : null;
@@ -297,6 +302,11 @@ function run([prior, master, decisions, dest, ...extra]) {
     assert.deepEqual(page, build(), 'Nondeterministic output');
     if (approval) {
       if (!replay) checkCoverage(parse(page.html), approval.inventory);
+      if (beforeCorrections) {
+        assert.equal(page.report.preview, approval.historicalPreview, 'Historical candidate drift');
+      } else {
+        checkGuide(parse(page.original), parse(page.html), route);
+      }
       if (approval.expected) assert.equal(page.report.preview, approval.expected, 'Accepted preview drift');
       const lookup = (pathname, fragment) => {
         const file = path.resolve(root, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''));
