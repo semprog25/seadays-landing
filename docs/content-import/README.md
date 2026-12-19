@@ -27,3 +27,18 @@ An explicit hold skips a page. Invalid input fails the run. Review any source up
 ## Review
 
 The resulting HTML preserves the original scripts, metadata, assets and links. Keep it private. Inspect using a browser with intercepted requests that serves only the selected HTML and required static assets, blocks tracking and external scripts, and allows only reviewed image requests. Do not serve the review directory. Compare against the same baseline with identical viewport, colour preference and consent state. Check real photo dimensions after layout settles. Never enable indexing or deployment from this tool.
+
+## Complete section replacement rehearsal
+
+The original CLI remains available for additive reviews. The separate replacement command consumes its accepted private manifest and an external review plan. It uses only the five pilot entries and checks their current page hashes. The output directory must be new and outside the checkout. The comparison report also belongs outside the repository.
+
+```sh
+node --test docs/content-import/*.test.js
+node docs/content-import/replace.js "$REVIEW/manifest.json" "$MASTER" "$REPLACEMENT_PLAN" "$REVIEW/new-pages" > "$REVIEW/comparison.json"
+```
+
+The plan records the prior manifest SHA-256, evidence and five route decisions. Each route binds its original HTML hash in before, records retained components in preserved, identifies gaps in missing and maps proposed line ranges in proposed. Each substantive source line needs exactly one disposition with a reason. Every editable group needs copy, status, reason and sources. The group selectors are specific to these templates. Do not extend the route list without checking the new page structure and editorial permissions.
+
+Supply text per existing paragraph or list item. Use @0, @1 and subsequent markers for existing inline elements in order. The ship overview takes an ordered array of title and paragraphs records. For a profile without a narrative overview, the lead is rewritten and the overview is created before Key facts. For a profile with one, the article is replaced in place. The website's structured specifications remain separate. Only the matching FAQ answer or article body mirrors in JSON-LD change.
+
+The renderer checks the exact source line hashes, templates, DOM text and order. The reviewer must still establish factual support and resolve semantic overlap. The command renders twice, verifies exact equality, tests inverse edits on temporary files and then writes isolated copies. A visible report of missing or withheld material is required even if everything passes. No output from either importer is a publication decision.
