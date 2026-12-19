@@ -10,6 +10,9 @@ const { pilot, external, writePreview } = require('./preview');
 
 const checks = require('./review');
 const batch = require('./batch');
+const { checkCoverage } = require('./coverage');
+// Exact replay of the immutable pre-correction input, never a new batch.
+const original003A = '06a3b1fd8dbc2eead4790599010f4641ea5d31626783954b8ba2f2334d9a75bf';
 const batchAccess = Symbol('pinned inventory approval');
 
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -230,7 +233,9 @@ function run([prior, master, decisions, dest, ...extra]) {
   assert(dest && !extra.length, 'Expected prior manifest, master, replacement plan and new external output');
   const manifestBytes = fs.readFileSync(external(prior));
   const manifest = JSON.parse(manifestBytes);
-  const plan = JSON.parse(fs.readFileSync(external(decisions)));
+  const decisionBytes = fs.readFileSync(external(decisions));
+  const plan = JSON.parse(decisionBytes);
+  const replay = plan.scope === 'CONTENT-003A' && sha(decisionBytes) === original003A;
   assert.equal(sha(manifestBytes), plan.manifestSHA256);
   const scope = Object.hasOwn(plan, 'scope')
     ? batch.selectBatch(manifest.records, plan.scope, plan.manifestSHA256) : null;
@@ -268,6 +273,7 @@ function run([prior, master, decisions, dest, ...extra]) {
     const page = build();
     assert.deepEqual(page, build(), 'Nondeterministic output');
     if (approval) {
+      if (!replay) checkCoverage(parse(page.html), approval.inventory);
       if (approval.expected) assert.equal(page.report.preview, approval.expected, 'Accepted preview drift');
       const lookup = (pathname, fragment) => {
         const file = path.resolve(root, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''));

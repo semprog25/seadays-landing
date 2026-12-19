@@ -51,6 +51,7 @@ function selectBatch(records, name, digest) {
     assert(row.batch === scope.batch && row.publicationAllowed === false &&
       ['preview-only', 'hold'].includes(row.status), 'Unexpected batch or publication state');
     return { row, hosts: new Set(scope.hosts[row.priority - scope.first].split(' ')),
+      inventory: scope.inventories?.get(row.route),
       expected: scope.reuse.get(row.priority) };
   });
 }

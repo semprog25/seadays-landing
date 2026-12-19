@@ -63,3 +63,9 @@ Use the same replacement command and external paths. A batch plan additionally r
 A finding covers one inventory note with its original line, flags and expanded counts. Record supported, partial or withheld, the reason and the cited evidence IDs. Check each amount, exception and season on lines with multiple flags. Unsupported claims must stay out of reader copy. Document catalogue conflicts and mark the affected page blocked in the private handoff even if rendering succeeds.
 
 For compact guides use the three existing transport definitions in order. Other templates retain their own terminal cards. Supply exactly the nonempty groups found in the pinned page. The importer validates all internal destinations and fragments against the checkout and rejects link changes. Test protected markup and consent in a request-intercepted browser before distributing a private review package. No production command is enabled.
+
+### Terminal coverage
+
+Never infer the number of passenger buildings from the number of guide cards. For new port batches the coverage check runs after rendering. Without reviewed inventory, label any card count “Selected terminal guides”. To claim an official total, bind a reviewed inventory to the route in the scope registry and supply an official HTTPS source with check date and response SHA-256, the authority total, the official IDs and the ordered card titles, IDs and kinds. A mixed directory of piers and buildings can use a documented building count without claiming full membership. Cite the same authority on the page. A conflict blocks the new candidate until a private catalogue overlay has been reviewed.
+
+The original CONTENT-003A plan is retained for exact historical replay using its input digest. Altered inputs cannot use that replay path. Apply corrections to separate private copies and retain the prior hashes and inverse edits. Never change the catalogue or an approved preview to satisfy a coverage assertion.
