@@ -239,14 +239,18 @@ async function exerciseShipCards(dark) {
         if (!img) continue;
         const rect = img.getBoundingClientRect();
         const style = frame.getComputedStyle(img);
-        check(parseFloat(style.borderRadius) >= 14, slug + ' rounded corners');
-        if (img.naturalWidth) {
-          check(Math.abs(rect.width - rect.height * img.naturalWidth / img.naturalHeight) < 1, slug + ' image edges');
+        const body = card.querySelector('.directory-card-body').getBoundingClientRect();
+        const protectedPhoto = img.matches('.directory-card-image--owner-reviewed, .directory-card-image--rendering');
+        check(style.objectFit === (protectedPhoto ? 'contain' : 'cover') && style.transform === 'none', slug + ' fit');
+        if (protectedPhoto && img.naturalWidth) {
+          check(Math.abs(rect.width - rect.height * img.naturalWidth / img.naturalHeight) < 1, slug + ' composition');
+        } else if (!protectedPhoto) {
+          check(Math.abs(rect.width - rect.height * 1.6) < 1, slug + ' original ratio');
         }
-        check(style.objectFit === 'contain' && style.transform === 'none', slug + ' crop or zoom');
-        check(rect.width > 0 && rect.height > 0 && rect.left >= bounds.left + 8 && rect.right <= bounds.right - 8 &&
-          rect.top >= bounds.top + 8 && rect.bottom <= card.querySelector('.directory-card-body').getBoundingClientRect().top + 1,
-          slug + ' frame ' + [rect.x - bounds.x, rect.y - bounds.y, rect.width, rect.height, bounds.width, bounds.height].join(','));
+        check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
+          Math.abs(rect.right - bounds.right) < 1 && Math.abs(rect.top - bounds.top) < 1 &&
+          Math.abs(rect.bottom - body.top) < 1 && style.borderBottomLeftRadius === '0px' &&
+          parseFloat(frame.getComputedStyle(card).borderTopLeftRadius) >= 14, slug + ' flush photo');
       }
     }
     document.body.dataset.result = 'passed';
@@ -256,7 +260,7 @@ async function exerciseShipCards(dark) {
 }
 
 for (const dark of [false, true]) {
-  test('All ship cards fit without cropping, six widths, ' + (dark ? 'dark' : 'light'), async () => {
+  test('All ship cards have edge-to-edge photos, six widths, ' + (dark ? 'dark' : 'light'), async () => {
     await runInChrome(site, exerciseShipCards, { dark });
   });
 }
@@ -325,6 +329,22 @@ async function exercisePortFrames(dark) {
     }
 
     const page = await open('/ports/');
+    const checkEdges = (card, img, label) => {
+      const bounds = card.getBoundingClientRect();
+      const rect = img.getBoundingClientRect();
+      const win = iframe.contentWindow;
+      check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
+        Math.abs(rect.right - bounds.right) < 1 && Math.abs(rect.top - bounds.top) < 1 &&
+        win.getComputedStyle(img).borderBottomLeftRadius === '0px' &&
+        parseFloat(win.getComputedStyle(card).borderTopLeftRadius) >= 14, label + ' flush photo');
+      return rect;
+    };
+    for (const width of widths) {
+      iframe.width = width;
+      for (const img of page.querySelectorAll('.region-card img')) {
+        checkEdges(img.closest('.region-card'), img, img.alt);
+      }
+    }
     // Expose all paginated cards in this test frame only. Discovery is exercised separately.
     page.getElementById('directoryPortsWrap').hidden = false;
     const cards = Array.from(page.querySelectorAll('#directoryGrid .directory-card'));
@@ -347,12 +367,16 @@ async function exercisePortFrames(dark) {
       check(win.innerWidth === width && page.documentElement.scrollWidth <= width, 'port directory overflow');
       for (const card of cards) {
         const slug = card.dataset.item;
-        const bounds = card.getBoundingClientRect();
-        const rect = checkPhoto(card.querySelector('img'), slug);
+        const img = card.querySelector('img');
+        const rect = checkEdges(card, img, slug);
         const body = card.querySelector('.directory-card-body').getBoundingClientRect();
-        check(rect.left >= bounds.left + 8 && rect.right <= bounds.right - 8 && rect.top >= bounds.top + 8 &&
-          rect.bottom <= body.top + 1 && card.scrollWidth <= card.clientWidth, slug + ' frame ' + [rect.x - bounds.x, rect.y - bounds.y, rect.width, rect.height, bounds.width, bounds.height].join(','));
-        check(Math.abs(body.top - bounds.top - 9 - (bounds.width - 18) * 2 / 3) < 1, slug + ' alignment');
+        check(Math.abs(rect.bottom - body.top) <= 1 && card.scrollWidth <= card.clientWidth, slug + ' caption');
+        if (img.style.objectFit === 'contain') {
+          check(Math.abs(rect.width - rect.height * img.naturalWidth / img.naturalHeight) < 1, slug + ' composition');
+        } else {
+          check(win.getComputedStyle(img).objectFit === 'cover' && Math.abs(rect.width - rect.height * 1.6) < 1,
+            slug + ' original ratio');
+        }
       }
     }
     document.body.dataset.result = 'passed';
