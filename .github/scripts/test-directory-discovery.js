@@ -272,7 +272,7 @@ async function exerciseShipCards(dark) {
         const expected = (Math.min(page.documentElement.clientWidth, 1200) - (width <= 720 ? 32 : 40) - (n - 1) * (width <= 720 ? 12 : 18)) / n;
         check(Math.abs(rect.width - expected) < 1, slug + ' uniform width ' + [rect.width, expected, page.documentElement.clientWidth]);
         check(Math.abs(rect.width - rect.height * 1.5) < 1 && style.transform === 'none', slug + ' 3:2 thumbnail');
-        const fit = slug === 'margaritaville-at-sea-beachcomber' ? 'contain' : 'cover';
+        const fit = ['margaritaville-at-sea-beachcomber', 'norwegian-aura'].includes(slug) ? 'contain' : 'cover';
         check(style.objectFit === fit && style.filter === 'none', slug + ' expected photo fit ' + fit);
         check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
           Math.abs(rect.right - bounds.right) < 1 && Math.abs(rect.top - bounds.top) < 1 &&
@@ -616,5 +616,62 @@ async function exerciseBeachcomber(dark) {
 for (const dark of [false, true]) {
   test('Beachcomber, three widths in Chrome, ' + (dark ? 'dark' : 'light'), async () => {
     await runInChrome(site, exerciseBeachcomber, { dark });
+  });
+}
+
+test('Norwegian Aura keeps its earlier sailing and standalone guide', () => {
+  const assert = require('node:assert/strict');
+  const fs = require('node:fs');
+  const { render, records } = require('../../scripts/lib/shipLifecycle');
+  const { generatedShips, directoryShips } = require('../../scripts/generateBlogs');
+  const slug = 'norwegian-aura';
+  const page = fs.readFileSync(path.join(site, 'ships', slug, 'index.html'), 'utf8');
+  for (const [part, value] of Object.entries(render(slug))) {
+    assert(page.includes('<!-- lifecycle:' + part + ' -->' + value + '<!-- /lifecycle:' + part + ' -->'), part);
+  }
+  assert.equal(records[slug].preview.departure, '2027-05-02T20:00:00+02:00');
+  const collision = [{slug}, {slug: 'other-ship'}];
+  assert.deepEqual(generatedShips(collision), [collision[1]]);
+  assert.equal(directoryShips(collision, site).filter(s => s.slug === slug).length, 1);
+  assert(page.includes('Joergsam') && page.includes('creativecommons.org/licenses/by-sa/4.0/'));
+  assert(!/Join this sailing|aggregateRating|reviewRating|noindex|Beachcomber/i.test(page));
+});
+
+async function exerciseAura(dark) {
+  const frame = document.body.appendChild(document.createElement('iframe'));
+  frame.height = 844;
+  frame.style.colorScheme = dark ? 'dark' : 'light';
+  const open = url => new Promise(resolve => {
+    frame.addEventListener('load', () => resolve(frame.contentDocument), { once: true });
+    frame.src = url;
+  });
+  const check = (ok, label) => { if (!ok) throw Error(frame.width + 'px Aura ' + label); };
+  try {
+    frame.width = 390;
+    const directory = await open('/ships/?status=new');
+    const card = directory.querySelector('#directoryGrid [data-item="norwegian-aura"]');
+    check(card && card.textContent.includes('Joergsam') && card.textContent.includes('Trieste'), 'departure city credit');
+    for (const width of [320, 390, 801, 1440]) {
+      frame.width = width;
+      const doc = await open('/ships/norwegian-aura/');
+      const win = frame.contentWindow;
+      check(win.innerWidth === width && win.matchMedia('(prefers-color-scheme: dark)').matches === dark, 'viewport');
+      const img = doc.querySelector('main figure img');
+      check(img.naturalWidth && win.getComputedStyle(img).objectFit === 'contain', 'full photo');
+      doc.querySelector('.contents a[href="#itinerary"]').click();
+      check(doc.querySelector('.voyage details').open && doc.documentElement.scrollWidth <= width, 'layout');
+      const cells = Array.from(doc.querySelectorAll('.voyage tbody tr'), row => row.lastElementChild.textContent);
+      check(cells.join('|') === 'Departs 20:00|At sea|At sea|07:00–19:00|07:00–17:00|07:00–17:00|07:00–20:00|At sea|07:00–21:00|07:00–17:00|Arrives 05:30', 'hours');
+      check(doc.querySelector('.voyage-action a').pathname === '/download/', 'general app link');
+    }
+    document.body.dataset.result = 'passed';
+  } catch (error) {
+    document.body.dataset.result = error.message;
+  }
+}
+
+for (const dark of [false, true]) {
+  test('Norwegian Aura directory and guide in Chrome, ' + (dark ? 'dark' : 'light'), async () => {
+    await runInChrome(site, exerciseAura, { dark });
   });
 }
