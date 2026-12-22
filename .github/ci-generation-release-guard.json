@@ -1,14 +1,15 @@
 {
-  "profile": "carnival-encounter-credited-photo",
+  "profile": "ship-lifecycle-prestige-phase-a",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
     ".github/scripts/test-directory-discovery.js",
-    "assets/img/ships-directory/ships/pacific-encounter/carnival-pacific-encounter-85ec39b4d58a.jpg",
-    "data/owner-reviewed-ship-photography.json",
-    "scripts/generateBlogs.js",
-    "scripts/lib/ciGenerationReleaseGuard.js",
-    "scripts/test-ci-generation-release-guard.js",
-    "ships/index.html",
-    "ships/pacific-encounter/index.html"
+    "assets/css/ship-lifecycle.css",
+    "assets/js/ship-lifecycle.js",
+    "scripts/lib/seoShipPortPages.js",
+    "scripts/lib/shipLifecycle.js",
+    "scripts/lib/shipLifecycle.json",
+    "scripts/render-ship-lifecycle.js",
+    "scripts/test-ship-lifecycle.js",
+    "ships/seven-seas-prestige/index.html"
   ]
 }

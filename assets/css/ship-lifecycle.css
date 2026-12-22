@@ -1,0 +1,36 @@
+.seo-detail .ship-state {
+  display:inline-block; margin:.8rem 0 0; padding:.32rem .8rem; border-radius:999px;
+  color:var(--accent,#ff8296); background:color-mix(in srgb,currentColor 9%,transparent);
+  font-size:.8rem; font-weight:700; letter-spacing:.015em; line-height:1.55;
+}
+.seo-detail .voyage { margin:1.25rem 0; color:var(--ink,inherit); font-size:1rem; line-height:1.55; }
+.seo-detail .voyage-intro {
+  display:grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap:1.25rem 4%;
+  padding:1.35rem 0; border-top:1px solid var(--line,#444);
+}
+.seo-detail .voyage h2 { font-size:clamp(1.35rem,2.4vw,1.9rem); line-height:1.2; margin:.25rem 0; scroll-margin-top:9rem; }
+.seo-detail .voyage p { margin:0; font-size:inherit; }
+.seo-detail .voyage .voyage-label { font-weight:700; font-size:.78rem; color:var(--accent,#ff8296); text-transform:uppercase; letter-spacing:.08em; }
+.seo-detail .voyage a, .seo-detail .ship-history a { color:var(--seadays-editorial-link,#79d8ff); text-decoration:underline; text-underline-offset:.18em; }
+.seo-detail .voyage .voyage-action { margin-top:.5rem; font-weight:650; }
+.seo-detail .voyage .voyage-clock { display:block; min-height:1.65em; color:var(--ink,inherit); font-weight:650; font-variant-numeric:tabular-nums; }
+.seo-detail .voyage .voyage-date { font-size:.88rem; color:var(--muted,#c6ccd6); }
+.seo-detail .voyage details { border-block:1px solid var(--line,#444); }
+.seo-detail .voyage summary { cursor:pointer; padding:.8rem 0; font-weight:650; }
+.seo-detail .voyage table { width:100%; border-collapse:collapse; font-size:1rem; }
+.seo-detail .voyage :is(th,td) { text-align:left; padding:.62rem .25rem; border-bottom:1px solid var(--line,#444); }
+.seo-detail .voyage :is(td,th):last-child { text-align:right; white-space:nowrap; }
+.seo-detail .voyage .note { margin:.75rem 0 1rem; font-size:.9rem; }
+.seo-detail .ship-history {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));
+  gap:1rem; padding:0; margin:1.4rem 0 1.7rem; list-style:none;
+}
+.seo-detail .ship-history li { padding:0 0 0 .85rem; border-left:2px solid var(--accent,#ff8296); margin:0; font-size:.9rem; }
+.seo-detail .ship-history time { display:block; font-size:.82rem; color:var(--muted,#c6ccd6); font-variant-numeric:tabular-nums; }
+@media(max-width:700px) {
+  .seo-detail .voyage-intro { grid-template-columns:1fr; gap:1rem; }
+  .seo-detail .voyage table { font-size:.85rem; }
+  .seo-detail .voyage :is(th,td) { padding:.65rem .16rem; }
+  .seo-detail .ship-history { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .5rem; }
+  .seo-detail .ship-history li { padding-left:.55rem; font-size:.84rem; }
+}
