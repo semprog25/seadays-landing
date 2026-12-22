@@ -97,7 +97,7 @@ const {
 const { allShips: APP_ALL_SHIPS, allPorts: APP_ALL_PORTS } = require('./lib/appCruiseDataset');
 const { filterSitemapXml, isSitemapEligible } = require('./lib/sitemapIndexability');
 
-// This hand-written guide belongs to the website. Never feed it into app-derived
+// These hand-written guides belong to the website. Never feed them into app-derived
 // detail generation, recommendation ranking or the orphan deletion list.
 const prestige = Object.freeze({
   slug: 'seven-seas-prestige', name: 'Seven Seas Prestige', cruise_line: 'Regent Seven Seas Cruises',
@@ -106,14 +106,26 @@ const prestige = Object.freeze({
   renderingCredit: 'Artist’s rendering ©RSSC',
 });
 
+const historicPhoto = '/assets/img/ships-directory/ships/margaritaville-at-sea-beachcomber/costa-fortuna-2023-960.jpg';
+const beachcomber = Object.freeze({
+  slug: 'margaritaville-at-sea-beachcomber', name: 'Beachcomber', cruise_line: 'Margaritaville at Sea',
+  directoryImageUrl: historicPhoto,
+  verifiedHeroGuide: {
+    approvedShipPhotoPath: historicPhoto,
+    alt: 'Beachcomber before refit, sailing as Costa Fortuna, moored in Funchal in May 2023',
+    directoryCredit: 'Simo Räsänen · CC BY-SA 4.0 · Costa Fortuna, 2023 (before refit)',
+  },
+});
+const websiteGuides = [prestige, beachcomber];
+
 function generatedShips(ships) {
-  return ships.filter(ship => ship.slug !== prestige.slug);
+  return ships.filter(ship => !websiteGuides.some(guide => guide.slug === ship.slug));
 }
 
 function directoryShips(ships, repoRoot) {
-  const others = generatedShips(ships);
-  return isSitemapEligible(repoRoot, BASE_URL + '/ships/' + prestige.slug + '/')
-    ? [...others, prestige] : others;
+  const available = websiteGuides.filter(guide =>
+    isSitemapEligible(repoRoot, BASE_URL + '/ships/' + guide.slug + '/'));
+  return [...generatedShips(ships), ...available];
 }
 const { FALLBACK_SHIP_GRID, FALLBACK_PORT_GRID } = require('./lib/seoShipPortFallbacks');
 const { buildPortsIndexHtml: buildPortsIndexHtmlCore } = require('./lib/portsDirectoryIndex');
@@ -194,7 +206,7 @@ function ensurePublicPortGuides(repoRoot, appRoot) {
  */
 function removeOrphanShipPortDirectories(repoRoot, seoShips, seoPorts) {
   const shipSlugs = new Set(seoShips.map((s) => String(s.slug || '').trim()).filter(Boolean));
-  shipSlugs.add(prestige.slug);
+  for (const guide of websiteGuides) shipSlugs.add(guide.slug);
   const portSlugs = new Set(seoPorts.map((p) => String(p.slug || '').trim()).filter(Boolean));
   const preservedPorts = getPreservedPortDirectorySlugs();
   for (const slug of preservedPorts) portSlugs.add(slug);
@@ -2071,6 +2083,7 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
   height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #101012;
 }
 .directory-card-image--rendering { aspect-ratio: 4 / 3; }
+#directoryGrid [data-item="margaritaville-at-sea-beachcomber"] img.directory-card-image { object-fit: contain !important; }
 .directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-wrap: anywhere; }
 img.directory-card-image.img-loading { transform: none; filter: none; }
 img.img-loading { filter: blur(8px); transform: scale(1.03); }
