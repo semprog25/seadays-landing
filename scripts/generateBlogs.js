@@ -1953,7 +1953,7 @@ function buildShipsIndexHtml({ ships, articles, featuredGuideCardsHtml }) {
         } : {}),
         ...(ownerReviewed ? {
           imgAlt: ship.verifiedHeroGuide.alt,
-          photoCredit: ship.verifiedHeroGuide.author,
+          photoCredit: ship.verifiedHeroGuide.directoryCredit || ship.verifiedHeroGuide.author,
         } : {}),
         ratingHtml: buildShipDirectoryRatingHtml(ship),
       };

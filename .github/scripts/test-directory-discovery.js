@@ -430,13 +430,40 @@ test('Ship guide photo, attribution and passenger advice match the ship route', 
         .find(m => JSON.parse(m[1])['@type'] === 'WebPage')[1]).about.name;
       const photo = panel.match(/<figure class="seo-hero">[\s\S]*?<\/figure>/)?.[0];
       assert(photo && html.split('class="seo-hero-img"').length === 2, slug);
-      if (slug !== 'pacific-encounter') assert(photo.includes('<figcaption>'), slug);
+      assert(photo.includes('<figcaption>'), slug);
       assert.equal(panel, buildShipPlanner(slug, name, photo), slug);
       assert.equal(panel.split('<li>').length, 3, slug);
       assert(!panel.includes('undefined') && !panel.includes('[VERIFY'), slug);
     }
   }
   assert(!seen.has('seven-seas-prestige'));
+});
+
+test('Carnival Encounter keeps one credited historic photo on the guide and directory', () => {
+  const fs = require('node:fs');
+  const assert = require('node:assert/strict');
+  const { createHash } = require('node:crypto');
+  const { photos, noPhotoSlugs } = require('../../data/owner-reviewed-ship-photography.json');
+  const slug = 'pacific-encounter';
+  const p = photos[slug];
+  assert(!noPhotoSlugs.includes(slug));
+  const file = fs.readFileSync(path.join(site, p.imagePath));
+  assert.equal(createHash('sha256').update(file).digest('hex'), p.sha256);
+  const guide = fs.readFileSync(path.join(site, 'ships', slug, 'index.html'), 'utf8');
+  const directory = fs.readFileSync(path.join(site, 'ships/index.html'), 'utf8');
+  const catalog = JSON.parse(directory.match(/id="shipsDirectoryCatalog">([\s\S]*?)<\/script>/)[1]);
+  const card = catalog.find(ship => ship.slug === slug);
+  assert.equal(card.imgUrl, p.imagePath);
+  assert.equal(card.imgAlt, p.alt);
+  assert.equal(card.photoCredit, p.directoryCredit);
+  for (const label of ['Philip Mallis', 'CC BY-SA 2.0', 'Pacific Encounter', '2022']) {
+    assert(card.photoCredit.includes(label) && guide.includes(label), label);
+  }
+  assert(guide.includes('class="seo-hero-img" src="' + p.imagePath + '"'));
+  assert(guide.includes('href="' + p.licenseUrl + '"') && guide.includes('href="' + p.sourceUrl + '"'));
+  for (const property of ['og:image', 'twitter:image']) {
+    assert(guide.includes('property="' + property + '" content="https://seadays.app' + p.imagePath + '"'));
+  }
 });
 
 async function exerciseShipAdvice(dark) {

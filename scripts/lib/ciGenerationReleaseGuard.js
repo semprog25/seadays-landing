@@ -78,7 +78,7 @@ function isCompleteShipPhotographyRelease(changedFiles, repoRoot) {
     if (!SHIP_SLUG_RE.test(slug) || typeof photo?.imagePath !== 'string') return false;
     const file = path.posix.basename(photo.imagePath);
     const imagePath = `assets/img/ships-directory/ships/${slug}/${file}`;
-    if (!/^[a-z0-9-]+\.webp$/.test(file) || photo.imagePath !== `/${imagePath}`) return false;
+    if (!/^[a-z0-9-]+\.(?:webp|jpg)$/.test(file) || photo.imagePath !== `/${imagePath}`) return false;
     outputs.push(imagePath, `ships/${slug}/index.html`);
   }
   for (const slug of manifest.noPhotoSlugs) {
