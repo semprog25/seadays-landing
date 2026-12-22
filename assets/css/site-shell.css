@@ -592,3 +592,86 @@ main > .seadays-contextual-cta a:focus-visible {
 .seo-hero.seo-hero--destination:has(> figcaption) {
   max-height: none;
 }
+
+/* Give every catalogue photo the same space. Round the actual image, including
+   portraits and panoramas whose edges sit inside the frame. */
+:is(.ships-directory-v2, .ports-directory-v2) .seo-directory-grid .directory-card--with-photo:not(.is-hidden):not([hidden]) {
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  padding: 8px 8px 0;
+  align-self: stretch;
+}
+:is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo::before,
+.ports-directory-v2 :is(.region-card-media, .country-card-media) {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: #0c0c0e;
+  border-radius: 16px;
+}
+:is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo > .directory-card-body {
+  grid-area: 2 / 1;
+  padding-inline: 8px;
+  overflow-wrap: anywhere;
+}
+.ports-directory-v2 .directory-card--with-photo > .directory-card-media--neutral {
+  grid-area: 1 / 1;
+  border-radius: 16px;
+  aspect-ratio: 3 / 2;
+}
+:is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo::before { content: ""; }
+.ports-directory-v2 :is(.region-card-media, .country-card-media) {
+  margin: 8px 8px 0;
+  width: calc(100% - 16px);
+}
+.ports-directory-v2 :is(.region-card-media, .country-card-media)::after {
+  content: none;
+}
+:is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo img.directory-card-image,
+.ports-directory-v2 :is(.region-card-media, .country-card-media) > img {
+  /* Explicit end lines keep absolute images inside the first grid cell. */
+  grid-area: 1 / 1 / 2 / 2;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  transform: none;
+  filter: none;
+}
+
+/* Shared by existing and regenerated guides. Never clip a credit to the photo. */
+.seo-detail .seo-hero.seo-hero--destination,
+.seo-detail .pg-terminal-card-photo {
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: visible;
+}
+.seo-detail .seo-hero > img.seo-hero-img,
+.seo-detail.container > img.seo-hero-img,
+.seo-detail .pg-terminal-card-photo > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 720px;
+  max-height: clamp(320px, 78svh, 720px);
+  margin-inline: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  transform: none;
+}
+.seo-detail .pg-terminal-card-photo > img {
+  max-height: 360px;
+  border-radius: 12px;
+}
+.seo-detail :is(.seo-hero, .pg-terminal-card-photo) figcaption {
+  overflow-wrap: anywhere;
+}
