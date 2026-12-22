@@ -101,6 +101,9 @@ const { filterSitemapXml, isSitemapEligible } = require('./lib/sitemapIndexabili
 // detail generation, recommendation ranking or the orphan deletion list.
 const prestige = Object.freeze({
   slug: 'seven-seas-prestige', name: 'Seven Seas Prestige', cruise_line: 'Regent Seven Seas Cruises',
+  directoryImageUrl: '/assets/img/ships-directory/ships/seven-seas-prestige/rssc-water-1-800.webp',
+  renderingAlt: 'Artist’s rendering of Seven Seas Prestige underway, seen from the starboard bow',
+  renderingCredit: 'Artist’s rendering ©RSSC',
 });
 
 function generatedShips(ships) {
@@ -1944,6 +1947,10 @@ function buildShipsIndexHtml({ ships, articles, featuredGuideCardsHtml }) {
         name: ship.name || ship.slug,
         line,
         imgUrl: hasPhoto ? imgUrl : '',
+        ...(ship.renderingCredit && hasPhoto ? {
+          imgAlt: ship.renderingAlt,
+          renderingCredit: ship.renderingCredit,
+        } : {}),
         ...(ownerReviewed ? {
           imgAlt: ship.verifiedHeroGuide.alt,
           photoCredit: ship.verifiedHeroGuide.author,
@@ -2059,6 +2066,7 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
 .directory-card--with-photo { display: flex; flex-direction: column; }
 .directory-card-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(20,20,20,0.9)); }
 .directory-card-image--owner-reviewed { height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
+.directory-card-image--rendering { width: calc(100% - 16px); margin: 8px 8px 0; height: auto; aspect-ratio: 4 / 3; object-fit: contain; flex: none; }
 .directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 img.img-loading { filter: blur(8px); transform: scale(1.03); }
 .featured-guides { max-width: 1200px; margin: 0 auto 20px; padding: 0 20px; }

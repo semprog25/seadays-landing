@@ -43,6 +43,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
     function buildCardElement(ship, index){
       var hasImage = !!(ship.imgUrl && String(ship.imgUrl).trim());
       var isPlaceholder = ship.imgUrl === '${SEADAYS_NO_PHOTO_WEBP_PATH}';
+      var credit = ship.renderingCredit || (ship.photoCredit ? 'Photo by ' + ship.photoCredit : '');
       var a = document.createElement('a');
       a.href = '/ships/' + encodeURIComponent(ship.slug) + '/';
       a.className = hasImage
@@ -50,17 +51,17 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
         : 'seo-grid-card directory-card';
       a.setAttribute('data-group', ship.line || '');
       a.setAttribute('data-item', ship.slug || '');
-      if(hasImage && !isPlaceholder) a.setAttribute('data-verified-photo', '1');
+      if(hasImage && !isPlaceholder && !ship.renderingCredit) a.setAttribute('data-verified-photo', '1');
       if(hasImage){
         var img = document.createElement('img');
         img.className = 'directory-card-image img-loading';
         img.alt = isPlaceholder ? '' : ship.imgAlt || ship.name || ship.slug || 'Cruise ship';
         img.width = 400;
         img.height = 225;
-        if(ship.photoCredit){
-          img.classList.add('directory-card-image--owner-reviewed');
-          img.width = 450;
-          img.height = 300;
+        if(credit){
+          img.classList.add(ship.renderingCredit ? 'directory-card-image--rendering' : 'directory-card-image--owner-reviewed');
+          img.width = ship.renderingCredit ? 800 : 450;
+          img.height = ship.renderingCredit ? 600 : 300;
           img.onerror = function(){
             img.onerror = null;
             img.alt = '';
@@ -81,7 +82,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       body.innerHTML =
         '<span class="seo-grid-card-title">' + escAttr(ship.name) + '</span>' +
         '<span class="seo-grid-card-meta">' + escAttr(ship.line || 'Cruise line') + '</span>' +
-        (ship.photoCredit ? '<span class="seo-grid-card-meta directory-photo-credit">Photo by ' + escAttr(ship.photoCredit) + '</span>' : '') +
+        (credit ? '<span class="seo-grid-card-meta directory-photo-credit">' + escAttr(credit) + '</span>' : '') +
         '<span class="seo-grid-card-bottom">' +
         (ship.ratingHtml || '') +
         '<span class="seo-grid-card-hint">View ship guide →</span></span>';

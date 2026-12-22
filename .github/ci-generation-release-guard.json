@@ -1,17 +1,11 @@
 {
-  "profile": "seven-seas-prestige-standalone-guide",
+  "profile": "seven-seas-prestige-directory-rendering",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/scripts/run-chrome-regression.js",
     ".github/scripts/test-directory-discovery.js",
-    ".github/scripts/test-port-day-planner.js",
-    "cruise-roll-calls/index.html",
-    "memory-bank/activeContext.md",
     "scripts/generateBlogs.js",
-    "scripts/regenerate-ships-index.js",
+    "scripts/lib/shipsDirectoryClient.js",
     "scripts/test-generated-publication.js",
-    "ships/index.html",
-    "ships/seven-seas-prestige/index.html",
-    "sitemap.xml"
+    "ships/index.html"
   ]
 }
