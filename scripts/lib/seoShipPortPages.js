@@ -1097,10 +1097,16 @@ function buildPortRelatedReadingHtml(articles) {
     : '';
 }
 
+const lifecycle = require('./shipLifecycle');
 const { buildShipPlanner: renderShipPlanner } = require('./shipPlanner');
 
 function buildShipPlanner(slug, name, hero) {
-  return renderShipPlanner(slug, name, hero, escapeHtml);
+  const record = lifecycle.records[slug];
+  if (!record) return renderShipPlanner(slug, name, hero, escapeHtml);
+  const { pill, body } = lifecycle.render(slug, record);
+  const panel = [pill, hero, body].filter(Boolean).join('\n      ');
+  // Current-sailing tips must not be carried over to a retired vessel.
+  return record.status === 'retired' ? panel : renderShipPlanner(slug, name, panel, escapeHtml);
 }
 
 function isGenericShipMetaDescription(text) {
@@ -1492,7 +1498,10 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   if (additionalProperty.length) vehicle.additionalProperty = additionalProperty;
 
   const jsonLdDesc = editorialOverview?.description || (introParas.join(' ') || metaDesc).slice(0, 500);
-  const guestReviewAggregate = guestReviews.getPublicGuestReviewAggregate(ship);
+  const record = lifecycle.records[ship.slug];
+  const lifecycleHead = record ? lifecycle.render(ship.slug, record).head : '';
+  const guestReviewAggregate = !record || record.status === 'in_service'
+    ? guestReviews.getPublicGuestReviewAggregate(ship) : null;
   const aggregateRating = buildShipAggregateRatingJsonLd(guestReviewAggregate);
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1542,7 +1551,7 @@ ${getFaviconHeadHtml()}
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script type="application/ld+json">${JSON.stringify(buildShipBreadcrumbJsonLd(ship, canonical))}</script>
   ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd)}</script>` : ''}
-  ${getSiteShellCssLinkHtml()}
+  ${getSiteShellCssLinkHtml()}${lifecycleHead ? '\n  ' + lifecycleHead : ''}
   <style>${opts.indexStyles}${PAGE_STYLES}</style>
 </head>
 <body>

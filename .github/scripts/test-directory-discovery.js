@@ -95,6 +95,12 @@ test('Ships and Ports search, keyboard suggestions and query restoration in Chro
   await runInChrome(site, exerciseDirectories);
 });
 
+test('Prestige uses the verified ship lifecycle record', () => {
+  const assert = require('node:assert/strict');
+  const html = require('node:fs').readFileSync(path.join(site, 'ships/seven-seas-prestige/index.html'), 'utf8');
+  assert.equal(require('../../scripts/render-ship-lifecycle').refresh(html), html);
+});
+
 async function exercisePrestige(expectedDark) {
   const iframe = document.createElement('iframe');
   iframe.height = 844;
@@ -134,7 +140,15 @@ async function exercisePrestige(expectedDark) {
         link.click();
         check(doc.querySelector(link.hash)?.tagName === 'H2' && win.location.hash === link.hash, 'jump ' + link.hash);
       }
-      const faq = main.querySelectorAll('details');
+      const preview = main.querySelector('.voyage details');
+      check(main.querySelector('.ship-state') && preview && main.querySelectorAll('table').length === 1, 'lifecycle');
+      check(preview.open && doc.documentElement.scrollWidth <= width, 'itinerary jump opens schedule');
+      preview.querySelector('summary').click();
+      check(!preview.open, 'itinerary collapse');
+      preview.querySelector('summary').click();
+      check(preview.open && doc.documentElement.scrollWidth <= width, 'planned itinerary');
+      preview.querySelector('summary').click();
+      const faq = main.querySelectorAll('.seo-faq details');
       check(faq.length === 5, 'FAQ count');
       for (const item of faq) {
         item.querySelector('summary').click();
