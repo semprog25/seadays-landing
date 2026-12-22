@@ -242,14 +242,14 @@ async function exerciseShipCards(dark) {
         const style = frame.getComputedStyle(img);
         const body = card.querySelector('.directory-card-body').getBoundingClientRect();
         const n = width <= 720 ? 2 : width <= 1000 ? 3 : 4;
-        const expected = (Math.min(width, 1200) - (width <= 720 ? 32 : 40) - (n - 1) * (width <= 720 ? 12 : 18)) / n;
-        check(Math.abs(rect.width - expected) < 1, slug + ' uniform width');
+        const expected = (Math.min(page.documentElement.clientWidth, 1200) - (width <= 720 ? 32 : 40) - (n - 1) * (width <= 720 ? 12 : 18)) / n;
+        check(Math.abs(rect.width - expected) < 1, slug + ' uniform width ' + [rect.width, expected, page.documentElement.clientWidth]);
         check(Math.abs(rect.width - rect.height * 1.5) < 1 && style.transform === 'none', slug + ' 3:2 thumbnail');
         if (img.naturalWidth) {
           const ratio = img.naturalWidth / img.naturalHeight;
           const zoom = Math.max(ratio / 1.5, 1.5 / ratio);
           const protect = zoom > 1.125 || img.classList.contains('directory-card-image--rendering');
-          check(style.objectFit === (protect ? 'contain' : 'cover'), slug + ' zoom limit');
+          check(style.objectFit === (protect ? 'contain' : 'cover'), slug + ' zoom limit ' + [zoom, img.className]);
           if (protect && zoom > 1.005) check(card.classList.contains('thumbnail-backdrop'), slug + ' backdrop');
         }
         check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
@@ -404,10 +404,10 @@ async function exercisePortFrames(dark) {
         const ratio = img.naturalWidth / img.naturalHeight;
         const zoom = Math.max(ratio / 1.5, 1.5 / ratio);
         const protect = zoom > 1.125 || img.style.objectFit === 'contain';
-        const expected = (Math.min(width, 1200) - (width <= 720 ? 32 : 40) -
+        const expected = (Math.min(page.documentElement.clientWidth, 1200) - (width <= 720 ? 32 : 40) -
           (columns(width) - 1) * (width <= 720 ? 12 : 18)) / columns(width);
-        check(Math.abs(rect.width - expected) < 1 && Math.abs(rect.width - rect.height * 1.5) < 1, slug + ' uniform size');
-        check(win.getComputedStyle(img).objectFit === (protect ? 'contain' : 'cover'), slug + ' zoom limit');
+        check(Math.abs(rect.width - expected) < 1 && Math.abs(rect.width - rect.height * 1.5) < 1, slug + ' uniform size ' + [rect.width, rect.height, expected, page.documentElement.clientWidth]);
+        check(win.getComputedStyle(img).objectFit === (protect ? 'contain' : 'cover'), slug + ' zoom limit ' + [zoom, img.className]);
         if (protect && zoom > 1.005) check(img.parentElement.classList.contains('thumbnail-backdrop'), slug + ' backdrop');
       }
     }
