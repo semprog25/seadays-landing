@@ -272,7 +272,8 @@ async function exerciseShipCards(dark) {
         const expected = (Math.min(page.documentElement.clientWidth, 1200) - (width <= 720 ? 32 : 40) - (n - 1) * (width <= 720 ? 12 : 18)) / n;
         check(Math.abs(rect.width - expected) < 1, slug + ' uniform width ' + [rect.width, expected, page.documentElement.clientWidth]);
         check(Math.abs(rect.width - rect.height * 1.5) < 1 && style.transform === 'none', slug + ' 3:2 thumbnail');
-        check(style.objectFit === 'cover' && style.filter === 'none', slug + ' edge-to-edge ship photo');
+        const fit = slug === 'margaritaville-at-sea-beachcomber' ? 'contain' : 'cover';
+        check(style.objectFit === fit && style.filter === 'none', slug + ' expected photo fit ' + fit);
         check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
           Math.abs(rect.right - bounds.right) < 1 && Math.abs(rect.top - bounds.top) < 1 &&
           Math.abs(rect.bottom - body.top) < 1 && style.borderBottomLeftRadius === '0px' &&
@@ -286,7 +287,7 @@ async function exerciseShipCards(dark) {
 }
 
 for (const dark of [false, true]) {
-  test('All ship cards have edge-to-edge photos, six widths, ' + (dark ? 'dark' : 'light'), async () => {
+  test('All ship cards preserve their expected photo fit, six widths, ' + (dark ? 'dark' : 'light'), async () => {
     await runInChrome(site, exerciseShipCards, { dark });
   });
 }

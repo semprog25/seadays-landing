@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Beachcomber, 22 December 2026
+
+[Draft PR #230](https://github.com/semprog25/seadays-landing/pull/230) adds the [standalone guide](../ships/margaritaville-at-sea-beachcomber/index.html) for 9–16 January 2027. Keep Simo Räsänen’s full 2023 Costa Fortuna photograph and CC BY-SA 4.0 credit on the guide and directory card. The countdown targets the scheduled 18:30 Miami departure. Boarding closes at 14:30. Recheck both before release. Publication awaits owner approval.
+
 ## Seven Seas Prestige, 22 December 2026
 
 The [guide](../ships/seven-seas-prestige/index.html) remains a draft pending owner release. The website-only entry is separate from the app ship picker and roll calls. Directory, sitemap and cleanup use the standalone route. Keep the editorial page when the app adds the slug. The verified Roatán image depicts a port call. Only substitute a ship portrait after verifying identity and reuse rights. Review voyage timing before release. The proposed sitemap retains 171 existing URLs and adds Prestige once.
