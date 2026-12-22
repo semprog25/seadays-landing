@@ -6,6 +6,7 @@
  * Port pages also merge PublicPortGuide + public terminals + Viator CTA when available.
  */
 
+const { buildDecisionGuide, insertPortDecision, awaitingIndexReview } = require('./cruiseDecisionGuides');
 const { EDITORIAL_LINK_CSS } = require('./editorialLinkCss');
 const { getAnalyticsHeadHtml } = require('./analyticsSnippet');
 const { getFaviconHeadHtml } = require('./faviconHead');
@@ -684,6 +685,7 @@ function shipClassNounPhrase(ship) {
 function formatCapacityLabel(ship) {
   if (!Number.isFinite(ship.capacity)) return '';
   const n = Math.round(ship.capacity).toLocaleString('en-US');
+  if (ship.capacityBasis === 'published-occupancy') return `${n} (operator-listed occupancy)`;
   if (ship.capacityBasis === 'maximum') return `${n} (maximum)`;
   return `${n} (lower berth / double occupancy)`;
 }
@@ -1041,6 +1043,7 @@ function pickArticleImage(article) {
 }
 
 const PORT_JUMP_LABELS = {
+  'trip-decision': 'Return plan',
   'quick-facts': 'Quick facts',
   'guest-reviews': 'Guest reviews',
   'bookable-experiences': 'Experiences',
@@ -1433,6 +1436,7 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   const canonical = `${BASE_URL}/ships/${ship.slug}/`;
   const overviewText = publishableShipOverview(ship);
   const introParas = overviewText ? splitIntoParagraphs(overviewText) : [];
+  const decision = buildDecisionGuide(ship.slug, escapeHtml);
   const editorialOverview = buildShipEditorialOverview(ship);
   const shipClass = shipClassNounPhrase(ship);
   const title = `${ship.name} Cruise Ship Guide | ${ship.cruise_line}`;
@@ -1536,7 +1540,7 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   const highlightsHtml = whyBullets
     ? `<h2>Highlights</h2><ul>${whyBullets}</ul>`
     : '';
-  const robots = isShipDetailIndexable(ship) ? 'index, follow' : 'noindex, follow';
+  const robots = !awaitingIndexReview(ship.slug) && isShipDetailIndexable(ship) ? 'index, follow' : 'noindex, follow';
 
   return finishPublicCopyHtml(`<!DOCTYPE html>
 <html lang="en">
@@ -1576,7 +1580,7 @@ ${getFaviconHeadHtml()}
       <h1>${escapeHtml(h1)}</h1>
       <p class="lead">${escapeHtml(ship.cruise_line)} · ${escapeHtml(shipClass)}</p>
       ${visualPanel}
-      ${overviewHtml}
+      ${overviewHtml}${decision ? '\n      ' + decision : ''}
       <h2>Key facts</h2>
       <dl class="seo-keyfacts">
         ${buildShipKeyFactsHtml(ship)}
@@ -1716,7 +1720,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   const relatedShipLinks = shipPick
     .map((s) => `<li><a href="/ships/${escapeHtml(s.slug)}/">${escapeHtml(s.name)}</a> <span style="color:rgba(255,255,255,0.45)">(${escapeHtml(s.cruise_line)})</span></li>`)
     .join('');
-  const guideHtml = buildPhase1GuideHtml({
+  const baseGuideHtml = buildPhase1GuideHtml({
     port: {
       ...port,
       overviewText,
@@ -1736,6 +1740,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
       : `<section class="seo-cross-block" id="ships-calling" data-related="itinerary"><h2>Ships calling here</h2><ul class="seo-cross-list">${relatedShipLinks}</ul></section>`,
     buildPortRelatedReadingHtml(blogPick),
   ].filter(Boolean).join('\n');
+  const guideHtml = insertPortDecision(baseGuideHtml, port.slug, escapeHtml);
   const jumpNav = buildPortJumpNav(`${guideHtml}\n${relatedHtml}`);
 
   const omitDatasetOverviewForLd = usesPassengerEditorialLead(guide);
@@ -1812,7 +1817,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
     });
   }
   const callSummary = portCallsAsHomeport(port, terminals) ? 'Home port' : 'Port call';
-  const robots = isPortDetailIndexable(port, guide) ? 'index, follow' : 'noindex, follow';
+  const robots = !awaitingIndexReview(port.slug) && isPortDetailIndexable(port, guide) ? 'index, follow' : 'noindex, follow';
 
   return finishPublicCopyHtml(`<!DOCTYPE html>
 <html lang="en">
