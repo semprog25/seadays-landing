@@ -1029,7 +1029,6 @@ ${PORTS_DIRECTORY_EXTRA_CSS}
     ${getSiteFooterHtml()}
   </div>
   <script type="application/json" id="portsDirectoryCountryImages">${countryImagesJson}</script>
-  <script defer src="/assets/js/directory-thumbnails.js"></script>
   <script>(function(){var sf=document.getElementById('starfield');if(sf){for(var i=0;i<120;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sf.appendChild(s);}}})();</script>
   <script>${buildPortsDirectoryClientScript()}
   </script>

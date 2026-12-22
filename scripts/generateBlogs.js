@@ -2169,7 +2169,6 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
     </article>
     ${getSiteFooterHtml()}
   </div>
-  <script defer src="/assets/js/directory-thumbnails.js"></script>
   <script>(function(){var sf=document.getElementById('starfield');if(sf){for(var i=0;i<40;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sf.appendChild(s);}}})();</script>
   <script>${buildShipsDirectoryClientScriptSource()}</script>
   ${RUNTIME_GUARD_SCRIPT}
