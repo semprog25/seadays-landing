@@ -204,22 +204,28 @@ async function exerciseShipCards(dark) {
     check(cards.length === records.length && more.disabled, 'last page');
     // CI isolates the network. Load the production site's own assets from the
     // Pages build and check layout only for externally hosted photographs.
-    await Promise.all(cards.map(async (card, i) => {
+    document.body.dataset.result = 'waiting for directory images';
+    const localImages = [];
+    cards.forEach((card, i) => {
       const ship = records[i];
       check(card.pathname === '/ships/' + ship.slug + '/', ship.slug + ' link');
       const img = card.querySelector('img');
       if (!ship.imgUrl) return;
       check(img && img.getAttribute('src') === ship.imgUrl, ship.slug + ' image');
-      const url = new URL(ship.imgUrl, 'https://seadays.app');
-      if (url.origin === 'https://seadays.app') {
-        if (img.src !== frame.location.origin + url.pathname) img.src = url.pathname;
-        img.loading = 'eager';
-        await img.decode().catch(() => { throw new Error(ship.slug + ' could not decode'); });
-        check(img.naturalWidth && img.getAttribute('src') === url.pathname, ship.slug + ' loaded');
-      }
       const credit = ship.renderingCredit || (ship.photoCredit ? 'Photo by ' + ship.photoCredit : '');
       check((card.querySelector('.directory-photo-credit')?.textContent || '') === credit, ship.slug + ' credit');
-    }));
+      const url = new URL(ship.imgUrl, 'https://seadays.app');
+      if (url.origin !== 'https://seadays.app') return;
+      // Use load events here. Offscreen decode promises may outlive --dump-dom.
+      localImages.push(new Promise((resolve, reject) => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', () => reject(new Error(ship.slug + ' load failed')), { once: true });
+        img.loading = 'eager';
+        if (img.src !== frame.location.origin + url.pathname) img.src = url.pathname;
+        if (img.complete && img.naturalWidth) resolve();
+      }).then(() => check(img.naturalWidth && img.getAttribute('src') === url.pathname, ship.slug + ' loaded')));
+    });
+    await Promise.all(localImages);
     for (const width of [320, 390, 497, 768, 1024, 1440]) {
       iframe.width = width;
       check(frame.innerWidth === width && frame.matchMedia('(prefers-color-scheme: dark)').matches === dark, 'viewport and theme');
