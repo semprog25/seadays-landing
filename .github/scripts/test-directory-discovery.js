@@ -413,3 +413,76 @@ for (const dark of [false, true]) {
     await runInChrome(site, exercisePortFrames, { dark });
   });
 }
+
+test('Ship guide photo, attribution and passenger advice match the ship route', () => {
+  const fs = require('node:fs');
+  const assert = require('node:assert/strict');
+  const { buildShipPlanner } = require('../../scripts/lib/seoShipPortPages');
+  const seen = new Set();
+  for (const { ships } of require('../../scripts/lib/shipPassengerTips.json')) {
+    for (const slug of ships) {
+      assert(!seen.has(slug), slug);
+      seen.add(slug);
+      const html = fs.readFileSync(path.join(site, 'ships', slug, 'index.html'), 'utf8');
+      const panel = html.match(/<section class="ship-planner"[\s\S]*?<\/section>/)?.[0];
+      assert(panel && !html.includes('class="seo-visual-art"'), slug);
+      const name = JSON.parse([...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+        .find(m => JSON.parse(m[1])['@type'] === 'WebPage')[1]).about.name;
+      const photo = panel.match(/<figure class="seo-hero">[\s\S]*?<\/figure>/)?.[0];
+      assert(photo && html.split('class="seo-hero-img"').length === 2, slug);
+      if (slug !== 'pacific-encounter') assert(photo.includes('<figcaption>'), slug);
+      assert.equal(panel, buildShipPlanner(slug, name, photo), slug);
+      assert.equal(panel.split('<li>').length, 3, slug);
+      assert(!panel.includes('undefined') && !panel.includes('[VERIFY'), slug);
+    }
+  }
+  assert(!seen.has('seven-seas-prestige'));
+});
+
+async function exerciseShipAdvice(dark) {
+  const iframe = document.createElement('iframe');
+  iframe.height = 844;
+  document.body.append(iframe);
+  try {
+    for (const slug of ['aidablu', 'icon-of-the-seas', 'carnival-breeze', 'pacific-encounter', 'independence-of-the-seas']) {
+      const check = (ok, label) => { if (!ok) throw new Error(slug + ' ' + iframe.width + ' ' + label); };
+      await new Promise(resolve => {
+        iframe.addEventListener('load', resolve, { once: true });
+        iframe.src = '/ships/' + slug + '/';
+      });
+      const doc = iframe.contentDocument;
+      const panel = doc.querySelector('.ship-planner');
+      const photo = panel.querySelector('img');
+      // CI has no external network. Map absolute SeaDays asset URLs onto this Pages build.
+      if (photo.src.startsWith('https://seadays.app/')) {
+        photo.src = new URL(photo.src).pathname;
+        await new Promise((resolve, reject) => {
+          photo.onload = resolve;
+          photo.onerror = () => reject(new Error(slug + ' local photo'));
+          if (photo.complete && photo.naturalWidth) resolve();
+        });
+      }
+      const win = iframe.contentWindow;
+      check(win.matchMedia('(prefers-color-scheme: dark)').matches === dark, 'theme');
+      for (const width of [320, 390, 640, 641, 768, 1440]) {
+        iframe.width = width;
+        const [left, right] = Array.from(panel.querySelectorAll('li'), el => el.getBoundingClientRect());
+        const img = photo.getBoundingClientRect();
+        check(img.width && img.height && win.getComputedStyle(photo).objectFit === 'contain', 'photo fit');
+        check(Math.abs(img.width - img.height * photo.naturalWidth / photo.naturalHeight) < 1, 'photo ratio');
+        check(doc.documentElement.scrollWidth <= width && panel.scrollWidth <= panel.clientWidth + 1, 'overflow');
+        check(img.bottom <= left.top, 'photo placement');
+        check(width <= 640 ? right.top >= left.bottom : right.left >= left.right, 'tips layout');
+        check(panel.querySelector('.ship-references a').getBoundingClientRect().top >= right.bottom, 'sources');
+      }
+    }
+    document.body.dataset.result = 'passed';
+  } catch (error) {
+    document.body.dataset.result = error.message;
+  }
+}
+for (const dark of [false, true]) {
+  test('Ship advice, six widths in Chrome, ' + (dark ? 'dark' : 'light'), async () => {
+    await runInChrome(site, exerciseShipAdvice, { dark });
+  });
+}

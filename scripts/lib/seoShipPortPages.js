@@ -1097,29 +1097,10 @@ function buildPortRelatedReadingHtml(articles) {
     : '';
 }
 
-function buildFunVisualPanel(kind, entity, relatedArticles) {
-  const firstArticle = relatedArticles.find((a) => pickArticleImage(a));
-  const articleImg = firstArticle ? pickArticleImage(firstArticle) : '';
-  const skipArticleThumb =
-    kind === 'ship' &&
-    Boolean(String(entity?.image_url || entity?.directoryImageUrl || entity?.verifiedHeroGuide?.url || '').trim());
-  const label = kind === 'ship' ? 'Ship planning snapshot' : 'Port day snapshot';
-  const title = kind === 'ship'
-    ? `${entity.name} at a glance`
-    : `${entity.name} shore-day mood`;
-  const statOne = kind === 'ship' ? entity.cruise_line : (entity.country || entity.region || 'Cruise port');
-  const statTwo = kind === 'ship' ? (entity.shipClass || 'Cruise ship') : (entity.region || 'Shore day');
-  const visual = articleImg && !skipArticleThumb
-    ? `<img class="seo-visual-img" src="${escapeHtml(articleImg)}" alt="${escapeHtml(title)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://auth.seadays.app/storage/v1/object/public/SeadaysPublic/Websitehomebucket/Cruise%20planner.jpg'">`
-    : `<div class="seo-visual-art"><span></span><span></span><span></span></div>`;
-  return `<section class="seo-visual-panel" aria-label="${escapeHtml(label)}">
-    ${visual}
-    <div class="seo-visual-copy">
-      <p>${escapeHtml(label)}</p>
-      <strong>${escapeHtml(title)}</strong>
-      <div class="seo-visual-pills"><span>${escapeHtml(statOne)}</span><span>${escapeHtml(statTwo)}</span><span>SeaDays guide</span></div>
-    </div>
-  </section>`;
+const { buildShipPlanner: renderShipPlanner } = require('./shipPlanner');
+
+function buildShipPlanner(slug, name, hero) {
+  return renderShipPlanner(slug, name, hero, escapeHtml);
 }
 
 function isGenericShipMetaDescription(text) {
@@ -1448,7 +1429,6 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   const shipPick = relatedShips.slice(0, 6);
   const portPick = relatedPorts.slice(0, 5);
   const blogPick = blogArticles.slice(0, 6);
-  const visualPanel = buildFunVisualPanel('ship', ship, blogPick);
 
   const relatedShipLinks = shipPick
     .map((s) => `<li><a href="/ships/${escapeHtml(s.slug)}/">${escapeHtml(s.name)} cruise ship guide</a></li>`)
@@ -1572,10 +1552,9 @@ ${getFaviconHeadHtml()}
     ${buildDirectoryHeaderNav()}
     <main class="seo-detail container">
       ${buildShipBreadcrumbsHtml(ship)}
-      ${heroBlock}
       <h1>${escapeHtml(h1)}</h1>
       <p class="lead">${escapeHtml(ship.cruise_line)} · ${escapeHtml(shipClass)}</p>
-      ${visualPanel}
+      ${buildShipPlanner(ship.slug, ship.name, heroBlock)}
       ${overviewHtml}
       <h2>Key facts</h2>
       <dl class="seo-keyfacts">
@@ -1867,6 +1846,7 @@ module.exports = {
   buildSeoShipRecords,
   buildSeoPortRecords,
   buildShipDetailHtml,
+  buildShipPlanner,
   buildShipEditorialOverview,
   buildPortDetailHtml,
   pickRelatedShips,
