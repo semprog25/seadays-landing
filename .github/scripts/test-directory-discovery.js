@@ -157,7 +157,8 @@ async function exercisePrestige(expectedDark) {
       const rect = rendering.getBoundingClientRect();
       check(frame.innerWidth === width && frame.matchMedia('(prefers-color-scheme: dark)').matches === expectedDark, 'directory viewport and theme');
       check(frame.getComputedStyle(rendering).objectFit === 'contain', 'rendering fit');
-      check(rect.width > 0 && Math.abs(rect.width - rect.height * 4 / 3) < 1, 'full 4:3 rendering');
+      check(rect.width > 0 && Math.abs(rect.width - rect.height * 1.5) < 1 &&
+        rendering.parentElement.classList.contains('thumbnail-backdrop'), 'full 4:3 rendering in 3:2 space');
       check(rect.left >= 0 && rect.right <= width && rect.left >= bounds.left && rect.right <= bounds.right &&
         rect.top >= bounds.top && rect.bottom <= bounds.bottom, 'rendering within card and viewport');
     }
@@ -240,12 +241,16 @@ async function exerciseShipCards(dark) {
         const rect = img.getBoundingClientRect();
         const style = frame.getComputedStyle(img);
         const body = card.querySelector('.directory-card-body').getBoundingClientRect();
-        const protectedPhoto = img.matches('.directory-card-image--owner-reviewed, .directory-card-image--rendering');
-        check(style.objectFit === (protectedPhoto ? 'contain' : 'cover') && style.transform === 'none', slug + ' fit');
-        if (protectedPhoto && img.naturalWidth) {
-          check(Math.abs(rect.width - rect.height * img.naturalWidth / img.naturalHeight) < 1, slug + ' composition');
-        } else if (!protectedPhoto) {
-          check(Math.abs(rect.width - rect.height * 1.6) < 1, slug + ' original ratio');
+        const n = width <= 720 ? 2 : width <= 1000 ? 3 : 4;
+        const expected = (Math.min(width, 1200) - (width <= 720 ? 32 : 40) - (n - 1) * (width <= 720 ? 12 : 18)) / n;
+        check(Math.abs(rect.width - expected) < 1, slug + ' uniform width');
+        check(Math.abs(rect.width - rect.height * 1.5) < 1 && style.transform === 'none', slug + ' 3:2 thumbnail');
+        if (img.naturalWidth) {
+          const ratio = img.naturalWidth / img.naturalHeight;
+          const zoom = Math.max(ratio / 1.5, 1.5 / ratio);
+          const protect = zoom > 1.125 || img.classList.contains('directory-card-image--rendering');
+          check(style.objectFit === (protect ? 'contain' : 'cover'), slug + ' zoom limit');
+          if (protect && zoom > 1.005) check(card.classList.contains('thumbnail-backdrop'), slug + ' backdrop');
         }
         check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
           Math.abs(rect.right - bounds.right) < 1 && Math.abs(rect.top - bounds.top) < 1 &&
@@ -339,12 +344,37 @@ async function exercisePortFrames(dark) {
         parseFloat(win.getComputedStyle(card).borderTopLeftRadius) >= 14, label + ' flush photo');
       return rect;
     };
+    const browse = page.getElementById('regionBrowse');
+    const toggle = page.getElementById('regionExpandToggle');
+    const columns = width => width <= 720 ? 2 : width <= 1000 ? 3 : 4;
     for (const width of widths) {
       iframe.width = width;
-      for (const img of page.querySelectorAll('.region-card img')) {
-        checkEdges(img.closest('.region-card'), img, img.alt);
+      const regions = Array.from(browse.querySelectorAll('.region-card'));
+      const area = browse.getBoundingClientRect();
+      const rows = new Set(regions.map(card => card.offsetTop));
+      check(rows.size === 2 && browse.scrollWidth > browse.clientWidth, 'two scrollable region rows');
+      const visible = regions.filter(card => {
+        const rect = card.getBoundingClientRect();
+        return rect.left >= area.left - 1 && rect.right <= area.right + 1;
+      });
+      check(visible.length === 2 * columns(width), 'visible regions ' + visible.length);
+      for (const img of browse.querySelectorAll('.region-card img')) {
+        const rect = checkEdges(img.closest('.region-card'), img, img.alt);
+        check(Math.abs(rect.width - rect.height * 1.5) < 1, 'region ratio');
       }
     }
+    toggle.click();
+    check(toggle.getAttribute('aria-expanded') === 'true' && browse.scrollWidth <= browse.clientWidth + 1, 'expand regions');
+    toggle.click();
+    check(toggle.getAttribute('aria-expanded') === 'false', 'collapse regions');
+    browse.querySelector('.region-card').click();
+    const countries = page.querySelectorAll('.country-card img');
+    check(countries.length, 'country drill-down');
+    for (const img of countries) {
+      const rect = checkEdges(img.closest('.country-card'), img, 'country');
+      check(Math.abs(rect.width - rect.height * 1.5) < 1, 'country ratio');
+    }
+    page.getElementById('directoryBack').click();
     // Expose all paginated cards in this test frame only. Discovery is exercised separately.
     page.getElementById('directoryPortsWrap').hidden = false;
     const cards = Array.from(page.querySelectorAll('#directoryGrid .directory-card'));
@@ -371,12 +401,14 @@ async function exercisePortFrames(dark) {
         const rect = checkEdges(card, img, slug);
         const body = card.querySelector('.directory-card-body').getBoundingClientRect();
         check(Math.abs(rect.bottom - body.top) <= 1 && card.scrollWidth <= card.clientWidth, slug + ' caption');
-        if (img.style.objectFit === 'contain') {
-          check(Math.abs(rect.width - rect.height * img.naturalWidth / img.naturalHeight) < 1, slug + ' composition');
-        } else {
-          check(win.getComputedStyle(img).objectFit === 'cover' && Math.abs(rect.width - rect.height * 1.6) < 1,
-            slug + ' original ratio');
-        }
+        const ratio = img.naturalWidth / img.naturalHeight;
+        const zoom = Math.max(ratio / 1.5, 1.5 / ratio);
+        const protect = zoom > 1.125 || img.style.objectFit === 'contain';
+        const expected = (Math.min(width, 1200) - (width <= 720 ? 32 : 40) -
+          (columns(width) - 1) * (width <= 720 ? 12 : 18)) / columns(width);
+        check(Math.abs(rect.width - expected) < 1 && Math.abs(rect.width - rect.height * 1.5) < 1, slug + ' uniform size');
+        check(win.getComputedStyle(img).objectFit === (protect ? 'contain' : 'cover'), slug + ' zoom limit');
+        if (protect && zoom > 1.005) check(img.parentElement.classList.contains('thumbnail-backdrop'), slug + ' backdrop');
       }
     }
     document.body.dataset.result = 'passed';

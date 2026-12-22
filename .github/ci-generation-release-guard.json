@@ -1,9 +1,13 @@
 {
-  "profile": "ships-directory-full-frame",
+  "profile": "directory-thumbnail-layout",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
     ".github/scripts/test-directory-discovery.js",
+    "assets/css/site-shell.css",
+    "assets/js/directory-thumbnails.js",
+    "ports/index.html",
     "scripts/generateBlogs.js",
+    "scripts/lib/portsDirectoryIndex.js",
     "ships/index.html"
   ]
 }
