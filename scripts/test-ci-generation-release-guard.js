@@ -179,6 +179,18 @@ test('complete committed ship photography release skips push generation', () => 
   });
 });
 
+test('an unchanged JPEG can ship with the same exact photo release checks', () => {
+  withCommittedShipPhotoRelease((dir) => {
+    const jpeg = SHIP_PHOTO.replace(/\.webp$/, '.jpg');
+    const manifest = path.join(dir, SHIP_PHOTO_MANIFEST);
+    fs.renameSync(path.join(dir, SHIP_PHOTO), path.join(dir, jpeg));
+    fs.writeFileSync(manifest, fs.readFileSync(manifest, 'utf8').replace(SHIP_PHOTO, jpeg));
+    const files = SHIP_PHOTO_RELEASE.map(file => file === SHIP_PHOTO ? jpeg : file);
+    assert.strictEqual(evaluatePushReleaseGuard(files, { repoRoot: dir })?.action, 'suppress');
+    assert.strictEqual(evaluatePushReleaseGuard(SHIP_PHOTO_RELEASE, { repoRoot: dir }), null);
+  });
+});
+
 test('ship photography suppression requires all committed outputs and rejects mixed scope', () => {
   withCommittedShipPhotoRelease((dir) => {
     const check = (files) => evaluatePushReleaseGuard(files, { repoRoot: dir });
