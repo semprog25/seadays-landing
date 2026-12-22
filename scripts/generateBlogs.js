@@ -2026,6 +2026,8 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
 .ships-filter-stack { display: flex; flex-direction: column; gap: 12px; }
 .ships-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ships-filter-row--meta { justify-content: space-between; gap: 12px; }
+.directory-card-body .ship-state { align-self: flex-start; padding: 5px 10px; border-radius: 999px; font-size: 12px; line-height: 1.4; font-weight: 700; background: rgba(255,73,109,.13); color: #ff9aaf; }
+@media (max-width: 480px) { .ships-filter-row > .pill { font-size: 13px; padding: 11px 10px; } }
 .ships-popular-lines-wrap { position: relative; flex: 1 1 auto; min-width: 0; max-width: 100%; }
 .ships-popular-lines-wrap::after { content: \"\"; position: absolute; top: 0; right: 0; bottom: 0; width: 32px; pointer-events: none; background: linear-gradient(to left, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.45) 45%, transparent 100%); }
 .ships-popular-lines { display: flex; flex: 1 1 auto; gap: 8px; overflow-x: auto; padding-bottom: 2px; padding-right: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
@@ -2123,6 +2125,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       <div class="ships-filter-stack">
         <div class="ships-filter-row">
           <button type="button" class="pill pill--reset" id="shipsReset" aria-pressed="true">All ships</button>
+          <button type="button" class="pill" id="shipsNew" aria-pressed="false">New &amp; coming soon</button>
           <div class="ships-popular-lines-wrap">
           <div class="ships-popular-lines" id="popularLinePills" role="group" aria-label="Popular cruise lines">
             ${popularLineButtons}
