@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Seven Seas Prestige, 22 December 2026
+
+The standalone [ship guide](../ships/seven-seas-prestige/index.html) and one sitemap addition await independent review. The guide uses the verified West Bay photo, the PRT261228 timetable and a general app link. The existing 171 URLs and all prior publication decisions are unchanged. Scheduled disk discovery retains the guide. A ship-dataset rebuild would omit its URL until the catalogue includes it, so the existing sitemap guard rejects that change. Keep orphan cleanup off. No deployment or indexing request.
+
 ## WEBSITE-SEO-02, 14 December 2026
 
 [PR208 production verification](https://github.com/semprog25/seadays-landing/pull/208#issuecomment-7695443633) confirmed the exact approved Pages tree and 103 live responses. All 49 repaired Article text fields, 171 sitemap URLs and 86 placements matched. The serving hold and disabled CMP were verified.
