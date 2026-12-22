@@ -144,7 +144,23 @@ async function exercisePrestige(expectedDark) {
       }
     }
     const directory = await open('/ships/?q=Prestige');
-    check(directory.querySelector('#directoryGrid a[data-item="seven-seas-prestige"]')?.pathname === route, 'directory result');
+    const card = directory.querySelector('#directoryGrid a[data-item="seven-seas-prestige"]');
+    check(card?.pathname === route, 'directory result');
+    const rendering = card.querySelector('img');
+    check(rendering?.complete && rendering.naturalWidth === 800 && rendering.naturalHeight === 600, 'RSSC rendering loaded');
+    check(rendering.alt.includes('rendering') && !card.hasAttribute('data-verified-photo'), 'rendering label');
+    check(card.querySelector('.directory-photo-credit')?.textContent === 'Artist’s rendering ©RSSC', 'rendering credit');
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      iframe.width = width;
+      const frame = iframe.contentWindow;
+      const bounds = card.getBoundingClientRect();
+      const rect = rendering.getBoundingClientRect();
+      check(frame.innerWidth === width && frame.matchMedia('(prefers-color-scheme: dark)').matches === expectedDark, 'directory viewport and theme');
+      check(frame.getComputedStyle(rendering).objectFit === 'contain', 'rendering fit');
+      check(rect.width > 0 && Math.abs(rect.width - rect.height * 4 / 3) < 1, 'full 4:3 rendering');
+      check(rect.left >= 0 && rect.right <= width && rect.left >= bounds.left && rect.right <= bounds.right &&
+        rect.top >= bounds.top && rect.bottom <= bounds.bottom, 'rendering within card and viewport');
+    }
     const rollCalls = await open('/cruise-roll-calls/');
     check(rollCalls.querySelector('.related-links a[href="' + route + '"]'), 'related guide');
     document.body.dataset.result = 'passed';

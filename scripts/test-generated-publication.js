@@ -258,7 +258,16 @@ test('the standalone Prestige guide survives catalogue discovery, app overlap an
   const html = buildShipsIndexHtml({ ships, articles: [], featuredGuideCardsHtml: '' });
   for (const index of [html, read('ships/index.html')]) {
     const cards = JSON.parse(index.match(/id="shipsDirectoryCatalog">(.+?)<\/script>/)[1]);
-    assert.deepEqual(cards.filter(c => c.slug === slug).map(c => c.line), ['Regent Seven Seas Cruises']);
+    const matches = cards.filter(c => c.slug === slug);
+    assert.equal(matches.length, 1);
+    const card = matches[0];
+    assert.equal(card.line, 'Regent Seven Seas Cruises');
+    assert.equal(card.imgUrl, '/assets/img/ships-directory/ships/seven-seas-prestige/rssc-water-1-800.webp');
+    assert.ok(read(file).includes(card.imgUrl + ' 800w'));
+    assert.ok(fs.existsSync(path.join(root, card.imgUrl)));
+    assert.equal(card.renderingCredit, 'Artist’s rendering ©RSSC');
+    assert.ok(card.imgAlt.includes('Seven Seas Prestige') && read(file).includes(card.imgAlt));
+    assert.ok(!card.photoCredit);
     assert.equal(index.split('href="/ships/' + slug + '/"').length, 2);
   }
   fs.writeFileSync(target, '<meta name="robots" content="noindex, follow">');
