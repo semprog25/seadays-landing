@@ -2,7 +2,7 @@
 
 ## Seven Seas Prestige, 22 December 2026
 
-The standalone [ship guide](../ships/seven-seas-prestige/index.html) and one sitemap addition await independent review. The guide uses the verified West Bay photo, the PRT261228 timetable and a general app link. The existing 171 URLs and all prior publication decisions are unchanged. Scheduled disk discovery retains the guide. A ship-dataset rebuild would omit its URL until the catalogue includes it, so the existing sitemap guard rejects that change. Keep orphan cleanup off. No deployment or indexing request.
+The standalone [ship guide](../ships/seven-seas-prestige/index.html) and one sitemap addition await independent review. The guide uses the verified West Bay photo, the PRT261228 timetable and a general app link. The existing 171 URLs and all prior publication decisions are unchanged. The planner regression now checks 172 URLs and exactly one Prestige entry. Scheduled disk discovery retains the guide. A ship-dataset rebuild would omit its URL until the catalogue includes it, so the existing sitemap guard rejects that change. Keep orphan cleanup off. No deployment or indexing request.
 
 ## WEBSITE-SEO-02, 14 December 2026
 
