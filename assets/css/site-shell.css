@@ -630,7 +630,8 @@ main > .seadays-contextual-cta a:focus-visible {
 }
 :is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo img.directory-card-image,
 .ports-directory-v2 :is(.region-card-media, .country-card-media) > img {
-  grid-area: 1 / 1;
+  /* Explicit end lines keep absolute images inside the first grid cell. */
+  grid-area: 1 / 1 / 2 / 2;
   position: absolute;
   inset: 0;
   margin: auto;

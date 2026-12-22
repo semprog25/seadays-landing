@@ -246,7 +246,7 @@ async function exerciseShipCards(dark) {
         check(style.objectFit === 'contain' && style.transform === 'none', slug + ' crop or zoom');
         check(rect.width > 0 && rect.height > 0 && rect.left >= bounds.left + 8 && rect.right <= bounds.right - 8 &&
           rect.top >= bounds.top + 8 && rect.bottom <= card.querySelector('.directory-card-body').getBoundingClientRect().top + 1,
-          slug + ' frame');
+          slug + ' frame ' + [rect.x - bounds.x, rect.y - bounds.y, rect.width, rect.height, bounds.width, bounds.height].join(','));
       }
     }
     document.body.dataset.result = 'passed';
@@ -271,7 +271,10 @@ test('Photo guides use the shared frame stylesheet', () => {
       const file = path.join(root, entry.name, 'index.html');
       if (!entry.isDirectory() || !fs.existsSync(file)) continue;
       const html = fs.readFileSync(file, 'utf8');
-      if (!/<img [^>]*class="seo-hero-img/.test(html)) continue;
+      if (!/<img [^>]*class="seo-hero-img/.test(html)) {
+        if (section === 'ports' && html.includes('site-shell.css')) console.log('No hero: ' + entry.name);
+        continue;
+      }
       assert.ok(html.includes('/assets/css/site-shell.css'), entry.name);
       assert.ok(html.includes('class="seo-detail'), entry.name);
       count++;
@@ -348,7 +351,7 @@ async function exercisePortFrames(dark) {
         const rect = checkPhoto(card.querySelector('img'), slug);
         const body = card.querySelector('.directory-card-body').getBoundingClientRect();
         check(rect.left >= bounds.left + 8 && rect.right <= bounds.right - 8 && rect.top >= bounds.top + 8 &&
-          rect.bottom <= body.top + 1 && card.scrollWidth <= card.clientWidth, slug + ' frame');
+          rect.bottom <= body.top + 1 && card.scrollWidth <= card.clientWidth, slug + ' frame ' + [rect.x - bounds.x, rect.y - bounds.y, rect.width, rect.height, bounds.width, bounds.height].join(','));
         check(Math.abs(body.top - bounds.top - 9 - (bounds.width - 18) * 2 / 3) < 1, slug + ' alignment');
       }
     }
