@@ -116,7 +116,17 @@ const beachcomber = Object.freeze({
     directoryCredit: 'Simo Räsänen · CC BY-SA 4.0 · Costa Fortuna, 2023 (before refit)',
   },
 });
-const websiteGuides = [prestige, beachcomber];
+const triestePhoto = '/assets/img/ports-directory/ports/trieste-italy/reviewed-destination.webp';
+const aura = Object.freeze({
+  slug: 'norwegian-aura', name: 'Norwegian Aura', cruise_line: 'Norwegian Cruise Line',
+  directoryImageUrl: triestePhoto,
+  verifiedHeroGuide: {
+    approvedShipPhotoPath: triestePhoto,
+    alt: 'Piazza Unità d’Italia in Trieste, the departure city for Norwegian Aura’s first cruise',
+    directoryCredit: 'Joergsam · CC BY-SA 4.0 · Trieste, departure city',
+  },
+});
+const websiteGuides = [prestige, beachcomber, aura];
 
 function generatedShips(ships) {
   return ships.filter(ship => !websiteGuides.some(guide => guide.slug === ship.slug));
@@ -2083,7 +2093,8 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
   height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #101012;
 }
 .directory-card-image--rendering { aspect-ratio: 4 / 3; }
-#directoryGrid [data-item="margaritaville-at-sea-beachcomber"] img.directory-card-image { object-fit: contain !important; }
+#directoryGrid [data-item="margaritaville-at-sea-beachcomber"] img.directory-card-image,
+#directoryGrid [data-item="norwegian-aura"] img.directory-card-image { object-fit: contain !important; }
 .directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-wrap: anywhere; }
 img.directory-card-image.img-loading { transform: none; filter: none; }
 img.img-loading { filter: blur(8px); transform: scale(1.03); }

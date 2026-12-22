@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Norwegian Aura, 22 December 2026
+
+Private [website guide](../ships/norwegian-aura/index.html) awaiting approval. The revised inaugural departs Trieste on 2 May 2027 at a scheduled 20:00 CEST. Recheck NCL and the daily timetable at release. The full Joergsam CC BY-SA 4.0 photo shows the departure city. Keep this route separate from generated app records and preserve the 295 existing directory entries and 173 sitemap URLs. No verified app sailing match.
+
 ## Beachcomber, 22 December 2026
 
 [Draft PR #230](https://github.com/semprog25/seadays-landing/pull/230) adds the [standalone guide](../ships/margaritaville-at-sea-beachcomber/index.html) for 9–16 January 2027. Keep Simo Räsänen’s full 2023 Costa Fortuna photograph and CC BY-SA 4.0 credit on the guide and directory card. The countdown targets the scheduled 18:30 Miami departure. Boarding closes at 14:30. Recheck both before release. Publication awaits owner approval.
