@@ -126,7 +126,17 @@ const aura = Object.freeze({
     directoryCredit: 'Joergsam · CC BY-SA 4.0 · Trieste, departure city',
   },
 });
-const websiteGuides = [prestige, beachcomber, aura];
+const southamptonPhoto = '/assets/img/ports-directory/ports/southampton-united-kingdom/destination-exterior-batch01r2-unsplash-da2971caee3b.webp';
+const festivale = Object.freeze({
+  slug: 'carnival-festivale', name: 'Carnival Festivale', cruise_line: 'Carnival Cruise Line',
+  directoryImageUrl: southamptonPhoto,
+  verifiedHeroGuide: {
+    approvedShipPhotoPath: southamptonPhoto,
+    alt: 'Marina and waterfront apartments in Southampton, departure city for Carnival Festivale',
+    directoryCredit: 'Colin Osborne · Unsplash · Southampton, departure city',
+  },
+});
+const websiteGuides = [prestige, beachcomber, aura, festivale];
 
 function generatedShips(ships) {
   return ships.filter(ship => !websiteGuides.some(guide => guide.slug === ship.slug));
@@ -2094,7 +2104,8 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
 }
 .directory-card-image--rendering { aspect-ratio: 4 / 3; }
 #directoryGrid [data-item="margaritaville-at-sea-beachcomber"] img.directory-card-image,
-#directoryGrid [data-item="norwegian-aura"] img.directory-card-image { object-fit: contain !important; }
+#directoryGrid [data-item="norwegian-aura"] img.directory-card-image,
+#directoryGrid [data-item="carnival-festivale"] img.directory-card-image { object-fit: contain !important; }
 .directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-wrap: anywhere; }
 img.directory-card-image.img-loading { transform: none; filter: none; }
 img.img-loading { filter: blur(8px); transform: scale(1.03); }
