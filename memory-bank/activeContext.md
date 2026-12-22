@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Carnival Festivale, 22 December 2026
+
+Private [website guide](../ships/carnival-festivale/index.html) for independent review. Keep Colin Osborne’s [Southampton photograph](https://unsplash.com/photos/a-marina-filled-with-lots-of-boats-next-to-tall-buildings-7w4nbbYLJKY) in full under the [Unsplash License](https://unsplash.com/license). No reuse grant verified for the ship’s float-out photo. Recheck the [operator schedule](https://www.carnival.com/itinerary/15-day-transatlantic-cruise/london/festivale/15-days/jt3?sailDate=05022027) before release. Southampton departure is 2 May 2027 at 17:00 BST. Carnival’s current itinerary and the Canaveral Port Authority support 17 May arrival despite the original announcement naming 16 May. The 19 May Bahamas cruise is separate. Keep the general app link and require operator confirmation before changing service status.
+
 ## Norwegian Aura, 22 December 2026
 
 Private [website guide](../ships/norwegian-aura/index.html) awaiting approval. The revised inaugural departs Trieste on 2 May 2027 at a scheduled 20:00 CEST. Recheck NCL and the daily timetable at release. The full Joergsam CC BY-SA 4.0 photo shows the departure city. Keep this route separate from generated app records and preserve the 295 existing directory entries and 173 sitemap URLs. No verified app sailing match.

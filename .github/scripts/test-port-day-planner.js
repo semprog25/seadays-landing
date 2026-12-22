@@ -137,7 +137,9 @@ test('Meet Saili and the planner stay ad free, existing guide anchors resolve an
   const stale = html.replace(/<meta name="apple-itunes-app"[^>]+>/, getAnalyticsHeadHtml());
   assert.doesNotMatch(injectAnalyticsHead(stale, relative), tags);
   const sitemap = read('sitemap.xml');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 174);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 175);
+  assert.equal(new Set(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])).size, 175);
+  assert.equal(sitemap.split('<loc>https://seadays.app/ships/carnival-festivale/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/norwegian-aura/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/margaritaville-at-sea-beachcomber/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/seven-seas-prestige/</loc>').length - 1, 1);

@@ -272,7 +272,7 @@ async function exerciseShipCards(dark) {
         const expected = (Math.min(page.documentElement.clientWidth, 1200) - (width <= 720 ? 32 : 40) - (n - 1) * (width <= 720 ? 12 : 18)) / n;
         check(Math.abs(rect.width - expected) < 1, slug + ' uniform width ' + [rect.width, expected, page.documentElement.clientWidth]);
         check(Math.abs(rect.width - rect.height * 1.5) < 1 && style.transform === 'none', slug + ' 3:2 thumbnail');
-        const fit = ['margaritaville-at-sea-beachcomber', 'norwegian-aura'].includes(slug) ? 'contain' : 'cover';
+        const fit = ['margaritaville-at-sea-beachcomber', 'norwegian-aura', 'carnival-festivale'].includes(slug) ? 'contain' : 'cover';
         check(style.objectFit === fit && style.filter === 'none', slug + ' expected photo fit ' + fit);
         check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
           Math.abs(rect.right - bounds.right) < 1 && Math.abs(rect.top - bounds.top) < 1 &&
@@ -673,5 +673,86 @@ async function exerciseAura(dark) {
 for (const dark of [false, true]) {
   test('Norwegian Aura directory and guide in Chrome, ' + (dark ? 'dark' : 'light'), async () => {
     await runInChrome(site, exerciseAura, { dark });
+  });
+}
+
+test('Festivale keeps one website guide, including during catalogue cleanup', t => {
+  const assert = require('node:assert/strict');
+  const fs = require('node:fs');
+  const { render, records } = require('../../scripts/lib/shipLifecycle');
+  const { generatedShips, directoryShips, removeOrphanShipPortDirectories } = require('../../scripts/generateBlogs');
+  const slug = 'carnival-festivale';
+  const page = fs.readFileSync(path.join(site, 'ships', slug, 'index.html'), 'utf8');
+  for (const [part, html] of Object.entries(render(slug))) {
+    assert(page.includes('<!-- lifecycle:' + part + ' -->' + html + '<!-- /lifecycle:' + part + ' -->'), part);
+  }
+  const { departure, rows, source } = records[slug].preview;
+  assert.equal(new Date(departure).toISOString(), '2027-05-02T16:00:00.000Z');
+  assert.equal(source, 'https://www.carnival.com/itinerary/15-day-transatlantic-cruise/london/festivale/15-days/jt3?sailDate=05022027');
+  assert.equal(rows.length, 16);
+  assert.equal(rows.filter(row => row[1] === 'At sea').length, 9);
+  assert.deepEqual(rows.slice(7, 13).map(row => row[1]), Array(6).fill('At sea'));
+  assert.deepEqual(rows.filter(row => row[1] !== 'At sea').map(row => row[1]),
+    ['Departs 17:00', '08:00–17:00', '07:00–16:00', '07:00–16:00', '08:00–17:30', '09:00–17:00', 'Arrives 08:00']);
+  assert(page.includes('datetime="2027-05-17"'));
+  assert.match(page, /Colin Osborne.*unsplash.com\/license/);
+  assert(page.includes('href="https://www.carnival-news.com/assets/file/carnival-festivale-floats-out-at-meyer-werft-shipyard-in-papenburg-germany"'), 'official float-out photo');
+  assert(page.includes('href="https://www.carnival-news.com/assets/file/carnival-festivale-keel-laying-ceremony-in-papenburg-germany"'), 'official keel-laying photo');
+  assert.doesNotMatch(page, /Join this sailing|aggregateRating|reviewRating|noindex|Norwegian Aura/i);
+  const ships = [{ slug }, { slug }, { slug: 'other' }];
+  assert.deepEqual(generatedShips(ships), [ships[2]]);
+  assert.equal(directoryShips(ships, site).filter(s => s.slug === slug).length, 1);
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'festivale-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const folder = name => path.join(root, 'ships', name);
+  for (const name of [slug, 'orphan']) fs.mkdirSync(folder(name), { recursive: true });
+  removeOrphanShipPortDirectories(root, [], []);
+  assert(fs.existsSync(folder(slug)));
+  assert(!fs.existsSync(folder('orphan')));
+});
+
+async function exerciseFestivale(dark) {
+  const frame = document.body.appendChild(document.createElement('iframe'));
+  frame.height = 844;
+  frame.style.colorScheme = dark ? 'dark' : 'light';
+  const open = url => new Promise(resolve => {
+    frame.addEventListener('load', () => resolve(frame.contentDocument), { once: true });
+    frame.src = url;
+  });
+  const check = (ok, label) => { if (!ok) throw Error(frame.width + 'px Festivale ' + label); };
+  try {
+    frame.width = 390;
+    const directory = await open('/ships/?status=new');
+    const cards = directory.querySelectorAll('#directoryGrid [data-item="carnival-festivale"]');
+    check(cards.length === 1 && cards[0].textContent.includes('Colin Osborne') &&
+      cards[0].textContent.includes('Southampton'), 'credited departure city');
+    const photo = cards[0].querySelector('img');
+    check(frame.contentWindow.getComputedStyle(photo).objectFit === 'contain', 'full card photo');
+    const src = photo.src;
+    for (const width of [320, 390, 801, 1440]) {
+      frame.width = width;
+      const doc = await open('/ships/carnival-festivale/');
+      const win = frame.contentWindow;
+      check(win.innerWidth === width && win.matchMedia('(prefers-color-scheme: dark)').matches === dark, 'viewport');
+      const img = doc.querySelector('main figure img');
+      check(img.naturalWidth && src === img.src && win.getComputedStyle(img).objectFit === 'contain', 'full photo');
+      doc.querySelector('.contents a[href="#itinerary"]').click();
+      check(doc.querySelector('.voyage details').open && doc.documentElement.scrollWidth <= width, 'layout');
+      const rows = Array.from(doc.querySelectorAll('.voyage tbody tr'));
+      check(rows.length === 16 && rows.every((r, i) =>
+        r.querySelector('time').dateTime === '2027-05-' + String(i + 2).padStart(2, '0')), 'dates');
+      check(rows.map(r => r.lastElementChild.textContent).join('|') ===
+        'Departs 17:00|At sea|08:00–17:00|07:00–16:00|At sea|07:00–16:00|08:00–17:30|At sea|At sea|At sea|At sea|At sea|At sea|09:00–17:00|At sea|Arrives 08:00', 'hours');
+      check(doc.querySelector('.voyage-action a').pathname === '/download/', 'general app link');
+    }
+    document.body.dataset.result = 'passed';
+  } catch (error) {
+    document.body.dataset.result = error.message;
+  }
+}
+
+for (const dark of [false, true]) {
+  test('Festivale directory and guide in Chrome, ' + (dark ? 'dark' : 'light'), async () => {
+    await runInChrome(site, exerciseFestivale, { dark });
   });
 }
