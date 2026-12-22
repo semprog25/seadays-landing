@@ -717,3 +717,38 @@ main > .seadays-contextual-cta a:focus-visible {
 .seo-detail :is(.seo-hero, .pg-terminal-card-photo) figcaption {
   overflow-wrap: anywhere;
 }
+
+/* Ship detail only. Keep the existing licensed figure and its full composition. */
+.seo-detail .ship-planner { margin: 0 0 32px; }
+.seo-detail .ship-planner .seo-hero { margin: 0 0 18px; }
+.seo-detail .ship-planner h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.25; }
+.seo-detail .ship-advice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.seo-detail .ship-advice li {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.17);
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.seo-detail .ship-advice strong { display: block; color: #fff; margin-bottom: 4px; }
+.seo-detail .ship-references { margin: 12px 0 0; color: rgba(255,255,255,0.72); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.seo-detail .ship-references a {
+  display: inline-block;
+  padding: 3px 0;
+  font-size: 14px;
+  color: var(--seadays-editorial-link, #79d8ff);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.seo-detail .ship-references a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .seo-detail .ship-advice { grid-template-columns: 1fr; }
+}
