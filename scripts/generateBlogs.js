@@ -95,7 +95,23 @@ const {
   extractArticleCardImageFromHtml,
 } = require('./lib/seoShipPortPages');
 const { allShips: APP_ALL_SHIPS, allPorts: APP_ALL_PORTS } = require('./lib/appCruiseDataset');
-const { filterSitemapXml } = require('./lib/sitemapIndexability');
+const { filterSitemapXml, isSitemapEligible } = require('./lib/sitemapIndexability');
+
+// This hand-written guide belongs to the website. Never feed it into app-derived
+// detail generation, recommendation ranking or the orphan deletion list.
+const prestige = Object.freeze({
+  slug: 'seven-seas-prestige', name: 'Seven Seas Prestige', cruise_line: 'Regent Seven Seas Cruises',
+});
+
+function generatedShips(ships) {
+  return ships.filter(ship => ship.slug !== prestige.slug);
+}
+
+function directoryShips(ships, repoRoot) {
+  const others = generatedShips(ships);
+  return isSitemapEligible(repoRoot, BASE_URL + '/ships/' + prestige.slug + '/')
+    ? [...others, prestige] : others;
+}
 const { FALLBACK_SHIP_GRID, FALLBACK_PORT_GRID } = require('./lib/seoShipPortFallbacks');
 const { buildPortsIndexHtml: buildPortsIndexHtmlCore } = require('./lib/portsDirectoryIndex');
 const { writePortsDirectoryIndexFromCatalogue } = require('./lib/preparePortsDirectoryIndexWrite');
@@ -175,6 +191,7 @@ function ensurePublicPortGuides(repoRoot, appRoot) {
  */
 function removeOrphanShipPortDirectories(repoRoot, seoShips, seoPorts) {
   const shipSlugs = new Set(seoShips.map((s) => String(s.slug || '').trim()).filter(Boolean));
+  shipSlugs.add(prestige.slug);
   const portSlugs = new Set(seoPorts.map((p) => String(p.slug || '').trim()).filter(Boolean));
   const preservedPorts = getPreservedPortDirectorySlugs();
   for (const slug of preservedPorts) portSlugs.add(slug);
@@ -1001,7 +1018,7 @@ function buildSitemapXml(repoRoot, { articles = [], seoShips = [], seoPorts = []
   }
   const restoreManifest = loadApprovedRestoreManifest(repoRoot);
   const shipList = Array.isArray(seoShips) && seoShips.length
-    ? seoShips.map((s) => s.slug).filter(Boolean)
+    ? directoryShips(seoShips, repoRoot).map((s) => s.slug).filter(Boolean)
     : listDirectoryIndexSlugs(repoRoot, 'ships', { skipNoindex: true });
   for (const slug of shipList) {
     const url = `${BASE_URL}/ships/${slug}/`;
@@ -3319,7 +3336,7 @@ async function main() {
     return applyPortContentOverride(base, cruiseContentOverrides.ports[slug]);
   });
 
-  const seoShips = buildSeoShipRecords(fullShipRawList);
+  const seoShips = generatedShips(buildSeoShipRecords(fullShipRawList));
   const seoPorts = buildSeoPortRecords(fullPortRawList);
   applyPortGeoFromApiRows(seoPorts, portGeoRows, portSlugToReviewKey);
 
@@ -3570,7 +3587,7 @@ async function main() {
     fs.writeFileSync(
       path.join(repoRoot, 'ships', 'index.html'),
       replaceSignedStorageImgSrcInHtml(
-        buildShipsIndexHtml({ ships: seoShips, articles, featuredGuideCardsHtml: shipGuideCardsHtml })
+        buildShipsIndexHtml({ ships: directoryShips(seoShips, repoRoot), articles, featuredGuideCardsHtml: shipGuideCardsHtml })
       ),
       'utf8'
     );
@@ -3831,6 +3848,8 @@ module.exports = {
   prepareBlogBodyForRender,
   buildArticleHtml,
   getArticleBodyHtml,
+  generatedShips,
+  directoryShips,
   buildShipDirectoryRatingHtml,
   buildShipsIndexHtml,
   isSignedStorageUrl,

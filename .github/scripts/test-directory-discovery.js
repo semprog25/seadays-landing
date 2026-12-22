@@ -94,3 +94,67 @@ async function exerciseDirectories() {
 test('Ships and Ports search, keyboard suggestions and query restoration in Chrome', async () => {
   await runInChrome(site, exerciseDirectories);
 });
+
+async function exercisePrestige(expectedDark) {
+  const iframe = document.createElement('iframe');
+  iframe.height = 844;
+  iframe.style.colorScheme = expectedDark ? 'dark' : 'light';
+  document.body.append(iframe);
+  const route = '/ships/seven-seas-prestige/';
+  const open = async url => {
+    await new Promise(resolve => {
+      iframe.addEventListener('load', resolve, { once: true });
+      iframe.src = url;
+    });
+    return iframe.contentDocument;
+  };
+  const check = (ok, message) => {
+    if (!ok) throw new Error(iframe.width + 'px ' + message);
+  };
+  try {
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      iframe.width = width;
+      const doc = await open(route);
+      const win = iframe.contentWindow;
+      const dark = win.matchMedia('(prefers-color-scheme: dark)').matches;
+      const main = doc.querySelector('main');
+      doc.querySelector('[data-seadays-consent-choice="decline"]')?.click();
+      check(dark === expectedDark, 'browser colour preference');
+      check(win.innerWidth === width, 'viewport');
+      check(win.getComputedStyle(main).backgroundColor === (dark ? 'rgb(16, 17, 20)' : 'rgb(255, 255, 255)'), 'theme');
+      check(doc.documentElement.scrollWidth <= width, 'overflow');
+      check(doc.querySelectorAll('tbody tr').length === 12, 'itinerary');
+      check(!doc.querySelector('ins.adsbygoogle, .seadays-ad-slot'), 'unexpected ad');
+      check(main.querySelector('.seadays-contextual-cta a')?.pathname === '/download/', 'general app link');
+      const img = main.querySelector('figure img');
+      check(img.complete && img.naturalWidth && Math.abs(img.width - img.height * img.naturalWidth / img.naturalHeight) < 2, 'photo');
+      const links = main.querySelectorAll('.contents a');
+      check(links.length === 6, 'guide navigation');
+      for (const link of links) {
+        link.click();
+        check(doc.querySelector(link.hash)?.tagName === 'H2' && win.location.hash === link.hash, 'jump ' + link.hash);
+      }
+      const faq = main.querySelectorAll('details');
+      check(faq.length === 5, 'FAQ count');
+      for (const item of faq) {
+        item.querySelector('summary').click();
+        check(item.open && doc.documentElement.scrollWidth <= width, 'FAQ expansion');
+        item.querySelector('summary').click();
+        check(!item.open, 'FAQ collapse');
+      }
+    }
+    const directory = await open('/ships/?q=Prestige');
+    check(directory.querySelector('#directoryGrid a[data-item="seven-seas-prestige"]')?.pathname === route, 'directory result');
+    const rollCalls = await open('/cruise-roll-calls/');
+    check(rollCalls.querySelector('.related-links a[href="' + route + '"]'), 'related guide');
+    document.body.dataset.result = 'passed';
+  } catch (error) {
+    document.body.dataset.result = error.message;
+  }
+}
+
+for (const dark of [false, true]) {
+  test('Prestige, five widths in Chrome, ' + (dark ? 'dark' : 'light'), async () => {
+    await runInChrome(site, exercisePrestige, { dark });
+  });
+}

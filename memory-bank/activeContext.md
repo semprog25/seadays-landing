@@ -1,5 +1,9 @@
 # Landing photography handoff
 
+## Seven Seas Prestige, 22 December 2026
+
+The [guide](../ships/seven-seas-prestige/index.html) remains a draft pending owner release. The website-only entry is separate from the app ship picker and roll calls. Directory, sitemap and cleanup use the standalone route. Keep the editorial page when the app adds the slug. The verified Roatán image depicts a port call. Only substitute a ship portrait after verifying identity and reuse rights. Review voyage timing before release. The proposed sitemap retains 171 existing URLs and adds Prestige once.
+
 ## WEBSITE-SEO-02, 14 December 2026
 
 [PR208 production verification](https://github.com/semprog25/seadays-landing/pull/208#issuecomment-7695443633) confirmed the exact approved Pages tree and 103 live responses. All 49 repaired Article text fields, 171 sitemap URLs and 86 placements matched. The serving hold and disabled CMP were verified.

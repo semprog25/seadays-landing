@@ -10,7 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { buildShipsIndexHtml } = require('./generateBlogs');
+const { buildShipsIndexHtml, directoryShips } = require('./generateBlogs');
 const { buildSeoShipRecords } = require('./lib/seoShipPortPages');
 const { allShips: APP_ALL_SHIPS } = require('./lib/appCruiseDataset');
 const { enrichSeoShipsForDirectoryIndex } = require('./lib/portsDirectoryImageResolve');
@@ -32,7 +32,7 @@ function main() {
   enrichSeoShipsForDirectoryIndex(seoShips, { repoRoot });
   const withPhotos = seoShips.filter((s) => s.directoryImageUrl && !isSeadaysNoPhotoPlaceholderUrl(s.directoryImageUrl)).length;
   const html = buildShipsIndexHtml({
-    ships: seoShips,
+    ships: directoryShips(seoShips, repoRoot),
     articles: [],
     featuredGuideCardsHtml: extractFeaturedGuidesFromExisting(),
   });

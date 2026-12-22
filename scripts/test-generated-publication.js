@@ -231,3 +231,37 @@ test('CMS JSON keeps Flåm and Ålesund across response chunk boundaries', async
   assert.deepEqual(await httpsGet('https://example.test/'), fixture);
   assert.deepEqual(await httpsPostJson('https://example.test/', {}), fixture);
 });
+
+test('the standalone Prestige guide survives catalogue discovery, app overlap and cleanup', t => {
+  const { directoryShips, generatedShips, buildShipsIndexHtml, removeOrphanShipPortDirectories } = require('./generateBlogs');
+  const { allShips } = require('./lib/appCruiseDataset');
+  const slug = 'seven-seas-prestige';
+  const file = 'ships/' + slug + '/index.html';
+  const { buildSeoShipRecords } = require('./lib/seoShipPortPages');
+  const app = buildSeoShipRecords(allShips.filter(s => !s.status || s.status === 'active'));
+  const generated = generatedShips([...app, { slug }]);
+  assert.deepEqual(generated, app.filter(s => s.slug !== slug));
+  assert.equal(buildSitemapXml(root, { seoShips: generated }).xml, read('sitemap.xml'));
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prestige-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const target = path.join(tmp, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  assert.equal(directoryShips([], tmp).length, 0);
+  fs.writeFileSync(target, read(file));
+  fs.mkdirSync(path.join(tmp, 'ships', 'unused-test-ship'));
+  removeOrphanShipPortDirectories(tmp, generated, []);
+  assert.equal(fs.readFileSync(target, 'utf8'), read(file));
+  assert.ok(!fs.existsSync(path.join(tmp, 'ships', 'unused-test-ship')));
+  const ships = directoryShips([...generated, { slug }], tmp);
+  assert.equal(ships.length, generated.length + 1);
+  const html = buildShipsIndexHtml({ ships, articles: [], featuredGuideCardsHtml: '' });
+  for (const index of [html, read('ships/index.html')]) {
+    const cards = JSON.parse(index.match(/id="shipsDirectoryCatalog">(.+?)<\/script>/)[1]);
+    assert.deepEqual(cards.filter(c => c.slug === slug).map(c => c.line), ['Regent Seven Seas Cruises']);
+    assert.equal(index.split('href="/ships/' + slug + '/"').length, 2);
+  }
+  fs.writeFileSync(target, '<meta name="robots" content="noindex, follow">');
+  assert.equal(directoryShips([{ slug }], tmp).length, 0);
+  assert.ok(!buildSitemapXml(tmp, { seoShips: generated }).xml.includes('/ships/' + slug + '/'));
+});

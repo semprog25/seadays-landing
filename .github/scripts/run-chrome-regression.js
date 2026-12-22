@@ -8,13 +8,13 @@ const os = require('node:os');
 const path = require('node:path');
 const { promisify } = require('node:util');
 
-async function runInChrome(root, exercise) {
+async function runInChrome(root, exercise, { dark } = {}) {
   const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'seadays-browser-regression-'));
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     if (url.pathname === '/browser-regression') {
       res.setHeader('content-type', 'text/html; charset=utf-8');
-      res.end('<!doctype html><body><script>(' + exercise.toString() + ')()</script></body>');
+      res.end('<!doctype html><body><script>(' + exercise.toString() + ')(' + (dark === undefined ? '' : JSON.stringify(dark)) + ')</script></body>');
       return;
     }
     const pathname = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
@@ -51,6 +51,7 @@ async function runInChrome(root, exercise) {
       server.listen(0, '127.0.0.1', resolve);
     });
     const { stdout } = await promisify(execFile)(process.env.CHROME_BIN || 'google-chrome', [
+      ...(dark ? ['--force-dark-mode'] : []),
       '--headless', '--no-sandbox', '--disable-dev-shm-usage', '--disable-background-networking',
       '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
       '--user-data-dir=' + profile, '--virtual-time-budget=20000', '--dump-dom',
