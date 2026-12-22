@@ -174,3 +174,85 @@ for (const dark of [false, true]) {
     await runInChrome(site, exercisePrestige, { dark });
   });
 }
+
+async function exerciseShipCards(dark) {
+  const iframe = document.createElement('iframe');
+  iframe.width = 390;
+  iframe.height = 844;
+  iframe.style.colorScheme = dark ? 'dark' : 'light';
+  document.body.append(iframe);
+  const check = (ok, message) => {
+    if (!ok) throw new Error(iframe.width + 'px ' + message);
+  };
+  try {
+    await new Promise(resolve => {
+      iframe.addEventListener('load', resolve, { once: true });
+      iframe.src = '/ships/';
+    });
+    const page = iframe.contentDocument;
+    const frame = iframe.contentWindow;
+    const records = JSON.parse(page.getElementById('shipsDirectoryCatalog').textContent);
+    const grid = page.getElementById('directoryGrid');
+    const more = page.getElementById('shipsLoadMore');
+    check(records.length > 6 && grid.children.length === 6, 'first six ships');
+    while (grid.children.length < records.length) {
+      const before = grid.children.length;
+      more.click();
+      check(grid.children.length === Math.min(before + 6, records.length), 'load more');
+    }
+    const cards = Array.from(grid.children);
+    check(cards.length === records.length && more.disabled, 'last page');
+    // CI isolates the network. Load the production site's own assets from the
+    // Pages build and check layout only for externally hosted photographs.
+    document.body.dataset.result = 'waiting for directory images';
+    const localImages = [];
+    cards.forEach((card, i) => {
+      const ship = records[i];
+      check(card.pathname === '/ships/' + ship.slug + '/', ship.slug + ' link');
+      const img = card.querySelector('img');
+      if (!ship.imgUrl) return;
+      check(img && img.getAttribute('src') === ship.imgUrl, ship.slug + ' image');
+      const credit = ship.renderingCredit || (ship.photoCredit ? 'Photo by ' + ship.photoCredit : '');
+      check((card.querySelector('.directory-photo-credit')?.textContent || '') === credit, ship.slug + ' credit');
+      const url = new URL(ship.imgUrl, 'https://seadays.app');
+      if (url.origin !== 'https://seadays.app') return;
+      // Use load events here. Offscreen decode promises may outlive --dump-dom.
+      localImages.push(new Promise((resolve, reject) => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', () => reject(new Error(ship.slug + ' load failed')), { once: true });
+        img.loading = 'eager';
+        if (img.src !== frame.location.origin + url.pathname) img.src = url.pathname;
+        if (img.complete && img.naturalWidth) resolve();
+      }).then(() => check(img.naturalWidth && img.getAttribute('src') === url.pathname, ship.slug + ' loaded')));
+    });
+    await Promise.all(localImages);
+    for (const width of [320, 390, 497, 768, 1024, 1440]) {
+      iframe.width = width;
+      check(frame.innerWidth === width && frame.matchMedia('(prefers-color-scheme: dark)').matches === dark, 'viewport and theme');
+      check(page.documentElement.scrollWidth <= width, 'page overflow');
+      for (const card of cards) {
+        const slug = card.dataset.item;
+        const bounds = card.getBoundingClientRect();
+        check(bounds.left >= 0 && bounds.right <= width && card.scrollWidth <= card.clientWidth &&
+          card.scrollHeight <= card.clientHeight + 1, slug + ' clipped card');
+        const img = card.querySelector('img');
+        if (!img) continue;
+        const rect = img.getBoundingClientRect();
+        const style = frame.getComputedStyle(img);
+        check(style.objectFit === 'contain' && style.transform === 'none', slug + ' crop or zoom');
+        check(rect.width > 0 && rect.height > 0 && rect.left >= bounds.left + 8 && rect.right <= bounds.right - 8 &&
+          rect.top >= bounds.top + 8 && rect.bottom <= card.querySelector('.directory-card-body').getBoundingClientRect().top + 1,
+          slug + ' frame');
+      }
+    }
+    document.body.dataset.result = 'passed';
+  } catch (error) {
+    document.body.dataset.result = error.message;
+  }
+}
+
+for (const dark of [false, true]) {
+  test('All ship cards fit without cropping, six widths, ' + (dark ? 'dark' : 'light'), async () => {
+    await runInChrome(site, exerciseShipCards, { dark });
+  });
+}

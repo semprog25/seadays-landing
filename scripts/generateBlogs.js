@@ -2046,7 +2046,7 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
 .seo-grid-card-title { font-weight: 700; font-size: 16px; }
 .seo-grid-card-hint { font-size: 12px; color: rgba(255,255,255,0.45); }
 .seo-grid-card-meta { font-size: 13px; color: rgba(255,255,255,0.55); }
-.seo-grid-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.seo-grid-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
 .rating-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.9); }
 .rating-pill-muted { color: rgba(255,255,255,0.6); font-weight: 700; }
 .rating-visual { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: 800; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.95); min-width: 0; }
@@ -2064,10 +2064,13 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
 .directory-crawl-meta { color: rgba(255,255,255,0.55); font-size: 12px; }
 @media (max-width: 600px) { .directory-crawl-list { columns: 1; } }
 .directory-card--with-photo { display: flex; flex-direction: column; }
-.directory-card-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(20,20,20,0.9)); }
-.directory-card-image--owner-reviewed { height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
-.directory-card-image--rendering { width: calc(100% - 16px); margin: 8px 8px 0; height: auto; aspect-ratio: 4 / 3; object-fit: contain; flex: none; }
-.directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.directory-card-image {
+  display: block; flex: none; width: calc(100% - 16px); margin: 8px 8px 0;
+  height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #101012;
+}
+.directory-card-image--rendering { aspect-ratio: 4 / 3; }
+.directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-wrap: anywhere; }
+img.directory-card-image.img-loading { transform: none; filter: none; }
 img.img-loading { filter: blur(8px); transform: scale(1.03); }
 .featured-guides { max-width: 1200px; margin: 0 auto 20px; padding: 0 20px; }
 .featured-guides h2 { font-size: 18px; font-weight: 900; letter-spacing: -0.2px; margin: 8px 0 12px; }
