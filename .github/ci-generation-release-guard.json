@@ -1,15 +1,13 @@
 {
-  "profile": "ship-lifecycle-prestige-phase-a",
+  "profile": "ship-lifecycle-prestige-phase-b",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
     ".github/scripts/test-directory-discovery.js",
-    "assets/css/ship-lifecycle.css",
-    "assets/js/ship-lifecycle.js",
-    "scripts/lib/seoShipPortPages.js",
+    "scripts/generateBlogs.js",
     "scripts/lib/shipLifecycle.js",
-    "scripts/lib/shipLifecycle.json",
+    "scripts/lib/shipsDirectoryClient.js",
     "scripts/render-ship-lifecycle.js",
     "scripts/test-ship-lifecycle.js",
-    "ships/seven-seas-prestige/index.html"
+    "ships/index.html"
   ]
 }

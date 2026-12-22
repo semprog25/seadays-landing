@@ -95,10 +95,14 @@ test('Ships and Ports search, keyboard suggestions and query restoration in Chro
   await runInChrome(site, exerciseDirectories);
 });
 
+require('../../scripts/test-ship-lifecycle.js');
 test('Prestige uses the verified ship lifecycle record', () => {
   const assert = require('node:assert/strict');
   const html = require('node:fs').readFileSync(path.join(site, 'ships/seven-seas-prestige/index.html'), 'utf8');
   assert.equal(require('../../scripts/render-ship-lifecycle').refresh(html), html);
+  const ships = require('node:fs').readFileSync(path.join(site, 'ships/index.html'), 'utf8');
+  assert(ships.includes(require('../../scripts/lib/shipsDirectoryClient')()));
+  assert.equal(ships.split('id="shipsNew"').length, 2);
 });
 
 async function exercisePrestige(expectedDark) {
@@ -107,6 +111,7 @@ async function exercisePrestige(expectedDark) {
   iframe.style.colorScheme = expectedDark ? 'dark' : 'light';
   document.body.append(iframe);
   const route = '/ships/seven-seas-prestige/';
+  let archived;
   const open = async url => {
     await new Promise(resolve => {
       iframe.addEventListener('load', resolve, { once: true });
@@ -131,7 +136,9 @@ async function exercisePrestige(expectedDark) {
       check(doc.documentElement.scrollWidth <= width, 'overflow');
       check(doc.querySelectorAll('tbody tr').length === 12, 'itinerary');
       check(!doc.querySelector('ins.adsbygoogle, .seadays-ad-slot'), 'unexpected ad');
-      check(main.querySelector('.seadays-contextual-cta a')?.pathname === '/download/', 'general app link');
+      archived = !!main.querySelector('.voyage-history');
+      check(archived ? !main.querySelector('.voyage-action, .voyage-clock, .ship-state')
+        : main.querySelector('.seadays-contextual-cta a')?.pathname === '/download/', 'lifecycle action');
       const img = main.querySelector('figure img');
       check(img.complete && img.naturalWidth && Math.abs(img.width - img.height * img.naturalWidth / img.naturalHeight) < 2, 'photo');
       const links = main.querySelectorAll('.contents a');
@@ -141,7 +148,7 @@ async function exercisePrestige(expectedDark) {
         check(doc.querySelector(link.hash)?.tagName === 'H2' && win.location.hash === link.hash, 'jump ' + link.hash);
       }
       const preview = main.querySelector('.voyage details');
-      check(main.querySelector('.ship-state') && preview && main.querySelectorAll('table').length === 1, 'lifecycle');
+      check((archived || main.querySelector('.ship-state')) && preview && main.querySelectorAll('table').length === 1, 'lifecycle');
       check(preview.open && doc.documentElement.scrollWidth <= width, 'itinerary jump opens schedule');
       preview.querySelector('summary').click();
       check(!preview.open, 'itinerary collapse');
@@ -175,6 +182,13 @@ async function exercisePrestige(expectedDark) {
       check(rect.left >= 0 && rect.right <= width && rect.left >= bounds.left && rect.right <= bounds.right &&
         rect.top >= bounds.top && rect.bottom <= bounds.bottom, 'rendering within card and viewport');
     }
+    check(Boolean(card.querySelector('.ship-state')) === !archived, 'Prestige card status');
+    const upcoming = await open('/ships/?status=new');
+    const chip = upcoming.getElementById('shipsNew');
+    check(chip.getAttribute('aria-pressed') === 'true', 'new ships deep link');
+    check(Boolean(upcoming.querySelector('#directoryGrid [data-item="seven-seas-prestige"]')) === !archived, 'new ship membership');
+    upcoming.getElementById('shipsReset').click();
+    check(chip.getAttribute('aria-pressed') === 'false' && upcoming.querySelectorAll('#directoryGrid a').length === 6, 'all ships reset');
     const rollCalls = await open('/cruise-roll-calls/');
     check(rollCalls.querySelector('.related-links a[href="' + route + '"]'), 'related guide');
     document.body.dataset.result = 'passed';

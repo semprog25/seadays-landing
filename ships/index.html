@@ -255,6 +255,8 @@ img.img-loading { filter: blur(8px); transform: scale(1.03); }
 .ships-filter-stack { display: flex; flex-direction: column; gap: 12px; }
 .ships-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ships-filter-row--meta { justify-content: space-between; gap: 12px; }
+.directory-card-body .ship-state { align-self: flex-start; padding: 5px 10px; border-radius: 999px; font-size: 12px; line-height: 1.4; font-weight: 700; background: rgba(255,73,109,.13); color: #ff9aaf; }
+@media (max-width: 480px) { .ships-filter-row > .pill { font-size: 13px; padding: 11px 10px; } }
 .ships-popular-lines-wrap { position: relative; flex: 1 1 auto; min-width: 0; max-width: 100%; }
 .ships-popular-lines-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 32px; pointer-events: none; background: linear-gradient(to left, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.45) 45%, transparent 100%); }
 .ships-popular-lines { display: flex; flex: 1 1 auto; gap: 8px; overflow-x: auto; padding-bottom: 2px; padding-right: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
@@ -366,6 +368,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       <div class="ships-filter-stack">
         <div class="ships-filter-row">
           <button type="button" class="pill pill--reset" id="shipsReset" aria-pressed="true">All ships</button>
+          <button type="button" class="pill" id="shipsNew" aria-pressed="false">New &amp; coming soon</button>
           <div class="ships-popular-lines-wrap">
           <div class="ships-popular-lines" id="popularLinePills" role="group" aria-label="Popular cruise lines">
             <button type="button" class="pill pill--line" data-line="Royal Caribbean" aria-pressed="false">Royal Caribbean</button><button type="button" class="pill pill--line" data-line="Carnival Cruise Line" aria-pressed="false">Carnival Cruise Line</button><button type="button" class="pill pill--line" data-line="MSC Cruises" aria-pressed="false">MSC Cruises</button><button type="button" class="pill pill--line" data-line="Norwegian Cruise Line" aria-pressed="false">Norwegian Cruise Line</button><button type="button" class="pill pill--line" data-line="Princess Cruises" aria-pressed="false">Princess Cruises</button><button type="button" class="pill pill--line" data-line="Celebrity Cruises" aria-pressed="false">Celebrity Cruises</button><button type="button" class="pill pill--line" data-line="Silversea Cruises" aria-pressed="false">Silversea Cruises</button><button type="button" class="pill pill--line" data-line="Viking" aria-pressed="false">Viking</button><button type="button" class="pill pill--line" data-line="AIDA Cruises" aria-pressed="false">AIDA Cruises</button><button type="button" class="pill pill--line" data-line="Holland America Line" aria-pressed="false">Holland America Line</button>
@@ -809,6 +812,8 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
+    var states = {"seven-seas-prestige":{"label":"New ship · Maiden voyage 28 Dec 2026","upcoming":true}};
+    var newShips = document.getElementById('shipsNew');
     var SHIP_PAGE_SIZE = 6;
     var grid = document.getElementById('directoryGrid');
     var shipSearch = document.getElementById('shipSearch');
@@ -825,7 +830,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
     var catalog = [];
     try { catalog = JSON.parse(catalogEl.textContent || '[]'); } catch(e) { catalog = []; }
     var totalShips = catalog.length;
-    var state = { line: '__all__', query: '', visibleCount: SHIP_PAGE_SIZE, syncingHistory: false };
+    var state = { newOnly: false, line: '__all__', query: '', visibleCount: SHIP_PAGE_SIZE, syncingHistory: false };
 
     function escAttr(s){
       return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -835,6 +840,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       return catalog.filter(function(ship){
         var line = ship.line || '';
         var slug = ship.slug || '';
+        if(state.newOnly && !states[slug]?.upcoming) return false;
         var name = normalizeDirectorySearch(ship.name);
         if(state.line && state.line !== '__all__' && line !== state.line) return false;
         if(!q) return true;
@@ -881,6 +887,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       var body = document.createElement('span');
       body.className = 'directory-card-body';
       body.innerHTML =
+        (states[ship.slug] ? '<span class="ship-state">' + escAttr(states[ship.slug].label) + '</span>' : '') +
         '<span class="seo-grid-card-title">' + escAttr(ship.name) + '</span>' +
         '<span class="seo-grid-card-meta">' + escAttr(ship.line || 'Cruise line') + '</span>' +
         (credit ? '<span class="seo-grid-card-meta directory-photo-credit">' + escAttr(credit) + '</span>' : '') +
@@ -896,8 +903,10 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       if(matchedLen !== totalShips){
         label = 'Showing <strong>' + shownLen + '</strong> of <strong>' + matchedLen + '</strong> matching ships (' + totalShips + ' total)';
       }
-      if(state.line && state.line !== '__all__') label += ' · ' + state.line;
-      if(state.query) label += ' matching “' + state.query + '”';
+      if(matchedLen === 1) label = '<strong>1</strong> matching ship (' + totalShips + ' total)';
+      if(state.newOnly) label += ' · New &amp; coming soon';
+      if(state.line && state.line !== '__all__') label += ' · ' + escAttr(state.line);
+      if(state.query) label += ' matching “' + escAttr(state.query) + '”';
       shipsResultsMeta.innerHTML = label;
     }
     function updateLoadMore(matchedLen, shownLen){
@@ -931,7 +940,8 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       if(!opts.skipHistory) syncHistory();
     }
     function setLinePressed(activeLine){
-      if(shipsReset) shipsReset.setAttribute('aria-pressed', String(activeLine === '__all__'));
+      if(newShips) newShips.setAttribute('aria-pressed', String(state.newOnly));
+      if(shipsReset) shipsReset.setAttribute('aria-pressed', String(!state.newOnly && !state.query && activeLine === '__all__'));
       if(popularLinePills){
         Array.prototype.slice.call(popularLinePills.querySelectorAll('[data-line]')).forEach(function(btn){
           btn.setAttribute('aria-pressed', String(btn.getAttribute('data-line') === activeLine));
@@ -942,6 +952,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
     function syncHistory(){
       if(state.syncingHistory) return;
       var params = new URLSearchParams();
+      if(state.newOnly) params.set('status', 'new');
       if(state.query) params.set('q', state.query);
       if(state.line && state.line !== '__all__') params.set('line', state.line);
       var qs = params.toString();
@@ -957,6 +968,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       renderShips();
     }
     function resetAll(){
+      state.newOnly = false;
       state.line = '__all__';
       state.query = '';
       state.visibleCount = SHIP_PAGE_SIZE;
@@ -971,6 +983,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       state.query = '';
       state.visibleCount = SHIP_PAGE_SIZE;
       if(shipSearch) shipSearch.value = '';
+      state.newOnly = params.get('status') === 'new';
       var q = params.get('q');
       if(q){
         state.query = q;
@@ -983,6 +996,10 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       renderShips({ skipHistory: true });
     }
 
+    if(newShips) newShips.addEventListener('click', function(){
+      state.newOnly = !state.newOnly;
+      selectLine(state.line);
+    });
     if(shipsReset) shipsReset.addEventListener('click', resetAll);
     if(popularLinePills){
       popularLinePills.addEventListener('click', function(e){
@@ -1000,6 +1017,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
     if(shipSearch){
       shipSearch.addEventListener('input', function(){
         state.query = shipSearch.value || '';
+        setLinePressed(state.line);
         state.visibleCount = SHIP_PAGE_SIZE;
         renderShips();
       });

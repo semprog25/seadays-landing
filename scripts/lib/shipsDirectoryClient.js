@@ -4,10 +4,15 @@ const { buildHorizontalScrollWheelHelperSource } = require('./horizontalScrollWh
 const normalizeDirectorySearch = require('./directorySearch');
 const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 
+const { directoryStates } = require('./shipLifecycle');
+
 module.exports = function buildShipsDirectoryClientScriptSource() {
+  const states = JSON.stringify(directoryStates()).replaceAll('<', '\\u003c');
   return `(function(){
     ${buildHorizontalScrollWheelHelperSource().trim()}
     ${normalizeDirectorySearch.toString()}
+    var states = ${states};
+    var newShips = document.getElementById('shipsNew');
     var SHIP_PAGE_SIZE = 6;
     var grid = document.getElementById('directoryGrid');
     var shipSearch = document.getElementById('shipSearch');
@@ -24,7 +29,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
     var catalog = [];
     try { catalog = JSON.parse(catalogEl.textContent || '[]'); } catch(e) { catalog = []; }
     var totalShips = catalog.length;
-    var state = { line: '__all__', query: '', visibleCount: SHIP_PAGE_SIZE, syncingHistory: false };
+    var state = { newOnly: false, line: '__all__', query: '', visibleCount: SHIP_PAGE_SIZE, syncingHistory: false };
 
     function escAttr(s){
       return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -34,6 +39,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       return catalog.filter(function(ship){
         var line = ship.line || '';
         var slug = ship.slug || '';
+        if(state.newOnly && !states[slug]?.upcoming) return false;
         var name = normalizeDirectorySearch(ship.name);
         if(state.line && state.line !== '__all__' && line !== state.line) return false;
         if(!q) return true;
@@ -80,6 +86,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       var body = document.createElement('span');
       body.className = 'directory-card-body';
       body.innerHTML =
+        (states[ship.slug] ? '<span class="ship-state">' + escAttr(states[ship.slug].label) + '</span>' : '') +
         '<span class="seo-grid-card-title">' + escAttr(ship.name) + '</span>' +
         '<span class="seo-grid-card-meta">' + escAttr(ship.line || 'Cruise line') + '</span>' +
         (credit ? '<span class="seo-grid-card-meta directory-photo-credit">' + escAttr(credit) + '</span>' : '') +
@@ -95,8 +102,10 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       if(matchedLen !== totalShips){
         label = 'Showing <strong>' + shownLen + '</strong> of <strong>' + matchedLen + '</strong> matching ships (' + totalShips + ' total)';
       }
-      if(state.line && state.line !== '__all__') label += ' · ' + state.line;
-      if(state.query) label += ' matching “' + state.query + '”';
+      if(matchedLen === 1) label = '<strong>1</strong> matching ship (' + totalShips + ' total)';
+      if(state.newOnly) label += ' · New &amp; coming soon';
+      if(state.line && state.line !== '__all__') label += ' · ' + escAttr(state.line);
+      if(state.query) label += ' matching “' + escAttr(state.query) + '”';
       shipsResultsMeta.innerHTML = label;
     }
     function updateLoadMore(matchedLen, shownLen){
@@ -130,7 +139,8 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       if(!opts.skipHistory) syncHistory();
     }
     function setLinePressed(activeLine){
-      if(shipsReset) shipsReset.setAttribute('aria-pressed', String(activeLine === '__all__'));
+      if(newShips) newShips.setAttribute('aria-pressed', String(state.newOnly));
+      if(shipsReset) shipsReset.setAttribute('aria-pressed', String(!state.newOnly && !state.query && activeLine === '__all__'));
       if(popularLinePills){
         Array.prototype.slice.call(popularLinePills.querySelectorAll('[data-line]')).forEach(function(btn){
           btn.setAttribute('aria-pressed', String(btn.getAttribute('data-line') === activeLine));
@@ -141,6 +151,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
     function syncHistory(){
       if(state.syncingHistory) return;
       var params = new URLSearchParams();
+      if(state.newOnly) params.set('status', 'new');
       if(state.query) params.set('q', state.query);
       if(state.line && state.line !== '__all__') params.set('line', state.line);
       var qs = params.toString();
@@ -156,6 +167,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       renderShips();
     }
     function resetAll(){
+      state.newOnly = false;
       state.line = '__all__';
       state.query = '';
       state.visibleCount = SHIP_PAGE_SIZE;
@@ -170,6 +182,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       state.query = '';
       state.visibleCount = SHIP_PAGE_SIZE;
       if(shipSearch) shipSearch.value = '';
+      state.newOnly = params.get('status') === 'new';
       var q = params.get('q');
       if(q){
         state.query = q;
@@ -182,6 +195,10 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       renderShips({ skipHistory: true });
     }
 
+    if(newShips) newShips.addEventListener('click', function(){
+      state.newOnly = !state.newOnly;
+      selectLine(state.line);
+    });
     if(shipsReset) shipsReset.addEventListener('click', resetAll);
     if(popularLinePills){
       popularLinePills.addEventListener('click', function(e){
@@ -199,6 +216,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
     if(shipSearch){
       shipSearch.addEventListener('input', function(){
         state.query = shipSearch.value || '';
+        setLinePressed(state.line);
         state.visibleCount = SHIP_PAGE_SIZE;
         renderShips();
       });
