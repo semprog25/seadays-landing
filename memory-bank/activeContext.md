@@ -2,7 +2,7 @@
 
 ## Seven Seas Prestige, 22 December 2026
 
-The standalone [ship guide](../ships/seven-seas-prestige/index.html) and one sitemap addition await independent review. The guide uses the verified West Bay photo, the PRT261228 timetable and a general app link. The existing 171 URLs and all prior publication decisions are unchanged. The planner regression now checks 172 URLs and exactly one Prestige entry. Scheduled disk discovery retains the guide. A ship-dataset rebuild would omit its URL until the catalogue includes it, so the existing sitemap guard rejects that change. Keep orphan cleanup off. No deployment or indexing request.
+The [guide](../ships/seven-seas-prestige/index.html) remains a draft pending owner release. The website-only entry is separate from the app ship picker and roll calls. Directory, sitemap and cleanup use the standalone route. Keep the editorial page when the app adds the slug. The verified Roatán image depicts a port call. Only substitute a ship portrait after verifying identity and reuse rights. Review voyage timing before release. The proposed sitemap retains 171 existing URLs and adds Prestige once.
 
 ## WEBSITE-SEO-02, 14 December 2026
 
