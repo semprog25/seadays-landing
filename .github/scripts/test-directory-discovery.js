@@ -156,9 +156,8 @@ async function exercisePrestige(expectedDark) {
       const bounds = card.getBoundingClientRect();
       const rect = rendering.getBoundingClientRect();
       check(frame.innerWidth === width && frame.matchMedia('(prefers-color-scheme: dark)').matches === expectedDark, 'directory viewport and theme');
-      check(frame.getComputedStyle(rendering).objectFit === 'contain', 'rendering fit');
-      check(rect.width > 0 && Math.abs(rect.width - rect.height * 1.5) < 1 &&
-        rendering.parentElement.classList.contains('thumbnail-backdrop'), 'full 4:3 rendering in 3:2 space');
+      check(frame.getComputedStyle(rendering).objectFit === 'cover', 'RSSC thumbnail fills its frame');
+      check(rect.width > 0 && Math.abs(rect.width - rect.height * 1.5) < 1, '3:2 rendering thumbnail');
       check(rect.left >= 0 && rect.right <= width && rect.left >= bounds.left && rect.right <= bounds.right &&
         rect.top >= bounds.top && rect.bottom <= bounds.bottom, 'rendering within card and viewport');
     }
@@ -245,13 +244,7 @@ async function exerciseShipCards(dark) {
         const expected = (Math.min(page.documentElement.clientWidth, 1200) - (width <= 720 ? 32 : 40) - (n - 1) * (width <= 720 ? 12 : 18)) / n;
         check(Math.abs(rect.width - expected) < 1, slug + ' uniform width ' + [rect.width, expected, page.documentElement.clientWidth]);
         check(Math.abs(rect.width - rect.height * 1.5) < 1 && style.transform === 'none', slug + ' 3:2 thumbnail');
-        if (img.naturalWidth) {
-          const ratio = img.naturalWidth / img.naturalHeight;
-          const zoom = Math.max(ratio / 1.5, 1.5 / ratio);
-          const protect = zoom > 1.125 || img.classList.contains('directory-card-image--rendering');
-          check(style.objectFit === (protect ? 'contain' : 'cover'), slug + ' zoom limit ' + [zoom, img.className]);
-          if (protect && zoom > 1.005) check(card.classList.contains('thumbnail-backdrop'), slug + ' backdrop');
-        }
+        check(style.objectFit === 'cover' && style.filter === 'none', slug + ' edge-to-edge ship photo');
         check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
           Math.abs(rect.right - bounds.right) < 1 && Math.abs(rect.top - bounds.top) < 1 &&
           Math.abs(rect.bottom - body.top) < 1 && style.borderBottomLeftRadius === '0px' &&
@@ -338,6 +331,9 @@ async function exercisePortFrames(dark) {
       const bounds = card.getBoundingClientRect();
       const rect = img.getBoundingClientRect();
       const win = iframe.contentWindow;
+      const style = win.getComputedStyle(img);
+      check(style.objectFit === 'cover' && style.filter === 'none' && style.transform === 'none',
+        label + ' edge-to-edge directory photo');
       check(rect.width > 0 && rect.height > 0 && Math.abs(rect.left - bounds.left) < 1 &&
         Math.abs(rect.right - bounds.right) < 1 && Math.abs(rect.top - bounds.top) < 1 &&
         win.getComputedStyle(img).borderBottomLeftRadius === '0px' &&
@@ -401,14 +397,9 @@ async function exercisePortFrames(dark) {
         const rect = checkEdges(card, img, slug);
         const body = card.querySelector('.directory-card-body').getBoundingClientRect();
         check(Math.abs(rect.bottom - body.top) <= 1 && card.scrollWidth <= card.clientWidth, slug + ' caption');
-        const ratio = img.naturalWidth / img.naturalHeight;
-        const zoom = Math.max(ratio / 1.5, 1.5 / ratio);
-        const protect = zoom > 1.125 || img.style.objectFit === 'contain';
         const expected = (Math.min(page.documentElement.clientWidth, 1200) - (width <= 720 ? 32 : 40) -
           (columns(width) - 1) * (width <= 720 ? 12 : 18)) / columns(width);
         check(Math.abs(rect.width - expected) < 1 && Math.abs(rect.width - rect.height * 1.5) < 1, slug + ' uniform size ' + [rect.width, rect.height, expected, page.documentElement.clientWidth]);
-        check(win.getComputedStyle(img).objectFit === (protect ? 'contain' : 'cover'), slug + ' zoom limit ' + [zoom, img.className]);
-        if (protect && zoom > 1.005) check(img.parentElement.classList.contains('thumbnail-backdrop'), slug + ' backdrop');
       }
     }
     document.body.dataset.result = 'passed';

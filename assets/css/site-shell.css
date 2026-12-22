@@ -670,24 +670,11 @@ main > .seadays-contextual-cta a:focus-visible {
   border: 0;
   border-radius: 0;
   background: transparent;
-  object-fit: contain;
+  /* Some port thumbnails carry an inline contain preference meant for full photos. */
+  object-fit: cover !important;
   object-position: center;
   transform: none;
   filter: none;
-}
-:is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo img.thumbnail-fill,
-.ports-directory-v2 :is(.region-card-media, .country-card-media) > img.thumbnail-fill {
-  object-fit: cover;
-}
-:is(.ships-directory-v2, .ports-directory-v2) .thumbnail-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 3 / 2;
-  background: var(--thumbnail-source) center / cover no-repeat;
-  filter: blur(12px) brightness(0.78);
-  clip-path: inset(0);
-  pointer-events: none;
 }
 @media (max-width: 520px) {
   :is(.ships-directory-v2, .ports-directory-v2) :is(.directory-card-body, .region-card-body, .country-card-body) {
