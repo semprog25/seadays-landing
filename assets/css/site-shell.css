@@ -610,23 +610,95 @@ main > .seadays-contextual-cta a:focus-visible {
 .ports-directory-v2 :is(.region-card, .country-card):is(:hover, [aria-pressed="true"]) > :is(.region-card-body, .country-card-body) {
   border-color: rgba(255,0,51,0.65);
 }
-.ships-directory-v2 .directory-card--with-photo > img.directory-card-image {
+/* One photo size and gutter for regions, countries, ships and ports. */
+:is(.ships-directory-v2, .ports-directory-v2) {
+  --catalog-columns: 4;
+  --catalog-gap: 18px;
+  --catalog-inset: 20px;
+}
+@media (max-width: 1000px) {
+  :is(.ships-directory-v2, .ports-directory-v2) { --catalog-columns: 3; }
+}
+@media (max-width: 720px) {
+  :is(.ships-directory-v2, .ports-directory-v2) {
+    --catalog-columns: 2;
+    --catalog-gap: 12px;
+    --catalog-inset: 16px;
+  }
+}
+:is(.ships-directory-v2, .ports-directory-v2) .seo-directory-grid,
+.ports-directory-v2 :is(.directory-section--region, #countryBrowseSection) {
+  padding-inline: var(--catalog-inset);
+}
+:is(.ships-directory-v2, .ports-directory-v2) .seo-directory-grid,
+.ports-directory-v2 .country-grid,
+.ports-directory-v2 .region-grid-wrap.is-expanded .region-grid {
+  grid-template-columns: repeat(var(--catalog-columns), minmax(0, 1fr));
+  gap: var(--catalog-gap);
+}
+.ports-directory-v2 .region-grid-wrap:not(.is-expanded) .region-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, 1fr);
+  grid-auto-columns: calc((100% + var(--catalog-gap)) / var(--catalog-columns) - var(--catalog-gap));
+  gap: var(--catalog-gap);
+  scroll-padding-inline-start: 0;
+}
+.ports-directory-v2 .region-grid-wrap .region-grid { padding-inline: 0; }
+.ports-directory-v2 .region-grid .region-card { max-width: none; }
+.ports-directory-v2 .region-grid-wrap:not(.is-expanded)::after { content: none; }
+.ports-directory-v2 :is(.country-card-body, .region-card-body) { flex: 1; width: 100%; }
+.ports-directory-v2 :is(.country-card-media, .region-card-media, .directory-card-media--neutral) {
   width: 100%;
-  margin: 0;
+  flex: none;
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  border: 0;
 }
-.ships-directory-v2 .directory-card-image:not(.directory-card-image--owner-reviewed):not(.directory-card-image--rendering) {
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-.ports-directory-v2 .directory-card-media--neutral { border-bottom: 0; }
-/* Retain expressly protected compositions without adding bands. */
-.ports-directory-v2 img.directory-card-image[style*="object-fit:contain"] {
-  aspect-ratio: auto;
+.ports-directory-v2 :is(.region-card-media, .country-card-media)::after { content: none; }
+.ports-directory-v2 .directory-card--with-photo { align-self: stretch; }
+:is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo { position: relative; }
+:is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo img.directory-card-image,
+.ports-directory-v2 :is(.region-card-media, .country-card-media) > img {
+  display: block;
+  position: relative;
+  width: 100%;
   height: auto;
-}
-.ports-directory-v2 img.directory-card-image.img-loading {
+  aspect-ratio: 3 / 2;
+  flex: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+  object-position: center;
   transform: none;
   filter: none;
+}
+:is(.ships-directory-v2, .ports-directory-v2) .directory-card--with-photo img.thumbnail-fill,
+.ports-directory-v2 :is(.region-card-media, .country-card-media) > img.thumbnail-fill {
+  object-fit: cover;
+}
+:is(.ships-directory-v2, .ports-directory-v2) .thumbnail-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 3 / 2;
+  background: var(--thumbnail-source) center / cover no-repeat;
+  filter: blur(12px) brightness(0.78);
+  clip-path: inset(0);
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  :is(.ships-directory-v2, .ports-directory-v2) :is(.directory-card-body, .region-card-body, .country-card-body) {
+    padding: 12px 10px;
+  }
+  :is(.ships-directory-v2, .ports-directory-v2) .seo-grid-card-title { font-size: 15px; }
+  .ports-directory-v2 .seo-grid-card-bookable {
+    max-width: 100%;
+    white-space: normal;
+    border-radius: 10px;
+  }
 }
 
 /* Shared by existing and regenerated guides. Never clip a credit to the photo. */
