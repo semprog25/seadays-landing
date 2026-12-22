@@ -239,6 +239,10 @@ async function exerciseShipCards(dark) {
         if (!img) continue;
         const rect = img.getBoundingClientRect();
         const style = frame.getComputedStyle(img);
+        check(parseFloat(style.borderRadius) >= 14, slug + ' rounded corners');
+        if (img.naturalWidth) {
+          check(Math.abs(rect.width - rect.height * img.naturalWidth / img.naturalHeight) < 1, slug + ' image edges');
+        }
         check(style.objectFit === 'contain' && style.transform === 'none', slug + ' crop or zoom');
         check(rect.width > 0 && rect.height > 0 && rect.left >= bounds.left + 8 && rect.right <= bounds.right - 8 &&
           rect.top >= bounds.top + 8 && rect.bottom <= card.querySelector('.directory-card-body').getBoundingClientRect().top + 1,
@@ -254,5 +258,108 @@ async function exerciseShipCards(dark) {
 for (const dark of [false, true]) {
   test('All ship cards fit without cropping, six widths, ' + (dark ? 'dark' : 'light'), async () => {
     await runInChrome(site, exerciseShipCards, { dark });
+  });
+}
+
+test('Photo guides use the shared frame stylesheet', () => {
+  const fs = require('node:fs');
+  const assert = require('node:assert/strict');
+  for (const section of ['ports', 'ships']) {
+    let count = 0;
+    const root = path.join(site, section);
+    for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+      const file = path.join(root, entry.name, 'index.html');
+      if (!entry.isDirectory() || !fs.existsSync(file)) continue;
+      const html = fs.readFileSync(file, 'utf8');
+      if (!/<img [^>]*class="seo-hero-img/.test(html)) continue;
+      assert.ok(html.includes('/assets/css/site-shell.css'), entry.name);
+      assert.ok(html.includes('class="seo-detail'), entry.name);
+      count++;
+    }
+    assert.ok(count > 200, section + ' guide coverage');
+    console.log(section + ' guides with hero images: ' + count);
+  }
+});
+
+async function exercisePortFrames(dark) {
+  const iframe = document.createElement('iframe');
+  iframe.width = 390;
+  iframe.height = 844;
+  iframe.style.colorScheme = dark ? 'dark' : 'light';
+  document.body.append(iframe);
+  const widths = [320, 390, 720, 721, 1024, 1440];
+  const open = async route => {
+    await new Promise(resolve => {
+      iframe.addEventListener('load', resolve, { once: true });
+      iframe.src = route;
+    });
+    return iframe.contentDocument;
+  };
+  const check = (ok, message) => {
+    if (!ok) throw new Error(iframe.width + 'px ' + message);
+  };
+  const checkPhoto = (img, label) => {
+    const rect = img.getBoundingClientRect();
+    const style = iframe.contentWindow.getComputedStyle(img);
+    check(img.complete && img.naturalWidth && rect.width && rect.height, label + ' loaded');
+    check(style.objectFit === 'contain' && style.transform === 'none' && parseFloat(style.borderRadius) >= 12,
+      label + ' rounded full photo');
+    check(Math.abs(rect.width - rect.height * img.naturalWidth / img.naturalHeight) < 1, label + ' natural ratio');
+    check(rect.left >= 0 && rect.right <= iframe.contentWindow.innerWidth, label + ' viewport');
+    return rect;
+  };
+  try {
+    const guide = await open('/ports/hamburg-germany/');
+    const hero = guide.querySelector('.seo-hero');
+    const caption = hero.querySelector('figcaption');
+    check(caption.textContent.includes('Sebastian Sollfrank') && caption.querySelector('a[href]'), 'Hamburg credit');
+    for (const width of widths) {
+      iframe.width = width;
+      const photo = checkPhoto(hero.querySelector('img'), 'Hamburg');
+      const credit = caption.getBoundingClientRect();
+      check(photo.bottom <= credit.top && credit.bottom <= hero.getBoundingClientRect().bottom + 1, 'Hamburg caption');
+      check(iframe.contentWindow.matchMedia('(prefers-color-scheme: dark)').matches === dark, 'theme');
+    }
+
+    const page = await open('/ports/');
+    // Expose all paginated cards in this test frame only. Discovery is exercised separately.
+    page.getElementById('directoryPortsWrap').hidden = false;
+    const cards = Array.from(page.querySelectorAll('#directoryGrid .directory-card'));
+    check(cards.length > 300, 'port catalogue');
+    document.body.dataset.result = 'loading port cards';
+    await Promise.all(cards.map(card => {
+      card.classList.remove('is-filter-hidden', 'is-page-hidden');
+      const img = card.querySelector('img');
+      const src = img.getAttribute('src');
+      return new Promise((resolve, reject) => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', () => reject(new Error(card.dataset.item + ' load failed')), { once: true });
+        img.loading = 'eager';
+        if (img.complete && img.naturalWidth) resolve();
+      }).then(() => check(img.getAttribute('src') === src, card.dataset.item + ' source'));
+    }));
+    for (const width of widths) {
+      iframe.width = width;
+      const win = iframe.contentWindow;
+      check(win.innerWidth === width && page.documentElement.scrollWidth <= width, 'port directory overflow');
+      for (const card of cards) {
+        const slug = card.dataset.item;
+        const bounds = card.getBoundingClientRect();
+        const rect = checkPhoto(card.querySelector('img'), slug);
+        const body = card.querySelector('.directory-card-body').getBoundingClientRect();
+        check(rect.left >= bounds.left + 8 && rect.right <= bounds.right - 8 && rect.top >= bounds.top + 8 &&
+          rect.bottom <= body.top + 1 && card.scrollWidth <= card.clientWidth, slug + ' frame');
+        check(Math.abs(body.top - bounds.top - 9 - (bounds.width - 18) * 2 / 3) < 1, slug + ' alignment');
+      }
+    }
+    document.body.dataset.result = 'passed';
+  } catch (error) {
+    document.body.dataset.result = error.message;
+  }
+}
+
+for (const dark of [false, true]) {
+  test('Hamburg and all port cards, six widths, ' + (dark ? 'dark' : 'light'), async () => {
+    await runInChrome(site, exercisePortFrames, { dark });
   });
 }
