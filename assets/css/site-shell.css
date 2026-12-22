@@ -618,6 +618,7 @@ main > .seadays-contextual-cta a:focus-visible {
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
+.ports-directory-v2 .directory-card-media--neutral { border-bottom: 0; }
 /* Retain expressly protected compositions without adding bands. */
 .ports-directory-v2 img.directory-card-image[style*="object-fit:contain"] {
   aspect-ratio: auto;
