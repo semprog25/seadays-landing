@@ -541,3 +541,79 @@ for (const dark of [false, true]) {
     await runInChrome(site, exerciseShipAdvice, { dark });
   });
 }
+
+test('Beachcomber keeps its operator debut, full planned itinerary and historical photo credit', () => {
+  const assert = require('node:assert/strict');
+  const fs = require('node:fs');
+  const { render, records } = require('../../scripts/lib/shipLifecycle');
+  const slug = 'margaritaville-at-sea-beachcomber';
+  const route = '/ships/' + slug + '/';
+  const html = fs.readFileSync(path.join(site, route, 'index.html'), 'utf8');
+  const ships = fs.readFileSync(path.join(site, 'ships/index.html'), 'utf8');
+  const catalog = JSON.parse(ships.match(/id="shipsDirectoryCatalog">([\s\S]*?)<\/script>/)[1]);
+  const cards = catalog.filter(x => x.slug === slug);
+  assert.equal(cards.length, 1);
+  assert.match(cards[0].photoCredit, /Simo Räsänen.*CC BY-SA 4.0.*Costa Fortuna.*before refit/);
+  assert(cards[0].imgAlt.includes('before refit') && html.includes(cards[0].imgAlt));
+  assert(html.includes('https://creativecommons.org/licenses/by-sa/4.0/') && html.includes('https://commons.wikimedia.org/wiki/File:Costa_Fortuna'));
+  for (const [part, expected] of Object.entries(render(slug))) {
+    assert(html.includes('<!-- lifecycle:' + part + ' -->' + expected + '<!-- /lifecycle:' + part + ' -->'), part);
+  }
+  assert.equal(records[slug].preview.departure, '2027-01-09T18:30:00-05:00');
+  assert.equal((html.match(/<th scope="row">/g) || []).length, 8);
+  assert.equal((html.match(/class="seo-faq-item"/g) || []).length, 6);
+  assert(html.includes('14:30') && html.includes('18:30'));
+  assert.match(html, /class="seadays-contextual-cta voyage-action"><a href="\/download\/\?[^"]*utm_medium=ship_guide/);
+  const { generatedShips, directoryShips } = require('../../scripts/generateBlogs');
+  const collision = [{slug}, {slug: 'other-ship'}];
+  assert.deepEqual(generatedShips(collision), [collision[1]]);
+  const entries = directoryShips(collision, site).filter(ship => ship.slug === slug);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].directoryImageUrl, cards[0].imgUrl);
+  assert(!/Join this sailing|aggregateRating|reviewRating|Seven Seas Prestige|RSSC|noindex/i.test(html));
+  const canonical = 'https://seadays.app' + route;
+  assert(html.includes('rel="canonical" href="' + canonical + '"'));
+  assert.equal(fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8').split('<loc>' + canonical + '</loc>').length, 2);
+});
+
+async function exerciseBeachcomber(dark) {
+  const iframe = document.createElement('iframe');
+  iframe.height = 844;
+  iframe.style.colorScheme = dark ? 'dark' : 'light';
+  document.body.append(iframe);
+  const check = (ok, label) => {
+    if (!ok) throw Error(iframe.width + 'px Beachcomber ' + label);
+  };
+  try {
+    for (const width of [320, 390, 1440]) {
+      iframe.width = width;
+      await new Promise(resolve => {
+        iframe.addEventListener('load', resolve, { once: true });
+        iframe.src = '/ships/margaritaville-at-sea-beachcomber/';
+      });
+      const doc = iframe.contentDocument;
+      const win = iframe.contentWindow;
+      check(win.innerWidth === width && win.matchMedia('(prefers-color-scheme: dark)').matches === dark, 'viewport');
+      const img = doc.querySelector('main figure img');
+      check(img.naturalWidth && Math.abs(img.width - img.height * img.naturalWidth / img.naturalHeight) < 2, 'full photograph');
+      check(doc.querySelector('main figcaption').textContent.includes('Before the refit'), 'photo context');
+      const clock = doc.querySelector('.voyage-clock');
+      check(clock.dataset.shipDeparture === '2027-01-09T18:30:00-05:00' &&
+        /^(?:[0-9]+[dh] [0-9]+[hm] to departure|Check sailing status)$/.test(clock.textContent), 'departure clock');
+      doc.querySelector('.contents a[href="#itinerary"]').click();
+      check(doc.querySelector('.voyage details').open && doc.documentElement.scrollWidth <= width, 'open itinerary');
+      const schedule = Array.from(doc.querySelectorAll('.voyage tbody tr'), row => row.lastElementChild.textContent);
+      check(schedule.join('|') === 'Departs 18:30|At sea|At sea|10:00–18:00|07:00–15:00|09:00–16:00|At sea|Arrives 07:00', 'schedule');
+      check(doc.querySelector('.voyage-action a').pathname === '/download/', 'general app link');
+    }
+    document.body.dataset.result = 'passed';
+  } catch (error) {
+    document.body.dataset.result = error.message;
+  }
+}
+
+for (const dark of [false, true]) {
+  test('Beachcomber, three widths in Chrome, ' + (dark ? 'dark' : 'light'), async () => {
+    await runInChrome(site, exerciseBeachcomber, { dark });
+  });
+}

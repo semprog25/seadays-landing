@@ -1,13 +1,15 @@
 {
-  "profile": "ship-lifecycle-prestige-phase-b",
+  "profile": "beachcomber-inaugural-guide",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
     ".github/scripts/test-directory-discovery.js",
+    "assets/img/ships-directory/ships/margaritaville-at-sea-beachcomber/costa-fortuna-2023-1920.jpg",
+    "assets/img/ships-directory/ships/margaritaville-at-sea-beachcomber/costa-fortuna-2023-960.jpg",
+    "cruise-roll-calls/index.html",
     "scripts/generateBlogs.js",
-    "scripts/lib/shipLifecycle.js",
-    "scripts/lib/shipsDirectoryClient.js",
-    "scripts/render-ship-lifecycle.js",
-    "scripts/test-ship-lifecycle.js",
-    "ships/index.html"
+    "scripts/lib/shipLifecycle.json",
+    "ships/index.html",
+    "ships/margaritaville-at-sea-beachcomber/index.html",
+    "sitemap.xml"
   ]
 }
