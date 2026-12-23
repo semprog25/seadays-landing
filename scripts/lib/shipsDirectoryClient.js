@@ -4,6 +4,7 @@ const { buildHorizontalScrollWheelHelperSource } = require('./horizontalScrollWh
 const normalizeDirectorySearch = require('./directorySearch');
 const { SEADAYS_NO_PHOTO_WEBP_PATH } = require('./seadaysNoPhotoAsset');
 
+const profiles = require('./shipProfiles');
 const { directoryStates } = require('./shipLifecycle');
 
 module.exports = function buildShipsDirectoryClientScriptSource() {
@@ -12,6 +13,7 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
     ${buildHorizontalScrollWheelHelperSource().trim()}
     ${normalizeDirectorySearch.toString()}
     var states = ${states};
+    var profiles = ${JSON.stringify(profiles).replaceAll('<', '\\u003c')};
     var newShips = document.getElementById('shipsNew');
     var SHIP_PAGE_SIZE = 6;
     var grid = document.getElementById('directoryGrid');
@@ -26,6 +28,17 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
     var emptyEl = document.getElementById('shipsDirectoryEmpty');
     if(!grid || !catalogEl) return;
 
+    var view = document.createElement('button');
+    view.type = 'button';
+    view.className = 'pill ship-media-toggle';
+    view.setAttribute('aria-controls', grid.id);
+    view.textContent = 'Show port & archive photos';
+    view.hidden = true;
+    view.addEventListener('click', function(){
+      var photos = grid.classList.toggle('show-context-photos');
+      view.textContent = photos ? 'Show ship illustrations' : 'Show port & archive photos';
+    });
+    shipsResultsMeta.after(view);
     var catalog = [];
     try { catalog = JSON.parse(catalogEl.textContent || '[]'); } catch(e) { catalog = []; }
     var totalShips = catalog.length;
@@ -46,6 +59,11 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
         return name.indexOf(q) >= 0 || normalizeDirectorySearch(line).indexOf(q) >= 0 || normalizeDirectorySearch(slug).indexOf(q) >= 0;
       });
     }
+    function stateBadge(label){
+      var full = escAttr(label);
+      var compact = full.replace(/( · )(First sailing(?: as Beachcomber)? |Maiden voyage )([0-9]+ [A-Za-z]+ [0-9]{4})$/, '$1<span class="sr-only">$2</span><span class="ship-date">$3</span>');
+      return '<span class="ship-state" title="' + full + '">' + compact + '</span>';
+    }
     function buildCardElement(ship, index){
       var hasImage = !!(ship.imgUrl && String(ship.imgUrl).trim());
       var isPlaceholder = ship.imgUrl === '${SEADAYS_NO_PHOTO_WEBP_PATH}';
@@ -58,6 +76,13 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       a.setAttribute('data-group', ship.line || '');
       a.setAttribute('data-item', ship.slug || '');
       if(hasImage && !isPlaceholder && !ship.renderingCredit) a.setAttribute('data-verified-photo', '1');
+      // A replacement ship photo must automatically take precedence over a diagram.
+      if(hasImage && ship.photoCredit && Object.prototype.hasOwnProperty.call(profiles, ship.slug) &&
+          (ship.imgUrl.startsWith('/assets/img/ports-directory/ports/') ||
+           ship.imgUrl.endsWith('/costa-fortuna-2023-960.jpg'))){
+        a.classList.add('has-ship-profile');
+        a.innerHTML = profiles[ship.slug];
+      }
       if(hasImage){
         var img = document.createElement('img');
         img.className = 'directory-card-image img-loading';
@@ -86,9 +111,9 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       var body = document.createElement('span');
       body.className = 'directory-card-body';
       body.innerHTML =
-        (states[ship.slug] ? '<span class="ship-state">' + escAttr(states[ship.slug].label) + '</span>' : '') +
         '<span class="seo-grid-card-title">' + escAttr(ship.name) + '</span>' +
         '<span class="seo-grid-card-meta">' + escAttr(ship.line || 'Cruise line') + '</span>' +
+        (states[ship.slug] ? stateBadge(states[ship.slug].label) : '') +
         (credit ? '<span class="seo-grid-card-meta directory-photo-credit">' + escAttr(credit) + '</span>' : '') +
         '<span class="seo-grid-card-bottom">' +
         (ship.ratingHtml || '') +
@@ -128,6 +153,8 @@ module.exports = function buildShipsDirectoryClientScriptSource() {
       matched.slice(0, shownLen).forEach(function(ship, idx){
         grid.appendChild(buildCardElement(ship, idx));
       });
+      grid.classList.toggle('four-new-ships', state.newOnly && shownLen === 4);
+      view.hidden = !grid.querySelector('.has-ship-profile');
       updateMeta(matched.length, shownLen);
       updateLoadMore(matched.length, shownLen);
       if(emptyEl) emptyEl.hidden = matched.length > 0;

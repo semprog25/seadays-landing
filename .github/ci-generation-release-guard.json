@@ -1,14 +1,11 @@
 {
-  "profile": "port-return-guide",
+  "profile": "new-ship-card-profiles",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/scripts/test-blog-structured-text.js",
-    "blog/cruise-planning-tips-a-90-day-timeline-that-reduces-embarkation-stress/index.html",
-    "blog/index.html",
-    "blog/missed-the-ship-all-aboard-buffers-that-keep-first-timers-safe/index.html",
-    "blog/rome-civitavecchia-cruise-port-how-to-explore-the-eternal-city/index.html",
-    "data/blog-body-overrides/meta.json",
-    "data/blog-body-overrides/missed-the-ship-all-aboard-buffers-that-keep-first-timers-safe.html",
-    "sitemap.xml"
+    ".github/scripts/test-directory-discovery.js",
+    "scripts/generateBlogs.js",
+    "scripts/lib/shipProfiles.js",
+    "scripts/lib/shipsDirectoryClient.js",
+    "ships/index.html"
   ]
 }
