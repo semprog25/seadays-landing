@@ -510,6 +510,11 @@ test('first cruise guide preserves the trip comparison, return alarm and existin
   const five = 2 * 589 + 56 + 20;
   const euro = n => '€' + n.toLocaleString('en-US');
   assert.ok(source.includes(`<td>${euro(four)}</td><td>${euro(five)}</td>`));
+  // The shared mobile rule allows breaks anywhere. Keep prices whole while letting labels wrap.
+  assert.match(source, /<table style="white-space:nowrap;[^"]*">/);
+  assert.equal((source.match(/<th scope="row" style="white-space:normal;/g) || []).length, 5);
+  assert.ok(source.includes('href="https://www.royalcaribbean.com/faq/questions/online-checkin-boarding-pass-completion"'));
+  assert.ok(!source.includes('guides/embarkation-day-explained'));
   assert.ok(source.includes(`${euro(four + 4 * 40)} for four nights and ${euro(five + 5 * 40)} for five`));
   assert.ok(source.includes(`${euro(four - five - 40)} left of the saving`));
   const leave = 16 * 60 + 30 - 75 - 50 - 15;
