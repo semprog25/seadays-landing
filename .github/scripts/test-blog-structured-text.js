@@ -623,3 +623,43 @@ test('all-aboard examples agree with the planner and keep ship and shore clocks 
   }
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2026-12-23`));
 });
+
+test('embarkation day compares terminal arrivals and checks the flight against check-in, not sailing', async () => {
+  const slug = 'embarkation-day-timeline-what-actually-happens-from-terminal-to-cabin';
+  const url = `https://seadays.app/blog/${slug}/`;
+  const read = file => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read(`data/blog-body-overrides/${slug}.html`).trim();
+  const article = { slug, title: 'Earlier copy', content: '<p>Earlier text</p>', publishedAt: '2026-09-22' };
+  const time = minutes => new Date(minutes * 60000).toISOString().slice(11, 16);
+  const slot = 12 * 60, end = slot + 30, close = 14 * 60 + 30;
+  const ride = 35 + 15;
+  const shuttle = 11 * 60 + 30 + 15 + ride;
+  const car = 11 * 60 + 10 + ride;
+  const backup = 11 * 60 + 15 + 10 + ride;
+  const airport = 13 * 60 + 15 + 35, kerb = airport + 45, door = kerb + 15;
+  assert.equal(await getArticleBodyHtml(article), source);
+  assert.match(source, /fictional example/);
+  assert.ok(source.includes(`${time(slot)}–${time(end)} · Terminal arrival`));
+  assert.ok(source.includes(`${time(close)} · Check-in closes`));
+  assert.ok(source.includes(`<strong>${time(shuttle)}</strong>, five minutes outside`));
+  assert.ok(source.includes(`gets them there ${shuttle - car} minutes sooner`));
+  assert.ok(source.includes(`<strong>${time(car)}</strong>. A 20-minute traffic delay moves that to <strong>${time(car + 20)}</strong>`));
+  assert.ok(source.includes(`at the entrance at ${time(backup)} in normal traffic`));
+  assert.ok(source.includes(`at the door at ${time(backup + 15)}, with no margin`));
+  assert.ok(source.includes(`outside the airport at <strong>${time(airport)}</strong>, at the cruise kerb at <strong>${time(kerb)}</strong> and at the entrance at <strong>${time(door)}</strong>`));
+  assert.ok(source.includes(`${door - close} minutes past the check-in deadline`));
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|soft corridor/i);
+  for (const html of [read(`blog/${slug}/index.html`), await buildArticleHtml(article, source, null, null, [])]) {
+    assert.equal(extractArticleBodyFromPage(html).body.trim(), source);
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.equal((html.match(/data-ad-slot=/g) || []).length, 1);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, 'SeaDays');
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, '2026-12-23');
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2026-12-23`));
+});
