@@ -22,6 +22,7 @@ const SKIP_BASENAMES = new Set([
 ]);
 
 const SKIP_RELATIVE = new Set([
+  'ships/costa-fortuna.html', // Immediate redirect to Beachcomber. Count only the destination.
   'auth/redirect.html', // OAuth helper — no marketing analytics
 ]);
 

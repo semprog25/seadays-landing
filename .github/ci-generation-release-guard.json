@@ -1,9 +1,9 @@
 {
-  "profile": "venice-gateway",
+  "profile": "costa-fortuna-redirect",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/scripts/test-reviewed-ports.js",
-    "ports/venice-ravenna-trieste-italy/index.html",
-    "scripts/lib/portSeoRedirects.js"
+    ".github/scripts/test-directory-discovery.js",
+    "scripts/inject-analytics-head.js",
+    "ships/costa-fortuna.html"
   ]
 }
