@@ -144,7 +144,11 @@ test('a legitimate new article can render recommendations under the normal gener
 
 function installPublicationCliFixture(dir) {
   fs.cpSync(path.join(root, 'scripts'), path.join(dir, 'scripts'), { recursive: true });
-  for (const file of ['data/audit-holdback.json', 'data/reviewed-port-reading.json']) {
+  for (const file of [
+    'data/audit-holdback.json',
+    'data/cruise-decision-guides.json',
+    'data/reviewed-port-reading.json',
+  ]) {
     fs.copyFileSync(path.join(root, file), path.join(dir, file));
   }
 }
