@@ -2103,9 +2103,30 @@ ${buildSiteOgImageMetaTags(SITE_OG_IMAGE)}
   height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #101012;
 }
 .directory-card-image--rendering { aspect-ratio: 4 / 3; }
-#directoryGrid [data-item="margaritaville-at-sea-beachcomber"] img.directory-card-image,
-#directoryGrid [data-item="norwegian-aura"] img.directory-card-image,
-#directoryGrid [data-item="carnival-festivale"] img.directory-card-image { object-fit: contain !important; }
+#directoryGrid .has-ship-profile img.directory-card-image {
+  object-fit: contain !important;
+  object-position: center top;
+  border-radius: 18px 18px 0 0;
+}
+#directoryGrid:not(.show-context-photos) .has-ship-profile :is(img.directory-card-image, .directory-photo-credit),
+#directoryGrid.show-context-photos .ship-profile, .ship-media-toggle[hidden] { display: none; }
+.ship-profile { display: block; position: relative; flex: none; overflow: hidden; border-radius: 18px 18px 0 0; container-type: inline-size; }
+.ship-profile svg { display: block; width: 100%; aspect-ratio: 3 / 2; }
+.ship-profile .profile-key, .ship-profile .profile-length {
+  position: absolute; color: white; font-weight: 700; line-height: 1.2;
+}
+.profile-key { top: 6%; left: 5%; background: #092541cf; font-size: clamp(10px, 4.2cqw, 12px); padding: 3px 8px; border-radius: 9px; }
+.profile-length { top: 86.15%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; font-size: max(10px, 5.2cqw); }
+.ship-media-toggle { min-height: 44px; }
+#directoryGrid .directory-card-body .ship-state { border-radius: 10px; margin-top: 4px; padding: 5px 8px; }
+#directoryGrid .ship-date { white-space: nowrap; }
+#directoryGrid .directory-card-body:has(.ship-state) .seo-grid-card-hint { color: #b7b7bf; }
+@media (min-width: 721px) and (max-width: 879px) { #directoryGrid.four-new-ships { --catalog-columns: 2; } }
+@media (min-width: 880px) and (max-width: 1000px) { #directoryGrid.four-new-ships { --catalog-columns: 4; } }
+#directoryGrid .directory-card-body:has(.ship-state) .directory-photo-credit { font-size: 12px; line-height: 1.45; }
+@media (prefers-color-scheme: light) {
+  #directoryGrid .directory-card-body .ship-state { color: #962044; background: #ffe6eb; }
+}
 .directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-wrap: anywhere; }
 img.directory-card-image.img-loading { transform: none; filter: none; }
 img.img-loading { filter: blur(8px); transform: scale(1.03); }

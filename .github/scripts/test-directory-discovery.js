@@ -247,6 +247,45 @@ async function exerciseShipCards(dark) {
     const grid = page.getElementById('directoryGrid');
     const more = page.getElementById('shipsLoadMore');
     check(records.length > 6 && grid.children.length === 6, 'first six ships');
+    const view = page.querySelector('.ship-media-toggle');
+    check(view && view.hidden && view.getAttribute('aria-controls') === grid.id, 'hide unused view switch');
+    page.getElementById('shipsNew').click();
+    const illustrated = ['carnival-festivale', 'norwegian-aura', 'margaritaville-at-sea-beachcomber'];
+    check(!view.hidden && grid.querySelectorAll('.ship-profile').length === 3, 'three illustrated ships');
+    for (const width of [320, 390, 728, 945, 1440]) {
+      iframe.width = width;
+      check(page.documentElement.scrollWidth <= width, 'profiles fit');
+      if (grid.children.length === 4) {
+        const columns = frame.getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+        check(columns === (width >= 880 ? 4 : 2), 'no orphan card');
+      }
+      for (const slug of illustrated) {
+        const card = grid.querySelector('[data-item="' + slug + '"]');
+        const profile = card.querySelector('.ship-profile');
+        const svg = profile.querySelector('svg');
+        const rect = svg.getBoundingClientRect();
+        const length = slug.includes('beachcomber') ? 272 : 344;
+        check(Math.abs(rect.width - card.clientWidth) <= 1 && Math.abs(rect.width - rect.height * 1.5) <= 1 &&
+          parseFloat(frame.getComputedStyle(profile).borderTopLeftRadius) >= 14 &&
+          profile.textContent.includes('Illustration') && profile.textContent.includes('≈ ' + length + ' m') &&
+          card.scrollWidth <= card.clientWidth && !card.querySelector('img').offsetWidth &&
+          !card.querySelector('.directory-photo-credit').offsetWidth, slug + ' default profile');
+        check([...svg.querySelectorAll('[fill^="url"]')].every(node =>
+          svg.querySelector(node.getAttribute('fill').slice(4, -1))), slug + ' local SVG definitions');
+      }
+      view.click();
+      for (const card of grid.querySelectorAll('.has-ship-profile')) {
+        const photo = card.querySelector('img');
+        const style = frame.getComputedStyle(photo);
+        check(!card.querySelector('.ship-profile').offsetWidth && photo.offsetWidth &&
+          style.objectPosition === '50% 0%' && style.objectFit === 'contain' &&
+          parseFloat(style.borderTopLeftRadius) >= 14 && parseFloat(style.borderTopRightRadius) >= 14 &&
+          card.querySelector('.directory-photo-credit').offsetWidth, 'full contextual photo with credit');
+      }
+      view.click();
+    }
+    page.getElementById('shipsNew').click();
+    check(view.hidden && grid.children.length === 6, 'return to initial filter');
     while (grid.children.length < records.length) {
       const before = grid.children.length;
       more.click();
@@ -254,6 +293,8 @@ async function exerciseShipCards(dark) {
     }
     const cards = Array.from(grid.children);
     check(cards.length === records.length && more.disabled, 'last page');
+    check(!view.hidden, 'photo switch on full directory');
+    view.click();
     // CI isolates the network. Load the production site's own assets from the
     // Pages build and check layout only for externally hosted photographs.
     document.body.dataset.result = 'waiting for directory images';

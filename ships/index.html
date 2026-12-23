@@ -300,9 +300,30 @@ img.img-loading { filter: blur(8px); transform: scale(1.03); }
   height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #101012;
 }
 .directory-card-image--rendering { aspect-ratio: 4 / 3; }
-#directoryGrid [data-item="margaritaville-at-sea-beachcomber"] img.directory-card-image,
-#directoryGrid [data-item="norwegian-aura"] img.directory-card-image,
-#directoryGrid [data-item="carnival-festivale"] img.directory-card-image { object-fit: contain !important; }
+#directoryGrid .has-ship-profile img.directory-card-image {
+  object-fit: contain !important;
+  object-position: center top;
+  border-radius: 18px 18px 0 0;
+}
+#directoryGrid:not(.show-context-photos) .has-ship-profile :is(img.directory-card-image, .directory-photo-credit),
+#directoryGrid.show-context-photos .ship-profile, .ship-media-toggle[hidden] { display: none; }
+.ship-profile { display: block; position: relative; flex: none; overflow: hidden; border-radius: 18px 18px 0 0; container-type: inline-size; }
+.ship-profile svg { display: block; width: 100%; aspect-ratio: 3 / 2; }
+.ship-profile .profile-key, .ship-profile .profile-length {
+  position: absolute; color: white; font-weight: 700; line-height: 1.2;
+}
+.profile-key { top: 6%; left: 5%; background: #092541cf; font-size: clamp(10px, 4.2cqw, 12px); padding: 3px 8px; border-radius: 9px; }
+.profile-length { top: 86.15%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; font-size: max(10px, 5.2cqw); }
+.ship-media-toggle { min-height: 44px; }
+#directoryGrid .directory-card-body .ship-state { border-radius: 10px; margin-top: 4px; padding: 5px 8px; }
+#directoryGrid .ship-date { white-space: nowrap; }
+#directoryGrid .directory-card-body:has(.ship-state) .seo-grid-card-hint { color: #b7b7bf; }
+@media (min-width: 721px) and (max-width: 879px) { #directoryGrid.four-new-ships { --catalog-columns: 2; } }
+@media (min-width: 880px) and (max-width: 1000px) { #directoryGrid.four-new-ships { --catalog-columns: 4; } }
+#directoryGrid .directory-card-body:has(.ship-state) .directory-photo-credit { font-size: 12px; line-height: 1.45; }
+@media (prefers-color-scheme: light) {
+  #directoryGrid .directory-card-body .ship-state { color: #962044; background: #ffe6eb; }
+}
 .directory-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-wrap: anywhere; }
 img.directory-card-image.img-loading { transform: none; filter: none; }
 img.img-loading { filter: blur(8px); transform: scale(1.03); }
@@ -819,6 +840,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
     .trim();
 }
     var states = {"seven-seas-prestige":{"label":"New ship · Maiden voyage 28 Dec 2026","upcoming":true},"margaritaville-at-sea-beachcomber":{"label":"Coming soon · First sailing as Beachcomber 9 Jan 2027","upcoming":true},"norwegian-aura":{"label":"Coming soon · First sailing 2 May 2027","upcoming":true},"carnival-festivale":{"label":"Coming soon · First sailing 2 May 2027","upcoming":true}};
+    var profiles = {"carnival-festivale":"\u003cspan class=\"ship-profile\">\n    \u003csvg viewBox=\"0 0 390 260\" aria-hidden=\"true\" focusable=\"false\">\n      \u003cdefs>\n        \u003clinearGradient id=\"festivale-sky\" x2=\"0\" y2=\"1\">\n          \u003cstop stop-color=\"#3185cb\"/>\u003cstop offset=\"1\" stop-color=\"#f9d5a5\"/>\n        \u003c/linearGradient>\n        \u003clinearGradient id=\"festivale-water\" x2=\"0\" y2=\"1\">\n          \u003cstop stop-color=\"#1686a3\"/>\u003cstop offset=\"1\" stop-color=\"#082540\"/>\n        \u003c/linearGradient>\n        \u003cpattern id=\"festivale-glass\" width=\"7\" height=\"6\" patternUnits=\"userSpaceOnUse\">\n          \u003crect width=\"7\" height=\"6\" fill=\"#ecf7ff\"/>\u003cpath fill=\"#285470\" d=\"M0 0h6v4H0z\"/>\n          \u003cpath fill=\"#6593a6\" d=\"M0 2h6v2H0z\"/>\n        \u003c/pattern>\n        \u003cpattern id=\"festivale-boats\" width=\"19\" height=\"7\" patternUnits=\"userSpaceOnUse\">\n          \u003crect width=\"17\" height=\"6\" rx=\"3\" fill=\"#fb9332\"/>\u003cpath stroke=\"#ad4817\" d=\"M3 2h11\"/>\n        \u003c/pattern>\n      \u003c/defs>\n      \u003cpath fill=\"url(#festivale-sky)\" d=\"M0 0h390v166H0z\"/>\n      \u003ccircle cx=\"273\" cy=\"101\" r=\"44\" fill=\"#fff\" opacity=\".14\"/>\n      \u003ccircle cx=\"273\" cy=\"101\" r=\"33\" fill=\"#fff5d6\"/>\n      \u003cpath fill=\"#fff\" opacity=\".52\" d=\"M0 86q27 -6 63 -1l49 2H0zM275 68q26 -7 67 -2l48 4H254zM81 61l72 -3 39 3z\"/>\n      \u003cpath fill=\"url(#festivale-water)\" d=\"M0 166h390v94H0z\"/>\n      \u003cg transform=\"translate(23 0)\" fill=\"#fff\">\n        \n    \u003cpath d=\"M0 150h12v-28h82v-9h198l-5 10 16 26h41l-22 30H15L2 169z\"/>\n    \u003cpath fill=\"#183d61\" d=\"M11 125h78v5H11zm85 -9h194l-3 6H96zM19 150h250v3H19z\"/>\n    \u003cpath fill=\"url(#festivale-glass)\" d=\"M17 131h268v16H17zm79 -7h186v9H96z\"/>\n    \u003cpath stroke=\"#de2544\" stroke-width=\"2\" fill=\"#11346b\" d=\"M16 178h156q45 0 76 -14t95 -14l-21 29\"/>\n    \u003cpath fill=\"#d32237\" d=\"M89 122l1 -15 -19 -7 1 -5 26 6 22 -6 2 5 -19 8 3 14z\"/>\n    \u003cpath fill=\"#163558\" d=\"M73 95h13l12 4 13 -4h9l-22 8z\"/>\n    \u003cpath fill=\"none\" stroke=\"#ffd029\" stroke-width=\"4\" d=\"M66 103q-38 -1 -26 6t-16 9\"/>\n    \u003cpath stroke=\"white\" stroke-width=\"3\" d=\"M252 113l-8 -21m-5 8h17m-20 -5h13\"/>\n    \u003ccircle cx=\"181\" cy=\"109\" r=\"6\"/>\u003ccircle cx=\"197\" cy=\"109\" r=\"5\"/>\n        \u003cpath fill=\"url(#festivale-glass)\" d=\"M30 133h252v15H30z\"/>\n        \u003cpath fill=\"url(#festivale-boats)\" d=\"M43 154h209v7H43z\"/>\n        \u003cpath stroke=\"#537187\" stroke-width=\"2.5\" stroke-dasharray=\"2 4\" d=\"M27 166h232m-232 5h218\"/>\n        \u003cpath fill=\"#032439\" opacity=\".37\" d=\"M8 179h327l-24 8H38z\"/>\n        \u003cpath d=\"M0 179H344M0 186h42m18 4h33m197 -5h44\" fill=\"none\" stroke=\"#fff\" opacity=\".75\"/>\n      \u003c/g>\n      \u003cpath d=\"M0 175h20m350 0h20M6 197h55m6 -3h67m31 -5h62m29 9h52m14 -4h56m-263 12h70m50 -3h37\" stroke=\"#acfffc\" opacity=\".42\"/>\n      \u003cpath d=\"M23 218v12m0 -6H124m142 0H367m0 -6v12\" fill=\"none\" stroke=\"#c8efff\" stroke-width=\"2\"/>\n    \u003c/svg>\n    \u003cspan class=\"profile-key\">Illustration\u003c/span>\n    \u003cspan class=\"profile-length\" aria-label=\"Approximate length 344 metres\">≈ 344 m\u003c/span>\n  \u003c/span>","margaritaville-at-sea-beachcomber":"\u003cspan class=\"ship-profile\">\n    \u003csvg viewBox=\"0 0 390 260\" aria-hidden=\"true\" focusable=\"false\">\n      \u003cdefs>\n        \u003clinearGradient id=\"beachcomber-sky\" x2=\"0\" y2=\"1\">\n          \u003cstop stop-color=\"#008bc1\"/>\u003cstop offset=\"1\" stop-color=\"#b9f4e3\"/>\n        \u003c/linearGradient>\n        \u003clinearGradient id=\"beachcomber-water\" x2=\"0\" y2=\"1\">\n          \u003cstop stop-color=\"#029eaa\"/>\u003cstop offset=\"1\" stop-color=\"#082540\"/>\n        \u003c/linearGradient>\n        \u003cpattern id=\"beachcomber-glass\" width=\"7\" height=\"6\" patternUnits=\"userSpaceOnUse\">\n          \u003crect width=\"7\" height=\"6\" fill=\"#ecf7ff\"/>\u003cpath fill=\"#285470\" d=\"M0 0h6v4H0z\"/>\n          \u003cpath fill=\"#6593a6\" d=\"M0 2h6v2H0z\"/>\n        \u003c/pattern>\n        \u003cpattern id=\"beachcomber-boats\" width=\"19\" height=\"7\" patternUnits=\"userSpaceOnUse\">\n          \u003crect width=\"17\" height=\"6\" rx=\"3\" fill=\"#fb9332\"/>\u003cpath stroke=\"#ad4817\" d=\"M3 2h11\"/>\n        \u003c/pattern>\n      \u003c/defs>\n      \u003cpath fill=\"url(#beachcomber-sky)\" d=\"M0 0h390v166H0z\"/>\n      \u003ccircle cx=\"103\" cy=\"101\" r=\"44\" fill=\"#fff\" opacity=\".14\"/>\n      \u003ccircle cx=\"103\" cy=\"101\" r=\"33\" fill=\"#fff5d6\"/>\n      \u003cpath fill=\"#fff\" opacity=\".52\" d=\"M0 86q27 -6 63 -1l49 2H0zM275 68q26 -7 67 -2l48 4H254zM81 61l72 -3 39 3z\"/>\n      \u003cpath fill=\"url(#beachcomber-water)\" d=\"M0 166h390v94H0z\"/>\n      \u003cg transform=\"translate(59 0)\" fill=\"#fff\">\n        \n    \u003cpath d=\"M0 150h10v-24h25v-6h50v10h63v-10h71l-4 9 23 22h34l-24 28H16L1 169z\"/>\n    \u003cpath fill=\"#12bdb9\" d=\"M11 129h143v4H11zM0 151h25l33 28H16L1 169zM184 179q33 -25 50 -26h37l-23 26z\"/>\n    \u003cpath fill=\"#ffc442\" d=\"M211 135h13l6 6h-19zm-12 44q30 -20 36 -20l-14 20zM24 148h215v4H24z\"/>\n    \u003cpath fill=\"#16455b\" d=\"M36 122h48v5H36zm118 0h64l-3 5h-61z\"/>\n    \u003cpath fill=\"#2ab7b4\" d=\"M52 120V99h17v21z\"/>\u003cpath fill=\"#163753\" d=\"M52 99h17v6H52z\"/>\n    \u003cpath stroke=\"#08716e\" stroke-width=\"2\" d=\"M59 120l2 -10m-5 4q4 -7 10 -1m-11 -5 6 3 5 -4\"/>\n    \u003cpath stroke=\"white\" stroke-width=\"2\" d=\"M195 120l-9 -21m-3 7h15m-18 -5h13\"/>\n    \u003ccircle cx=\"158\" cy=\"116\" r=\"5\"/>\u003ccircle cx=\"172\" cy=\"116\" r=\"5\"/>\n        \u003cpath fill=\"url(#beachcomber-glass)\" d=\"M30 133h180v15H30z\"/>\n        \u003cpath fill=\"url(#beachcomber-boats)\" d=\"M43 154h152v7H43z\"/>\n        \u003cpath stroke=\"#537187\" stroke-width=\"2.5\" stroke-dasharray=\"2 4\" d=\"M27 166h160m-160 5h146\"/>\n        \u003cpath fill=\"#032439\" opacity=\".37\" d=\"M8 179h255l-24 8H38z\"/>\n        \u003cpath d=\"M0 179H272M0 186h42m18 4h33m125 -5h44\" fill=\"none\" stroke=\"#fff\" opacity=\".75\"/>\n      \u003c/g>\n      \u003cpath d=\"M0 175h20m350 0h20M6 197h55m6 -3h67m31 -5h62m29 9h52m14 -4h56m-263 12h70m50 -3h37\" stroke=\"#acfffc\" opacity=\".42\"/>\n      \u003cpath d=\"M59 218v12m0 -6H124m142 0H331m0 -6v12\" fill=\"none\" stroke=\"#c8efff\" stroke-width=\"2\"/>\n    \u003c/svg>\n    \u003cspan class=\"profile-key\">Illustration\u003c/span>\n    \u003cspan class=\"profile-length\" aria-label=\"Approximate length 272 metres\">≈ 272 m\u003c/span>\n  \u003c/span>","norwegian-aura":"\u003cspan class=\"ship-profile\">\n    \u003csvg viewBox=\"0 0 390 260\" aria-hidden=\"true\" focusable=\"false\">\n      \u003cdefs>\n        \u003clinearGradient id=\"aura-sky\" x2=\"0\" y2=\"1\">\n          \u003cstop stop-color=\"#4754a3\"/>\u003cstop offset=\"1\" stop-color=\"#feb5a9\"/>\n        \u003c/linearGradient>\n        \u003clinearGradient id=\"aura-water\" x2=\"0\" y2=\"1\">\n          \u003cstop stop-color=\"#3677aa\"/>\u003cstop offset=\"1\" stop-color=\"#082540\"/>\n        \u003c/linearGradient>\n        \u003cpattern id=\"aura-glass\" width=\"7\" height=\"6\" patternUnits=\"userSpaceOnUse\">\n          \u003crect width=\"7\" height=\"6\" fill=\"#ecf7ff\"/>\u003cpath fill=\"#285470\" d=\"M0 0h6v4H0z\"/>\n          \u003cpath fill=\"#6593a6\" d=\"M0 2h6v2H0z\"/>\n        \u003c/pattern>\n        \u003cpattern id=\"aura-boats\" width=\"19\" height=\"7\" patternUnits=\"userSpaceOnUse\">\n          \u003crect width=\"17\" height=\"6\" rx=\"3\" fill=\"#fb9332\"/>\u003cpath stroke=\"#ad4817\" d=\"M3 2h11\"/>\n        \u003c/pattern>\n      \u003c/defs>\n      \u003cpath fill=\"url(#aura-sky)\" d=\"M0 0h390v166H0z\"/>\n      \u003ccircle cx=\"208\" cy=\"101\" r=\"44\" fill=\"#fff\" opacity=\".14\"/>\n      \u003ccircle cx=\"208\" cy=\"101\" r=\"33\" fill=\"#fff5d6\"/>\n      \u003cpath fill=\"#fff\" opacity=\".52\" d=\"M0 86q27 -6 63 -1l49 2H0zM275 68q26 -7 67 -2l48 4H254zM81 61l72 -3 39 3z\"/>\n      \u003cpath fill=\"url(#aura-water)\" d=\"M0 166h390v94H0z\"/>\n      \u003cg transform=\"translate(23 0)\" fill=\"#fff\">\n        \n    \u003cpath d=\"M0 151h12v-22h47v-12h138l16 -9h55q13 0 24 11l-5 6 13 24h44l-3 30H9L1 172z\"/>\n    \u003cpath fill=\"url(#aura-glass)\" d=\"M16 132h47v15H16zm47 -9h219v24H63z\"/>\n    \u003cpath fill=\"#0c3652\" d=\"M60 118h141l15 -7h52l19 8H60zM6 149h293v5H6zm258 -26h33l-7 6h-32zM93 111l-5 -16h6l6 16zm11 0 -5 -18h6l6 18z\"/>\n    \u003cpath fill=\"#00a0bd\" d=\"M70 117q23 -20 51 -9l27 9zM0 154q23 3 40 19l21 6H9zM182 179q48 -5 72 -17t46 0l44 -10 -3 27z\"/>\n    \u003cpath fill=\"#70408f\" d=\"M24 179q49 -15 87 0zm114 0q28 -8 48 0zm81 0q29 -24 67 -9t57 -10l-2 19z\"/>\n    \u003cpath fill=\"#ed87ad\" d=\"M245 179q18 -17 49 0zm51 0q30 0 46 -9l-1 9z\"/>\n    \u003cpath fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" d=\"M236 109l-12 -16 17 2 10 13m-33 -15h14\"/>\n    \u003ccircle cx=\"176\" cy=\"112\" r=\"6\"/>\n        \u003cpath fill=\"url(#aura-glass)\" d=\"M30 133h252v15H30z\"/>\n        \u003cpath fill=\"url(#aura-boats)\" d=\"M43 154h209v7H43z\"/>\n        \u003cpath stroke=\"#537187\" stroke-width=\"2.5\" stroke-dasharray=\"2 4\" d=\"M27 166h232m-232 5h218\"/>\n        \u003cpath fill=\"#032439\" opacity=\".37\" d=\"M8 179h327l-24 8H38z\"/>\n        \u003cpath d=\"M0 179H344M0 186h42m18 4h33m197 -5h44\" fill=\"none\" stroke=\"#fff\" opacity=\".75\"/>\n      \u003c/g>\n      \u003cpath d=\"M0 175h20m350 0h20M6 197h55m6 -3h67m31 -5h62m29 9h52m14 -4h56m-263 12h70m50 -3h37\" stroke=\"#acfffc\" opacity=\".42\"/>\n      \u003cpath d=\"M23 218v12m0 -6H124m142 0H367m0 -6v12\" fill=\"none\" stroke=\"#c8efff\" stroke-width=\"2\"/>\n    \u003c/svg>\n    \u003cspan class=\"profile-key\">Illustration\u003c/span>\n    \u003cspan class=\"profile-length\" aria-label=\"Approximate length 344 metres\">≈ 344 m\u003c/span>\n  \u003c/span>"};
     var newShips = document.getElementById('shipsNew');
     var SHIP_PAGE_SIZE = 6;
     var grid = document.getElementById('directoryGrid');
@@ -833,6 +855,17 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
     var emptyEl = document.getElementById('shipsDirectoryEmpty');
     if(!grid || !catalogEl) return;
 
+    var view = document.createElement('button');
+    view.type = 'button';
+    view.className = 'pill ship-media-toggle';
+    view.setAttribute('aria-controls', grid.id);
+    view.textContent = 'Show port & archive photos';
+    view.hidden = true;
+    view.addEventListener('click', function(){
+      var photos = grid.classList.toggle('show-context-photos');
+      view.textContent = photos ? 'Show ship illustrations' : 'Show port & archive photos';
+    });
+    shipsResultsMeta.after(view);
     var catalog = [];
     try { catalog = JSON.parse(catalogEl.textContent || '[]'); } catch(e) { catalog = []; }
     var totalShips = catalog.length;
@@ -853,6 +886,11 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
         return name.indexOf(q) >= 0 || normalizeDirectorySearch(line).indexOf(q) >= 0 || normalizeDirectorySearch(slug).indexOf(q) >= 0;
       });
     }
+    function stateBadge(label){
+      var full = escAttr(label);
+      var compact = full.replace(/( · )(First sailing(?: as Beachcomber)? |Maiden voyage )([0-9]+ [A-Za-z]+ [0-9]{4})$/, '$1<span class="sr-only">$2</span><span class="ship-date">$3</span>');
+      return '<span class="ship-state" title="' + full + '">' + compact + '</span>';
+    }
     function buildCardElement(ship, index){
       var hasImage = !!(ship.imgUrl && String(ship.imgUrl).trim());
       var isPlaceholder = ship.imgUrl === '/assets/img/ports-directory/seadays-no-image.webp';
@@ -865,6 +903,13 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       a.setAttribute('data-group', ship.line || '');
       a.setAttribute('data-item', ship.slug || '');
       if(hasImage && !isPlaceholder && !ship.renderingCredit) a.setAttribute('data-verified-photo', '1');
+      // A replacement ship photo must automatically take precedence over a diagram.
+      if(hasImage && ship.photoCredit && Object.prototype.hasOwnProperty.call(profiles, ship.slug) &&
+          (ship.imgUrl.startsWith('/assets/img/ports-directory/ports/') ||
+           ship.imgUrl.endsWith('/costa-fortuna-2023-960.jpg'))){
+        a.classList.add('has-ship-profile');
+        a.innerHTML = profiles[ship.slug];
+      }
       if(hasImage){
         var img = document.createElement('img');
         img.className = 'directory-card-image img-loading';
@@ -893,9 +938,9 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       var body = document.createElement('span');
       body.className = 'directory-card-body';
       body.innerHTML =
-        (states[ship.slug] ? '<span class="ship-state">' + escAttr(states[ship.slug].label) + '</span>' : '') +
         '<span class="seo-grid-card-title">' + escAttr(ship.name) + '</span>' +
         '<span class="seo-grid-card-meta">' + escAttr(ship.line || 'Cruise line') + '</span>' +
+        (states[ship.slug] ? stateBadge(states[ship.slug].label) : '') +
         (credit ? '<span class="seo-grid-card-meta directory-photo-credit">' + escAttr(credit) + '</span>' : '') +
         '<span class="seo-grid-card-bottom">' +
         (ship.ratingHtml || '') +
@@ -935,6 +980,8 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
       matched.slice(0, shownLen).forEach(function(ship, idx){
         grid.appendChild(buildCardElement(ship, idx));
       });
+      grid.classList.toggle('four-new-ships', state.newOnly && shownLen === 4);
+      view.hidden = !grid.querySelector('.has-ship-profile');
       updateMeta(matched.length, shownLen);
       updateLoadMore(matched.length, shownLen);
       if(emptyEl) emptyEl.hidden = matched.length > 0;
