@@ -1,7 +1,7 @@
 {
-  "approvedAt": "2026-12-10T13:21+01:00",
+  "approvedAt": "2026-12-23T22:49:21Z",
   "approvedBy": "Sharan",
-  "note": "I approve production indexing for Helsinki and Halifax only, subject to successful final technical review. All other publication restrictions remain unchanged.",
+  "note": "Miami and Port Canaveral approved individually for Search on 23 December. Helsinki and Halifax retain their 10 December approval. All other exclusions remain in place.",
   "entries": [
     {
       "kind": "port",
@@ -14,6 +14,18 @@
       "slug": "halifax-ns-canada",
       "auditClass": "IMPROVE",
       "lastmod": "2026-12-10"
+    },
+    {
+      "kind": "port",
+      "slug": "miami-fl-united-states",
+      "auditClass": "KEEP_INDEX",
+      "lastmod": "2026-12-23"
+    },
+    {
+      "kind": "port",
+      "slug": "port-canaveral-fl-united-states",
+      "auditClass": "KEEP_INDEX",
+      "lastmod": "2026-12-23"
     }
   ]
 }

@@ -137,12 +137,20 @@ test('Meet Saili and the planner stay ad free, existing guide anchors resolve an
   const stale = html.replace(/<meta name="apple-itunes-app"[^>]+>/, getAnalyticsHeadHtml());
   assert.doesNotMatch(injectAnalyticsHead(stale, relative), tags);
   const sitemap = read('sitemap.xml');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 175);
-  assert.equal(new Set(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])).size, 175);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 177);
+  assert.equal(new Set(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])).size, 177);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/carnival-festivale/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/norwegian-aura/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/margaritaville-at-sea-beachcomber/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/seven-seas-prestige/</loc>').length - 1, 1);
+  for (const slug of ['miami-fl-united-states', 'port-canaveral-fl-united-states']) {
+    const url = 'https://seadays.app/ports/' + slug + '/';
+    const guide = read('ports/' + slug + '/index.html');
+    assert.equal(sitemap.split('<loc>' + url + '</loc>').length - 1, 1);
+    assert.ok(guide.includes('<link rel="canonical" href="' + url + '">'));
+    assert.ok(guide.includes('<meta name="robots" content="index, follow">'));
+    assert.ok(!isNoindexHtml(guide));
+  }
   assert.doesNotMatch(sitemap, /\/port-day-planner\//);
   const guideLinks = [...html.matchAll(/href="\/(ports\/[^"/]+\/)#([^"]+)"/g)];
   assert.equal(guideLinks.length, 3);

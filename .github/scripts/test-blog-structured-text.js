@@ -146,8 +146,8 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
   }
 
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 175);
-  assert.equal(new Set(urls).size, 175);
+  assert.equal(urls.length, 177);
+  assert.equal(new Set(urls).size, 177);
   assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
@@ -216,8 +216,8 @@ test('indexed budget guide keeps its URL, author truth and corrected worked tota
   }
 
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 175);
-  assert.equal(new Set(urls).size, 175);
+  assert.equal(urls.length, 177);
+  assert.equal(new Set(urls).size, 177);
   assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
@@ -311,8 +311,8 @@ test('packing guide keeps its URL, author truth and reviewed assignment example'
   }
 
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 175);
-  assert.equal(new Set(urls).size, 175);
+  assert.equal(urls.length, 177);
+  assert.equal(new Set(urls).size, 177);
   assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
@@ -391,8 +391,8 @@ test('prepaid drink package guide keeps its URL, intent and worked cancellation 
   }
 
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 175);
-  assert.equal(new Set(urls).size, 175);
+  assert.equal(urls.length, 177);
+  assert.equal(new Set(urls).size, 177);
   assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
