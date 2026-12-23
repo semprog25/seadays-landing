@@ -89,7 +89,6 @@ test('terms drop cruise-line and payment-processor integration claims', () => {
 test('data export is by request and paid plans share one description', () => {
   const help = read('help.html');
   assert.match(help, /Request Data Download/);
-  assert.match(help, /usually within 48 hours/);
   assert.doesNotMatch(help, /export all your cruise data/i);
   assert.doesNotMatch(help, /unlimited cruises/i);
   const phrase = 'more saved trips and ad-free browsing';
@@ -97,6 +96,23 @@ test('data export is by request and paid plans share one description', () => {
     assert.match(read(rel), new RegExp(phrase));
   }
   assert.doesNotMatch(read('faq.html'), /additional planning tools/);
+});
+
+test('GDPR responses have a calendar deadline and a conditional, explained extension', () => {
+  for (const rel of ['delete-account.html', 'gdpr.html', 'manage-app-data.html']) {
+    const text = read(rel).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.match(text, /without undue delay and within one month of receiving your request/i, rel);
+    assert.match(text, /what action we’ve taken/i, rel);
+    assert.match(text, /up to two further months only if necessary, considering the complexity and number of requests/i, rel);
+    assert.match(text, /notify you of any extension within the original month and explain the delay/i, rel);
+    assert.match(text, /response deadlines do not guarantee a completion date/i, rel);
+    assert.doesNotMatch(text, /\b(?:(?:30|60)\s+days|48\s+hours)\b/i, rel);
+  }
+  const exportAnswer = read('help.html').match(/<h2>Can I export my data\?<\/h2>\s*<p>(.*?)<\/p>/s);
+  assert.ok(exportAnswer);
+  assert.match(exportAnswer[1], /Request Data Download/);
+  assert.match(exportAnswer[1], /href="\/gdpr\.html"[^>]*>GDPR response deadlines<\/a>/);
+  assert.doesNotMatch(exportAnswer[1], /\b(?:hours|days)\b/i);
 });
 
 test('ad privacy path is Profile, Settings, Privacy and Data', () => {
