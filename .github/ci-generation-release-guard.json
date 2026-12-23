@@ -1,14 +1,12 @@
 {
-  "profile": "solo-cruise-cabin-costs",
+  "profile": "florida-port-indexing",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
     ".github/scripts/test-blog-structured-text.js",
-    "blog/alaska-cruise-planning-2026-inside-passage-routes-excursions-and-packing/index.html",
-    "blog/index.html",
-    "blog/solo-cruising-in-2026-safety-cabins-dining-and-making-friends-at-sea/index.html",
-    "blog/what-is-a-sea-day-on-a-cruise/index.html",
-    "data/blog-body-overrides/meta.json",
-    "data/blog-body-overrides/solo-cruising-in-2026-safety-cabins-dining-and-making-friends-at-sea.html",
+    ".github/scripts/test-port-day-planner.js",
+    "data/publish-gate-index-restore-manifest.json",
+    "ports/miami-fl-united-states/index.html",
+    "ports/port-canaveral-fl-united-states/index.html",
     "sitemap.xml"
   ]
 }
