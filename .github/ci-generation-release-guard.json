@@ -1,13 +1,15 @@
 {
-  "profile": "itinerary-planning-article",
+  "profile": "reviewed-port-decisions",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/scripts/test-blog-structured-text.js",
-    "blog/cruise-itinerary-planning-how-to-choose-the-perfect-route/index.html",
-    "blog/index.html",
-    "data/blog-body-overrides/cruise-itinerary-planning-how-to-choose-the-perfect-route.html",
-    "data/blog-body-overrides/meta.json",
-    "scripts/generateBlogs.js",
+    "data/cruise-decision-guides.json",
+    "data/landing-cruise-content-overrides.json",
+    "ports/aalborg-denmark/index.html",
+    "ports/halifax-ns-canada/index.html",
+    "ports/helsinki-finland/index.html",
+    "scripts/lib/cruiseDecisionGuides.js",
+    "scripts/lib/seoShipPortPages.js",
+    "scripts/test-generated-catalogue-editorial.js",
     "sitemap.xml"
   ]
 }
