@@ -577,3 +577,49 @@ test('90-day cruise calendar matches its sailing, transfer options and publicati
   assert.ok(read('index.html').includes(`<p class="blog-card-excerpt">${meta.homepageExcerpt}</p>`));
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2026-12-23`));
 });
+
+test('all-aboard examples agree with the planner and keep ship and shore clocks distinct', async () => {
+  const slug = 'missed-the-ship-all-aboard-buffers-that-keep-first-timers-safe';
+  const url = `https://seadays.app/blog/${slug}/`;
+  const read = file => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read(`data/blog-body-overrides/${slug}.html`).trim();
+  const article = { slug, title: 'Earlier copy', content: '<p>Earlier text</p>', publishedAt: '2026-09-22' };
+  const time = minutes => new Date(minutes * 60000).toISOString().slice(11, 16);
+  const { blankPlan, calculatePlan } = require('../../port-day-planner/js/planner');
+  const result = calculatePlan({ ...blankPlan(), arrival: '2027-01-02T09:00', allAboard: '2027-01-02T17:30',
+    departure: '2027-01-02T18:00', outbound: '50', returnTravel: '90', buffer: '45', activities: [] });
+  assert.equal(await getArticleBodyHtml(article), source);
+  assert.ok(source.includes(`latest start of ${time(result.leave)}`));
+  assert.ok(source.includes(`early, at <strong>${time(result.target)}</strong>`));
+  const bus = 15 * 60 + 10;
+  assert.ok(source.includes(`Alarm one goes off at ${time(bus - 15 - 10)}`));
+  for (const ride of [bus, bus + 30, bus + 60]) {
+    assert.ok(source.includes(`${time(ride)} bus.</strong> Reach the gate at ${time(ride + 45)} and get aboard at ${time(ride + 45 + 20)}`));
+  }
+  const lastCall = result.target - 20 - 50 - 10;
+  assert.ok(source.includes(`${time(lastCall)} is the latest call`));
+  assert.ok(source.includes(`alarm two for ${time(lastCall - 10)}`));
+  assert.ok(source.includes(`aboard at <strong>${time(lastCall - 10 + 10 + 50 + 20)}`));
+  assert.ok(source.includes(`that becomes ${time(lastCall - 10 + 25 + 50 + 20)}`));
+  const queue = 15 * 60 + 10 - 40;
+  const leave = queue - 10 - 25 - 15;
+  assert.ok(source.includes(`${time(leave)} ship time`));
+  assert.ok(source.includes(`${time(leave + 60)} local time`));
+  assert.ok(source.includes(`${time(queue + 60)} local`));
+  assert.ok(source.includes(`back at ${time(queue + 20 + 25 + 15 + 5)}`));
+  assert.equal(leave - (12 * 60 + 50 + 35), 15);
+  assert.ok(source.includes('only 15 minutes before they need to leave'));
+  for (const html of [read(`blog/${slug}/index.html`), await buildArticleHtml(article, source, null, null, [])]) {
+    assert.equal(extractArticleBodyFromPage(html).body.trim(), source);
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.equal((html.match(/data-ad-slot=/g) || []).length, 1);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, 'SeaDays');
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, '2026-12-23');
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2026-12-23`));
+});
