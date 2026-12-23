@@ -101,3 +101,63 @@ test('checked-in blog Article metadata contains no consent/bootstrap script text
     assert.ok(patchContaminatedArticleBody(html) === html, entry.name);
   }
 });
+
+test('indexed itinerary guide keeps its URL, publication controls and worked comparison', async () => {
+  const repo = path.join(__dirname, '../..');
+  const slug = 'cruise-itinerary-planning-how-to-choose-the-perfect-route';
+  const page = fs.readFileSync(path.join(repo, 'blog', slug, 'index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', `${slug}.html`), 'utf8').trim();
+  const meta = JSON.parse(fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', 'meta.json'), 'utf8'))[slug];
+  const sitemap = fs.readFileSync(path.join(repo, 'sitemap.xml'), 'utf8');
+  const canonicalUrl = `https://seadays.app/blog/${slug}/`;
+
+  assert.match(page, new RegExp(`<link rel="canonical" href="${canonicalUrl}">`));
+  assert.match(page, /<meta name="robots" content="index, follow">/);
+  assert.match(page, /<span class="author">Published by SeaDays<\/span>/);
+  assert.match(page, /<span>Apr 9, 2026<\/span>/);
+  assert.match(page, /<span>Updated Dec 23, 2026<\/span>/);
+  assert.match(page, /<span>6 min read<\/span>/);
+  assert.equal(meta.reviewedReadTime, true);
+  assert.equal(meta.readMins, 6);
+  assert.equal(meta.dateModified, '2026-12-23');
+
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(/i);
+  assert.equal((source.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+  assert.match(source, /Worked comparison: five port calls or three\?/);
+  assert.match(source, /8 \+ 8 \+ 6 \+ 10 \+ 6 = <strong>38 hours<\/strong>/);
+  assert.match(source, /10 \+ 10 \+ 10 = <strong>30 hours<\/strong>/);
+  assert.match(source, /fictional seven-night routes/);
+  assert.match(source, /aria-label="Worked cruise route comparison"/);
+  assert.match(source, /royalcaribbean\.com\/faq\/questions\/cruise-ship-port-arrival-time/);
+  assert.match(source, /royalcaribbean\.com\/guest-terms\/cruise-ticket-contract-booking-terms-and-conditions\/master-royal-booking-conditions\//);
+
+  const structured = readArticle(page);
+  assert.equal(structured.mainEntityOfPage['@id'], canonicalUrl);
+  assert.equal(structured.dateModified, '2026-12-23');
+  assert.equal(structured.articleBody, reviewedArticleBodyText(source));
+  assert.equal((page.match(/data-seadays-blog-cta=/g) || []).length, 2);
+  assert.equal((page.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+
+  for (const [, href] of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    if (!href.startsWith('/')) continue;
+    const target = href.endsWith('/') ? `${href.slice(1)}index.html` : href.slice(1);
+    assert.ok(fs.existsSync(path.join(repo, target)), href);
+  }
+
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(urls.length, 175);
+  assert.equal(new Set(urls).size, 175);
+  assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
+
+  const regenerated = await buildArticleHtml({
+    slug,
+    title: 'Cruise Itinerary Planning: How to Choose the Perfect Route',
+    seoDescription: meta.description,
+    publishedAt: '2026-04-09',
+    updatedAt: '2026-08-18',
+    readTime: 3,
+  }, source, null, null, []);
+  assert.match(regenerated, /<span>6 min read<\/span>/);
+  assert.equal((regenerated.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+  assert.equal(readArticle(regenerated).articleBody, reviewedArticleBodyText(source));
+});
