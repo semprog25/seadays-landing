@@ -306,3 +306,83 @@ test('packing guide keeps its URL, author truth and reviewed assignment example'
   assert.equal(readArticle(regenerated).articleBody, reviewedArticleBodyText(source));
   assert.equal(readArticle(regenerated).dateModified, '2026-12-23');
 });
+
+test('prepaid drink package guide keeps its URL, intent and worked cancellation comparison', async () => {
+  const repo = path.join(__dirname, '../..');
+  const slug = 'cruise-drink-calculator-when-the-beverage-package-actually-loses-money';
+  const page = fs.readFileSync(path.join(repo, 'blog', slug, 'index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', `${slug}.html`), 'utf8').trim();
+  const meta = JSON.parse(fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', 'meta.json'), 'utf8'))[slug];
+  const sitemap = fs.readFileSync(path.join(repo, 'sitemap.xml'), 'utf8');
+  const canonicalUrl = `https://seadays.app/blog/${slug}/`;
+
+  assert.equal(meta.title, 'Should You Cancel a Prepaid Cruise Drink Package?');
+  assert.equal(meta.finalBody, true);
+  assert.equal(meta.readMins, 7);
+  assert.equal(meta.dateModified, '2026-12-23');
+  assert.match(page, new RegExp(`<link rel="canonical" href="${canonicalUrl}">`));
+  assert.match(page, /<meta name="robots" content="index, follow">/);
+  assert.match(page, /<h1>Should You Cancel a Prepaid Cruise Drink Package\?<\/h1>/);
+  assert.match(page, /<span class="author">Published by SeaDays<\/span>/);
+  assert.doesNotMatch(page, /By Sharan Gangadharan|Reviewed by Sharan Gangadharan/);
+  assert.match(page, /<span>May 17, 2026<\/span>/);
+  assert.match(page, /<span>Updated Dec 23, 2026<\/span>/);
+  assert.match(page, /<span>7 min read<\/span>/);
+
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(/i);
+  assert.equal((source.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+  assert.match(source, /Worked example: two adults after the itinerary changes/);
+  assert.match(source, /aria-label="Worked prepaid drink package cancellation comparison"/);
+  assert.match(source, /€35 × 2 adults × 7 days = <strong>€490<\/strong>/);
+  assert.match(source, /Expected pay-as-you-go total<\/th><td>€190<\/td><td>€92<\/td><th>€282<\/th>/);
+  assert.match(source, /Pay as you go rises from €282 to €320/);
+  assert.equal(35 * 2 * 7, 490);
+  assert.equal(26 + 136 + 120, 282);
+  assert.equal(490 - 282, 208);
+  assert.equal(282 + 26 + 12, 320);
+  assert.equal(490 - 320, 170);
+  assert.equal(300 - 282, 18);
+  assert.equal(300 - 320, -20);
+  assert.match(source, /royalcaribbean\.com\/faq\/questions\/beverage-package-cancellation-policy/);
+  assert.match(source, /royalcaribbean\.com\/guest-terms\/global-purchase-terms-and-conditions\/en\//);
+  assert.match(source, /carnival\.com\/drink-packages/);
+  assert.match(source, /ncl\.com\/au\/en\/terms/);
+
+  const structured = readArticle(page);
+  assert.equal(structured.headline, 'Should You Cancel a Prepaid Cruise Drink Package?');
+  assert.equal(structured.mainEntityOfPage['@id'], canonicalUrl);
+  assert.equal(structured.datePublished, '2026-05-17');
+  assert.equal(structured.dateModified, '2026-12-23');
+  assert.equal(structured.author['@type'], 'Organization');
+  assert.equal(structured.author.name, 'SeaDays');
+  assert.equal(structured.articleBody, reviewedArticleBodyText(source));
+  assert.equal((page.match(/data-seadays-blog-cta=/g) || []).length, 2);
+  assert.equal((page.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+
+  for (const [, href] of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    if (!href.startsWith('/')) continue;
+    const cleanHref = href.split(/[?#]/, 1)[0];
+    const target = cleanHref.endsWith('/') ? `${cleanHref.slice(1)}index.html` : cleanHref.slice(1);
+    assert.ok(fs.existsSync(path.join(repo, target)), href);
+  }
+
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(urls.length, 175);
+  assert.equal(new Set(urls).size, 175);
+  assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
+
+  const regenerated = await buildArticleHtml({
+    slug,
+    title: 'Should You Cancel a Prepaid Cruise Drink Package?',
+    seoDescription: 'Old description that the reviewed metadata must replace.',
+    publishedAt: '2026-05-17',
+    updatedAt: '2026-12-10',
+    readTime: 3,
+  }, source, null, null, []);
+  assert.match(regenerated, /<span>7 min read<\/span>/);
+  assert.match(regenerated, /<span class="author">Published by SeaDays<\/span>/);
+  assert.equal((regenerated.match(/data-seadays-blog-cta=/g) || []).length, 2);
+  assert.equal((regenerated.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+  assert.equal(readArticle(regenerated).articleBody, reviewedArticleBodyText(source));
+  assert.equal(readArticle(regenerated).dateModified, '2026-12-23');
+});
