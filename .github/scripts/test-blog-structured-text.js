@@ -161,3 +161,75 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
   assert.equal((regenerated.match(/data-ad-slot="4330928521"/g) || []).length, 1);
   assert.equal(readArticle(regenerated).articleBody, reviewedArticleBodyText(source));
 });
+
+test('indexed budget guide keeps its URL, author truth and corrected worked total', async () => {
+  const repo = path.join(__dirname, '../..');
+  const slug = 'cruise-budget-planner-the-categories-most-spreadsheets-forget';
+  const page = fs.readFileSync(path.join(repo, 'blog', slug, 'index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', `${slug}.html`), 'utf8').trim();
+  const meta = JSON.parse(fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', 'meta.json'), 'utf8'))[slug];
+  const sitemap = fs.readFileSync(path.join(repo, 'sitemap.xml'), 'utf8');
+  const canonicalUrl = `https://seadays.app/blog/${slug}/`;
+
+  assert.equal(meta.finalBody, true);
+  assert.equal(meta.readMins, 7);
+  assert.equal(meta.dateModified, '2026-12-23');
+  assert.match(page, new RegExp(`<link rel="canonical" href="${canonicalUrl}">`));
+  assert.match(page, /<meta name="robots" content="index, follow">/);
+  assert.match(page, /<span class="author">Published by SeaDays<\/span>/);
+  assert.doesNotMatch(page, /By Sharan Gangadharan|Reviewed by Sharan Gangadharan/);
+  assert.match(page, /<span>May 17, 2026<\/span>/);
+  assert.match(page, /<span>Updated Dec 23, 2026<\/span>/);
+  assert.match(page, /<span>7 min read<\/span>/);
+
+  assert.equal((source.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+  assert.match(source, /Worked example: a seven-night fly-cruise for two/);
+  assert.match(source, /€799 × 2 adults<\/td><td>€1,598/);
+  assert.match(source, /€15 × 2 adults × 7 nights<\/td><td>€210/);
+  assert.match(source, /<th>€3,328<\/th>/);
+  assert.match(source, /€1,598 \+ €560 \+ €140 \+ €90 \+ €210 \+ €260 \+ €240 \+ €110 \+ €0 \+ €120 = <strong>€3,328<\/strong>/);
+  assert.match(source, /earlier private handover stated €3,048; that total was €280 too low/);
+  assert.equal([1598, 560, 140, 90, 210, 260, 240, 110, 0, 120].reduce((sum, value) => sum + value, 0), 3328);
+  assert.equal(3328 - 1598, 1730);
+  assert.match(source, /aria-label="Worked seven-night cruise budget"/);
+  assert.match(source, /carnival\.com\/about-carnival\/legal-notice/);
+  assert.match(source, /royalcaribbean\.com\/faq\/questions\/onboard-service-gratuity-expense/);
+  assert.match(source, /ncl\.com\/faq\/what-is-ncl-onboard-service-charge/);
+  assert.match(source, /finance\.ec\.europa\.eu\/document\/download\//);
+
+  const structured = readArticle(page);
+  assert.equal(structured.mainEntityOfPage['@id'], canonicalUrl);
+  assert.equal(structured.datePublished, '2026-05-17');
+  assert.equal(structured.dateModified, '2026-12-23');
+  assert.equal(structured.author['@type'], 'Organization');
+  assert.equal(structured.author.name, 'SeaDays');
+  assert.equal(structured.articleBody, reviewedArticleBodyText(source));
+  assert.equal((page.match(/data-seadays-blog-cta=/g) || []).length, 2);
+  assert.equal((page.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+
+  for (const [, href] of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    if (!href.startsWith('/')) continue;
+    const target = href.endsWith('/') ? `${href.slice(1)}index.html` : href.slice(1);
+    assert.ok(fs.existsSync(path.join(repo, target)), href);
+  }
+
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(urls.length, 175);
+  assert.equal(new Set(urls).size, 175);
+  assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
+
+  const regenerated = await buildArticleHtml({
+    slug,
+    title: 'Cruise Budget Planner: The Categories Most Spreadsheets Forget',
+    seoDescription: 'Old description that the reviewed metadata must replace.',
+    publishedAt: '2026-05-17',
+    updatedAt: '2026-05-17',
+    readTime: 3,
+  }, source, null, null, []);
+  assert.match(regenerated, /<span>7 min read<\/span>/);
+  assert.match(regenerated, /<span class="author">Published by SeaDays<\/span>/);
+  assert.equal((regenerated.match(/data-seadays-blog-cta=/g) || []).length, 2);
+  assert.equal((regenerated.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+  assert.equal(readArticle(regenerated).articleBody, reviewedArticleBodyText(source));
+  assert.equal(readArticle(regenerated).dateModified, '2026-12-23');
+});

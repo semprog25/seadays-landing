@@ -1,16 +1,12 @@
 {
-  "profile": "reviewed-port-decisions",
+  "profile": "indexed-budget-guide",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/scripts/test-blog-recommendations.js",
-    "data/cruise-decision-guides.json",
-    "data/landing-cruise-content-overrides.json",
-    "ports/aalborg-denmark/index.html",
-    "ports/halifax-ns-canada/index.html",
-    "ports/helsinki-finland/index.html",
-    "scripts/lib/cruiseDecisionGuides.js",
-    "scripts/lib/seoShipPortPages.js",
-    "scripts/test-generated-catalogue-editorial.js",
+    ".github/scripts/test-blog-structured-text.js",
+    "blog/cruise-budget-planner-the-categories-most-spreadsheets-forget/index.html",
+    "blog/index.html",
+    "data/blog-body-overrides/cruise-budget-planner-the-categories-most-spreadsheets-forget.html",
+    "data/blog-body-overrides/meta.json",
     "sitemap.xml"
   ]
 }
