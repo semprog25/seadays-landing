@@ -722,3 +722,38 @@ test('roll call guide keeps the van split, ship deadline and privacy guidance in
     assert.equal(schema.articleBody, reviewedArticleBodyText(source));
   }
 });
+
+test('first posts keep eight standalone introductions, privacy edits and the original author', async () => {
+  const slug = 'what-to-post-in-a-cruise-roll-call-first-besides-hi';
+  const url = `https://seadays.app/blog/${slug}/`;
+  const read = file => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read(`data/blog-body-overrides/${slug}.html`).trim();
+  const article = { slug, author: 'sharanestone', title: 'Earlier copy', content: '<p>Earlier text</p>', publishedAt: '2026-09-11' };
+  assert.equal(await getArticleBodyHtml(article), source);
+  const intros = [...source.matchAll(/<h3 class="roll-call-heading" id="([^"]+)">[^<]+<\/h3>\s*<p class="roll-call-message">([^<]+)<\/p>/g)];
+  assert.equal(intros.length, 8);
+  assert.equal(new Set(intros.map(m => m[2])).size, 8);
+  assert.equal(new Set(intros.map(m => m[1])).size, 8);
+  for (const [, id, message] of intros) {
+    assert.ok(source.includes(`href="#${id}"`));
+    assert.equal(message.split('?').length, 2);
+    assert.doesNotMatch(message, /\[|\]|https?:|@|booking (?:number|reference)|cabin number/i);
+  }
+  assert.match(source, /Four of us are interested and two more/);
+  assert.match(source, /Nothing is reserved/);
+  assert.match(source, /verification code/);
+  assert.ok(source.includes('/blog/how-cruise-roll-calls-help-you-meet-people-before-embarkation-day/'));
+  assert.doesNotMatch(source, /<script\b|€360|Maya’s message/i);
+  for (const html of [read(`blog/${slug}/index.html`), await buildArticleHtml(article, source, null, null, [])]) {
+    assert.equal(extractArticleBodyFromPage(html).body.trim(), source);
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.equal((html.match(/data-ad-slot=/g) || []).length, 1);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, article.author);
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, '2026-12-23');
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+});
