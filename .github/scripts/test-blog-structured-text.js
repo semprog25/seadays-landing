@@ -260,6 +260,30 @@ test('packing guide keeps its URL, author truth and reviewed assignment example'
   assert.equal((source.match(/data-ad-slot="4330928521"/g) || []).length, 1);
   assert.match(source, /Worked example: two adults on a seven-night warm-weather cruise/);
   assert.match(source, /aria-label="Worked two-person cruise packing assignment"/);
+  assert.match(source, /<table class="packing-assignment"/);
+  assert.equal((source.match(/<th scope="col">/g) || []).length, 4);
+  assert.equal((source.match(/<tr><td>/g) || []).length, 8);
+  assert.equal(extractArticleBodyFromPage(page).body.trim(), source);
+  assert.ok(source.includes('one in the day bag for Sunday and six in the case'));
+  assert.ok(source.includes('If Alex carries their only sunscreen'));
+  assert.ok(source.includes('The web list stays in that browser'));
+  assert.ok(source.includes('On the last night, pack tomorrow’s bag first'));
+  assert.ok(source.includes('lufthansa.com/gb/en/prepare-for-your-trip/baggage/electronic-devices-and-batteries'));
+  assert.ok(source.includes('royalcaribbean.com/guides/safe-simple-disembarking-tips'));
+
+  // Use 100 g units to check both individual limits without floating point rounding.
+  const kg = units => (units / 10).toFixed(1);
+  const alex = 238, sam = 206, limit = 230, bundle = 16, souvenir = 12;
+  assert.ok(source.includes(`Alex’s case weighs ${kg(alex)} kg and Sam’s weighs ${kg(sam)} kg`));
+  assert.ok(source.includes(`Together they weigh ${kg(alex + sam)} kg, but Alex’s case is ${kg(alex - limit)} kg over`));
+  const balanced = alex - bundle;
+  assert.equal(balanced, sam + bundle);
+  assert.ok(source.includes(`${kg(alex)} − ${kg(bundle)} = <strong>${kg(balanced)} kg`));
+  assert.ok(source.includes(`${kg(sam)} + ${kg(bundle)} = <strong>${kg(balanced)} kg`));
+  const home = balanced + souvenir / 2;
+  assert.ok(source.includes(`${kg(souvenir)} kg souvenir would bring Alex’s case to ${kg(balanced + souvenir)} kg`));
+  assert.ok(source.includes(`moves another ${kg(souvenir / 2)} kg`));
+  assert.ok(source.includes(`${kg(home)} kg each</strong> with the souvenir. That leaves only ${kg(limit - home)} kg per case`));
   assert.match(source, /<td>Passport or accepted ID, visas, boarding pass<\/td><td>Each traveller<\/td>/);
   assert.match(source, /<td>Line-permitted charging accessory and device cables<\/td><td>Sam<\/td>/);
   assert.match(source, /Royal Caribbean’s current prohibited-items policy bans extension cords, power strips and multi-plug outlets/);
