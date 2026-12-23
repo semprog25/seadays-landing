@@ -537,3 +537,43 @@ test('first cruise guide preserves the trip comparison, return alarm and existin
   }
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2026-12-23</lastmod>`));
 });
+
+test('90-day cruise calendar matches its sailing, transfer options and publication settings', async () => {
+  const slug = 'cruise-planning-tips-a-90-day-timeline-that-reduces-embarkation-stress';
+  const url = `https://seadays.app/blog/${slug}/`;
+  const read = file => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read(`data/blog-body-overrides/${slug}.html`).trim();
+  const meta = JSON.parse(read('data/blog-body-overrides/meta.json'))[slug];
+  const article = { slug, title: 'Earlier copy', content: '<p>Earlier text</p>', publishedAt: '2026-05-17' };
+  assert.equal(await getArticleBodyHtml(article), source);
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(/i);
+  const date = days => new Date(Date.UTC(2027, 5, 12 - days))
+    .toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long' });
+  assert.ok(source.includes(`Saturday ${date(0)} 2027`));
+  for (const days of [90, 60, 30, 7, 1]) {
+    assert.ok(source.includes(`${date(days)} · ${days} day${days === 1 ? '' : 's'} left`));
+  }
+  assert.ok(source.includes(`<strong>${date(21)}</strong>`));
+  assert.ok(source.includes(`book on ${date(14)} for that same ${date(0)} departure`));
+  assert.ok(source.includes('$' + (2480 - 500).toLocaleString('en-US') + ' due'));
+  assert.ok(source.includes('saves $' + (68 - 2 * 24)));
+  const arrival = minutes => new Date(Date.UTC(2027, 5, 12, 11, minutes)).toISOString().slice(11, 16);
+  for (const time of [arrival(30 + 35 + 15), arrival(30 + 35 + 15 + 60), arrival(25 + 35)]) {
+    assert.ok(source.includes('at ' + time));
+  }
+  for (const html of [read(`blog/${slug}/index.html`), await buildArticleHtml(article, source, null, null, [])]) {
+    assert.equal(extractArticleBodyFromPage(html).body.trim(), source);
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.equal((html.match(/data-ad-slot=/g) || []).length, 1);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, 'SeaDays');
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, '2026-12-23');
+    assert.equal(schema.description, meta.description);
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+  assert.ok(read('index.html').includes(`<p class="blog-card-excerpt">${meta.homepageExcerpt}</p>`));
+  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2026-12-23`));
+});
