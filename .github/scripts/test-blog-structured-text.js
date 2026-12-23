@@ -497,3 +497,38 @@ test('shore excursion guide compares admission-inclusive fares and keeps a usabl
     assert.equal(schema.articleBody, reviewedArticleBodyText(source));
   }
 });
+
+test('first cruise guide preserves the trip comparison, return alarm and existing publication settings', async () => {
+  const slug = 'first-time-cruise-tips-what-to-know-before-you-go';
+  const url = `https://seadays.app/blog/${slug}/`;
+  const read = file => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read(`data/blog-body-overrides/${slug}.html`).trim();
+  const article = { slug, title: 'Stale CMS title', content: '<p>Stale body</p>', publishedAt: '2026-04-16' };
+  assert.equal(await getArticleBodyHtml(article), source);
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(/i);
+  const four = 2 * 479 + 210 + 132 + 40;
+  const five = 2 * 589 + 56 + 20;
+  const euro = n => '€' + n.toLocaleString('en-US');
+  assert.ok(source.includes(`<td>${euro(four)}</td><td>${euro(five)}</td>`));
+  assert.ok(source.includes(`${euro(four + 4 * 40)} for four nights and ${euro(five + 5 * 40)} for five`));
+  assert.ok(source.includes(`${euro(four - five - 40)} left of the saving`));
+  const leave = 16 * 60 + 30 - 75 - 50 - 15;
+  assert.ok(source.includes(`${Math.floor(leave / 60)}:${leave % 60} to leave the restaurant`));
+  for (const html of [read(`blog/${slug}/index.html`), await buildArticleHtml(article, source, null, null, [])]) {
+    const body = extractArticleBodyFromPage(html).body.trim();
+    assert.equal(body, source);
+    assert.equal((body.match(/<figure><img /g) || []).length, 5);
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.doesNotMatch(html, /data-ad-slot=/);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    assert.ok(html.includes('<span class="author">Published by SeaDays</span>'));
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, 'SeaDays');
+    assert.equal(schema.mainEntityOfPage['@id'], url);
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, '2026-12-23');
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2026-12-23</lastmod>`));
+});
