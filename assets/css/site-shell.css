@@ -551,6 +551,17 @@ button.seadays-brand-cta:hover,
   }
 }
 
+/* Keep each sample message selectable without the surrounding advice. */
+.article-body .roll-call-heading { scroll-margin-top: 110px; }
+.article-body .roll-call-message {
+  border-inline-start: 3px solid var(--seadays-editorial-link, #79d8ff);
+  border-radius: 0 12px 12px 0;
+  background: rgba(6, 182, 212, .1);
+  padding: 14px 18px;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
 /* Keep each packing assignment together where four columns break words. */
 @media screen and (max-width: 760px) {
   .article-body .packing-assignment,
