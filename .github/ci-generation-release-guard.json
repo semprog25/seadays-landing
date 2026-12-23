@@ -1,15 +1,12 @@
 {
-  "profile": "carnival-festivale-inaugural-guide",
+  "profile": "reviewed-us-port-guides",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
     ".github/scripts/test-directory-discovery.js",
-    ".github/scripts/test-port-day-planner.js",
-    "cruise-roll-calls/index.html",
-    "memory-bank/activeContext.md",
-    "scripts/generateBlogs.js",
-    "scripts/lib/shipLifecycle.json",
-    "ships/carnival-festivale/index.html",
-    "ships/index.html",
-    "sitemap.xml"
+    ".github/scripts/test-reviewed-ports.js",
+    "ports/galveston-tx-united-states/index.html",
+    "ports/miami-fl-united-states/index.html",
+    "ports/port-canaveral-fl-united-states/index.html",
+    "scripts/lib/publishedPortHtmlPreserve.js"
   ]
 }
