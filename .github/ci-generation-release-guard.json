@@ -1,11 +1,19 @@
 {
-  "profile": "new-ship-card-profiles",
+  "profile": "embarkation-day-guide",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/scripts/test-directory-discovery.js",
-    "scripts/generateBlogs.js",
-    "scripts/lib/shipProfiles.js",
-    "scripts/lib/shipsDirectoryClient.js",
-    "ships/index.html"
+    ".github/scripts/test-blog-structured-text.js",
+    "blog/cruise-itinerary-planning-how-to-choose-the-perfect-route/index.html",
+    "blog/cruise-tips-vs-cruise-hacks-what-to-choose/index.html",
+    "blog/embarkation-day-timeline-what-actually-happens-from-terminal-to-cabin/index.html",
+    "blog/index.html",
+    "data/blog-body-overrides/embarkation-day-timeline-what-actually-happens-from-terminal-to-cabin.html",
+    "data/blog-body-overrides/meta.json",
+    "ports/mina-salman-manama-bahrain/index.html",
+    "ships/carnival-festivale/index.html",
+    "ships/margaritaville-at-sea-beachcomber/index.html",
+    "ships/norwegian-aura/index.html",
+    "ships/seven-seas-prestige/index.html",
+    "sitemap.xml"
   ]
 }
