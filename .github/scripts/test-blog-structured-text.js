@@ -687,3 +687,38 @@ test('embarkation day compares terminal arrivals and checks the flight against c
   }
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2026-12-23`));
 });
+
+test('roll call guide keeps the van split, ship deadline and privacy guidance in both outputs', async () => {
+  const slug = 'how-cruise-roll-calls-help-you-meet-people-before-embarkation-day';
+  const url = `https://seadays.app/blog/${slug}/`;
+  const read = file => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read(`data/blog-body-overrides/${slug}.html`).trim();
+  const article = { slug, title: 'Earlier copy', content: '<p>Earlier text</p>', publishedAt: '2026-05-17' };
+  assert.equal(await getArticleBodyHtml(article), source);
+  const fare = 360, limit = 60;
+  for (const riders of [8, 6, 5]) {
+    assert.ok(source.includes(`€${fare} ÷ ${riders} = €${fare / riders} each`));
+  }
+  assert.ok(source.includes(`€${2 * fare / 5}, or €${2 * (fare / 5 - limit)} over budget`));
+  const deadline = 16 * 60 + 30, walk = 20;
+  const late = 16 * 60 + 15 + walk, early = 15 * 60 + walk;
+  const time = minutes => new Date(minutes * 60000).toISOString().slice(11, 16);
+  assert.ok(source.includes(`${time(deadline)} all aboard`));
+  assert.ok(source.includes(`at ${time(late)}, five minutes late`));
+  assert.ok(source.includes(`${deadline - early} minutes before ${time(deadline)}`));
+  assert.match(source, /school logo/);
+  assert.match(source, /passport, payment card or login code/);
+  assert.doesNotMatch(source, /30 and 90 days|<script\b/i);
+  for (const html of [read(`blog/${slug}/index.html`), await buildArticleHtml(article, source, null, null, [])]) {
+    assert.equal(extractArticleBodyFromPage(html).body.trim(), source);
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.equal((html.match(/data-ad-slot=/g) || []).length, 1);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, 'SeaDays');
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, '2026-12-23');
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+});
