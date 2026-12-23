@@ -18,8 +18,14 @@ test('only the exact committed editorial release suppresses regeneration', () =>
   const current = guard.profile === 'reviewed-us-port-guides' ? files : guard.exactPaths;
   assert.equal(evaluatePushReleaseGuard(current).action, 'suppress');
   assert.equal(resolveGenerationPlan({ changedFiles: current }).skip, true);
-  assert.equal(evaluatePushReleaseGuard(current.slice(1)), null);
-  assert.equal(evaluatePushReleaseGuard([...current, 'index.html']), null);
+  for (const required of current) {
+    assert.equal(evaluatePushReleaseGuard(current.filter(file => file !== required)), null, required);
+  }
+  // The guard compares sets. Repeating an approved homepage path adds no new file.
+  const extra = current.includes('index.html') ? 'unexpected-release-file.html' : 'index.html';
+  assert.ok(!current.includes(extra));
+  assert.equal(evaluatePushReleaseGuard([...current, extra]), null);
+  assert.equal(evaluatePushReleaseGuard([...current, current[0]]).action, 'suppress');
   assert.throws(() => resolveGenerationPlan({ changedFiles: [...files, 'index.html'] }), /unexpected paths/);
 });
 
