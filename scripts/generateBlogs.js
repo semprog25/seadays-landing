@@ -2564,7 +2564,7 @@ async function buildArticleHtml(
   const { publishedIso, modifiedIso } = resolveArticlePublicationDates(article, overrideMeta);
   const authorJsonLd = buildArticleAuthorJsonLd(article);
   const authorByline = articleAuthorBylineLabel(article);
-  const readTime = (overrideMeta.finalBody && overrideMeta.readMins) || article.readTime;
+  const readTime = ((overrideMeta.finalBody || overrideMeta.reviewedReadTime) && overrideMeta.readMins) || article.readTime;
   const articleBodyText = reviewedArticleBodyText(bodyHtml);
   const keywords = Array.isArray(article.tags) && article.tags.length
     ? article.tags.map((t) => (typeof t === 'string' ? t : t?.name)).filter(Boolean)
