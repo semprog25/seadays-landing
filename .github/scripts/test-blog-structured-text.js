@@ -4,8 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const { buildArticleHtml, patchArticleHtmlPublicationMetadata } = require('../../scripts/generateBlogs');
-const { patchContaminatedArticleBody, reviewedArticleBodyText } = require('../../scripts/lib/blogProductionHygiene');
+const { buildArticleHtml, getArticleBodyHtml, patchArticleHtmlPublicationMetadata } = require('../../scripts/generateBlogs');
+const { extractArticleBodyFromPage, patchContaminatedArticleBody, reviewedArticleBodyText } = require('../../scripts/lib/blogProductionHygiene');
 
 const contaminated = 'window.dataLayer = window.dataLayer || []; window.__SEADAYS_GOOGLE_CMP_HEAD_BOOTSTRAP__ = true;';
 const body = '<p>Fl&aring;m &amp; Civitavecchia — 🛳️. Use <em>local</em>’s advice and <a href="/ports/">check the port</a>.</p>' +
@@ -401,4 +401,56 @@ test('prepaid drink package guide keeps its URL, intent and worked cancellation 
       assert.ok(body.includes(`<a href="${href}"`), href);
     }
   }
+});
+
+test('pre-cruise folio reconciles day four, preserves the byline and keeps card copy intact', async () => {
+  const slug = 'pre-cruise-vs-onboard-spending-where-the-folio-actually-blows-up';
+  const url = `https://seadays.app/blog/${slug}/`;
+  const read = (file) => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read(`data/blog-body-overrides/${slug}.html`).trim();
+  const meta = JSON.parse(read('data/blog-body-overrides/meta.json'))[slug];
+  const page = read(`blog/${slug}/index.html`);
+  const article = {
+    slug, title: 'Pre-Cruise vs Onboard Spending: Where the Folio Actually Blows Up',
+    author: 'sharanestone', publishedAt: '2026-09-11', updatedAt: '2026-10-21',
+    content: '<p>Stale CMS body</p>', readTime: 3,
+  };
+  assert.equal(await getArticleBodyHtml(article), source);
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(/i);
+  const prepaid = 1240 + 80 + 140 + 60;
+  const shore = 80 / 2 + 46 + 30;
+  const daily = 2 * 18.50;
+  const balance = daily * 3 + 66 + 84 - 50;
+  const available = 2100 - 200 - prepaid - shore - balance - daily;
+  const finalBill = balance + daily + available;
+  assert.equal(available, 16);
+  assert.ok(source.includes(`$${finalBill} − $${balance} − $${daily} = $${available} left.`));
+  assert.ok(source.includes('$1,520 prepaid + $116 ashore + $264 onboard = $1,900'));
+  assert.equal(prepaid + shore + finalBill, 1900);
+  assert.equal(prepaid + shore + balance + daily + 32, 1916);
+  assert.equal(prepaid + 4 * daily, 1668);
+  assert.equal(finalBill - 4 * daily, 116);
+  for (const html of [page, await buildArticleHtml(article, source, null, null, [])]) {
+    const body = extractArticleBodyFromPage(html).body.trim();
+    assert.equal(body, source);
+    assert.equal((body.match(/<figure><img /g) || []).length, 10);
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.equal((html.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    assert.ok(html.includes('<span class="author">By sharanestone</span>'));
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, article.author);
+    assert.equal(schema.mainEntityOfPage['@id'], url);
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, meta.dateModified);
+    assert.equal(schema.description, meta.description);
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+  for (const file of ['index.html', 'blog/index.html', 'blog/trip-cost-analytics-in-seadays-where-cruisers-actually-leak-300800-per-voyage/index.html']) {
+    const card = [...read(file).matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)]
+      .find(([tag, href]) => new URL(href, url).href === url && tag.includes('card-excerpt'));
+    assert.ok(card?.[0].includes(`card-excerpt">${meta.description}</p>`), file);
+  }
+  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>${meta.dateModified}</lastmod>`));
 });
