@@ -454,3 +454,46 @@ test('pre-cruise folio reconciles day four, preserves the byline and keeps card 
   }
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>${meta.dateModified}</lastmod>`));
 });
+
+test('shore excursion guide compares admission-inclusive fares and keeps a usable backup train', async () => {
+  const slug = 'how-to-save-money-on-shore-excursions-without-missing-out';
+  const read = file => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read(`data/blog-body-overrides/${slug}.html`).trim();
+  const url = `https://seadays.app/blog/${slug}/`;
+  const article = { slug, title: 'Stale CMS title', content: '<p>Stale copy</p>', publishedAt: '2026-05-10' };
+  assert.equal(await getArticleBodyHtml(article), source);
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(|promise that the ship will not leave/i);
+  const entry = 18;
+  const minibus = 79 + entry;
+  const van = guests => 420 / guests + entry;
+  const totals = [...source.matchAll(/<td>€(\d+)<\/td><\/tr>/g)].map(m => Number(m[1]));
+  assert.deepEqual(totals, [119, minibus, van(6), 24 + entry]);
+  assert.ok(source.includes(`€420 ÷ 5 + €18 = €${van(5)} each`));
+  assert.ok(source.includes(`saving is €${2 * (119 - minibus)} for two`));
+  const clock = minutes => Math.floor(minutes / 60) + ':' + String(minutes % 60).padStart(2, '0');
+  const target = 17 * 60 - 90;
+  const train = 13 * 60 + 15;
+  assert.ok(source.includes(`back on board by ${clock(target)}`));
+  assert.ok(source.includes(`reach the station by ${clock(target - 25)}`));
+  for (const departure of [train, train + 60]) {
+    const arrival = departure + 45;
+    assert.ok(arrival + 25 <= target);
+    assert.ok(source.includes(`${clock(departure)} train arrives at ${clock(arrival)}, putting `));
+    assert.ok(source.includes(`back aboard at ${clock(arrival + 25)}`));
+  }
+  assert.ok(source.includes(`exit alarm for ${clock(train - 15 - 10)}`));
+  const generated = await buildArticleHtml(article, source, null, null, []);
+  for (const html of [read(`blog/${slug}/index.html`), generated]) {
+    assert.equal(extractArticleBodyFromPage(html).body.trim(), source);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    assert.ok(html.includes('<span class="author">Published by SeaDays</span>'));
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.equal((html.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, 'SeaDays');
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, '2026-12-23');
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+});
