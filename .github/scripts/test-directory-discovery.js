@@ -780,3 +780,26 @@ for (const dark of [false, true]) {
     await runInChrome(site, exerciseFestivale, { dark });
   });
 }
+
+test('Costa Fortuna resolves to the same ship without a second directory listing', () => {
+  const assert = require('node:assert/strict');
+  const fs = require('node:fs');
+  const alias = 'ships/costa-fortuna';
+  const destination = '/ships/margaritaville-at-sea-beachcomber/';
+  const source = fs.readFileSync(path.join(__dirname, '../..', alias + '.html'), 'utf8');
+  assert.match(source, /^---\nlayout: null\npermalink: \/ships\/costa-fortuna\/\n---\n/);
+  const built = path.join(site, alias, 'index.html');
+  // Local source-only runs lack Jekyll. Pages must emit the slash URL.
+  if (process.env.GITHUB_ACTIONS && process.env.SEADAYS_BROWSER_TEST_SITE) {
+    assert.ok(fs.existsSync(built), 'Jekyll must render the former ship URL');
+  }
+  const redirect = fs.existsSync(built) ? fs.readFileSync(built, 'utf8') : source;
+  assert.ok(redirect.includes('http-equiv="refresh" content="0;url=https://seadays.app' + destination + '"'));
+  assert.ok(redirect.includes('rel="canonical" href="https://seadays.app' + destination + '"'));
+  assert.ok(redirect.includes('<a href="' + destination + '"'));
+  assert.doesNotMatch(redirect, /<script\b/i);
+  assert.match(fs.readFileSync(path.join(site, destination, 'index.html'), 'utf8'), /Costa Fortuna/);
+  for (const file of ['sitemap.xml', 'ships/index.html']) {
+    assert.ok(!fs.readFileSync(path.join(site, file), 'utf8').includes('/' + alias + '/'));
+  }
+});
