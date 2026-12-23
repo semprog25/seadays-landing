@@ -757,3 +757,45 @@ test('first posts keep eight standalone introductions, privacy edits and the ori
     assert.equal(schema.articleBody, reviewedArticleBodyText(source));
   }
 });
+
+test('solo cruise checkout totals, supplement threshold and trip budget survive regeneration', async () => {
+  const slug = 'solo-cruising-in-2026-safety-cabins-dining-and-making-friends-at-sea';
+  const url = 'https://seadays.app/blog/' + slug + '/';
+  const read = file => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const source = read('data/blog-body-overrides/' + slug + '.html').trim();
+  const article = { slug, title: 'Earlier copy', content: '<p>Earlier text</p>', publishedAt: '2026-04-01' };
+  assert.equal(await getArticleBodyHtml(article), source);
+  const euro = n => '€' + n.toLocaleString('en-US');
+  const shared = 800, studio = 1080, balcony = 1430, fees = 120, cap = 1850;
+  const extras = 110 + 120 + 105 + 90 + 45 + 30;
+  const fares = [studio, shared * 1.5, balcony];
+  const checkout = fares.map(f => f + fees);
+  const totals = checkout.map(c => c + extras);
+  const text = reviewedArticleBodyText(source);
+  assert.deepEqual([...text.matchAll(/€[\d,]+ at checkout/g)].map(m => m[0]), checkout.map(c => euro(c) + ' at checkout'));
+  assert.ok(text.includes(euro(cap) + ' trip budget'));
+  for (const t of totals) {
+    const result = t > cap ? euro(t - cap) + ' over budget' : 'leaving ' + euro(cap - t);
+    assert.ok(text.includes(euro(t) + ', ' + (t > cap ? 'which is ' : '') + result));
+  }
+  assert.ok(text.includes(euro(shared * 2) + ' in total fare'));
+  assert.ok(text.includes('you get ' + (studio - shared) * 100 / shared + '%'));
+  const sale = shared * 1.25 + fees + extras;
+  assert.ok(text.includes(euro(sale) + '. Now Lina can save ' + euro(totals[0] - sale)));
+  assert.ok(text.includes(euro(totals[2] - 90 - 45 - cap) + ' short'));
+  assert.equal((source.match(/<figure>/g) || []).length, 8);
+  assert.ok(source.includes('href="/cruise-budget-planner/"'));
+  for (const html of [read('blog/' + slug + '/index.html'), await buildArticleHtml(article, source, null, null, [])]) {
+    assert.equal(extractArticleBodyFromPage(html).body.trim(), source);
+    assert.equal((html.match(/data-seadays-blog-cta=/g) || []).length, 2);
+    assert.equal((html.match(/data-ad-slot=/g) || []).length, 1);
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '">'));
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+    const schema = readArticle(html);
+    assert.equal(schema.author.name, 'SeaDays');
+    assert.equal(schema.author['@type'], 'Organization');
+    assert.equal(schema.datePublished, article.publishedAt);
+    assert.equal(schema.dateModified, '2026-12-23');
+    assert.equal(schema.articleBody, reviewedArticleBodyText(source));
+  }
+});
