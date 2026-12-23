@@ -37,8 +37,9 @@ const PORT_ALIAS_REDIRECTS = buildPortAliasRedirectMap();
 const PORT_SPLIT_PAGES = {
   'venice-ravenna-trieste-italy': {
     title: 'Venice cruise calls',
-    body:
-      'Cruise calls marketed as Venice use different docks. Ships berth at Ravenna or at Trieste, not at one shared Venice pier.',
+    body: "Check the departure city and meeting point on your cruise voucher before booking a Venice transfer. For Marittima in Venice, the People Mover stops by the port entrance. If your line names a different check-in point, follow its transfer instructions. In Trieste, a short walk to Piazza Unità d’Italia suits a brief call at Stazione Marittima. For Ravenna, arrange the trip into town and back before choosing a mosaic visit to San Vitale or Galla Placidia. With a longer day, add a second site only after checking entry slots. Keep an earlier return option than the last transfer that would meet the ship’s deadline. Choose the guide for the port named on your documents.",
+    viewport: "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style id=\"directory-only\">body{margin:0 auto;padding:clamp(1rem,4vw,2.25rem);max-width:48rem;font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}body>h1{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.2}body>ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}body>ul a{display:block;padding:.85rem 1rem;border:1px solid currentColor;border-radius:.6rem;font-weight:650}body a{color:#07577d}footer img{max-width:100%;height:auto}footer{margin-top:2rem;padding-top:1.5rem;border-top:1px solid currentColor;font-size:.925rem}footer .footer-mobile-brand{display:none}footer .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:1rem}footer ul{padding:0;list-style:none}footer li{margin:.5rem 0}footer .footer-brand-logo{display:inline-block;background:#0a0a0a;border-radius:.5rem;padding:.55rem}@media(prefers-color-scheme:dark){body{background:#0a0a0a;color:#fff}body a{color:#87def3}}</style>",
+    references: "<aside data-research aria-label=\"Research sources\" style=\"border-top:1px solid currentColor;margin:1.5rem 0;padding-top:.8rem;font-size:.9rem;line-height:1.7;overflow-wrap:anywhere\"><div>Sources checked <time datetime=\"2026-12-23\">23 December 2026</time></div><div><a style=\"color:inherit;text-decoration:underline\" href=\"https://www.royalcaribbean.com/cruise-from/ravenna-italy\" rel=\"noopener noreferrer\">Royal Caribbean destination guide</a> · <a style=\"color:inherit;text-decoration:underline\" href=\"https://vtp.it/en/passengers/\" rel=\"noopener noreferrer\">Venice passenger terminal</a> · <a style=\"color:inherit;text-decoration:underline\" href=\"https://www.triesteterminal.it/terminal-crocieristico-2/\" rel=\"noopener noreferrer\">Trieste passenger terminal</a> · <a style=\"color:inherit;text-decoration:underline\" href=\"https://www.ravennamosaici.it/en/\" rel=\"noopener noreferrer\">Ravenna mosaic sites</a></div></aside>",
     links: [
       { slug: 'ravenna-italy', label: 'Ravenna, Italy' },
       { slug: 'trieste-italy', label: 'Trieste, Italy' },
@@ -109,14 +110,14 @@ function buildPortSplitHtml(slug, repoRoot) {
     '">' +
     '<title>' +
     escapeHtml(page.title) +
-    '</title></head><body>' +
+    '</title>' + (page.viewport || '') + '</head><body>' +
     '<h1>' +
     escapeHtml(page.title) +
     '</h1><p>' +
     escapeHtml(page.body) +
     '</p><ul>' +
     links +
-    '</ul>' +
+    '</ul>' + (page.references || '') +
     (directoryPhotoCredit ? '<p>Directory photograph. ' + directoryPhotoCredit + '</p>' : '') +
     getSiteFooterHtml() +
     '</body></html>\n'
