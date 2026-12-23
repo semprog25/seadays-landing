@@ -96,6 +96,29 @@ test('Ships and Ports search, keyboard suggestions and query restoration in Chro
 });
 
 require('../../scripts/test-ship-lifecycle.js');
+
+// These editorial guides describe ships. Vehicle is a Product subtype in Schema.org.
+test('Inaugural guides identify the ship without product snippet markup', () => {
+  const assert = require('node:assert/strict');
+  const fs = require('node:fs');
+  const subjects = {
+    'seven-seas-prestige': { name: 'Seven Seas Prestige' },
+    'margaritaville-at-sea-beachcomber': {
+      name: 'Margaritaville at Sea Beachcomber', alternateName: 'Costa Fortuna', identifier: 'IMO 9239783',
+    },
+    'norwegian-aura': { name: 'Norwegian Aura' },
+    'carnival-festivale': { name: 'Carnival Festivale' },
+  };
+  for (const [slug, subject] of Object.entries(subjects)) {
+    const html = fs.readFileSync(path.join(site, 'ships', slug, 'index.html'), 'utf8');
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1]));
+    assert.deepEqual(blocks.map(block => block['@type']).sort(), ['BreadcrumbList', 'FAQPage', 'WebPage'], slug);
+    const page = blocks.find(block => block['@type'] === 'WebPage');
+    assert.deepEqual(page.about, { '@type': 'Thing', ...subject }, slug);
+  }
+});
+
 test('Prestige uses the verified ship lifecycle record', () => {
   const assert = require('node:assert/strict');
   const html = require('node:fs').readFileSync(path.join(site, 'ships/seven-seas-prestige/index.html'), 'utf8');
