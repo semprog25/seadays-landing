@@ -385,4 +385,20 @@ test('prepaid drink package guide keeps its URL, intent and worked cancellation 
   assert.equal((regenerated.match(/data-ad-slot="4330928521"/g) || []).length, 1);
   assert.equal(readArticle(regenerated).articleBody, reviewedArticleBodyText(source));
   assert.equal(readArticle(regenerated).dateModified, '2026-12-23');
+  // Recommendation cards can point to the same guides even when an inline link is lost.
+  for (const html of [source, page, regenerated]) {
+    const body = html.split('<section class="more-to-read">')[0].split('<div class="article-body">').at(-1);
+    const photo = 'https://auth.seadays.app/storage/v1/object/public/SeadaysPublic/blog-images/materialized/blog_post_3cc11198-1307-4e65-a185-9340e2-';
+    assert.deepEqual([...body.matchAll(/<figure><img src="([^"]+)"/g)].map((match) => match[1]), [
+      photo + 'dd37808a0b070aa4.jpg',
+      photo + '8f1c332497fb5e5e.jpg',
+    ]);
+    for (const href of [
+      '/blog/the-real-cost-of-cruise-drink-packages-is-it-worth-it/',
+      '/blog/the-seadays-drink-package-calculator-math-that-tells-you-when-to-skip-the-package-entirely/',
+      'https://www.royalcaribbean.com/faq/questions/cruise-planner-cancel-order',
+    ]) {
+      assert.ok(body.includes(`<a href="${href}"`), href);
+    }
+  }
 });
