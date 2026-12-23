@@ -1,5 +1,7 @@
 'use strict';
 
+const { insertPortDecision } = require('./cruiseDecisionGuides');
+
 /**
  * Static HTML builders for /ships/<slug>/ and /ports/<slug>/ (programmatic SEO).
  * 400–800 words per page, unique template expansion, capped internal links (~8–10).
@@ -1041,6 +1043,7 @@ function pickArticleImage(article) {
 }
 
 const PORT_JUMP_LABELS = {
+  'trip-decision': 'Return plan',
   'quick-facts': 'Quick facts',
   'guest-reviews': 'Guest reviews',
   'bookable-experiences': 'Experiences',
@@ -1704,7 +1707,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
   const relatedShipLinks = shipPick
     .map((s) => `<li><a href="/ships/${escapeHtml(s.slug)}/">${escapeHtml(s.name)}</a> <span style="color:rgba(255,255,255,0.45)">(${escapeHtml(s.cruise_line)})</span></li>`)
     .join('');
-  const guideHtml = buildPhase1GuideHtml({
+  const baseGuideHtml = buildPhase1GuideHtml({
     port: {
       ...port,
       overviewText,
@@ -1715,6 +1718,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
     terminals,
     affiliate,
   });
+  const guideHtml = insertPortDecision(baseGuideHtml, port.slug, escapeHtml);
   const relatedHtml = [
     relations.hideRelatedPorts
       ? ''
