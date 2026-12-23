@@ -3510,6 +3510,7 @@ window.__SEADAYS_GA_READY__ = true;
             .co2-teaser-note { display: none; }
         }
     </style>
+  <script defer src="/assets/js/crew-connect.js"></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -3570,7 +3571,40 @@ window.__SEADAYS_GA_READY__ = true;
             </div>
 
             <!-- Scroll Indicator -->
-            <div class="scroll-indicator" role="button" tabindex="0" aria-label="Scroll to cruise tips and guides" onclick="document.getElementById('blog').scrollIntoView({behavior: 'auto', block: 'start'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('blog').scrollIntoView({behavior: 'auto', block: 'start'});}"></div>
+            <div class="scroll-indicator" role="button" tabindex="0" aria-label="Scroll to Crew Connect" onclick="document.getElementById('crew-connect').scrollIntoView({behavior: 'auto', block: 'start'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('crew-connect').scrollIntoView({behavior: 'auto', block: 'start'});}"></div>
+        </section>
+
+        <link rel="stylesheet" href="/assets/css/crew-connect.css">
+        <section id="crew-connect" data-cc-page="homepage" aria-labelledby="cc-title">
+          <div class="cc-wrap">
+            <div class="cc-intro">
+              <div class="cc-copy">
+                <p class="cc-kicker">Coming soon · In development</p>
+                <h2 id="cc-title">Message your crew. <span>Skip the Wi-Fi package.</span></h2>
+                <p class="cc-body">We’re building <strong>Crew Connect</strong> for quick messages and meetups with family and friends onboard. “We’re at the pool deck” could be all it takes.</p>
+                <ul class="cc-benefits">
+                  <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM3 21v-1a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v1m0-14v6m-3-3h6"/></svg> Only crew you invite</li>
+                  <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg> Made for meetups</li>
+                  <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg> Private by design</li>
+                </ul>
+                <div class="cc-actions">
+                  <a class="cc-btn" data-cc-action="story" href="/meet-saili/#crew-connect">Meet Saili &amp; see what’s coming <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                  <a class="cc-btn cc-secondary" data-cc-action="download" href="/download/?utm_source=seadays_web&amp;utm_medium=homepage&amp;utm_campaign=organic_web">Get SeaDays free</a>
+                </div>
+                <p class="cc-note">Crew Connect is in development and isn’t available in the app yet.</p>
+              </div>
+              <div class="cc-portrait">
+                <div class="cc-film cc-loop">
+                  <video width="480" height="480" aria-hidden="true" muted loop playsinline preload="none" poster="/images/saili/crew-connect/loop.jpg">
+                    <source data-src="/images/saili/crew-connect/loop.webm" type="video/webm">
+                    <source data-src="/images/saili/crew-connect/loop.mp4" type="video/mp4">
+                  </video>
+                  <button type="button" class="cc-motion" aria-label="Play Saili animation" hidden></button>
+                </div>
+                <blockquote>Hi, I’m <strong>Saili</strong>. We’re teaching SeaDays a new trick — helping your crew find each other onboard, even when nobody bought the internet package.</blockquote>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- From the blog — cruise tips and guides -->

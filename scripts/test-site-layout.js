@@ -113,6 +113,36 @@ test('ad slots occupy no layout until consent marks them ready', () => {
   assert.match(shell, /aside\.seadays-ad-slot:not\(\.seadays-ad-slot--ready\)/);
 });
 
+test('Crew Connect preserves the upcoming status, media budget and visible FAQ', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const saili = fs.readFileSync(path.join(ROOT, 'meet-saili/index.html'), 'utf8');
+  assert.match(home, /id="home"[\s\S]*id="crew-connect"[\s\S]*id="blog"/);
+  assert.match(home, /href="\/meet-saili\/#crew-connect"/);
+  assert.match(saili, /href="\/#crew-connect"/);
+  for (const html of [home, saili]) {
+    assert.strictEqual((html.match(/id="crew-connect"/g) || []).length, 1);
+    const section = html.match(/<section id="crew-connect"[\s\S]*?<\/section>/)[0];
+    assert.match(section, /Coming soon · In development/);
+    assert.doesNotMatch(section, /<form|waitlist|join the crew list/i);
+    const films = [...section.matchAll(/<video[^>]*>[\s\S]*?<\/video>/g)];
+    assert.strictEqual(films.length, html === home ? 1 : 2);
+    for (const [video] of films) {
+      assert.match(video, /muted loop playsinline preload="none"/);
+      assert.doesNotMatch(video, /\ssrc=/);
+      const urls = [...video.matchAll(/(?:poster|data-src)="([^"]+)"/g)].map(m => m[1]);
+      assert.deepStrictEqual(urls.map(url => path.extname(url)), ['.jpg', '.webm', '.mp4']);
+      const sizes = urls.map(url => fs.statSync(path.join(ROOT, url)).size);
+      if (html === home) assert.ok(sizes[0] + Math.max(...sizes.slice(1)) <= 150000);
+    }
+  }
+  const questions = [...saili.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(m => JSON.parse(m[1])).find(schema => schema['@type'] === 'FAQPage').mainEntity;
+  assert.strictEqual(questions.length, 4);
+  const faq = saili.split('id="crew-connect-faq"')[1].split('</div>')[0];
+  const visible = [...faq.matchAll(/<summary>(.*?)<\/summary><p>(.*?)<\/p>/g)];
+  assert.deepStrictEqual(visible.map(m => m.slice(1)), questions.map(q => [q.name, q.acceptedAnswer.text]));
+});
+
 test('homepage snaps on user scroll and does not auto-advance panes', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.match(html, /scroll-snap-type:\s*y\s+mandatory/);
@@ -270,7 +300,10 @@ test('feature guides lead with reading and do not carry ad slots', () => {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.match(html, /class="reading-lead"/, rel);
     assert.match(html, /class="guide-section"/, rel);
-    assert.match(html, /Optional: keep this in SeaDays/, rel);
+    const cta = rel === 'cruise-budget-planner/index.html'
+      ? /<h2>Track spending in the SeaDays app<\/h2>/
+      : /Optional: keep this in SeaDays/;
+    assert.match(html, cta, rel);
     assert.doesNotMatch(html, /<ins class="adsbygoogle"/, rel);
     assert.doesNotMatch(html, /cta-button/, rel);
     const leadAt = html.indexOf('class="reading-lead"');
