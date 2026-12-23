@@ -95,6 +95,7 @@ test('Ships and Ports search, keyboard suggestions and query restoration in Chro
   await runInChrome(site, exerciseDirectories);
 });
 
+require('./test-reviewed-ports.js');
 require('../../scripts/test-ship-lifecycle.js');
 
 // These editorial guides describe ships. Vehicle is a Product subtype in Schema.org.

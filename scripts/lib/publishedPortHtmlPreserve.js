@@ -386,6 +386,88 @@ function mergePassengerEditorialBodyPreservation(generatedHtml, existingHtml, po
   return dedupePortDetailHeadJsonLd(html);
 }
 
+// Reviewed areas differ from legacy generator output. Bind both versions so
+// a later source edit must be reconciled, even if the source note disappears.
+const reviewedPorts = new Map([
+  ['https://seadays.app/ports/galveston-tx-united-states/', {
+    legacy: '907229663964787b7c358b80de724f70aee3b9fc0574cce63ad7c6a88921df36',
+    reviewed: '5e49efcb3ba90c8dab843ca164b1f42a8a167d713e61af2b68755a1713840665',
+  }],
+  ['https://seadays.app/ports/miami-fl-united-states/', {
+    legacy: 'f829de7423e3623e33935192e6e87cfe7853db2ccf6b408b6930cb353099195b',
+    reviewed: '40594c1250e4014d9c070b003aa95767b7a2651bb76a10a759ce4fe42fb7061b',
+  }],
+  ['https://seadays.app/ports/port-canaveral-fl-united-states/', {
+    legacy: '4c733c750f17825215e85019d0701363bf827a7101262045de8e6d18fe590766',
+    reviewed: 'd04c7c248ad441d507fe9321071cea563b13f09a883ebc7eb05b98548b31330e',
+  }],
+]);
+
+const sourceNote = /<aside\b(?=[^>]*\sdata-research\b)[^>]*>[\s\S]*?<\/aside>/i;
+const pins = /var pins=\[[^\n]*?\];var icon=/;
+function editorialBlocks(html, fail) {
+  const regions = [
+    /<p class="lead">[^<]*<\/p>/, LEAD_GUIDE_RE, THINGS_TO_DO_SECTION_RE,
+    QUICK_FACTS_SECTION_RE, GETTING_THERE_SECTION_RE,
+    /<section class="pg-section" id="weather-best-time">[\s\S]*?<\/section>/,
+    /<section class="pg-section" id="entry-requirements">[\s\S]*?<\/section>/,
+    TRAVELER_QUESTIONS_SECTION_RE, sourceNote,
+    /<aside class="pg-app-cta"[^>]*>[\s\S]*?<\/aside>/, MORE_READING_RE,
+    /<meta name="description" [^>]+>/, /<meta property="og:description" [^>]+>/,
+    /<meta property="twitter:description" [^>]+>/,
+  ];
+  const blocks = regions.map(re => {
+    const matches = html.match(new RegExp(re.source, 'gi')) || [];
+    if (matches.length > 1) fail();
+    return matches[0] || '';
+  });
+  for (const type of ['TouristDestination', 'FAQPage']) {
+    blocks.push(extractJsonLdScriptTagByType(html, type));
+  }
+  return blocks;
+}
+
+function editorialDigest(blocks) {
+  const normalized = blocks.map(block => block
+    // Coordinates come from the current catalogue. Labels, order, IDs,
+    // map code and the rest of the terminal section are still checked.
+    .replace(pins, s => s.replace(/"lat":-?\d+(?:\.\d+)?,"lon":-?\d+(?:\.\d+)?/g, '"coordinates"'))
+    .replace(/<aside\b(?=[^>]*\sdata-research\b)[^>]*>/i, tag => {
+      const attributes = tag.slice(6, -1).match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g);
+      return '<aside ' + attributes.sort().join(' ') + '>';
+    }));
+  return require('node:crypto').createHash('sha256').update(JSON.stringify(normalized)).digest('hex');
+}
+
+function retainReviewedPort(html, existing) {
+  const canonical = extractCanonicalHref(html);
+  const oldCanonical = extractCanonicalHref(existing);
+  const record = reviewedPorts.get(canonical) || reviewedPorts.get(oldCanonical);
+  if (!record) return null;
+  html = dedupePortDetailHeadJsonLd(html);
+  const fail = () => { throw new Error('Review changed port inputs before regeneration: ' + canonical); };
+  if (canonical !== oldCanonical || extractRobotsContent(html) !== extractRobotsContent(existing) ||
+      extractBookableExperiencesSection(html) !== extractBookableExperiencesSection(existing) ||
+      extractFirstMatch(html, DESTINATION_HERO_RE) !== extractFirstMatch(existing, DESTINATION_HERO_RE)) fail();
+  const reviewed = editorialBlocks(existing, fail);
+  const generated = editorialBlocks(html, fail);
+  if (editorialDigest(reviewed) !== record.reviewed ||
+      ![record.legacy, record.reviewed].includes(editorialDigest(generated))) fail();
+
+  // Restore only the approved sections. Leave shell, consent, heading,
+  // photography, booking and current map positions under generator control.
+  for (const [index, section] of generated.entries()) {
+    if (!section) continue;
+    const replacement = reviewed[index].replace(pins, () => extractFirstMatch(section, pins));
+    html = html.replace(section, () => replacement);
+  }
+  if (!sourceNote.test(html)) {
+    html = html.replace(/<aside class="pg-app-cta"/, tag => extractFirstMatch(existing, sourceNote) + tag);
+  }
+  if (editorialDigest(editorialBlocks(html, fail)) !== record.reviewed) fail();
+  return html;
+}
+
 /**
  * Guard against local / misconfigured regen regressions — not a permanent content freeze.
  * - Robots: block accidental noindex → index from indexability heuristics alone.
@@ -453,6 +535,8 @@ function mergePublishedPortHtmlPreservation(generatedHtml, existingHtml, opts = 
   if (existingTail && TAIL_FROM_STARFIELD_SCRIPT_RE.test(html)) {
     html = html.replace(TAIL_FROM_STARFIELD_SCRIPT_RE, existingTail);
   }
+  const restored = retainReviewedPort(html, existingHtml);
+  if (restored !== null) return alignMainCloseIndentToExisting(restored, existingHtml);
   const bannerOnlyFaqPreserve = Boolean(opts.bannerOnlyFaqPreserve);
   html = mergePassengerEditorialBodyPreservation(html, existingHtml, opts.portGuide, opts);
   const existingTraveler = extractFirstMatch(existingHtml, TRAVELER_QUESTIONS_SECTION_RE);
