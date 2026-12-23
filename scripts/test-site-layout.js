@@ -150,10 +150,11 @@ test('homepage snaps on user scroll and does not auto-advance panes', () => {
   assert.doesNotMatch(html, /scroll-behavior:\s*smooth/);
   assert.doesNotMatch(html, /behavior:\s*['"]smooth['"]/);
   assert.doesNotMatch(html, /setInterval\(/);
-  assert.match(html, /document\.querySelector\('\.site-close'\)/);
+  assert.match(html, /body \{[^}]*overflow-x:\s*clip/);
+  assert.match(html, /document\.querySelectorAll\('#main-content > section, #press-media'\)/);
 });
 
-test('homepage closing pane keeps Press + footer together', () => {
+test('homepage Press and footer are separate scroll targets', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.match(html, /class="site-close"/);
   assert.match(html, /id="press-media"/);
@@ -161,7 +162,10 @@ test('homepage closing pane keeps Press + footer together', () => {
   assert.match(html, /#press-media\.fullpage-section\.story-band/);
   const footerCss = html.match(/\/\* Footer[\s\S]*?footer \{[\s\S]*?scroll-snap-align:\s*([^;]+);/);
   assert.ok(footerCss, 'homepage footer CSS present');
-  assert.strictEqual(footerCss[1].trim(), 'none');
+  assert.strictEqual(footerCss[1].trim(), 'end');
+  const press = html.match(/#press-media\.fullpage-section\.story-band \{([^}]+)\}/);
+  assert.doesNotMatch(press[1], /scroll-snap-align:\s*none/);
+  assert.match(html, /section\.fullpage-section\.story-band \{[^}]*scroll-snap-align:\s*start/);
 });
 
 test('download page uses a flex column so the footer sits at the viewport bottom', () => {

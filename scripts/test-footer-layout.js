@@ -332,8 +332,13 @@ test('homepage close pane does not snap the footer as its own full viewport', ()
   assert.match(html, /class="site-close"/);
   const footerCss = html.match(/\/\* Footer[\s\S]*?footer \{[\s\S]*?scroll-snap-align:\s*([^;]+);/);
   assert.ok(footerCss, 'homepage footer CSS present');
-  assert.strictEqual(footerCss[1].trim(), 'none');
-  assert.match(html, /#press-media\.fullpage-section\.story-band \{[\s\S]*?flex:\s*1/);
+  assert.strictEqual(footerCss[1].trim(), 'end');
+  assert.doesNotMatch(footerCss[0], /(?:min-)?height:\s*100d?vh/);
+  const press = html.match(/#press-media\.fullpage-section\.story-band \{([^}]+)\}/);
+  assert.ok(press, 'Press has its own sizing rule');
+  assert.match(press[1], /min-height:\s*100dvh/);
+  assert.match(press[1], /max-height:\s*none/);
+  assert.match(press[1], /overflow:\s*visible/);
 });
 
 console.log(
