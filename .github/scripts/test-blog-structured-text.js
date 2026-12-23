@@ -140,7 +140,8 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
 
   for (const [, href] of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     if (!href.startsWith('/')) continue;
-    const target = href.endsWith('/') ? `${href.slice(1)}index.html` : href.slice(1);
+    const cleanHref = href.split(/[?#]/, 1)[0];
+    const target = cleanHref.endsWith('/') ? `${cleanHref.slice(1)}index.html` : cleanHref.slice(1);
     assert.ok(fs.existsSync(path.join(repo, target)), href);
   }
 
@@ -209,7 +210,8 @@ test('indexed budget guide keeps its URL, author truth and corrected worked tota
 
   for (const [, href] of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     if (!href.startsWith('/')) continue;
-    const target = href.endsWith('/') ? `${href.slice(1)}index.html` : href.slice(1);
+    const cleanHref = href.split(/[?#]/, 1)[0];
+    const target = cleanHref.endsWith('/') ? `${cleanHref.slice(1)}index.html` : cleanHref.slice(1);
     assert.ok(fs.existsSync(path.join(repo, target)), href);
   }
 
@@ -224,6 +226,77 @@ test('indexed budget guide keeps its URL, author truth and corrected worked tota
     seoDescription: 'Old description that the reviewed metadata must replace.',
     publishedAt: '2026-05-17',
     updatedAt: '2026-05-17',
+    readTime: 3,
+  }, source, null, null, []);
+  assert.match(regenerated, /<span>7 min read<\/span>/);
+  assert.match(regenerated, /<span class="author">Published by SeaDays<\/span>/);
+  assert.equal((regenerated.match(/data-seadays-blog-cta=/g) || []).length, 2);
+  assert.equal((regenerated.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+  assert.equal(readArticle(regenerated).articleBody, reviewedArticleBodyText(source));
+  assert.equal(readArticle(regenerated).dateModified, '2026-12-23');
+});
+
+test('packing guide keeps its URL, author truth and reviewed assignment example', async () => {
+  const repo = path.join(__dirname, '../..');
+  const slug = 'cruise-packing-list-what-to-bring-and-what-to-leave-home';
+  const page = fs.readFileSync(path.join(repo, 'blog', slug, 'index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', `${slug}.html`), 'utf8').trim();
+  const meta = JSON.parse(fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', 'meta.json'), 'utf8'))[slug];
+  const sitemap = fs.readFileSync(path.join(repo, 'sitemap.xml'), 'utf8');
+  const canonicalUrl = `https://seadays.app/blog/${slug}/`;
+
+  assert.equal(meta.finalBody, true);
+  assert.equal(meta.readMins, 7);
+  assert.equal(meta.dateModified, '2026-12-23');
+  assert.match(page, new RegExp(`<link rel="canonical" href="${canonicalUrl}">`));
+  assert.match(page, /<meta name="robots" content="index, follow">/);
+  assert.match(page, /<span class="author">Published by SeaDays<\/span>/);
+  assert.doesNotMatch(page, /By Sharan Gangadharan|Reviewed by Sharan Gangadharan/);
+  assert.match(page, /<span>Apr 1, 2026<\/span>/);
+  assert.match(page, /<span>Updated Dec 23, 2026<\/span>/);
+  assert.match(page, /<span>7 min read<\/span>/);
+
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(/i);
+  assert.equal((source.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+  assert.match(source, /Worked example: two adults on a seven-night warm-weather cruise/);
+  assert.match(source, /aria-label="Worked two-person cruise packing assignment"/);
+  assert.match(source, /<td>Passport or accepted ID, visas, boarding pass<\/td><td>Each traveller<\/td>/);
+  assert.match(source, /<td>Line-permitted charging accessory and device cables<\/td><td>Sam<\/td>/);
+  assert.match(source, /Royal Caribbean’s current prohibited-items policy bans extension cords, power strips and multi-plug outlets/);
+  assert.match(source, /Carnival currently lists non-surge power strips, multi-outlet adapters and extension cords as generally permitted/);
+  assert.match(source, /wwwnc\.cdc\.gov\/travel\/page\/travel-abroad-with-medicine/);
+  assert.match(source, /royalcaribbean\.com\/faq\/questions\/prohibited-items-onboard-policy/);
+  assert.match(source, /carnival\.com\/help\?topicid=4009/);
+  assert.match(source, /faa\.gov\/hazmat\/packsafe\/lithium-batteries/);
+
+  const structured = readArticle(page);
+  assert.equal(structured.mainEntityOfPage['@id'], canonicalUrl);
+  assert.equal(structured.datePublished, '2026-04-01');
+  assert.equal(structured.dateModified, '2026-12-23');
+  assert.equal(structured.author['@type'], 'Organization');
+  assert.equal(structured.author.name, 'SeaDays');
+  assert.equal(structured.articleBody, reviewedArticleBodyText(source));
+  assert.equal((page.match(/data-seadays-blog-cta=/g) || []).length, 2);
+  assert.equal((page.match(/data-ad-slot="4330928521"/g) || []).length, 1);
+
+  for (const [, href] of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    if (!href.startsWith('/')) continue;
+    const cleanHref = href.split(/[?#]/, 1)[0];
+    const target = cleanHref.endsWith('/') ? `${cleanHref.slice(1)}index.html` : cleanHref.slice(1);
+    assert.ok(fs.existsSync(path.join(repo, target)), href);
+  }
+
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(urls.length, 175);
+  assert.equal(new Set(urls).size, 175);
+  assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
+
+  const regenerated = await buildArticleHtml({
+    slug,
+    title: 'Cruise Packing List: What to Bring (And What to Leave Home)',
+    seoDescription: 'Old description that the reviewed metadata must replace.',
+    publishedAt: '2026-04-01',
+    updatedAt: '2026-10-28',
     readTime: 3,
   }, source, null, null, []);
   assert.match(regenerated, /<span>7 min read<\/span>/);
