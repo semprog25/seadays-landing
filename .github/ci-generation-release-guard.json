@@ -1,12 +1,9 @@
 {
-  "profile": "reviewed-us-port-guides",
+  "profile": "venice-gateway",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
-    ".github/scripts/test-directory-discovery.js",
     ".github/scripts/test-reviewed-ports.js",
-    "ports/galveston-tx-united-states/index.html",
-    "ports/miami-fl-united-states/index.html",
-    "ports/port-canaveral-fl-united-states/index.html",
-    "scripts/lib/publishedPortHtmlPreserve.js"
+    "ports/venice-ravenna-trieste-italy/index.html",
+    "scripts/lib/portSeoRedirects.js"
   ]
 }

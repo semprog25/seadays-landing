@@ -53,3 +53,20 @@ test('Miami refreshes coordinates without authorizing changed terminal identitie
   assert.equal(merge(updated, updated), updated);
   assert.throws(() => merge(updated.replace('portmiami-terminal-d', 'different-terminal'), reviewed), /Review changed/);
 });
+
+test('Venice gateway regenerates with both distinct destinations and no combined listing', () => {
+  const { buildPortSplitHtml } = require('../../scripts/lib/portSeoRedirects');
+  const { injectAnalyticsHead } = require('../../scripts/lib/analyticsSnippet');
+  const slug = 'venice-ravenna-trieste-italy';
+  const file = 'ports/' + slug + '/index.html';
+  const html = fs.readFileSync(site + '/' + file, 'utf8');
+  assert.equal(injectAnalyticsHead(buildPortSplitHtml(slug, process.cwd()), file), fs.readFileSync(file, 'utf8'));
+  assert.match(html, /<meta name="robots" content="noindex,follow">/);
+  assert.match(html, /<meta name="viewport"/);
+  assert.doesNotMatch(html, /application\/ld\+json/);
+  for (const city of ['ravenna', 'trieste']) {
+    const route = '/ports/' + city + '-italy/';
+    assert.ok(html.includes('href="' + route + '"'));
+    assert.ok(fs.existsSync(site + route + 'index.html'));
+  }
+});
