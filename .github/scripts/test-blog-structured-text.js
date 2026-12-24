@@ -817,3 +817,33 @@ test('solo cruise checkout totals, supplement threshold and trip budget survive 
     assert.equal(schema.articleBody, reviewedArticleBodyText(source));
   }
 });
+
+test('sea-day guide keeps the worked count in visible copy and Article data after regeneration', async () => {
+  const slug = 'what-is-a-sea-day-on-a-cruise';
+  const repo = path.join(__dirname, '../..');
+  const source = fs.readFileSync(path.join(repo, 'data/blog-body-overrides', slug + '.html'), 'utf8').trim();
+  const meta = JSON.parse(fs.readFileSync(path.join(repo, 'data/blog-body-overrides/meta.json'), 'utf8'))[slug];
+  const page = fs.readFileSync(path.join(repo, 'blog', slug, 'index.html'), 'utf8');
+  const input = await getArticleBodyHtml({ slug, content: 'Old copy' });
+  assert.equal(reviewedArticleBodyText(input), reviewedArticleBodyText(source));
+  assert.doesNotMatch(page, /data-ad-slot=/);
+  const regenerated = await buildArticleHtml({
+    slug, title: 'What Is a Sea Day on a Cruise?', seoDescription: meta.description,
+    publishedAt: '2026-03-14', updatedAt: '2026-03-14', readTime: 8,
+  }, input, null, null, []);
+  for (const html of [page, regenerated]) {
+    const article = readArticle(html);
+    assert.equal(article.mainEntityOfPage['@id'], 'https://seadays.app/blog/' + slug + '/');
+    assert.equal(article.articleBody, reviewedArticleBodyText(source));
+    assert.equal(article.datePublished, '2026-03-14');
+    assert.equal(article.dateModified, meta.dateModified);
+    assert.equal(article.description, meta.description);
+    assert.doesNotMatch(html, /without invented cruise-line claims|easier to book at sea/);
+    const body = extractArticleBodyFromPage(html).body;
+    assert.match(body, /Days 6 and 7:<\/strong> Two consecutive days at sea/);
+    assert.match(body, /three sea days and three port days/);
+    assert.match(body, /royalcaribbean\.com\/gbr\/en\/itinerary\//);
+    assert.doesNotMatch(body, /googletagmanager/);
+    assert.equal(reviewedArticleBodyText(body), reviewedArticleBodyText(source));
+  }
+});
