@@ -59,6 +59,17 @@ const page = [...candidate.matchAll(/<script type="application\/ld\+json">([\s\S
   .map(m => JSON.parse(m[1])).find(x => x['@type'] === 'WebPage');
 assert.equal(page.description, override.editorialOverview.join(' '));
 assert.equal(page.url, URL);
+assert.deepEqual(page.about, { '@type': 'Thing', name: 'Celebrity Solstice', url: URL });
+const subject = JSON.stringify(page.about);
+for (const changed of [
+  candidate.replace(subject, JSON.stringify({ ...page.about, name: 'Another ship' })),
+  candidate.replace(subject, JSON.stringify({ ...page.about, url: URL + 'wrong/' })),
+  candidate.replace('<dd>Celebrity Cruises</dd>', '<dd>Another operator</dd>'),
+  candidate.replace('<dt>Cruise line</dt>', '<dt>Other</dt>'),
+]) {
+  assert.notEqual(changed, candidate);
+  assert.throws(() => regenerateShipEditorial(changed, slug, override), /layout or identity/);
+}
 const sitemapBefore = execFileSync('git', ['show', `${SITEMAP_BASE_REF}:sitemap.xml`], { cwd: ROOT, encoding: 'utf8' });
 const urlsBefore = [...sitemapBefore.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const sitemapAfter = read('sitemap.xml');
