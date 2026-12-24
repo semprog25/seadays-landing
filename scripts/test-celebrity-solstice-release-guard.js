@@ -65,8 +65,9 @@ const sitemapAfter = read('sitemap.xml');
 const urlsAfter = [...sitemapAfter.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const restoredPort = 'https://seadays.app/ports/molde-norway/';
 assert.equal(urlsAfter.filter((u) => u === restoredPort).length, 1);
-assert.equal(urlsAfter.length, urlsBefore.length + 2, 'only Solstice and Molde added');
-assert.deepEqual(urlsAfter.filter((u) => u !== restoredPort), [...urlsBefore, URL]);
+const haugesund = 'https://seadays.app/ports/haugesund-norway/';
+assert.equal(urlsAfter.filter((u) => u === haugesund).length, 1);
+assert.deepEqual(urlsAfter, [...urlsBefore, URL, restoredPort, haugesund]);
 assert.equal(urlsAfter.filter((u) => u === URL).length, 1);
 for (const url of urlsBefore) {
   assert.ok(urlsAfter.includes(url), `prior sitemap URL must survive: ${url}`);
