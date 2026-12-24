@@ -63,7 +63,10 @@ const sitemapBefore = execFileSync('git', ['show', `${SITEMAP_BASE_REF}:sitemap.
 const urlsBefore = [...sitemapBefore.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const sitemapAfter = read('sitemap.xml');
 const urlsAfter = [...sitemapAfter.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-assert.equal(urlsAfter.length, urlsBefore.length + 1, 'exactly one new indexable ship URL');
+const restoredPort = 'https://seadays.app/ports/molde-norway/';
+assert.equal(urlsAfter.filter((u) => u === restoredPort).length, 1);
+assert.equal(urlsAfter.length, urlsBefore.length + 2, 'only Solstice and Molde added');
+assert.deepEqual(urlsAfter.filter((u) => u !== restoredPort), [...urlsBefore, URL]);
 assert.equal(urlsAfter.filter((u) => u === URL).length, 1);
 for (const url of urlsBefore) {
   assert.ok(urlsAfter.includes(url), `prior sitemap URL must survive: ${url}`);

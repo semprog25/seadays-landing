@@ -228,4 +228,32 @@ test('committed celebrity-solstice recovery guard suppresses catalogue push', ()
   assert.strictEqual(plan.skip, true);
 });
 
+test('reviewed port release requires all files, no extras and exact content', () => {
+  const files = [
+    '.github/scripts/test-blog-structured-text.js', '.github/scripts/test-port-day-planner.js',
+    'data/public-port-guides.json', 'data/publish-gate-index-restore-manifest.json',
+    'ports/molde-norway/index.html', 'scripts/lib/ciGenerationReleaseGuard.js',
+    'scripts/test-celebrity-solstice-release-guard.js', 'scripts/test-ci-generation-release-guard.js', 'sitemap.xml',
+  ];
+  const sha256 = Object.fromEntries(files.map((file) => [
+    file, require('node:crypto').createHash('sha256').update(file).digest('hex'),
+  ]));
+  const portRelease = { slug: 'molde-norway', sha256 };
+  withTempGuard({ profile: 'fixture', exactPaths: GUEST_REVIEW_EXACT, portRelease }, (dir) => {
+    for (const file of files) {
+      fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+      fs.writeFileSync(path.join(dir, file), file);
+    }
+    const all = ['.github/ci-generation-release-guard.json', ...files];
+    const check = (changed) => evaluatePushReleaseGuard(changed, { repoRoot: dir });
+    assert.strictEqual(check(all).action, 'suppress');
+    assert.strictEqual(resolveGenerationPlan({ eventName: 'push', changedFiles: all }).skip, true);
+    for (const file of all) assert.strictEqual(check(all.filter((p) => p !== file)), null);
+    assert.strictEqual(check([...all, 'ports/unrelated/index.html']), null);
+    fs.appendFileSync(path.join(dir, 'data/public-port-guides.json'), ' ');
+    assert.strictEqual(check(all).action, 'reject');
+    assert.throws(() => resolveGenerationPlan({ eventName: 'push', changedFiles: all }), /content mismatch/);
+  });
+});
+
 console.log('ci-generation-release-guard tests passed');

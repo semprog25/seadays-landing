@@ -19715,7 +19715,7 @@
       "portName": "Molde",
       "country": "Norway",
       "portInfo": {
-        "description": "Molde's harbour views and centre work for a walk from the town waterfront. Confirm where you land before assuming the same route from Moldegård or a tender. The Atlantic Road belongs in a longer call with a verified coach return.",
+        "description": "Where you step ashore in Molde changes how much of the day you can spend in town. From Storkaia, start with the town waterfront. At Moldegård, work out the return journey before deciding between a walk through Reknes Park and a coach trip to the Atlantic Road.",
         "location": "",
         "timezone": "CET (UTC+1) / CEST (UTC+2)",
         "language": "Norwegian",
@@ -19762,26 +19762,42 @@
         "entryRequirements": "Carry a valid passport (or a national ID where your cruise line and destination authorities accept it). Cruise transit formalities can differ from a normal airport entry—follow your ship’s document list."
       },
       "gettingThere": {
-        "fromTerminal": "Check for Storkaia, Moldegård or a tender on the ship's notice. From the town waterfront, make the centre your first stop and leave time to clear the gate again.",
+        "fromTerminal": "Match your ship and date on the port list with the quay on your ship’s notice. Ask at the gangway which exit pedestrians can use. If you land by tender, save the pickup point and last tender time before walking away.",
         "transportation": [],
-        "distanceToCity": "Town waterfront or other assigned landing",
+        "distanceToCity": "Storkaia is the central quay. For Moldegård, check the route from the passenger gate before relying on a walking estimate.",
         "walkingTime": "",
         "taxiInfo": "",
-        "publicTransport": "Walk when your landing gives you access to the town centre. Use a confirmed coach for any regional drive and check its return quay.",
-        "distanceAnswer": "Town waterfront or other assigned landing"
+        "publicTransport": "At Moldegård, confirm whether a shuttle runs for your call and where it picks up in town. If a coach drops you in the centre, allow time to get back to your own quay.",
+        "distanceAnswer": "Storkaia is on the town waterfront. Moldegård has a different entrance. Save the map for your assigned quay so you can show a driver the correct return point.",
+        "terminalSource": {
+          "label": "Molde cruise calls",
+          "url": "https://www.molde-romsdalhavn.no/cruiseliste"
+        },
+        "transportSource": {
+          "label": "Port authority quay maps (Norwegian)",
+          "url": "https://www.molde-romsdalhavn.no/molde"
+        }
       },
       "thingsToDo": {
         "intro": "",
         "topThings": [
-          "Molde waterfront",
-          "Romsdalsfjord views",
-          "Atlantic Road coach trip"
+          "Fjord views from the waterfront",
+          "Reknes Park and the pavilion",
+          "Krona exhibitions at Romsdalsmuseet"
         ],
-        "shortCall": "See the fjord from the waterfront and turn into town if you came ashore at a central landing.",
-        "standardCall": "Spend your time in central Molde, allowing for the route from your particular quay.",
-        "longerCall": "Choose one scenic coach outing, such as the Atlantic Road, only when pickup and return leave enough time to reboard.",
-        "practicalTip": "Use the exact quay name when choosing transport. The central waterfront is only one possible starting point.",
-        "showDurationEstimates": false
+        "shortCall": "From the central waterfront, follow the Green Corridor into Reknes Park. Use the pavilion at Rekneshaugen as a turnaround point for a shorter walk. Save the climb to Varden for a clear day with time for the descent.",
+        "standardCall": "Continue past the park to Romsdalsmuseet at Per Amdams veg 4. If low cloud hides the peaks, make the indoor Krona exhibitions your main stop. Check the open-air museum separately before planning to see the historic buildings.",
+        "longerCall": "For an Atlantic Road excursion, ask for the exact drop-off point and latest expected return. Ask whether the coach returns to the ship or to a meeting point in town. Only book if the onward journey fits as well.",
+        "practicalTip": "Example in ship time. For a 16:00 all-aboard, choose a 45-minute margin and aim for the gangway by 15:15. If you allow 30 minutes from town to the gangway, leave town by 14:45. A 15:00 coach return would eat up 15 minutes of your margin. Choose an earlier trip or stay in town.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Green Corridor walking route",
+          "url": "https://www.fjordnorway.com/en/see-and-do/the-green-corridor"
+        },
+        "standardCallSource": {
+          "label": "Romsdalsmuseet opening times",
+          "url": "https://www.romsdalsmuseet.no/en/visit-us/molde-2"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -19806,11 +19822,11 @@
       "travelerQuestions": [
         {
           "q": "How close is Molde town centre to the cruise port?",
-          "a": "Cruise Norway gives around 100 metres for the central port reference. Check where your ship lands before applying that distance to Moldegård or a tender."
+          "a": "Storkaia is on the town waterfront. Moldegård has a different entrance. Save the map for your assigned quay so you can show a driver the correct return point."
         },
         {
           "q": "Can I visit the Atlantic Road on a short call?",
-          "a": "Keep the harbour and centre for a short call. Consider the Atlantic Road only if the coach's full round trip fits your time ashore."
+          "a": "Only consider it if the full trip fits after allowing for the transfer back to your ship. If the operator cannot confirm a return point and time, keep to the waterfront and Reknes Park."
         }
       ]
     },
