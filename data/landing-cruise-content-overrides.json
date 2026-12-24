@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-08-11T21:41:35.430Z",
+  "updatedAt": "2026-12-24T00:00:00.000Z",
   "ships": {
     "adventure-of-the-seas": {
       "description": "Adventure of the Seas is a Voyager-class cruise ship operated by Royal Caribbean International.\n\nRegistered in the Bahamas, Adventure of the Seas has cruised from ports in the United States and Europe to sites in the Caribbean Sea, Baltic Sea, Mediterranean Sea, Canada and Europe.",
@@ -2320,22 +2320,46 @@
       "shipClass": "Expedition ship"
     },
     "celebrity-solstice": {
-      "description": "Celebrity Solstice is the lead ship of the Solstice class of cruise ships operated by Celebrity Cruises, a subsidiary of Royal Caribbean Group.\n\nCelebrity Solstice is operated by Celebrity Cruises.",
+      "editorialOverview": [
+        "Celebrity Solstice returned to service with Celebrity Cruises in March 2026. If you have sailed on her before, start with the new deck plan. Mark Sunset Park for an outdoor meeting point and The Parlor for an indoor one. On a windy day in Alaska, agree before breakfast which place to use if the weather turns.",
+        "For a seven-night trip, imagine two people comparing a veranda cabin at $2,100 per person with AquaClass at $2,310. With the same taxes and fare terms, the cabin upgrade costs $420 for two, or $60 per night. These are sample fares. Check that both quotes include the same extras before doing the subtraction.",
+        "On Celebrity Solstice, AquaClass includes dining at Blu and access to the Persian Garden thermal area. If you expect to use the thermal area on just two sea days, the $420 difference works out to $210 per day for the pair before you put any value on Blu. If you would eat at Blu throughout the week, count that benefit too. Price massages separately.",
+        "If you are travelling with friends in different cabin categories, pick a meeting place everyone can use. The Retreat has its own lounge and sundeck for suite guests. Sunset Park gives the wider group a place to meet for lawn games or an outdoor movie. Check the daily schedule for times.",
+        "For a special dinner, compare the menus at Trattoria Rossa and Fine Cut Steakhouse on Deck 5. Check the charge for your sailing before reserving. If you have a show in mind at Boulevard Lounge on Deck 4, work back from the start time and allow for dinner and the walk between decks.",
+        "Before you choose a cabin number, find it on the deck plan and look at the same spot one deck above and below. An early sleeper deciding between two similar cabins might choose the one with staterooms overhead. If walking distance matters more, trace the route from the door to the nearest lift and then to the restaurant you expect to use most."
+      ],
+      "editorialFaq": [
+        {
+          "q": "Where should I pick a cabin on Celebrity Solstice?",
+          "a": "Compare the spaces above and below each cabin, then trace your route to the lifts. If you need an accessible stateroom, confirm its features and availability with Celebrity before booking."
+        },
+        {
+          "q": "What does AquaClass include on Celebrity Solstice?",
+          "a": "AquaClass guests can dine at Blu and use the Persian Garden thermal area. Check the separate price of any spa treatment you want before comparing fares."
+        },
+        {
+          "q": "What changed on Celebrity Solstice in March 2026?",
+          "a": "The refurbishment added Sunset Park, The Parlor, Boulevard Lounge and two specialty restaurants. Celebrity also refreshed the staterooms and expanded AquaClass."
+        }
+      ],
+      "description": "Celebrity Solstice returned to service in March 2026 with new dining venues, refreshed staterooms and Sunset Park. Compare the cost of a veranda cabin with AquaClass for two guests over seven nights, check what the Persian Garden and Blu add to the fare, and use the deck plan to choose a cabin close to your usual route. Find a shared meeting point if some of your group are staying in The Retreat.",
       "highlights": [
-        "Celebrity Solstice is the lead ship of the Solstice class of cruise ships operated by Celebrity Cruises, a subsidiary of Royal Caribbean.",
-        "Celebrity Solstice is operated by Celebrity Cruises.",
-        "Celebrity Solstice is a Celebrity Cruises ship profile in the SeaDays cruise directory."
+        "Compare a veranda cabin with AquaClass using the total for two guests.",
+        "Find Sunset Park and The Parlor on the updated Celebrity Solstice deck plan.",
+        "Check dining charges for Trattoria Rossa and Fine Cut Steakhouse on Deck 5."
       ],
-      "metaDescription": "Celebrity Solstice (Celebrity Cruises): planning overview, highlights, and tips for passengers.",
-      "rewrittenAt": "2026-05-21T23:35:45.869Z",
-      "model": "deterministic-facts-only",
-      "confidenceScore": 0.702,
+      "metaDescription": "Choosing a cabin on Celebrity Solstice? Compare AquaClass and veranda fares for two, check the 2026 deck plan and plan dinner around a show.",
+      "rewrittenAt": "2026-12-24T00:00:00.000Z",
+      "model": "editorial-ship-recovery-20261224",
       "sourcesUsed": [
-        "wikipedia",
-        "official-cruise-line",
-        "ts-ship-data"
+        "https://www.celebritycruises.com/cruise-ships/celebrity-solstice",
+        "https://www.celebritycruises.com/cruise-ships/celebrity-solstice/deck-plans",
+        "https://www.celebritycruises.com/blog/celebrity-solstice-refurbishment-guide",
+        "https://www.celebritycruises.com/int/things-to-do-onboard/staterooms/aqua-class-stateroom",
+        "seadays-catalog-pass2"
       ],
-      "experience": "Celebrity Solstice is a Celebrity Cruises ship profile in the SeaDays cruise directory."
+      "experience": "Compare cabin costs for two and plan where to meet friends after the March 2026 refurbishment.",
+      "shipClass": "Solstice"
     },
     "disney-treasure": {
       "description": "Disney Treasure is a cruise ship owned and operated by Disney Cruise Line, a subsidiary of the Walt Disney Company.\n\nDisney Treasure is operated by Disney Cruise Line.",

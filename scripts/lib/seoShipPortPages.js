@@ -650,6 +650,7 @@ function buildSeoShipRecords(rawList) {
       cruise_line,
       description: String(description).trim(),
       editorialOverview: raw.editorialOverview,
+      editorialFaq: Array.isArray(raw.editorialFaq) ? raw.editorialFaq : undefined,
       highlights,
       image_url: String(image_url).trim(),
       shipClass: raw.shipClass || raw.class || raw.type || '',
@@ -686,6 +687,7 @@ function shipClassNounPhrase(ship) {
 function formatCapacityLabel(ship) {
   if (!Number.isFinite(ship.capacity)) return '';
   const n = Math.round(ship.capacity).toLocaleString('en-US');
+  if (ship.capacityBasis === 'occupancy') return n;
   if (ship.capacityBasis === 'maximum') return `${n} (maximum)`;
   return `${n} (lower berth / double occupancy)`;
 }
@@ -1185,7 +1187,9 @@ function buildShipFaqItems(ship) {
   if (Number.isFinite(ship.capacity)) {
     items.push({
       q: `How many passengers does ${ship.name} carry?`,
-      a: `Catalog capacity for ${ship.name} is ${formatCapacityLabel(ship)}${
+      a: ship.capacityBasis === 'occupancy'
+        ? `${ship.cruise_line} lists occupancy for ${ship.name} at ${formatCapacityLabel(ship)} guests.`
+        : `Catalog capacity for ${ship.name} is ${formatCapacityLabel(ship)}${
         Number.isFinite(ship.capacityMax) && ship.capacityMax !== ship.capacity
           ? `, with a listed maximum of ${Math.round(ship.capacityMax).toLocaleString('en-US')}`
           : ''
@@ -1206,7 +1210,16 @@ function buildShipFaqItems(ship) {
     q: `Does SeaDays publish passenger reviews for ${ship.name}?`,
     a: `This catalog page for ${ship.name} is not a passenger review, and community reviews stay in the SeaDays app when guests have submitted them.`,
   });
-  return items.filter((item) => item.q && item.a).slice(0, 6);
+  const extra =
+    ship.slug === 'celebrity-solstice' && Array.isArray(ship.editorialFaq) ? ship.editorialFaq : [];
+  const planning = [];
+  for (const entry of extra) {
+    if (!entry || typeof entry !== 'object') continue;
+    const q = String(entry.q || entry.question || '').trim();
+    const a = String(entry.a || entry.answer || '').trim();
+    if (q && a) planning.push({ q, a });
+  }
+  return [...planning, ...items].filter((item) => item.q && item.a).slice(0, planning.length ? 8 : 6);
 }
 
 function buildShipFaqHtml(items) {

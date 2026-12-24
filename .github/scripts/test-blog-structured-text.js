@@ -27,6 +27,16 @@ const fixture = '<!doctype html><html><head><link rel="canonical" href="' + cano
   '<body><main><article><h1>Title and byline</h1><div class="article-body">' + body +
   '</div><section class="more-to-read">More cards</section></article></main><footer>Footer</footer></body></html>';
 
+const CELEBRITY_SOLSTICE_SITEMAP_URL = 'https://seadays.app/ships/celebrity-solstice/';
+
+function assertProductionSitemapUrlCount(sitemap, expectedTotal = 178) {
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(urls.length, expectedTotal);
+  assert.equal(new Set(urls).size, expectedTotal);
+  assert.equal(urls.filter((url) => url === CELEBRITY_SOLSTICE_SITEMAP_URL).length, 1);
+  assert.equal(urls.filter((url) => url !== CELEBRITY_SOLSTICE_SITEMAP_URL).length, expectedTotal - 1);
+}
+
 function readArticle(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map(([, raw]) => JSON.parse(raw))
@@ -145,9 +155,7 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
     assert.ok(fs.existsSync(path.join(repo, target)), href);
   }
 
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 177);
-  assert.equal(new Set(urls).size, 177);
+  assertProductionSitemapUrlCount(sitemap);
   assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
@@ -215,9 +223,7 @@ test('indexed budget guide keeps its URL, author truth and corrected worked tota
     assert.ok(fs.existsSync(path.join(repo, target)), href);
   }
 
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 177);
-  assert.equal(new Set(urls).size, 177);
+  assertProductionSitemapUrlCount(sitemap);
   assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
@@ -310,9 +316,7 @@ test('packing guide keeps its URL, author truth and reviewed assignment example'
     assert.ok(fs.existsSync(path.join(repo, target)), href);
   }
 
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 177);
-  assert.equal(new Set(urls).size, 177);
+  assertProductionSitemapUrlCount(sitemap);
   assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
@@ -390,9 +394,7 @@ test('prepaid drink package guide keeps its URL, intent and worked cancellation 
     assert.ok(fs.existsSync(path.join(repo, target)), href);
   }
 
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 177);
-  assert.equal(new Set(urls).size, 177);
+  assertProductionSitemapUrlCount(sitemap);
   assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({

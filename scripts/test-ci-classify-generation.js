@@ -343,4 +343,21 @@ test('exact-path guard suppresses push when manifest exists at HEAD', () => {
   }
 });
 
+test('celebrity-solstice recovery exact-path guard suppresses catalogue classification on push', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const { loadReleaseGuard, evaluatePushReleaseGuard } = require('./lib/ciGenerationReleaseGuard');
+  const repoRoot = path.join(__dirname, '..');
+  const guard = loadReleaseGuard(repoRoot);
+  if (guard.profile !== 'celebrity-solstice-recovery-20261224') return;
+  const cataloguePlan = classifyChangedFiles(
+    guard.exactPaths.filter((p) => p !== '.github/ci-generation-release-guard.json'),
+  );
+  assert.strictEqual(cataloguePlan.channel, 'catalogue');
+  assert.strictEqual(evaluatePushReleaseGuard(guard.exactPaths, { repoRoot })?.action, 'suppress');
+  const plan = resolveGenerationPlan({ eventName: 'push', changedFiles: guard.exactPaths });
+  assert.strictEqual(plan.skip, true);
+  assert.ok(fs.existsSync(path.join(repoRoot, 'ships/celebrity-solstice/index.html')));
+});
+
 console.log('ci-classify tests passed');

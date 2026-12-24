@@ -5,53 +5,45 @@
     "name": "Celebrity Solstice",
     "cruiseLine": "Celebrity Cruises"
   },
-  "fetchedAt": "2026-05-21T23:19:52.571Z",
+  "fetchedAt": "2026-12-24T00:00:00.000Z",
   "facts": [
     {
-      "claim": "Celebrity Solstice (Celebrity Cruises): Entered service 2008; 122,000 GT; 2850 guests (lower berth / double occupancy); 290 m length; Solstice class.",
-      "source": "seadays-catalog-pass2",
-      "sourceUrl": "app://cruise-data/ships",
-      "confidence": 0.95
-    },
-    {
-      "claim": "Discover Celebrity Solstice. View the award-winning luxury cruise ship's deck plan, staterooms, dining options, things to do and upcoming sailings.",
+      "claim": "Celebrity Solstice: entered service 2008; Celebrity Cruises lists 121,878 GT, 2,852 guests, 1,041 ft length, 121 ft beam; refurbished 2026.",
       "source": "official-cruise-line",
       "sourceUrl": "https://www.celebritycruises.com/cruise-ships/celebrity-solstice",
-      "confidence": 0.85
+      "confidence": 0.92
     },
     {
-      "claim": "Celebrity Solstice is the lead ship of the Solstice class of cruise ships operated by Celebrity Cruises, a subsidiary of Royal Caribbean Group.",
-      "source": "wikipedia",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Celebrity_Solstice",
-      "confidence": 0.72
+      "claim": "Celebrity Renewed refurbishment returned Celebrity Solstice to service in March 2026 with Sunset Park, new dining venues, and refreshed accommodations.",
+      "source": "official-cruise-line",
+      "sourceUrl": "https://www.celebritycruises.com/blog/celebrity-solstice-refurbishment-guide",
+      "confidence": 0.9
     },
     {
-      "claim": "The first post-Panamax vessel in the Celebrity fleet, she features innovative interior design and onboard amenities, including a glassblowing studio, and a 12-deck-high atrium.",
-      "source": "wikipedia",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Celebrity_Solstice",
-      "confidence": 0.72
+      "claim": "Added venues include Trattoria Rossa, Fine Cut Steakhouse, Boulevard Lounge, Boulevard Bar, and The Parlor; AquaClass was expanded and The Retreat was redesigned.",
+      "source": "official-cruise-line",
+      "sourceUrl": "https://www.celebritycruises.com/blog/celebrity-solstice-refurbishment-guide",
+      "confidence": 0.88
     }
   ],
   "errors": [],
   "sourcesUsed": [
-    "wikipedia",
     "official-cruise-line",
     "seadays-catalog-pass2"
   ],
   "catalogSpecs": {
     "appId": "solstice",
     "yearBuilt": 2008,
-    "tonnage": 122000,
-    "capacity": 2850,
+    "tonnage": 121878,
+    "capacity": 2852,
     "capacityMax": null,
-    "capacityBasis": "lower_berth",
-    "crew": 1250,
-    "length": 290,
-    "beam": 35,
+    "capacityBasis": "occupancy",
+    "length": 317,
+    "beam": 37,
     "shipClass": "Solstice",
     "status": "active",
-    "description": "Scheduled for extensive dry dock renovation in early 2026, introducing new amenities, reinvented outdoor spaces, and ship-wide stateroom and suite upgrades.",
-    "syncedAt": "2026-08-12",
-    "source": "SeaDays cruise-data catalog Pass-2"
+    "description": "Lead Solstice-class ship; Celebrity Renewed refurbishment completed March 2026.",
+    "syncedAt": "2026-12-24",
+    "source": "Celebrity Cruises ship page + SeaDays catalog pass-2"
   }
 }

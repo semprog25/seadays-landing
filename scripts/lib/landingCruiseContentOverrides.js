@@ -36,12 +36,17 @@ function pickStringArray(value, max = 8) {
 
 function applyShipContentOverride(record, override) {
   if (!override || typeof override !== 'object') return record;
+  const slug = String(record.slug || '')
+    .trim()
+    .toLowerCase();
   const description = pickString(override.description);
   const editorialOverview = pickStringArray(override.editorialOverview);
   const experience = pickString(override.experience);
   const shipClass = pickString(override.shipClass);
   const metaDescription = pickString(override.metaDescription);
   const highlights = Array.isArray(override.highlights) ? pickStringArray(override.highlights) : null;
+  const editorialFaq =
+    slug === 'celebrity-solstice' && Array.isArray(override.editorialFaq) ? override.editorialFaq : null;
   return {
     ...record,
     hasContentOverride: true,
@@ -51,6 +56,7 @@ function applyShipContentOverride(record, override) {
     ...(shipClass ? { shipClass } : {}),
     ...(metaDescription ? { metaDescription } : {}),
     ...(highlights ? { highlights } : {}),
+    ...(editorialFaq ? { editorialFaq } : {}),
   };
 }
 
