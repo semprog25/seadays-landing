@@ -136,19 +136,25 @@ test('scoped port changes preserve publication controls and render the authorita
   assert.ok(facts.includes(guides.yokohama.gettingThere.quickFactSummary));
   assert.doesNotMatch(facts, /Tokyo International Cruise…/);
   assert.equal(guides.yokohama.researchImport.owner_indexing_authorized, false);
-  for (const [id, slug, repeat] of [
-    ['edinburgh', 'edinburgh-south-queensferry-united-kingdom', 'For Edinburgh,'],
-    ['kiel', 'kiel-germany', 'For Kiel,'],
-  ]) {
-    const entry = section(page(slug), 'entry-requirements');
-    const { entrySourceUrl, entrySourceLabel } = guides[id].politics;
-    assert.ok(entry.includes(`<a href="${entrySourceUrl}">${entrySourceLabel}</a>`));
-    assert.ok(!entry.includes(repeat));
-  }
-  const kiel = section(page('kiel-germany'), 'getting-there');
+  const [edinburghId, edinburghSlug, edinburghRepeat] = [
+    'edinburgh',
+    'edinburgh-south-queensferry-united-kingdom',
+    'For Edinburgh,',
+  ];
+  const edinburghEntry = section(page(edinburghSlug), 'entry-requirements');
+  const { entrySourceUrl, entrySourceLabel } = guides[edinburghId].politics;
+  assert.ok(edinburghEntry.includes(`<a href="${entrySourceUrl}">${entrySourceLabel}</a>`));
+  assert.ok(!edinburghEntry.includes(edinburghRepeat));
+
+  const kielHtml = read('ports/kiel-germany/index.html');
+  assert.match(kielHtml, /<meta name="robots" content="index, follow">/);
+  assert.ok(sitemap.includes('/ports/kiel-germany/'));
+  const kielEntry = section(kielHtml, 'entry-requirements');
+  assert.ok(!kielEntry.includes('For Kiel,'));
+  const kielGetting = section(kielHtml, 'getting-there');
   for (const field of ['terminalSource', 'transportSource']) {
     const { label, url } = guides.kiel.gettingThere[field];
-    assert.ok(kiel.includes(`<a href="${url}">${label}</a>`));
+    assert.ok(kielGetting.includes(`<a href="${url}">${label}</a>`));
   }
 });
 
@@ -268,7 +274,8 @@ test('the standalone Prestige guide survives catalogue discovery, app overlap an
     assert.equal(card.renderingCredit, 'Artist’s rendering ©RSSC');
     assert.ok(card.imgAlt.includes('Seven Seas Prestige') && read(file).includes(card.imgAlt));
     assert.ok(!card.photoCredit);
-    assert.equal(index.split('href="/ships/' + slug + '/"').length, 2);
+    // Ships index: catalogue/noscript link + New & upcoming spotlight card
+    assert.equal(index.split('href="/ships/' + slug + '/"').length, 3);
   }
   fs.writeFileSync(target, '<meta name="robots" content="noindex, follow">');
   assert.equal(directoryShips([{ slug }], tmp).length, 0);
