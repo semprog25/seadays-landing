@@ -14,7 +14,7 @@ const SHIP_PHOTOGRAPHY_SUPPORT_PATHS = new Set([
   'scripts/lib/shipsDirectoryClient.js',
   'scripts/regenerate-ships-index.js',
 ]);
-const SHIP_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function normalizePath(file) {
   return String(file || '')
@@ -44,7 +44,7 @@ function loadReleaseGuard(repoRoot = process.cwd()) {
   if (!exactPaths.includes(normalizePath(DEFAULT_GUARD_REL))) {
     return { error: `${DEFAULT_GUARD_REL} exactPaths must include the guard file itself` };
   }
-  return { profile, exactPaths, guardRel: DEFAULT_GUARD_REL };
+  return { profile, exactPaths, guardRel: DEFAULT_GUARD_REL, portRelease: raw.portRelease };
 }
 
 function samePathSet(a, b) {
@@ -75,14 +75,14 @@ function isCompleteShipPhotographyRelease(changedFiles, repoRoot) {
   const entries = Object.entries(photos);
   if (!entries.length) return false;
   for (const [slug, photo] of entries) {
-    if (!SHIP_SLUG_RE.test(slug) || typeof photo?.imagePath !== 'string') return false;
+    if (!SLUG_RE.test(slug) || typeof photo?.imagePath !== 'string') return false;
     const file = path.posix.basename(photo.imagePath);
     const imagePath = `assets/img/ships-directory/ships/${slug}/${file}`;
     if (!/^[a-z0-9-]+\.(?:webp|jpg)$/.test(file) || photo.imagePath !== `/${imagePath}`) return false;
     outputs.push(imagePath, `ships/${slug}/index.html`);
   }
   for (const slug of manifest.noPhotoSlugs) {
-    if (typeof slug !== 'string' || !SHIP_SLUG_RE.test(slug) || Object.hasOwn(photos, slug)) return false;
+    if (typeof slug !== 'string' || !SLUG_RE.test(slug) || Object.hasOwn(photos, slug)) return false;
     outputs.push(`ships/${slug}/index.html`);
   }
 
@@ -109,6 +109,37 @@ function evaluatePushReleaseGuard(changedFiles, { repoRoot = process.cwd() } = {
       action: 'suppress',
       reason: `release-guard:${loaded.profile}:exact-path-match`,
     };
+  }
+
+  // The committed port release includes both source and output. A path match
+  // alone cannot establish that the shared catalogue contains the reviewed edit.
+  if (loaded?.portRelease) {
+    const { slug, sha256 } = loaded.portRelease;
+    if (typeof slug !== 'string' || !SLUG_RE.test(slug) || !sha256 || typeof sha256 !== 'object') {
+      return { action: 'reject', reason: 'Invalid port release' };
+    }
+    const files = [
+      '.github/scripts/test-blog-structured-text.js',
+      '.github/scripts/test-port-day-planner.js',
+      'data/public-port-guides.json',
+      'data/publish-gate-index-restore-manifest.json',
+      `ports/${slug}/index.html`,
+      'scripts/lib/ciGenerationReleaseGuard.js',
+      'scripts/test-celebrity-solstice-release-guard.js',
+      'scripts/test-ci-generation-release-guard.js',
+      'sitemap.xml',
+    ];
+    if (samePathSet(normalized, [DEFAULT_GUARD_REL, ...files])) {
+      const { createHash } = require('node:crypto');
+      const matches = samePathSet(Object.keys(sha256), files) && files.every((file) => {
+        const full = path.join(repoRoot, file);
+        return fs.lstatSync(full, { throwIfNoEntry: false })?.isFile() &&
+          createHash('sha256').update(fs.readFileSync(full)).digest('hex') === sha256[file];
+      });
+      return matches
+        ? { action: 'suppress', reason: `release-guard:${slug}:exact-content-match` }
+        : { action: 'reject', reason: 'Port release content mismatch' };
+    }
   }
 
   if (isCompleteShipPhotographyRelease(normalized, repoRoot)) {
