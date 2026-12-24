@@ -17,9 +17,9 @@ const {
   getSiteShellCssLinkHtml,
 } = require('./siteShell');
 const {
-  isShipDetailIndexable,
-  isPortDetailIndexable,
-} = require('./adsenseIndexability');
+  resolveShipRobotsMeta,
+  resolvePortRobotsMeta,
+} = require('./catalogRobots');
 const { shipOverviewHiddenByAudit } = require('./auditHoldback');
 const {
   PORT_GUIDE_STYLES,
@@ -1544,7 +1544,7 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
   const highlightsHtml = whyBullets
     ? `<h2>Highlights</h2><ul>${whyBullets}</ul>`
     : '';
-  const robots = isShipDetailIndexable(ship) ? 'index, follow' : 'noindex, follow';
+  const robots = resolveShipRobotsMeta(ship.slug);
 
   return finishPublicCopyHtml(`<!DOCTYPE html>
 <html lang="en">
@@ -1820,7 +1820,7 @@ function buildPortDetailHtml(port, relatedPorts, relatedShips, blogArticles, opt
     });
   }
   const callSummary = portCallsAsHomeport(port, terminals) ? 'Home port' : 'Port call';
-  const robots = isPortDetailIndexable(port, guide) ? 'index, follow' : 'noindex, follow';
+  const robots = resolvePortRobotsMeta(port.slug);
 
   return finishPublicCopyHtml(`<!DOCTYPE html>
 <html lang="en">

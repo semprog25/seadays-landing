@@ -72,6 +72,34 @@ test('ship HTML uses guide titles and WebPage schema, never Product-by-default',
   assert.match(html, /Frequently asked questions/);
 });
 
+test('catalog robots allowlist drives generator meta tags', () => {
+  const { resolveShipRobotsMeta, resolvePortRobotsMeta } = require('./lib/catalogRobots');
+  assert.strictEqual(resolveShipRobotsMeta('celebrity-solstice'), 'index, follow');
+  assert.strictEqual(resolveShipRobotsMeta('wonder-of-the-seas'), 'noindex, follow');
+  assert.strictEqual(resolvePortRobotsMeta('haugesund-norway'), 'index, follow');
+  assert.strictEqual(resolvePortRobotsMeta('rome-civitavecchia-italy'), 'noindex, follow');
+
+  const wonder = {
+    slug: 'wonder-of-the-seas',
+    name: 'Wonder of the Seas',
+    cruise_line: 'Royal Caribbean International',
+    lineId: 'royal-caribbean',
+    shipClass: 'Oasis',
+    description:
+      'Oasis-class megaship with neighborhoods, ample dining, and Royal Caribbean scale. '.repeat(8),
+    confidenceScore: 0.95,
+    highlights: ['Central Park', 'Boardwalk'],
+    yearBuilt: 2022,
+  };
+  const html = buildShipDetailHtml(wonder, [], [], [], {
+    baseUrl: 'https://seadays.app',
+    defaultImage: 'https://seadays.app/logo.png',
+    indexStyles: '',
+    runtimeGuardScript: '',
+  });
+  assert.match(html, /<meta name="robots" content="noindex, follow">/);
+});
+
 async function main() {
   const ds = await import(pathToFileURL(path.join(__dirname, 'lib/appCruiseDataset.js')).href);
   const ports = ds.allPorts.map((p) => ({
