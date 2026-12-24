@@ -2000,6 +2000,44 @@ function buildShipsIndexHtml({ ships, articles, featuredGuideCardsHtml }) {
     .join('\n');
 
   const safeFeaturedGuideCardsHtml = typeof featuredGuideCardsHtml === 'string' ? featuredGuideCardsHtml : '';
+
+  const upcomingShipSpotlightHtml = (() => {
+    const spotlightSlugs = ['seven-seas-prestige', 'margaritaville-at-sea-beachcomber'];
+    const spotlightCopy = {
+      'seven-seas-prestige': {
+        title: 'Seven Seas Prestige',
+        excerpt: 'Maiden voyage from Miami · 28 Dec 2026',
+      },
+      'margaritaville-at-sea-beachcomber': {
+        title: 'Margaritaville at Sea Beachcomber',
+        excerpt: 'Inaugural sailing from Miami · 9 Jan 2027',
+      },
+    };
+    const cards = [];
+    for (const slug of spotlightSlugs) {
+      const ship = shipsCatalog.find((s) => s.slug === slug);
+      if (!ship) continue;
+      const img = ship.imgUrl || `${BASE_URL}/og-image.png`;
+      const alt = ship.imgAlt || ship.name || slug;
+      const copy = spotlightCopy[slug];
+      cards.push(
+        `<a class="article-card" href="/ships/${escapeHtml(slug)}/">` +
+          `<img class="article-card-image" src="${escapeHtml(img)}" alt="${escapeHtml(alt)}" width="640" height="360" loading="lazy" decoding="async">` +
+          `<div class="article-card-body">` +
+          `<h3 class="article-card-title">${escapeHtml(copy.title)}</h3>` +
+          `<p class="article-card-excerpt">${escapeHtml(copy.excerpt)}</p>` +
+          `<p class="article-card-meta"><span>Ship guide</span></p>` +
+          `</div></a>`
+      );
+    }
+    if (!cards.length) return '';
+    return (
+      `<section class="featured-row" aria-label="New and upcoming ships">` +
+      `<h2>New &amp; upcoming ships</h2>` +
+      `<div class="featured-grid">${cards.join('')}</div></section>`
+    );
+  })();
+
   const downloadHref = downloadPagePath({
     source: 'seadays_web',
     medium: 'ship_guide',
@@ -2198,6 +2236,7 @@ body.ships-directory-v2 .directory-scroll-target { scroll-margin-top: calc(var(-
         </div>
       </div>
     </section>
+    ${upcomingShipSpotlightHtml}
     <script type="application/json" id="shipsDirectoryCatalog">${shipsCatalogJson}</script>
     <div class="seo-directory-grid directory-scroll-target" id="directoryGrid" aria-live="polite"></div>
     <div class="directory-load-more-wrap" id="shipsLoadMoreWrap" hidden>
