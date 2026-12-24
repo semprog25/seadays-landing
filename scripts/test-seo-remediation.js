@@ -72,6 +72,35 @@ test('ship HTML uses guide titles and WebPage schema, never Product-by-default',
   assert.match(html, /Frequently asked questions/);
 });
 
+test('catalog robots allowlist drives generator meta tags', () => {
+  const { resolveShipRobotsMeta, resolvePortRobotsMeta } = require('./lib/catalogRobots');
+  assert.strictEqual(resolveShipRobotsMeta('celebrity-solstice'), 'index, follow');
+  assert.strictEqual(resolveShipRobotsMeta('wonder-of-the-seas'), 'noindex, follow');
+  assert.strictEqual(resolvePortRobotsMeta('haugesund-norway'), 'index, follow');
+  assert.strictEqual(resolvePortRobotsMeta('rome-civitavecchia-italy'), 'index, follow');
+  assert.strictEqual(resolvePortRobotsMeta('barcelona-spain'), 'noindex, follow');
+
+  const wonder = {
+    slug: 'wonder-of-the-seas',
+    name: 'Wonder of the Seas',
+    cruise_line: 'Royal Caribbean International',
+    lineId: 'royal-caribbean',
+    shipClass: 'Oasis',
+    description:
+      'Oasis-class megaship with neighborhoods, ample dining, and Royal Caribbean scale. '.repeat(8),
+    confidenceScore: 0.95,
+    highlights: ['Central Park', 'Boardwalk'],
+    yearBuilt: 2022,
+  };
+  const html = buildShipDetailHtml(wonder, [], [], [], {
+    baseUrl: 'https://seadays.app',
+    defaultImage: 'https://seadays.app/logo.png',
+    indexStyles: '',
+    runtimeGuardScript: '',
+  });
+  assert.match(html, /<meta name="robots" content="noindex, follow">/);
+});
+
 async function main() {
   const ds = await import(pathToFileURL(path.join(__dirname, 'lib/appCruiseDataset.js')).href);
   const ports = ds.allPorts.map((p) => ({
@@ -324,6 +353,44 @@ async function main() {
     assert.match(home, /property="og:image" content="https:\/\/seadays\.app\/og-image\.png"/);
     assert.match(home, /property="og:image:width" content="1200"/);
     assert.match(home, /property="og:image:height" content="630"/);
+  });
+
+  test('catalog allowlist pages are indexable in HTML and sitemap; catalogue default stays noindex', () => {
+    const { readAllowlistFile } = require('./lib/catalogRobots');
+    const allow = readAllowlistFile();
+    const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+    const robotsIndexRe = /<meta name="robots" content="index, follow"/i;
+    for (const slug of allow.ships) {
+      const loc = `https://seadays.app/ships/${slug}/`;
+      assert.ok(sitemap.includes(loc), `sitemap missing allowlisted ship ${slug}`);
+      const html = fs.readFileSync(path.join(root, 'ships', slug, 'index.html'), 'utf8');
+      assert.match(html, robotsIndexRe, `ship ${slug} should be index, follow`);
+    }
+    for (const slug of allow.ports) {
+      const loc = `https://seadays.app/ports/${slug}/`;
+      assert.ok(sitemap.includes(loc), `sitemap missing allowlisted port ${slug}`);
+      const html = fs.readFileSync(path.join(root, 'ports', slug, 'index.html'), 'utf8');
+      assert.match(html, robotsIndexRe, `port ${slug} should be index, follow`);
+    }
+    assert.match(
+      fs.readFileSync(path.join(root, 'ships/wonder-of-the-seas/index.html'), 'utf8'),
+      /noindex/i
+    );
+    assert.match(
+      fs.readFileSync(path.join(root, 'ports/barcelona-spain/index.html'), 'utf8'),
+      /noindex/i
+    );
+    assert.match(
+      fs.readFileSync(path.join(root, 'ports/glasgow-united-kingdom/index.html'), 'utf8'),
+      /noindex/i
+    );
+  });
+
+  test('ships index spotlights Prestige and Beachcomber with crawlable links', () => {
+    const html = fs.readFileSync(path.join(root, 'ships/index.html'), 'utf8');
+    assert.match(html, /href="\/ships\/seven-seas-prestige\/"/);
+    assert.match(html, /href="\/ships\/margaritaville-at-sea-beachcomber\/"/);
+    assert.match(html, /New &amp; upcoming ships/);
   });
 
   test('duplicate cluster pages are noindex redirects', () => {
