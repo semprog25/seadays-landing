@@ -143,7 +143,7 @@ test('Meet Saili and the planner stay ad free, existing guide anchors resolve an
   assert.equal(sitemapUrls.filter((url) => url === 'https://seadays.app/ports/molde-norway/').length, 1);
   assert.equal(sitemapUrls.filter((url) => url === 'https://seadays.app/ports/haugesund-norway/').length, 1);
   assert.equal(sitemapUrls.filter((url) => url === 'https://seadays.app/ships/celebrity-solstice/').length, 1);
-  assert.equal(sitemapUrls.filter((url) => url !== 'https://seadays.app/ships/celebrity-solstice/').length, 179);
+  assert.equal(sitemapUrls.filter((url) => url !== 'https://seadays.app/ships/celebrity-solstice/').length, 185);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/carnival-festivale/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/norwegian-aura/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/margaritaville-at-sea-beachcomber/</loc>').length - 1, 1);
