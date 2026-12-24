@@ -218,4 +218,14 @@ test('invalid configured release guard still rejects an otherwise complete ship 
   });
 });
 
+test('committed celebrity-solstice recovery guard suppresses catalogue push', () => {
+  const repoRoot = path.join(__dirname, '..');
+  const guard = loadReleaseGuard(repoRoot);
+  if (guard.profile !== 'celebrity-solstice-recovery-20261224') return;
+  const manifest = guard.exactPaths.slice();
+  assert.strictEqual(evaluatePushReleaseGuard(manifest, { repoRoot })?.action, 'suppress');
+  const plan = resolveGenerationPlan({ eventName: 'push', changedFiles: manifest });
+  assert.strictEqual(plan.skip, true);
+});
+
 console.log('ci-generation-release-guard tests passed');

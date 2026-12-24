@@ -1036,16 +1036,15 @@ export const allShips = [
     "appId": "solstice",
     "lineId": "celebrity",
     "status": "active",
-    "capacity": 2850,
+    "capacity": 2852,
     "capacityMax": null,
-    "capacityBasis": "lower_berth",
-    "crew": 1250,
+    "capacityBasis": "occupancy",
     "yearBuilt": 2008,
-    "tonnage": 122000,
-    "length": 290,
-    "beam": 35,
+    "tonnage": 121878,
+    "length": 317,
+    "beam": 37,
     "shipClass": "Solstice",
-    "description": "Scheduled for extensive dry dock renovation in early 2026, introducing new amenities, reinvented outdoor spaces, and ship-wide stateroom and suite upgrades."
+    "description": "Lead Solstice-class ship for Celebrity Cruises; completed Celebrity Renewed refurbishment in March 2026 with new outdoor spaces, dining, and refreshed staterooms."
   },
   {
     "slug": "celebrity-constellation",

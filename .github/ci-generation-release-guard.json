@@ -1,12 +1,21 @@
 {
-  "profile": "florida-port-indexing",
+  "profile": "celebrity-solstice-recovery-20261224",
   "exactPaths": [
     ".github/ci-generation-release-guard.json",
     ".github/scripts/test-blog-structured-text.js",
     ".github/scripts/test-port-day-planner.js",
-    "data/publish-gate-index-restore-manifest.json",
-    "ports/miami-fl-united-states/index.html",
-    "ports/port-canaveral-fl-united-states/index.html",
+    "data/landing-cruise-content-overrides.json",
+    "data/reports/fact-cache/ship-celebrity-solstice.json",
+    "package.json",
+    "scripts/lib/appCruiseDataset.js",
+    "scripts/lib/landingCruiseContentOverrides.js",
+    "scripts/lib/seoShipPortPages.js",
+    "scripts/lib/shipPassengerTips.json",
+    "scripts/test-celebrity-solstice-recovery.js",
+    "scripts/test-celebrity-solstice-release-guard.js",
+    "scripts/test-ci-classify-generation.js",
+    "scripts/test-ci-generation-release-guard.js",
+    "ships/celebrity-solstice/index.html",
     "sitemap.xml"
   ]
 }
