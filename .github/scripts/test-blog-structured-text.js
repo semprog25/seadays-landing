@@ -29,10 +29,11 @@ const fixture = '<!doctype html><html><head><link rel="canonical" href="' + cano
 
 const CELEBRITY_SOLSTICE_SITEMAP_URL = 'https://seadays.app/ships/celebrity-solstice/';
 
-function assertProductionSitemapUrlCount(sitemap, expectedTotal = 179) {
+function assertProductionSitemapUrlCount(sitemap, expectedTotal = 180) {
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.equal(urls.length, expectedTotal);
   assert.equal(urls.filter((url) => url === 'https://seadays.app/ports/molde-norway/').length, 1);
+  assert.equal(urls.filter((url) => url === 'https://seadays.app/ports/haugesund-norway/').length, 1);
   assert.equal(new Set(urls).size, expectedTotal);
   assert.equal(urls.filter((url) => url === CELEBRITY_SOLSTICE_SITEMAP_URL).length, 1);
   assert.equal(urls.filter((url) => url !== CELEBRITY_SOLSTICE_SITEMAP_URL).length, expectedTotal - 1);

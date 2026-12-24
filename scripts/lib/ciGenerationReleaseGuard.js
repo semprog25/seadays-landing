@@ -129,9 +129,14 @@ function evaluatePushReleaseGuard(changedFiles, { repoRoot = process.cwd() } = {
       'scripts/test-ci-generation-release-guard.js',
       'sitemap.xml',
     ];
+    // A stale slug or incomplete digest map must not fall through to a full port rebuild.
+    if (!samePathSet(Object.keys(sha256), files) ||
+        !files.every((file) => typeof sha256[file] === 'string' && /^[a-f0-9]{64}$/.test(sha256[file]))) {
+      return { action: 'reject', reason: 'Invalid port release digest map' };
+    }
     if (samePathSet(normalized, [DEFAULT_GUARD_REL, ...files])) {
       const { createHash } = require('node:crypto');
-      const matches = samePathSet(Object.keys(sha256), files) && files.every((file) => {
+      const matches = files.every((file) => {
         const full = path.join(repoRoot, file);
         return fs.lstatSync(full, { throwIfNoEntry: false })?.isFile() &&
           createHash('sha256').update(fs.readFileSync(full)).digest('hex') === sha256[file];

@@ -239,6 +239,17 @@ test('reviewed port release requires all files, no extras and exact content', ()
     file, require('node:crypto').createHash('sha256').update(file).digest('hex'),
   ]));
   const portRelease = { slug: 'molde-norway', sha256 };
+  for (const invalid of [
+    { ...portRelease, slug: 'haugesund-norway' },
+    { ...portRelease, sha256: { ...sha256, 'sitemap.xml': 'invalid' } },
+    { ...portRelease, sha256: {} },
+  ]) {
+    withTempGuard({ profile: 'fixture', exactPaths: GUEST_REVIEW_EXACT, portRelease: invalid }, () => {
+      assert.throws(() => resolveGenerationPlan({
+        eventName: 'push', changedFiles: ['data/public-port-guides.json'],
+      }), /Invalid port release digest map/);
+    });
+  }
   withTempGuard({ profile: 'fixture', exactPaths: GUEST_REVIEW_EXACT, portRelease }, (dir) => {
     for (const file of files) {
       fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
