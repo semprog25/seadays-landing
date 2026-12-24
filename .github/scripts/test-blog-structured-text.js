@@ -127,11 +127,11 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
   assert.match(page, /<meta name="robots" content="index, follow">/);
   assert.match(page, /<span class="author">Published by SeaDays<\/span>/);
   assert.match(page, /<span>Apr 9, 2026<\/span>/);
-  assert.match(page, /<span>Updated Dec 23, 2026<\/span>/);
+  assert.match(page, /<span>Updated Dec 24, 2026<\/span>/);
   assert.match(page, /<span>6 min read<\/span>/);
   assert.equal(meta.reviewedReadTime, true);
   assert.equal(meta.readMins, 6);
-  assert.equal(meta.dateModified, '2026-12-23');
+  assert.equal(meta.dateModified, '2026-12-24');
 
   assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(/i);
   assert.equal((source.match(/data-ad-slot="4330928521"/g) || []).length, 1);
@@ -143,9 +143,23 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
   assert.match(source, /royalcaribbean\.com\/faq\/questions\/cruise-ship-port-arrival-time/);
   assert.match(source, /royalcaribbean\.com\/guest-terms\/cruise-ticket-contract-booking-terms-and-conditions\/master-royal-booking-conditions\//);
 
+  assert.doesNotMatch(source, /Search results for|Sea day or last port/);
+  assert.match(source, /royalcaribbean\.com\/faq\/questions\/do-i-need-to-book-a-shore-excursion/);
+  const days = [...source.matchAll(/<th scope="row">(\d)<\/th><td>(.*?)<\/td>/g)];
+  assert.deepEqual(days.map((row) => Number(row[1])), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.equal(days.filter((row) => row[2] === 'Sea day').length, 3);
+  const calls = [...source.matchAll(/Port [ABC] <br>(\d+):00–(\d+):00/g)];
+  assert.deepEqual(calls.map((row) => Number(row[2]) - Number(row[1])), [10, 10, 10]);
+  const start = 8 * 60 + 45 + 45;
+  const leave = 17 * 60 + 30 - 45 - 15 - 45;
+  const available = leave - start;
+  assert.ok(source.includes(`Leave the museum by <strong>${Math.floor(leave / 60)}:${leave % 60}</strong>`));
+  assert.ok(source.includes(`<strong>${Math.floor(available / 60)} hours ${available % 60} minutes</strong>`));
+  assert.ok(source.includes(`runs ${5 * 60 + 30 - (available - 60)} minutes over`));
+
   const structured = readArticle(page);
   assert.equal(structured.mainEntityOfPage['@id'], canonicalUrl);
-  assert.equal(structured.dateModified, '2026-12-23');
+  assert.equal(structured.dateModified, '2026-12-24');
   assert.equal(structured.articleBody, reviewedArticleBodyText(source));
   assert.equal((page.match(/data-seadays-blog-cta=/g) || []).length, 2);
   assert.equal((page.match(/data-ad-slot="4330928521"/g) || []).length, 1);
@@ -158,7 +172,7 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
   }
 
   assertProductionSitemapUrlCount(sitemap);
-  assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-23<\\/lastmod>`));
+  assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-24<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
     slug,
