@@ -44,7 +44,7 @@ function loadReleaseGuard(repoRoot = process.cwd()) {
   if (!exactPaths.includes(normalizePath(DEFAULT_GUARD_REL))) {
     return { error: `${DEFAULT_GUARD_REL} exactPaths must include the guard file itself` };
   }
-  return { profile, exactPaths, guardRel: DEFAULT_GUARD_REL, portRelease: raw.portRelease };
+  return { profile, exactPaths, guardRel: DEFAULT_GUARD_REL, portRelease: raw.portRelease, solsticeSchema: raw.solsticeSchema };
 }
 
 function samePathSet(a, b) {
@@ -144,6 +144,36 @@ function evaluatePushReleaseGuard(changedFiles, { repoRoot = process.cwd() } = {
       return matches
         ? { action: 'suppress', reason: `release-guard:${slug}:exact-content-match` }
         : { action: 'reject', reason: 'Port release content mismatch' };
+    }
+  }
+
+  // The shared renderer normally schedules the entire catalogue. Match only
+  // this fully generated single-page change, with its tests and manifest.
+  if (loaded?.solsticeSchema !== undefined) {
+    const files = [
+      '.github/scripts/test-directory-discovery.js',
+      'scripts/lib/ciGenerationReleaseGuard.js',
+      'scripts/lib/seoShipPortPages.js',
+      'scripts/regenerate-ship-editorial.js',
+      'scripts/test-celebrity-solstice-release-guard.js',
+      'scripts/test-ci-generation-release-guard.js',
+      'ships/celebrity-solstice/index.html',
+    ];
+    const hashes = loaded.solsticeSchema;
+    if (!hashes || !samePathSet(Object.keys(hashes), files) ||
+        !files.every(file => typeof hashes[file] === 'string' && /^[a-f0-9]{64}$/.test(hashes[file]))) {
+      return { action: 'reject', reason: 'Invalid Solstice schema digest map' };
+    }
+    if (samePathSet(normalized, [DEFAULT_GUARD_REL, ...files])) {
+      const { createHash } = require('node:crypto');
+      const matches = files.every(file => {
+        const full = path.join(repoRoot, file);
+        return fs.lstatSync(full, { throwIfNoEntry: false })?.isFile() &&
+          createHash('sha256').update(fs.readFileSync(full)).digest('hex') === hashes[file];
+      });
+      return matches
+        ? { action: 'suppress', reason: 'release-guard:solstice-schema:exact-content-match' }
+        : { action: 'reject', reason: 'Solstice schema content mismatch' };
     }
   }
 

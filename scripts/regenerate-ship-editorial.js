@@ -22,15 +22,25 @@ function regenerateShipEditorial(html, slug, override) {
     throw new Error(`Ship page is not eligible for this editorial release: ${slug}`);
   }
   const schema = JSON.parse(schemaTag.replace(/^<script[^>]*>|<\/script>$/g, ''));
+  // The Solstice subject is not a Product. Verify its operator against the
+  // published key facts and the page title instead of reading Product.brand.
+  let cruiseLine = schema.about?.brand?.name;
+  if (slug === 'celebrity-solstice' && schema.about?.['@type'] === 'Thing') {
+    const lines = [...html.matchAll(/<dt>Cruise line<\/dt><dd>([^<]+)<\/dd>/g)];
+    cruiseLine = lines.length === 1 && lines[0][1] === 'Celebrity Cruises' &&
+      schema.about.name === 'Celebrity Solstice' && !schema.about.brand &&
+      schema.name === 'Celebrity Solstice Cruise Ship Guide | Celebrity Cruises'
+      ? lines[0][1] : null;
+  }
   if (extractCanonicalHref(html) !== canonical || schema.url !== canonical ||
-      schema.about?.url !== canonical || !schema.about.name || !schema.about.brand?.name ||
+      schema.about?.url !== canonical || !schema.about.name || !cruiseLine ||
       html.indexOf(KEY_FACTS) === -1 || html.indexOf(KEY_FACTS) !== html.lastIndexOf(KEY_FACTS)) {
     throw new Error(`Unexpected published ship layout or identity for ${slug}`);
   }
   const ship = applyShipContentOverride({
     slug,
     name: schema.about.name,
-    cruise_line: schema.about.brand.name,
+    cruise_line: cruiseLine,
   }, override);
   const editorial = buildShipEditorialOverview(ship);
   if (!editorial) throw new Error(`No reviewed editorial overview for ${slug}`);

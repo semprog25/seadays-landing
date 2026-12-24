@@ -1526,7 +1526,10 @@ function buildShipDetailHtml(ship, relatedShips, relatedPorts, blogArticles, opt
     description: jsonLdDesc || metaDesc,
     url: canonical,
     isPartOf: { '@type': 'WebSite', name: 'SeaDays', url: `${BASE_URL}/` },
-    about: vehicle,
+    // This editorial guide has no product offer or public rating. Vehicle is a Product subtype.
+    about: ship.slug === 'celebrity-solstice' && !aggregateRating
+      ? { '@type': 'Thing', name: ship.name, url: canonical }
+      : vehicle,
   };
   if (aggregateRating) jsonLd.about.aggregateRating = aggregateRating;
 

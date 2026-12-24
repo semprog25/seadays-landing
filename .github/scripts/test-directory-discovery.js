@@ -120,6 +120,18 @@ test('Inaugural guides identify the ship without product snippet markup', () => 
   }
 });
 
+test('Celebrity Solstice describes an editorial subject without a product snippet', () => {
+  const assert = require('node:assert/strict');
+  const html = require('node:fs').readFileSync(path.join(site, 'ships/celebrity-solstice/index.html'), 'utf8');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1]));
+  assert.deepEqual(blocks.map(block => block['@type']).sort(), ['BreadcrumbList', 'FAQPage', 'WebPage']);
+  const page = blocks.find(block => block['@type'] === 'WebPage');
+  assert.equal(page.url, 'https://seadays.app/ships/celebrity-solstice/');
+  assert.deepEqual(page.about, { '@type': 'Thing', name: 'Celebrity Solstice', url: page.url });
+  assert.equal(blocks.find(block => block['@type'] === 'FAQPage').mainEntity.length, 8);
+});
+
 test('Prestige uses the verified ship lifecycle record', () => {
   const assert = require('node:assert/strict');
   const html = require('node:fs').readFileSync(path.join(site, 'ships/seven-seas-prestige/index.html'), 'utf8');

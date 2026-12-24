@@ -267,4 +267,41 @@ test('reviewed port release requires all files, no extras and exact content', ()
   });
 });
 
+test('Solstice schema requires the exact source, rendered output and tests', () => {
+  const files = [
+    '.github/scripts/test-directory-discovery.js',
+    'scripts/lib/ciGenerationReleaseGuard.js',
+    'scripts/lib/seoShipPortPages.js',
+    'scripts/regenerate-ship-editorial.js',
+    'scripts/test-celebrity-solstice-release-guard.js',
+    'scripts/test-ci-generation-release-guard.js',
+    'ships/celebrity-solstice/index.html',
+  ];
+  const all = ['.github/ci-generation-release-guard.json', ...files];
+  assert.strictEqual(classifyChangedFiles(all).channel, 'catalogue');
+  const hashes = Object.fromEntries(files.map(file => [
+    file, require('node:crypto').createHash('sha256').update(file).digest('hex'),
+  ]));
+  const guard = { profile: 'fixture', exactPaths: GUEST_REVIEW_EXACT, solsticeSchema: hashes };
+  withTempGuard({ ...guard, solsticeSchema: {} }, () => {
+    assert.throws(() => resolveGenerationPlan({ eventName: 'push', changedFiles: all }), /Invalid Solstice/);
+  });
+  withTempGuard(guard, dir => {
+    const plan = () => resolveGenerationPlan({ eventName: 'push', changedFiles: all });
+    assert.throws(plan, /content mismatch/);
+    for (const file of files) {
+      fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+      fs.writeFileSync(path.join(dir, file), file);
+    }
+    assert.strictEqual(plan().skip, true);
+    for (const file of all) assert.strictEqual(evaluatePushReleaseGuard(all.filter(f => f !== file)), null);
+    assert.strictEqual(evaluatePushReleaseGuard([...all, 'ports/unrelated/index.html']), null);
+    for (const file of files) {
+      fs.appendFileSync(path.join(dir, file), ' ');
+      assert.throws(plan, /content mismatch/);
+      fs.writeFileSync(path.join(dir, file), file);
+    }
+  });
+});
+
 console.log('ci-generation-release-guard tests passed');
