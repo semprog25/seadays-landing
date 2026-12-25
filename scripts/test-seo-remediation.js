@@ -79,7 +79,8 @@ test('catalog robots allowlist drives generator meta tags', () => {
   assert.strictEqual(resolveShipRobotsMeta('aidabella'), 'noindex, follow');
   assert.strictEqual(resolvePortRobotsMeta('haugesund-norway'), 'index, follow');
   assert.strictEqual(resolvePortRobotsMeta('rome-civitavecchia-italy'), 'index, follow');
-  assert.strictEqual(resolvePortRobotsMeta('barcelona-spain'), 'noindex, follow');
+  assert.strictEqual(resolvePortRobotsMeta('barcelona-spain'), 'index, follow');
+  assert.strictEqual(resolvePortRobotsMeta('nice-france'), 'noindex, follow');
 
   const wonder = {
     slug: 'wonder-of-the-seas',
@@ -378,7 +379,7 @@ async function main() {
       /noindex/i
     );
     assert.match(
-      fs.readFileSync(path.join(root, 'ports/barcelona-spain/index.html'), 'utf8'),
+      fs.readFileSync(path.join(root, 'ports/nice-france/index.html'), 'utf8'),
       /noindex/i
     );
     assert.match(
