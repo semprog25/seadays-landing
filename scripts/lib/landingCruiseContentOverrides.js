@@ -40,16 +40,17 @@ function applyShipContentOverride(record, override) {
     .trim()
     .toLowerCase();
   const description = pickString(override.description);
-  const editorialOverview = pickStringArray(override.editorialOverview);
+  const editorialOverview = pickStringArray(override.editorialOverview, 16);
   const experience = pickString(override.experience);
   const shipClass = pickString(override.shipClass);
   const metaDescription = pickString(override.metaDescription);
   const highlights = Array.isArray(override.highlights) ? pickStringArray(override.highlights) : null;
-  const editorialFaq =
-    slug === 'celebrity-solstice' && Array.isArray(override.editorialFaq) ? override.editorialFaq : null;
+  const editorialFaq = Array.isArray(override.editorialFaq) ? override.editorialFaq : null;
+  const yearBuilt = Number(override.yearBuilt);
   return {
     ...record,
     hasContentOverride: true,
+    ...(Number.isFinite(yearBuilt) ? { yearBuilt } : {}),
     ...(description ? { description } : {}),
     ...(editorialOverview.length ? { editorialOverview } : {}),
     ...(experience ? { experience } : {}),

@@ -75,7 +75,8 @@ test('ship HTML uses guide titles and WebPage schema, never Product-by-default',
 test('catalog robots allowlist drives generator meta tags', () => {
   const { resolveShipRobotsMeta, resolvePortRobotsMeta } = require('./lib/catalogRobots');
   assert.strictEqual(resolveShipRobotsMeta('celebrity-solstice'), 'index, follow');
-  assert.strictEqual(resolveShipRobotsMeta('wonder-of-the-seas'), 'noindex, follow');
+  assert.strictEqual(resolveShipRobotsMeta('wonder-of-the-seas'), 'index, follow');
+  assert.strictEqual(resolveShipRobotsMeta('aidabella'), 'noindex, follow');
   assert.strictEqual(resolvePortRobotsMeta('haugesund-norway'), 'index, follow');
   assert.strictEqual(resolvePortRobotsMeta('rome-civitavecchia-italy'), 'index, follow');
   assert.strictEqual(resolvePortRobotsMeta('barcelona-spain'), 'noindex, follow');
@@ -98,7 +99,7 @@ test('catalog robots allowlist drives generator meta tags', () => {
     indexStyles: '',
     runtimeGuardScript: '',
   });
-  assert.match(html, /<meta name="robots" content="noindex, follow">/);
+  assert.match(html, /<meta name="robots" content="index, follow">/);
 });
 
 async function main() {
@@ -373,7 +374,7 @@ async function main() {
       assert.match(html, robotsIndexRe, `port ${slug} should be index, follow`);
     }
     assert.match(
-      fs.readFileSync(path.join(root, 'ships/wonder-of-the-seas/index.html'), 'utf8'),
+      fs.readFileSync(path.join(root, 'ships/aidabella/index.html'), 'utf8'),
       /noindex/i
     );
     assert.match(
