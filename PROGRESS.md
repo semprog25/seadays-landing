@@ -1,6 +1,6 @@
 # Tier B overnight — PROGRESS
 
-**Updated:** 2025-12-25 02:10 CET  
+**Updated:** 2025-12-25 02:18 CET  
 **Branch:** `fix/noindex-tier-b-batch1`  
 **Clone:** `seadays-landing-tierb-2026-12-25`  
 **Baseline sitemap:** 196 (post PR #266)
@@ -10,9 +10,9 @@
 | Phase | Status |
 |-------|--------|
 | Census | **DONE** — `data/tier-b-census.json` |
-| Batch 1 | pending |
-| Batch 2 | pending |
-| Batch 3 | pending |
+| Batch 1 | **DONE** — sitemap 196→201 |
+| Batch 2 | **DONE** — sitemap 201→206 |
+| Batch 3 | in progress |
 | Batch 4 | pending |
 
 ## Census summary
@@ -76,7 +76,13 @@
 
 ## Pages done
 
-_(none yet)_
+| Slug | baseline → final | QA | overlap |
+|------|------------------|-----|---------|
+| cozumel-mexico | 1126 → 1126 | pass | flip-only 0% new copy |
+| istanbul-turkey | 1109 → 1109 | pass | flip-only |
+| barcelona-spain | 1072 → 1072 | pass | flip-only |
+| dubai-united-arab-emirates | 1034 → 1034 | pass | flip-only |
+| doha-qatar | 982 → 982 | pass | flip-only |
 
 ## Held
 
@@ -84,8 +90,8 @@ _(none yet)_
 
 ## Sitemap count
 
-**196** — target +20 max → **216**
+**201** — target +20 max → **216**
 
 ## Next step
 
-Commit census + tooling; push heartbeat; run **Batch 1** flip.
+Run **Batch 2** flip (5 ports).
