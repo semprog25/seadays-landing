@@ -1,0 +1,91 @@
+# Tier B overnight — PROGRESS
+
+**Updated:** 2025-12-25 02:10 CET  
+**Branch:** `fix/noindex-tier-b-batch1`  
+**Clone:** `seadays-landing-tierb-2026-12-25`  
+**Baseline sitemap:** 196 (post PR #266)
+
+## Phase
+
+| Phase | Status |
+|-------|--------|
+| Census | **DONE** — `data/tier-b-census.json` |
+| Batch 1 | pending |
+| Batch 2 | pending |
+| Batch 3 | pending |
+| Batch 4 | pending |
+
+## Census summary
+
+- **629** noindex catalogue ship/port pages (excl. aliases, redirects, allowlisted).
+- **Top 40** ranked by visible word count (closest mass to graduation): see below.
+- **10** top-40 already pass QA with **≥900** words (flip-only candidates).
+- **15** more pass QA at **800–899** words (flip after optional micro-bump or held per ≥900 policy).
+
+### Top 40 (rank → words → slug)
+
+1. 1126 cozumel-mexico  
+2. 1109 istanbul-turkey  
+3. 1072 barcelona-spain  
+4. 1034 dubai-united-arab-emirates  
+5. 982 doha-qatar  
+6. 974 abu-dhabi-united-arab-emirates  
+7. 967 hamburg-germany  
+8. 966 copenhagen-denmark  
+9. 906 amsterdam-netherlands  
+10. 901 santorini-greece  
+11. 898 marigot-st-maarten  
+12. 896 nassau-bahamas  
+13. 886 beirut-lebanon  
+14. 881 marseille-provence-france  
+15. 872 genoa-italy  
+16. 862 southampton-united-kingdom  
+17. 856 dubrovnik-croatia  
+18. 837 vigo-spain  
+19. 834 malaga-spain  
+20. 828 da-nang-hue-chan-may-vietnam  
+21. 825 dammam-saudi-arabia (held: undefined artifact)  
+22. 816 aruba-oranjestad-aruba  
+23. 809 bergen-norway  
+24. 808 aarhus-denmark  
+25. 807 charleston-sc-united-states  
+26. 804 toulon-france  
+27. 793 eidfjord-norway  
+28. 791 zadar-croatia  
+29. 785 akureyri-iceland  
+30. 784 villefranche-nice-france  
+31. 783 mykonos-greece  
+32. 777 nice-france  
+33. 777 valencia-spain  
+34. 775 rhodes-greece  
+35. 773 flam-norway  
+36. 773 katakolon-olympia-greece  
+37. 773 sicily-palermo-italy  
+38. 770 sir-bani-yas-island-united-arab-emirates  
+39. 768 la-coruna-spain  
+40. 768 messina-sicily-italy  
+
+## Batch plan (20 pages max)
+
+| Batch | Slugs | Mode |
+|-------|-------|------|
+| 1 | cozumel-mexico, istanbul-turkey, barcelona-spain, dubai-united-arab-emirates, doha-qatar | flip (≥900, QA pass) |
+| 2 | abu-dhabi, hamburg, copenhagen, amsterdam, santorini | flip |
+| 3 | marigot, nassau, beirut, marseille, genoa | flip (800–899, QA pass) |
+| 4 | southampton, dubrovnik, vigo, malaga, aruba-oranjestad | flip |
+
+## Pages done
+
+_(none yet)_
+
+## Held
+
+_(none yet)_
+
+## Sitemap count
+
+**196** — target +20 max → **216**
+
+## Next step
+
+Commit census + tooling; push heartbeat; run **Batch 1** flip.
