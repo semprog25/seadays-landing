@@ -29,7 +29,7 @@ const fixture = '<!doctype html><html><head><link rel="canonical" href="' + cano
 
 const CELEBRITY_SOLSTICE_SITEMAP_URL = 'https://seadays.app/ships/celebrity-solstice/';
 
-function assertProductionSitemapUrlCount(sitemap, expectedTotal = 196) {
+function assertProductionSitemapUrlCount(sitemap, expectedTotal = 216) {
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.equal(urls.length, expectedTotal);
   assert.equal(urls.filter((url) => url === 'https://seadays.app/ports/molde-norway/').length, 1);

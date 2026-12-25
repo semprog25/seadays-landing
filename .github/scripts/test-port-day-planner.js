@@ -138,12 +138,12 @@ test('Meet Saili and the planner stay ad free, existing guide anchors resolve an
   assert.doesNotMatch(injectAnalyticsHead(stale, relative), tags);
   const sitemap = read('sitemap.xml');
   const sitemapUrls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
-  assert.equal(sitemapUrls.length, 196);
-  assert.equal(new Set(sitemapUrls).size, 196);
+  assert.equal(sitemapUrls.length, 216);
+  assert.equal(new Set(sitemapUrls).size, 216);
   assert.equal(sitemapUrls.filter((url) => url === 'https://seadays.app/ports/molde-norway/').length, 1);
   assert.equal(sitemapUrls.filter((url) => url === 'https://seadays.app/ports/haugesund-norway/').length, 1);
   assert.equal(sitemapUrls.filter((url) => url === 'https://seadays.app/ships/celebrity-solstice/').length, 1);
-  assert.equal(sitemapUrls.filter((url) => url !== 'https://seadays.app/ships/celebrity-solstice/').length, 195);
+  assert.equal(sitemapUrls.filter((url) => url !== 'https://seadays.app/ships/celebrity-solstice/').length, 215);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/carnival-festivale/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/norwegian-aura/</loc>').length - 1, 1);
   assert.equal(sitemap.split('<loc>https://seadays.app/ships/margaritaville-at-sea-beachcomber/</loc>').length - 1, 1);
