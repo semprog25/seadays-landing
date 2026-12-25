@@ -12,8 +12,8 @@
 | Census | **DONE** — `data/tier-b-census.json` |
 | Batch 1 | **DONE** — sitemap 196→201 |
 | Batch 2 | **DONE** — sitemap 201→206 |
-| Batch 3 | in progress |
-| Batch 4 | pending |
+| Batch 3 | **DONE** — sitemap 206→211 |
+| Batch 4 | in progress |
 
 ## Census summary
 
@@ -83,6 +83,11 @@
 | barcelona-spain | 1072 → 1072 | pass | flip-only |
 | dubai-united-arab-emirates | 1034 → 1034 | pass | flip-only |
 | doha-qatar | 982 → 982 | pass | flip-only |
+| abu-dhabi-united-arab-emirates | 974 → 974 | pass | flip-only |
+| hamburg-germany | 967 → 967 | pass | flip-only |
+| copenhagen-denmark | 966 → 966 | pass | flip-only |
+| amsterdam-netherlands | 906 → 906 | pass | flip-only |
+| santorini-greece | 901 → 901 | pass | flip-only |
 
 ## Held
 
@@ -90,7 +95,7 @@ _(none yet)_
 
 ## Sitemap count
 
-**201** — target +20 max → **216**
+**206** — target +20 max → **216**
 
 ## Next step
 
