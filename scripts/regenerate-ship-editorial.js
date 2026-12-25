@@ -18,7 +18,7 @@ const EDITORIAL_BLOCK = /      <h2>(?:Overview|Onboard planning)<\/h2><article c
 function regenerateShipEditorial(html, slug, override) {
   const canonical = `https://seadays.app/ships/${slug}/`;
   const schemaTag = extractJsonLdScriptTagByType(html, 'WebPage');
-  if (!schemaTag || isNoindexHtml(html) || isRedirectStubHtml(html)) {
+  if (!schemaTag || isRedirectStubHtml(html)) {
     throw new Error(`Ship page is not eligible for this editorial release: ${slug}`);
   }
   const schema = JSON.parse(schemaTag.replace(/^<script[^>]*>|<\/script>$/g, ''));
@@ -64,9 +64,8 @@ function main() {
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   // Validate and render the complete batch before writing any file.
   const pages = slugs.map((slug) => {
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !reviewedSlugs.includes(slug) ||
-        !sitemap.includes(`<loc>https://seadays.app/ships/${slug}/</loc>`)) {
-      throw new Error(`Ship has no reviewed editorial overview in the indexable cohort: ${slug}`);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !reviewedSlugs.includes(slug)) {
+      throw new Error(`Ship has no reviewed editorial overview: ${slug}`);
     }
     const filename = path.join(ROOT, 'ships', slug, 'index.html');
     const before = fs.readFileSync(filename, 'utf8');

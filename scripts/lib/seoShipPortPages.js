@@ -1210,8 +1210,7 @@ function buildShipFaqItems(ship) {
     q: `Does SeaDays publish passenger reviews for ${ship.name}?`,
     a: `This catalog page for ${ship.name} is not a passenger review, and community reviews stay in the SeaDays app when guests have submitted them.`,
   });
-  const extra =
-    ship.slug === 'celebrity-solstice' && Array.isArray(ship.editorialFaq) ? ship.editorialFaq : [];
+  const extra = Array.isArray(ship.editorialFaq) ? ship.editorialFaq : [];
   const planning = [];
   for (const entry of extra) {
     if (!entry || typeof entry !== 'object') continue;
