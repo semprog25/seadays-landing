@@ -14,9 +14,11 @@ function applyShip(slug) {
   const overridesPath = path.join(ROOT, 'data/landing-cruise-content-overrides.json');
   const data = JSON.parse(fs.readFileSync(overridesPath, 'utf8'));
   if (!data.ships[slug]) throw new Error(`Missing overrides entry for ${slug}`);
+  const { yearBuilt, ...patchRest } = patch;
   data.ships[slug] = {
     ...data.ships[slug],
-    ...patch,
+    ...patchRest,
+    ...(Number.isFinite(Number(yearBuilt)) ? { yearBuilt: Number(yearBuilt) } : {}),
     rewrittenAt: new Date().toISOString(),
     model: 'tier-a-held-enrichment-20261225',
   };

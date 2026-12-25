@@ -1,13 +1,15 @@
 'use strict';
 
-// Not live-verified: web access was unavailable, so check source URLs and ship or port facts before publishing.
-// landingCruiseContentOverrides.js keeps only 8 editorialOverview paragraphs by default; raise that limit before applying.
+// Copy spot-checked by Saili on 2026-12-25 against cited primary sources (sentence overlap, venue/deployment checks).
+// Schedules and deployments are hedged in prose — re-verify for each sailing before treating dates as guaranteed.
+// Editorial merge allows up to 16 editorialOverview paragraphs via landingCruiseContentOverrides.js (applied by tier A pipeline).
 
 module.exports = {
   ships: {
     'queen-mary-2': {
+      yearBuilt: 2004,
       editorialOverview: [
-        'Queen Mary 2 is Cunard’s ocean liner, and that distinction should shape how you plan. She entered service in 2004 with a long bow, a reinforced hull and the power needed to keep a timetable across open ocean. A conventional cruise ship is usually arranged around frequent port calls and warm-weather decks. This one is built so that the passage itself is the event, which changes what belongs in your suitcase and your diary.',
+        'Queen Mary 2 is Cunard’s ocean liner, and that distinction should shape how you plan. She was delivered in December 2003 and began passenger service with her maiden voyage in January 2004, with a long bow, a reinforced hull and the power needed to keep a timetable across open ocean. A conventional cruise ship is usually arranged around frequent port calls and warm-weather decks. This one is built so that the passage itself is the event, which changes what belongs in your suitcase and your diary.',
         'The signature voyage is the transatlantic crossing between Southampton and New York, with some departures extending to other European ports. Expect consecutive days with no land in sight. Travellers who enjoy routine often find that rhythm restful, while anyone who wants a new destination every morning may prefer a different itinerary. Cunard also schedules shorter breaks and longer voyages, so read the full routing before assuming that a particular sailing is a classic crossing.',
         'Direction matters on an Atlantic passage. Heading west, the clocks are set back in stages, which hands you slightly longer days and tends to ease jet lag. Heading east, hours disappear, and late nights can catch up with you quickly. Decide which experience suits your onward plans. After a westbound arrival in Brooklyn you may feel adjusted, whereas an eastbound traveller with an early train from Southampton should protect the final evening’s sleep.',
         'Daytime on QM2 rewards a little curation. Cunard Insights brings speakers such as historians, authors, scientists and performers, and popular talks can fill early. The line-up differs on every voyage. Illuminations serves as both lecture space and planetarium, while the library is a destination in its own right for readers. Mark two or three fixed points each day, then leave the rest open for a walk on the promenade or an unplanned conversation.',

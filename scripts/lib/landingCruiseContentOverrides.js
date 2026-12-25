@@ -46,9 +46,11 @@ function applyShipContentOverride(record, override) {
   const metaDescription = pickString(override.metaDescription);
   const highlights = Array.isArray(override.highlights) ? pickStringArray(override.highlights) : null;
   const editorialFaq = Array.isArray(override.editorialFaq) ? override.editorialFaq : null;
+  const yearBuilt = Number(override.yearBuilt);
   return {
     ...record,
     hasContentOverride: true,
+    ...(Number.isFinite(yearBuilt) ? { yearBuilt } : {}),
     ...(description ? { description } : {}),
     ...(editorialOverview.length ? { editorialOverview } : {}),
     ...(experience ? { experience } : {}),
