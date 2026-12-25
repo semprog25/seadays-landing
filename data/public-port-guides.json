@@ -44935,31 +44935,40 @@
     },
     "oslo": {
       "portInfo": {
-        "description": "Oslo’s cruise berths give different starts to a waterfront day. Choose Bjørvika and the Opera House when Revierkaia makes that walk practical. From another berth, check your exit before picking the route. Frogner Park needs a separate city connection.",
-        "timezone": "",
-        "language": "",
-        "currency": ""
+        "description": "Oslo can be an easy walking call or a transit-led day, and your berth decides which. Revierkaia is the central quay beside Bjørvika, close to Akershus and across the harbour inlet from the Opera House area. Filipstad lies west of Aker Brygge in a working harbour zone, so check the exit, any shuttle and the onward route first. Older guides and some schedules may name quays beside the Akershus peninsula, such as Søndre Akershuskai. Use the berth shown for your own call.",
+        "timezone": "Europe/Oslo",
+        "language": "Norwegian; English is widely spoken",
+        "currency": "Norwegian krone (NOK)"
       },
       "gettingThere": {
-        "fromTerminal": "Confirm your berth with the ship and Port of Oslo before using a Revierkaia walking route.",
-        "transportation": [],
-        "distanceToCity": "Central Oslo, berth-specific walk",
-        "distanceAnswer": "Central Oslo, berth-specific walk",
+        "fromTerminal": "Check the daily programme and Port of Oslo information for your berth. From Revierkaia you can usually walk toward Bjørvika or Akershus. From Filipstad, confirm the permitted pedestrian exit or shuttle before setting out.",
+        "transportation": [
+          "Walking",
+          "Tram",
+          "Metro (T-bane)",
+          "Bus",
+          "Taxi",
+          "Seasonal public ferry"
+        ],
+        "distanceToCity": "Central from Revierkaia; farther from Filipstad",
+        "distanceAnswer": "Revierkaia is a central berth. Filipstad is west of Aker Brygge and needs a longer walk, shuttle or ride to reach Bjørvika.",
         "walkingTime": "",
-        "taxiInfo": "",
-        "publicTransport": "Walk the waterfront from a suitable quay. Check both rides if going to Frogner Park."
+        "taxiInfo": "Agree the exact quay name for the return journey and leave room for city traffic and port access restrictions.",
+        "publicTransport": "Ruter covers trams, buses, metro and local ferries. Check live routes, ticket rules and disruption notices on the day, especially for Frogner Park or Bygdøy."
       },
       "thingsToDo": {
-        "intro": "",
+        "intro": "Choose one side of the city first. The harbour sights sit close together in places, while Frogner Park and Bygdøy are separate outings that need their own travel time.",
         "topThings": [
-          "Bjørvika",
-          "Oslo Opera House",
-          "Frogner Park"
+          "Oslo Opera House roof walk",
+          "MUNCH museum in Bjørvika",
+          "Akershus Fortress grounds",
+          "National Museum near Aker Brygge",
+          "Vigeland sculptures in Frogner Park"
         ],
-        "shortCall": "Start at your own quay and pick a short section of the waterfront you can retrace.",
-        "standardCall": "Choose Bjørvika from a suitable berth. Spend the time around the Opera House rather than crossing town.",
-        "longerCall": "Visit Frogner Park if the city connection leaves enough time for its return and the walk from your closest stop to the berth.",
-        "practicalTip": "Save the berth name before setting out. Give that name to your return driver if you leave the waterfront.",
+        "shortCall": "Stay close to the water. From Revierkaia, pick either the Akershus grounds or the Opera House walk, then return the way you came. From Filipstad, Aker Brygge and the National Museum area may be the more practical target.",
+        "standardCall": "Link the Opera House with one museum. MUNCH is next door in Bjørvika; the National Museum is on the western side of the centre near City Hall. Picking one museum leaves time for Akershus or a meal without hurrying.",
+        "longerCall": "Make Frogner Park a deliberate block early in the day, when your return margin is widest. Travel out by tram or metro, see the Vigeland installation, come back to the harbour and then add the Opera House or Akershus if time remains.",
+        "practicalTip": "Work backward from all-aboard, not sailing time. Set a turnaround alarm that covers the ride, the walk to your exact quay and an extra margin of about an hour after any outing beyond the centre.",
         "showDurationEstimates": false
       },
       "shorePlansFirst": true,
@@ -44986,14 +44995,52 @@
       },
       "travelerQuestions": [
         {
-          "q": "Can I walk to the Opera House from every Oslo cruise berth?",
-          "a": "Revierkaia gives a practical starting point for Bjørvika. From another berth, check the port exit and allow for a different route length."
+          "q": "Which should I do first, the Opera House or Frogner Park?",
+          "a": "If both matter and you have a long call, visit Frogner Park first and finish near the harbour. That keeps the transit leg away from the end of the day. On a shorter call, choose the Opera House and skip the cross-town trip."
         },
         {
-          "q": "Does Frogner Park fit after a waterfront visit?",
-          "a": "Only when you have time for the travel both ways and the return walk to the correct quay. Make it the main outing if your window is tight."
+          "q": "When is a good time to walk the Opera House roof?",
+          "a": "Go when weather and footing are good. Earlier in the day may be calmer, though other ships and local events affect crowds. Sections can close in snow or ice, so look for posted notices."
+        },
+        {
+          "q": "Can I fit a museum into a short call?",
+          "a": "Usually only one, and only after checking its opening day and hours. From Revierkaia, MUNCH is the simpler choice to pair with the Opera House. The National Museum works better if you are already on the western side."
+        },
+        {
+          "q": "How much buffer should I leave after Frogner Park?",
+          "a": "Plan to be near your quay about an hour before all-aboard as a personal cushion. Start back earlier if services are disrupted, your berth is at Filipstad or someone in your group walks slowly."
+        },
+        {
+          "q": "Where does Akershus fit in the day?",
+          "a": "Use it as a flexible stop near the central waterfront, either soon after leaving Revierkaia or as your final outing. Access to the grounds and indoor attractions can differ, and ceremonies or works may affect routes."
+        },
+        {
+          "q": "Should I visit Bygdøy and Frogner Park on the same call?",
+          "a": "Only with a long day and checked connections. They involve separate journeys, and boat service to Bygdøy is seasonal. Also confirm which Bygdøy museums are open, since major renovation work has affected some of them."
+        },
+        {
+          "q": "What changes if my ship is at Filipstad?",
+          "a": "Add time to reach the centre in both directions. Confirm how passengers leave the harbour area and where any shuttle stops, including its final departure back to the ship."
         }
-      ]
+      ],
+      "landingOverrides": {
+        "description": "Oslo offers a waterfront shore day when your berth and timing line up. Revierkaia gives a central start toward Akershus, the Opera House and MUNCH, while Filipstad calls for an extra connection. Frogner Park is rewarding on a longer visit if you travel early and protect the return. Confirm the quay, museum opening days and live transport before leaving the ship.",
+        "metaDescription": "Oslo cruise port guide: Revierkaia or Filipstad berth, Opera House walk, MUNCH, Akershus, Frogner Park timing and a safe return to your ship.",
+        "highlights": [
+          "Check whether your call uses Revierkaia, Filipstad or another listed quay",
+          "Walk the Oslo Opera House roof when conditions allow",
+          "Choose MUNCH or the National Museum according to your route",
+          "Explore Akershus close to the central waterfront",
+          "Give Frogner Park its own transit window on longer calls"
+        ],
+        "sourcesUsed": [
+          "https://www.oslohavn.no/en/",
+          "https://www.visitoslo.com/en/",
+          "https://ruter.no/en",
+          "https://www.munchmuseet.no/en/",
+          "https://www.nasjonalmuseet.no/en/"
+        ]
+      }
     },
     "frederiksted": {
       "portInfo": {
