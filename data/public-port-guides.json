@@ -37678,17 +37678,14 @@
         }
       },
       "gettingThere": {
-        "fromTerminal": "Port of Beirut passenger lounge (tariff terminology) — Port of Beirut, Beirut, Lebanon; public passenger gate not verified",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "The port contact page locates administration in Quarantaine; that is not proof of the passenger exit. No verified walking route or current cruise shuttle timetable is established. Use only ship-authorised transfers from the actual assigned berth/gate. The contingency plans reserve 45–60 minutes for each first/last port leg and 30–45 minutes for city transfers, all editorial allowances requiring the local driver and line to validate. They are not road times derived from a port centroid. Cancel/shorten sightseeing if controls, congestion, alerts or site opening invalidate the route.",
-        "distanceAnswer": "The port contact page locates administration in Quarantaine; that is not proof of the passenger exit. No verified walking route or current cruise shuttle timetable is established. Use only ship-authorised transfers from the actual assigned berth/gate. The contingency plans reserve 45–60 minutes for each first/last port leg and 30–45 minutes for city transfers, all editorial allowances requiring the local driver and line to validate. They are not road times derived from a port centroid. Cancel/shorten sightseeing if controls, congestion, alerts or site opening invalidate the route.",
-        "walkingTime": "",
-        "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date."
+        "fromTerminal": "If you are already aboard, ask guest services for the written plan for your sailing and the next update time. A berth assignment alone does not establish that passengers may leave the ship.",
+        "distanceToCity": "No independent route recommended. Check the current travel warning before making plans.",
+        "distanceAnswer": "A general city distance cannot establish which gate would be available or whether a transfer could operate.",
+        "publicTransport": "A taxi listing or an advertised excursion cannot confirm that a route is safe. If a changed arrival affects a flight at Beirut airport, contact the airline and the cruise line before changing your booking.",
+        "transportSource": {
+          "label": "UK travel warnings and updates for Lebanon",
+          "url": "https://www.gov.uk/foreign-travel-advice/lebanon"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -37708,7 +37705,21 @@
         "stage65_next_25_release_prep": true,
         "stage65_next_25_bundle_hash": "7afa59d484ddb6df9cb8f20e69c0a9ca8044d6b2202b759fea45a5ca3ba013e1",
         "applied_at_utc": "2026-11-09T08:19:54.376Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Does a Beirut listing mean my ship will call?",
+          "a": "Check the notice for your ship and departure date. A listing may remain online while the line is changing the itinerary. Keep a copy of the latest notice and confirm the next arrival port before booking onward travel."
+        },
+        {
+          "q": "What if a Beirut pickup is due before the next ship update?",
+          "a": "For example, if the car can be cancelled until noon and the line expects an update at 2 pm, ask the provider in writing whether it can extend the deadline. If it cannot, decide before noon under the terms you agreed. Check which local time the provider uses."
+        },
+        {
+          "q": "What do I need if the ship changes the final port?",
+          "a": "Get the revised port, estimated disembarkation time and transfer arrangements in writing. Keep the original reservation, the message changing the route, cancellation confirmations and any new receipts. Check the airline and insurance terms separately."
+        }
+      ]
     },
     "castaway-cay": {
       "appPortId": "castaway-cay",
