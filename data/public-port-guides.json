@@ -44968,18 +44968,21 @@
       "gettingThere": {
         "fromTerminal": "Check the daily programme and Port of Oslo information for your berth. From Revierkaia you can usually walk toward Bjørvika or Akershus. From Filipstad, confirm the permitted pedestrian exit or shuttle before setting out.",
         "transportation": [
-          "Walking",
-          "Tram",
-          "Metro (T-bane)",
-          "Bus",
-          "Taxi",
-          "Seasonal public ferry"
+          "Walking from the permitted quay exit",
+          "Bus 30 to Bygdøy",
+          "Tram or metro for Frogner Park",
+          "Bygdøy museum ferry from City Hall Pier 3",
+          "Taxi to the assigned quay"
         ],
         "distanceToCity": "Central from Revierkaia; farther from Filipstad",
         "distanceAnswer": "Revierkaia is a central berth. Filipstad is west of Aker Brygge and needs a longer walk, shuttle or ride to reach Bjørvika.",
         "walkingTime": "",
         "taxiInfo": "Agree the exact quay name for the return journey and leave room for city traffic and port access restrictions.",
-        "publicTransport": "Ruter covers trams, buses, metro and local ferries. Check live routes, ticket rules and disruption notices on the day, especially for Frogner Park or Bygdøy."
+        "publicTransport": "Bus 30 and the museum ferry are separate ways to reach Bygdøy. Ordinary Ruter tickets do not cover the museum ferry. Check the operator’s timetable for your date and price the return journey before choosing.",
+        "transportSource": {
+          "label": "Visit Oslo museum ferry stops and tickets",
+          "url": "https://www.visitoslo.com/misc/bygd-yfergene-boat-to-the-museums"
+        }
       },
       "thingsToDo": {
         "intro": "Choose one side of the city first. The harbour sights sit close together in places, while Frogner Park and Bygdøy are separate outings that need their own travel time.",
@@ -44991,9 +44994,9 @@
           "Vigeland sculptures in Frogner Park"
         ],
         "shortCall": "Read the quay name on the way out. At Revierkaia, head along the harbour to the Opera House and turn back at Bjørvika. If you came ashore at Filipstad, start with the Aker Brygge waterfront. Agree on the quay name before splitting up so everyone follows the same route home.",
-        "standardCall": "For the polar ships on Bygdøy, check bus 30 and the ferry from City Hall Pier 3 before leaving the harbour. Choose a return sailing first, then decide how long to spend at the Fram Museum. Allow time to get from City Hall to your own quay after the boat docks.",
+        "standardCall": "For the Fram Museum, compare bus 30 with the ferry from City Hall Pier 3. On the ferry, stay aboard past Dronningen for the second stop, Bygdøynes. Choose a return sailing first. From City Hall you still have to reach Revierkaia or Filipstad.",
         "longerCall": "Make Frogner Park a deliberate block early in the day, when your return margin is widest. Travel out by tram or metro, see the Vigeland installation, come back to the harbour and then add the Opera House or Akershus if time remains.",
-        "practicalTip": "Work backward from all-aboard, not sailing time. Set a turnaround alarm that covers the ride, the walk to your exact quay and an extra margin of about an hour after any outing beyond the centre.",
+        "practicalTip": "Suppose all aboard is 4 pm. If you allow 45 minutes for the return from the museum, including the walk from the waterfront to your ship, and keep another hour in reserve, start back by 2.15 pm. Move that time earlier if the next ferry, the bus connection or the quay shuttle takes longer.",
         "showDurationEstimates": false,
         "shortCallSource": {
           "label": "Port of Oslo cruise quays",
