@@ -1,3 +1,7 @@
+## 14 December 2026 · Account deletion instructions in draft
+
+The [account deletion page](../delete-account.html) directs older clients away from destructive confirmation and separates the review error, email, recovery, receipt and fulfillment. The static page provides a mail fallback. The signed-out form uses the separately reviewed SeaDays PR70 entry only in isolated QA. No live intake, operator coverage, timing, publication or deployment is approved. See [containment evidence](https://github.com/semprog25/Seadays/pull/72).
+
 # Landing photography handoff
 
 ## Carnival Festivale, 22 December 2026
