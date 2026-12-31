@@ -127,11 +127,11 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
   assert.match(page, /<meta name="robots" content="index, follow">/);
   assert.match(page, /<span class="author">Published by SeaDays<\/span>/);
   assert.match(page, /<span>Apr 9, 2026<\/span>/);
-  assert.match(page, /<span>Updated Dec 24, 2026<\/span>/);
+  assert.match(page, /<span>Updated Dec 31, 2026<\/span>/);
   assert.match(page, /<span>6 min read<\/span>/);
   assert.equal(meta.reviewedReadTime, true);
   assert.equal(meta.readMins, 6);
-  assert.equal(meta.dateModified, '2026-12-24');
+  assert.equal(meta.dateModified, '2026-12-31');
 
   assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP|gtag\s*\(/i);
   assert.equal((source.match(/data-ad-slot="4330928521"/g) || []).length, 1);
@@ -159,7 +159,7 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
 
   const structured = readArticle(page);
   assert.equal(structured.mainEntityOfPage['@id'], canonicalUrl);
-  assert.equal(structured.dateModified, '2026-12-24');
+  assert.equal(structured.dateModified, '2026-12-31');
   assert.equal(structured.articleBody, reviewedArticleBodyText(source));
   assert.equal((page.match(/data-seadays-blog-cta=/g) || []).length, 2);
   assert.equal((page.match(/data-ad-slot="4330928521"/g) || []).length, 1);
@@ -172,7 +172,7 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
   }
 
   assertProductionSitemapUrlCount(sitemap);
-  assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-24<\\/lastmod>`));
+  assert.match(sitemap, new RegExp(`<loc>${canonicalUrl}<\\/loc><lastmod>2026-12-31<\\/lastmod>`));
 
   const regenerated = await buildArticleHtml({
     slug,
@@ -185,6 +185,25 @@ test('indexed itinerary guide keeps its URL, publication controls and worked com
   assert.match(regenerated, /<span>6 min read<\/span>/);
   assert.equal((regenerated.match(/data-ad-slot="4330928521"/g) || []).length, 1);
   assert.equal(readArticle(regenerated).articleBody, reviewedArticleBodyText(source));
+});
+
+test('the sample route links to three distinct worked days and their passenger sources', () => {
+  const root = path.join(__dirname, '../..');
+  const hub = 'cruise-itinerary-planning-how-to-choose-the-perfect-route';
+  const read = slug => fs.readFileSync(path.join(root, 'data', 'blog-body-overrides', slug + '.html'), 'utf8');
+  for (const [slug, source, example] of [
+    ['alaska-cruise-planning-2026-inside-passage-routes-excursions-and-packing', 'www.nps.gov/glba/planyourvisit/cruise.htm', 'Glacier Bay'],
+    ['norwegian-fjords-cruise-guide-best-season-key-ports-and-scenic-cruising', 'www.norwaysbest.com/en/flam/things-to-do/the-flam-railway-round-trip', 'Myrdal'],
+    ['sea-day-activities-what-to-do-when-youre-not-in-port', 'www.royalcaribbean.com/booked/royal-app', 'weather'],
+  ]) {
+    const body = read(slug);
+    assert.ok(read(hub).includes('href="/blog/' + slug + '/"'), slug);
+    assert.ok(body.includes('href="/blog/' + hub + '/"'), slug);
+    assert.ok(body.includes('href="https://' + source + '"'), source);
+    const page = fs.readFileSync(path.join(root, 'blog', slug, 'index.html'), 'utf8');
+    assert.ok(readArticle(page).articleBody.includes(example));
+    assert.equal(readArticle(page).articleBody, reviewedArticleBodyText(body));
+  }
 });
 
 test('indexed budget guide keeps its URL, author truth and corrected worked total', async () => {
