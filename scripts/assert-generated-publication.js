@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const { assertDirectoryCoverage } = require('./lib/blogDirectory');
 const { assertFinalBlogRecommendations } = require('./lib/blogRecommendations');
 const { extractArticleBodyFromPage, reviewedArticleBodyText } = require('./lib/blogProductionHygiene');
 const { loadRecordedOwnerPortPhoto, resolveOwnerApprovedPortPhotoUrl, loadDestinationOwnerCandidatesBySlug } = require('./lib/portsDirectoryImageResolve');
@@ -128,6 +129,7 @@ function assertGeneratedPublication() {
   assertCountryImages(directory, readJson('data/ports-directory-country-images.json').countries);
   for (const file of ['privacy.html', 'cookies.html']) assertDisclosure(read(file), file);
   const sitemap = read('sitemap.xml');
+  assertDirectoryCoverage(index, sitemap);
   assert.match(sitemap, /<urlset\b[^>]*>[\s\S]*?<url>[\s\S]*?<loc>[^<]+<\/loc>[\s\S]*?<\/url>[\s\S]*?<\/urlset>/);
   assert.deepEqual(filterSitemapXml(root, sitemap).dropped, [], 'Ineligible URL in sitemap');
   delete process.env.SEADAYS_STAGE89_BODO_CANDIDATE;
