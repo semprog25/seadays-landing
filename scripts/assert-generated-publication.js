@@ -136,12 +136,17 @@ function assertGeneratedPublication() {
   assertPagesPassengerEditorialPePolicy(root);
 }
 
-// A generated sitemap may add new eligible articles, or drop retired pages.
-function assertSitemapTransition(before, after, eligible) {
+// A generator can change robots and remove the same URL in one commit.
+// Catalogue retirement must first be reviewed in the source allowlist.
+function assertSitemapTransition(before, after, eligible, catalogue = readJson('data/catalog-index-allowlist.json')) {
   const urls = xml => new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
   const next = urls(after);
+  const protectedUrls = new Set(['ports', 'ships'].flatMap(kind =>
+    catalogue[kind].map(slug => 'https://seadays.app/' + kind + '/' + slug + '/')));
   for (const url of urls(before)) {
-    assert.ok(next.has(url) || !eligible(url), 'Eligible URL removed from sitemap: ' + url);
+    if (next.has(url)) continue;
+    assert.ok(!protectedUrls.has(url), 'Allowlisted catalogue URL removed from sitemap: ' + url);
+    assert.ok(!eligible(url), 'Eligible URL removed from sitemap: ' + url);
   }
 }
 
