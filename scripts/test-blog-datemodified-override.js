@@ -105,12 +105,12 @@ test('E: scheduled-style CMS refresh does not replace editorial modified date', 
   const article = {
     slug: 'the-best-cruise-ship-cabins-and-which-ones-to-avoid',
     publishedAt: '2026-04-10',
-    updatedAt: '2026-10-22',
+    updatedAt: '2027-01-01',
   };
   const overrideMeta = loadOverrideMeta()[article.slug] || {};
   const modifiedIso = resolveArticleModifiedIso(article, overrideMeta);
-  assert.strictEqual(modifiedIso, '2026-10-21');
-  assert.notStrictEqual(modifiedIso, '2026-10-22');
+  assert.strictEqual(modifiedIso, '2026-12-31');
+  assert.notStrictEqual(modifiedIso, '2027-01-01');
 });
 
 console.log('blog-datemodified-override tests passed');

@@ -847,3 +847,36 @@ test('sea-day guide keeps the worked count in visible copy and Article data afte
     assert.equal(reviewedArticleBodyText(body), reviewedArticleBodyText(source));
   }
 });
+
+test('Cabin comparison keeps the chosen-room premium distinct from the balcony upgrade', async () => {
+  const repo = path.join(__dirname, '../..');
+  const slug = 'the-best-cruise-ship-cabins-and-which-ones-to-avoid';
+  const page = fs.readFileSync(path.join(repo, 'blog', slug, 'index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(repo, 'data', 'blog-body-overrides', slug + '.html'), 'utf8').trim();
+  const meta = require('../../data/blog-body-overrides/meta.json')[slug];
+  assert.equal(require('../../data/blog-article-corrections.json').titleBySourceSlug[slug], meta.title);
+  assert.equal(extractArticleBodyFromPage(page).body.trim(), source);
+  assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP/i);
+  const quotes = [...source.matchAll(/<li><strong>€([\d,]+) for /g)].map(m => Number(m[1].replace(',', '')));
+  assert.deepEqual(quotes, [1440, 1650, 1790]);
+  const [window, guarantee, chosen] = quotes;
+  assert.ok(source.includes('€' + (guarantee - window) + ' more'));
+  assert.ok(source.includes('€' + ((chosen - guarantee) / 7 / 2) + ' per person per night'));
+  assert.ok(source.includes('€' + (chosen - window) + ' more than the oceanview'));
+  assert.ok(source.includes('€' + ((chosen - window) / 2) + ' per day of use'));
+  assert.match(source, /royalcaribbean\.com\/faq\/questions\/what-is-a-guarantee-stateroom/);
+  assert.match(source, /celebritycruises\.com\/blog\/what-deck-is-best-on-a-cruise-ship/);
+  const article = { slug, title: 'CMS title', publishedAt: '2026-03-15', updatedAt: '2026-10-22' };
+  const rendered = await buildArticleHtml(article, await getArticleBodyHtml(article), null, null, []);
+  for (const html of [page, rendered]) {
+    const data = readArticle(html);
+    assert.equal(data.headline, meta.title);
+    assert.equal(data.description, meta.description);
+    assert.equal(data.datePublished, '2026-03-15');
+    assert.equal(data.dateModified, '2026-12-31');
+    assert.equal(data.articleBody, reviewedArticleBodyText(source));
+    assert.ok(html.includes('<link rel="canonical" href="https://seadays.app/blog/' + slug + '/">'));
+    assert.match(html, /<meta name="robots" content="index, follow">/);
+    assert.equal((html.match(/data-seadays-blog-cta="intro"/g) || []).length, 1);
+  }
+});
