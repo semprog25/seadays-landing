@@ -880,3 +880,36 @@ test('Cabin comparison keeps the chosen-room premium distinct from the balcony u
     assert.equal((html.match(/data-seadays-blog-cta="intro"/g) || []).length, 1);
   }
 });
+
+test('Cabin guides link to distinct layout, availability and itinerary decisions', async () => {
+  const repo = path.join(__dirname, '../..');
+  const lead = fs.readFileSync(path.join(repo, 'data/blog-body-overrides/the-best-cruise-ship-cabins-and-which-ones-to-avoid.html'), 'utf8');
+  const examples = [
+    ['why-cruise-ship-cabins-sometimes-feel-small', '2026-04-08', [220 - 40, 210 - 25].map(n => n + ' square feet'), 'princess.com/html/global/book/ships/rp/submeta/BB/'],
+    ['why-balcony-cabins-sell-out-first', '2026-05-10', ['€' + (160 + 125 - 240) + ' more expensive'], 'royalcaribbean.com/faq/questions/what-is-a-guarantee-stateroom'],
+    ['cruise-cabin-choices-inside-oceanview-or-balconywhich-is-right-for-you', '2026-04-08', ['two likely sitting times', 'seven to the other'], 'princess.com/staterooms/balcony'],
+  ];
+  for (const [slug, publishedAt, checks, operator] of examples) {
+    const source = fs.readFileSync(path.join(repo, 'data/blog-body-overrides', slug + '.html'), 'utf8').trim();
+    const page = fs.readFileSync(path.join(repo, 'blog', slug, 'index.html'), 'utf8');
+    const href = '/blog/' + slug + '/';
+    assert.ok(lead.includes('href="' + href + '"'));
+    assert.equal(extractArticleBodyFromPage(page).body.trim(), source);
+    assert.doesNotMatch(source, /<script\b|googletagmanager|__SEADAYS_GOOGLE_CMP/i);
+    assert.ok(source.includes(operator));
+    for (const example of checks) assert.ok(source.includes(example), example);
+    const meta = require('../../data/blog-body-overrides/meta.json')[slug];
+    const input = { slug, publishedAt, title: readArticle(page).headline, readTime: 9 };
+    const generated = await buildArticleHtml(input, await getArticleBodyHtml(input), null, null, []);
+    for (const html of [page, generated]) {
+      assert.ok(html.includes('<link rel="canonical" href="https://seadays.app' + href + '">'));
+      assert.match(html, /<meta name="robots" content="index, follow">/);
+      const data = readArticle(html);
+      assert.equal(data.description, meta.description);
+      assert.equal(data.datePublished, publishedAt);
+      assert.equal(data.dateModified, '2026-12-31');
+      assert.equal(data.articleBody, reviewedArticleBodyText(source));
+      assert.equal((html.match(/data-seadays-blog-cta="intro"/g) || []).length, 1);
+    }
+  }
+});
