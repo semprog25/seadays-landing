@@ -70,6 +70,7 @@ const {
   resolveRelatedReadingCardTitle,
   refreshReviewedBlogLinkTitles,
   reviewedArticleBodyText,
+  extractArticleBodyFromPage,
   patchContaminatedArticleBody,
 } = require('./lib/blogProductionHygiene');
 const {
@@ -735,6 +736,77 @@ async function checkExternalUrl(url) {
   return ok;
 }
 
+// Keep a previously reviewed edition bound to its public image. Never put
+// publication decisions on untrusted properties of a CMS article object.
+const reviewedCovers = new WeakMap();
+
+function reviewedPresentation(article, review, meta) {
+  if (!review || !isWebsiteArticle(article)) return null;
+  const { parse } = require('node-html-parser');
+  const page = parse(review.html);
+  const schema = page.querySelectorAll('script[type="application/ld+json"]')
+    .map(tag => JSON.parse(tag.rawText)).find(entry => entry['@type'] === 'Article');
+  const { publishedIso, modifiedIso } = resolveArticlePublicationDates(article, meta);
+  if (!schema || schema.mainEntityOfPage?.['@id'] !== blogCanonicalUrl(article.slug) ||
+      schema.datePublished !== publishedIso || schema.dateModified !== (modifiedIso || publishedIso)) return null;
+  const hero = page.querySelector('.article-hero-image');
+  const url = validateImageUrl(hero?.getAttribute('src'));
+  const source = hero?.getAttribute('data-img-source');
+  if (url && url === schema.image?.[0] && ['thumbnail', 'hero', 'body'].includes(source)) {
+    reviewedCovers.set(article, { url, source, type: classifyImageUrl(url) });
+  }
+  const time = page.querySelector('.article-meta')?.text.match(/(\d+) min read/);
+  if (time && !meta?.reviewedReadTime && !meta?.finalBody) article.readTime = Number(time[1]);
+  return schema;
+}
+
+// Compare complete editions after rendering. Keep approved photography and
+// inline recommendations if a signed image expires or related links move.
+// Any new edition, prose, ordinary link or metadata change still renders.
+function preserveReviewedLayout(previous, review, generated) {
+  if (!previous) return generated;
+  const { parse } = require('node-html-parser');
+  const current = parse(generated).querySelectorAll('script[type="application/ld+json"]')
+    .map(tag => JSON.parse(tag.rawText)).find(entry => entry['@type'] === 'Article');
+  // Keyword casing varies between the public summary and the detail
+  // endpoint. A different keyword or any other metadata change must render.
+  const comparable = ({ articleBody, keywords, ...data }) => ({
+    ...data, keywords: typeof keywords === 'string' ? keywords.toLowerCase() : keywords,
+  });
+  if (!current || !require('node:util').isDeepStrictEqual(comparable(previous), comparable(current))) {
+    return generated;
+  }
+  // Existing store badge artwork must use the raster assets required by
+  // post-build validation. Never rewrite a photograph or any other SVG.
+  const { APP_STORE_BADGE_SRC, PLAY_BADGE_SRC } = require('./lib/blogStoreCta');
+  const approved = review.html
+    .replaceAll('src="/assets/img/badges/app-store.svg"', 'src="' + APP_STORE_BADGE_SRC + '"')
+    .replaceAll('src="/assets/img/badges/google-play.svg"', 'src="' + PLAY_BADGE_SRC + '"');
+  const copy = html => {
+    // The global postprocessor also removes this legacy duplicate head
+    // snippet. Normalize for comparison only, never write it to the body.
+    const { stripAnalyticsFromHtml } = require('./lib/analyticsSnippet');
+    const body = parse(stripAnalyticsFromHtml(extractArticleBodyFromPage(html).body));
+    for (const item of body.querySelectorAll('figure,.related-inline,.seadays-ad-slot,.get-seadays-cta')) item.remove();
+    for (const link of body.querySelectorAll('a.port-guide-link,a.ship-guide-link,a.contextual-link[href="/ports/"],a.contextual-link[href="/ships/"]')) {
+      link.replaceWith(link.innerHTML);
+    }
+    return body.toString().replace(/>\s+</g, '><').trim();
+  };
+  if (copy(approved) !== copy(generated)) return generated;
+
+  // Keep the reviewed edition and ensure its structured text reflects
+  // the visible body, including previously materialized image captions.
+  const text = reviewedArticleBodyText(extractArticleBodyFromPage(approved).body);
+  if (previous.articleBody === text) return approved;
+  return approved.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (tag, raw) => {
+    const record = JSON.parse(raw);
+    if (record['@type'] !== 'Article') return tag;
+    record.articleBody = text;
+    return '<script type="application/ld+json">' + JSON.stringify(record).replace(/</g, '\\u003c') + '</script>';
+  });
+}
+
 /**
  * Unified card image picker with tiered priority.
  *
@@ -752,6 +824,8 @@ async function checkExternalUrl(url) {
  * Returns { url: string, source: string, type: 'supabase'|'external'|'fallback' }
  */
 async function pickCardImage(article, index, opts = {}) {
+  const reviewed = reviewedCovers.get(article);
+  if (reviewed && (!opts.stablePublicOnly || reviewed.type === 'supabase')) return reviewed;
   const id = article.id || 'unknown';
   const resolveOpts = opts && opts.stablePublicOnly ? { stablePublicOnly: true } : {};
 
@@ -3758,10 +3832,11 @@ async function main() {
     const prev = i > 0 ? articles[i - 1] : null;
     const next = i < articles.length - 1 ? articles[i + 1] : null;
     const recommendations = reviewedRecommendations.get(publishSlug);
+    const previousSchema = reviewedPresentation(article, recommendations, overrideMetaBySlug[sourceSlug]);
     const more = recommendations ? [] : selectMoreToReadArticles(article, recommendationCandidates, 12);
     bodyHtml = prepareBlogBodyForRender(article, bodyHtml, recommendationCandidates, more, seoPorts, seoShips, repoRoot, recommendations);
     const sameTagArticles = recommendations ? [] : findSameTagArticles(article, recommendationCandidates, 6);
-    const html = replaceSignedStorageImgSrcInHtml(
+    const generated = replaceSignedStorageImgSrcInHtml(
       await buildArticleHtml(article, bodyHtml, prev, next, more, sameTagArticles, {
         publishSlug,
         sourceSlug,
@@ -3769,6 +3844,7 @@ async function main() {
         recommendations,
       })
     );
+    const html = preserveReviewedLayout(previousSchema, recommendations, generated);
     const articleDir = path.join(blogDir, publishSlug);
     const indexPath = path.join(articleDir, 'index.html');
     const redirectPath = path.join(blogDir, publishSlug + '.html');

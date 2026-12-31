@@ -521,11 +521,6 @@ function mergePublishedPortHtmlPreservation(generatedHtml, existingHtml, opts = 
   if (existingHeader) html = replaceFirstMatch(html, HEADER_SHELL_RE, existingHeader);
   const existingFooter = extractFirstMatch(existingHtml, FOOTER_SHELL_RE);
   if (existingFooter) html = replaceFirstMatch(html, FOOTER_SHELL_RE, existingFooter);
-  const existingMore = extractFirstMatch(existingHtml, MORE_READING_RE);
-  if (!opts.refreshRelatedReading && (existingMore || opts.bannerOnlyFaqPreserve)) {
-    html = replacePortRelatedReadingSection(html, existingMore);
-  }
-
   // Port pages retain header, reviews, and footer links without an extra contextual CTA.
   html = String(html)
     .replace(new RegExp(CONTEXTUAL_CTA_RE.source, 'gi'), '')
@@ -537,6 +532,13 @@ function mergePublishedPortHtmlPreservation(generatedHtml, existingHtml, opts = 
   }
   const restored = retainReviewedPort(html, existingHtml);
   if (restored !== null) return alignMainCloseIndentToExisting(restored, existingHtml);
+  // Validate reviewed pages against the complete generator input before
+  // substituting the stored reading block. Mixing the two invalidates both digests.
+  const existingMore = extractFirstMatch(existingHtml, MORE_READING_RE);
+  if (!opts.refreshRelatedReading && (existingMore || opts.bannerOnlyFaqPreserve)) {
+    html = replacePortRelatedReadingSection(html, existingMore);
+  }
+
   const bannerOnlyFaqPreserve = Boolean(opts.bannerOnlyFaqPreserve);
   html = mergePassengerEditorialBodyPreservation(html, existingHtml, opts.portGuide, opts);
   const existingTraveler = extractFirstMatch(existingHtml, TRAVELER_QUESTIONS_SECTION_RE);
