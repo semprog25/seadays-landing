@@ -95,6 +95,8 @@ const {
   extractArticleCardImageFromHtml,
 } = require('./lib/seoShipPortPages');
 const { allShips: APP_ALL_SHIPS, allPorts: APP_ALL_PORTS } = require('./lib/appCruiseDataset');
+const { fetchWebsiteArticles, isWebsiteArticle } = require('./lib/websiteArticles');
+const { directoryArticles, assertDirectoryCoverage } = require('./lib/blogDirectory');
 const { filterSitemapXml, isSitemapEligible } = require('./lib/sitemapIndexability');
 
 // These hand-written guides belong to the website. Never feed them into app-derived
@@ -1815,12 +1817,11 @@ async function fetchArticles() {
     console.warn('SUPABASE_ANON_KEY not set. Cannot fetch articles.');
     return { articles: [] };
   }
-  const url = EDGE_BASE + '/portside-articles?limit=500&forWebsite=1';
-  const data = await httpsGet(url, {
+  const articles = await fetchWebsiteArticles(query => httpsGet(EDGE_BASE + '/portside-articles' + query, {
     Authorization: 'Bearer ' + key,
     apikey: key,
-  });
-  return data;
+  }));
+  return { articles };
 }
 
 /** Curated featured slugs from edge KV (public GET). Non-fatal on failure. */
@@ -1869,19 +1870,15 @@ function resolveFeaturedArticles(articles, requestedSlugs) {
   return out;
 }
 
-async function fetchFullArticle(articleId) {
+async function fetchFullArticle(summary) {
   const key = process.env.SUPABASE_ANON_KEY;
-  if (!key) return null;
-  const url = EDGE_BASE + '/portside-articles/' + encodeURIComponent(articleId);
-  try {
-    const data = await httpsGet(url, {
-      Authorization: 'Bearer ' + key,
-      apikey: key,
-    });
-    return data?.article || null;
-  } catch {
-    return null;
+  const url = EDGE_BASE + '/portside-articles/' + encodeURIComponent(summary.id);
+  const data = await httpsGet(url, { Authorization: 'Bearer ' + key, apikey: key });
+  const full = data?.article;
+  if (!data?.success || !isWebsiteArticle(full) || full.id !== summary.id || full.slug !== summary.slug) {
+    throw new Error('Article identity or website visibility changed during generation');
   }
+  return full;
 }
 
 // Preserve the existing optional port coordinates lookup separately from reviews.
@@ -3164,7 +3161,6 @@ async function httpCheck(url, maxRetries = 2) {
  * Warnings only (NEVER fail build):
  *   - External image usage (data-img-type="external") — allowed, just noted
  *   - Fallback image usage (data-img-type="fallback") — article had no real image
- *   - Card count diverges from article count (dedup/slug reasons)
  *   - Cards with no thumbnail (article has truly no image at all)
  */
 async function runPostBuildValidation(blogDir, repoRoot, articles, seoShips = [], seoPorts = []) {
@@ -3234,9 +3230,6 @@ async function runPostBuildValidation(blogDir, repoRoot, articles, seoShips = []
       cardsWithImg = (html.match(/class="article-card-image\b/g) || []).length;
       if (cardsWithImg < totalCards) {
         warnings.push(`${totalCards - cardsWithImg}/${totalCards} cards missing thumbnails [${relPath}]`);
-      }
-      if (articles.length > 0 && totalCards !== articles.length) {
-        warnings.push(`Card count: expected ${articles.length}, got ${totalCards} [${relPath}]`);
       }
     }
   }
@@ -3333,12 +3326,7 @@ async function main() {
     ? loadReviewedRecommendations(repoRoot, canonicalRedirects, blogCorrections, overrideMetaBySlug)
     : new Map();
   const renderedBlogSlugs = new Set();
-  const rawArticles = (data?.articles || []).filter(a => {
-    if (!a || a.isDraft === true || a.showOnWebsite === false) return false;
-    const slug = String(a.slug || '').trim();
-    if (!Object.hasOwn(canonicalRedirects, slug)) return true;
-    return !fs.existsSync(path.join(blogDir, canonicalRedirects[slug], 'index.html'));
-  });
+  const rawArticles = data.articles;
   const existingBlogSlugs = listPublishedBlogSlugsForSitemap(repoRoot);
   const skipBlogRewrite = !mode.blogs || (rawArticles.length === 0 && existingBlogSlugs.length > 0);
   if (rawArticles.length === 0 && !skipBlogRewrite) {
@@ -3350,22 +3338,22 @@ async function main() {
     );
   }
 
-  const slugMap = new Map();
+  // The feed is newest first. Keep one owner per route, never invent a
+  // duplicate -1 page or include a retired redirect in navigation.
+  const seenSlugs = new Set();
   const articles = [];
   for (const a of rawArticles) {
-    let slug = (a.slug || '').trim();
-    if (!slug) slug = slugify(a.title || 'article');
-    let base = slug;
-    let n = 1;
-    while (slugMap.has(slug)) {
-      slug = base + '-' + n;
-      n++;
+    const slug = a.slug;
+    if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      throw new Error('Missing or invalid website article slug');
     }
-    slugMap.set(slug, true);
+    if (seenSlugs.has(slug) || isBlogCanonicalRedirectSlug(slug, repoRoot)) continue;
+    seenSlugs.add(slug);
     const meta = overrideMetaBySlug[slug];
     articles.push({
       ...a,
       slug,
+      ...(meta?.reviewedReadTime && meta.readMins && { readTime: meta.readMins }),
       ...(meta?.finalBody && {
         title: meta.title || a.title,
         excerpt: meta.description || a.excerpt,
@@ -3753,31 +3741,17 @@ async function main() {
     const sourceSlug = article.slug;
     const publishSlug = resolveBlogPublishSlug(sourceSlug, blogCorrections);
     const titleOverride = blogCorrections.titleBySourceSlug[sourceSlug] || '';
-    const full = await fetchFullArticle(article.id);
-    if (full) {
-      article.content = full.content;
-      article.structuredContent = full.structuredContent;
-      // Backfill thumbnail/hero from full article detail if the summary omitted them or
-      // only returned a gradient SVG placeholder.
-      if ((!article.thumbnailUrl || isGradientSvgDataUrl(article.thumbnailUrl)) && full.thumbnailUrl && !isGradientSvgDataUrl(full.thumbnailUrl))
-        article.thumbnailUrl = full.thumbnailUrl;
-      if ((!article.heroImageUrl || isGradientSvgDataUrl(article.heroImageUrl)) && full.heroImageUrl && !isGradientSvgDataUrl(full.heroImageUrl))
-        article.heroImageUrl = full.heroImageUrl;
-    }
+    const full = await fetchFullArticle(article);
+    article.content = full.content;
+    article.structuredContent = full.structuredContent;
+    // Backfill thumbnail/hero from full article detail if the summary omitted them or
+    // only returned a gradient SVG placeholder.
+    if ((!article.thumbnailUrl || isGradientSvgDataUrl(article.thumbnailUrl)) && full.thumbnailUrl && !isGradientSvgDataUrl(full.thumbnailUrl))
+      article.thumbnailUrl = full.thumbnailUrl;
+    if ((!article.heroImageUrl || isGradientSvgDataUrl(article.heroImageUrl)) && full.heroImageUrl && !isGradientSvgDataUrl(full.heroImageUrl))
+      article.heroImageUrl = full.heroImageUrl;
     sanitizeArticleCopy(article);
     let bodyHtml = await getArticleBodyHtml(article);
-    const canonicalTarget = isBlogCanonicalRedirectSlug(article.slug, repoRoot)
-      ? loadBlogCanonicalMap(repoRoot)[article.slug] || String(article.slug).replace(/-1$/, '')
-      : '';
-    if (canonicalTarget && fs.existsSync(path.join(blogDir, canonicalTarget, 'index.html'))) {
-      const stub = buildBlogDuplicateRedirectHtml(canonicalTarget, article.title || canonicalTarget);
-      const articleDir = path.join(blogDir, article.slug);
-      fs.mkdirSync(articleDir, { recursive: true });
-      fs.writeFileSync(path.join(articleDir, 'index.html'), stub, 'utf8');
-      fs.writeFileSync(path.join(blogDir, article.slug + '.html'), stub, 'utf8');
-      console.log(`  redirect blog/${article.slug}/ → /blog/${canonicalTarget}/`);
-      continue;
-    }
     // Store processed bodyHtml so pickCardImage/extractFirstRasterImageFromContent
     // can scan it for raster images when heroImageUrl/thumbnailUrl is absent or SVG-only.
     article._processedBodyHtml = bodyHtml;
@@ -3822,7 +3796,10 @@ async function main() {
   if (featuredSlugs.length) {
     console.log('[generateBlogs] featured slugs from CMS:', featuredSlugs.join(', '));
   }
-  const indexHtml = await buildIndexHtml(articles, featuredSlugs);
+  const sitemapFile = path.join(repoRoot, 'sitemap.xml');
+  const directory = directoryArticles(articles, reviewedRecommendations,
+    fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile, 'utf8') : '');
+  const indexHtml = await buildIndexHtml(directory.sort(compareBlogRecency), featuredSlugs);
   fs.writeFileSync(path.join(blogDir, 'index.html'), indexHtml, 'utf8');
   const indexSizeKb = Math.round(Buffer.byteLength(indexHtml, 'utf8') / 1024);
   console.log(`  wrote blog/index.html (${indexSizeKb}KB)`);
@@ -3888,6 +3865,7 @@ async function main() {
       `[generateBlogs] ${preserveGlobalSite ? 'banner-only ports scope' : 'targeted --only= mode'}: preserving existing sitemap.xml (not rewritten)`
     );
   } else {
+    if (!skipBlogRewrite) assertDirectoryCoverage(fs.readFileSync(path.join(blogDir, 'index.html'), 'utf8'), sitemap);
     fs.writeFileSync(path.join(repoRoot, 'sitemap.xml'), sitemap, 'utf8');
     const sitemapValid = sitemap.includes('<?xml') && sitemap.includes('<urlset') && sitemap.includes('</urlset>');
     if (!sitemapValid) console.warn('[warn] sitemap.xml may be invalid');
