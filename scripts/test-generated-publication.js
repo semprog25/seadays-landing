@@ -106,6 +106,25 @@ test('disclosures and eligible sitemap URLs stay protected, including against a 
   assertSitemapTransition(old, old + '<url><loc>https://seadays.app/blog/new/</loc></url>', () => true);
 });
 
+test('generated robots changes cannot silently retire an allowlisted guide', () => {
+  const catalogue = { ports: ['port-a'], ships: ['ship-b'] };
+  const entry = path => '<url><loc>https://seadays.app/' + path + '/</loc></url>';
+  const port = entry('ports/port-a');
+  const ship = entry('ships/ship-b');
+  const other = entry('ships/port-a');
+  const removedByGenerator = () => false;
+  const before = port + ship + other;
+  for (const retained of [port, ship]) {
+    // Replacing a guide with a new URL keeps the count but changes membership.
+    assert.throws(() => assertSitemapTransition(before, retained + other + entry('blog/new'),
+      removedByGenerator, catalogue), /Allowlisted catalogue URL removed/);
+  }
+  assertSitemapTransition(before, port + ship, removedByGenerator, catalogue);
+  assertSitemapTransition(before, before + entry('blog/new'), () => true, catalogue);
+  assert.throws(() => assertSitemapTransition(before, port + ship, () => true, catalogue),
+    /Eligible URL removed/);
+});
+
 test('reviewed title replaces stale contextual labels for the exact canonical destination', () => {
   const slug = 'cruise-hacks-nobody-talks-about-that-save-you-hundreds';
   const record = review[slug];
