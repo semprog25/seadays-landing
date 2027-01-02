@@ -104,7 +104,28 @@ function buildPortsDirectoryFeaturedGuideCardsHtml(seoPorts, articles) {
   return out.join('\n');
 }
 
+// A metadata-only blog edit can change the ranking used on an empty site.
+// Keep a complete existing selection only if the canonical, eligible articles
+// still produce the exact published cards, including their photo bindings.
+function reviewedDirectoryCards(previous, root) {
+  const cards = [...previous.matchAll(/<a class="guide-card" href="\/blog\/([a-z0-9-]+)\/">[\s\S]*?<\/a>/g)];
+  if (cards.length !== 6 || new Set(cards.map(card => card[1])).size !== 6) return '';
+  const articles = loadArticleStubsFromDisk(root, { canonicalOnly: true });
+  const { isSitemapEligible } = require('./sitemapIndexability');
+  for (const [html, slug] of cards) {
+    const article = articles.find(item => item.slug === slug);
+    if (!article || !isSitemapEligible(root, 'https://seadays.app/blog/' + slug + '/') ||
+        html !== buildPortsDirectoryFeaturedGuideCardsHtml([], [article])) return '';
+  }
+  return cards.map(card => card[0]).join('\n');
+}
+
 function resolvePortsDirectoryFeaturedGuideCardsHtml({ repoRoot, seoPorts, articles = null }) {
+  const index = path.join(repoRoot, 'ports', 'index.html');
+  if (!articles && fs.existsSync(index)) {
+    const reviewed = reviewedDirectoryCards(fs.readFileSync(index, 'utf8'), repoRoot);
+    if (reviewed) return reviewed;
+  }
   const list = Array.isArray(articles) && articles.length ? articles : loadArticleStubsFromDisk(repoRoot);
   return buildPortsDirectoryFeaturedGuideCardsHtml(seoPorts, list);
 }

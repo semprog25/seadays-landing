@@ -336,18 +336,27 @@
         "distanceAnswer": "Arrange a taxi or line coach from your actual terminal. AD Ports confirms transport links, but the bus route/timetable and pedestrian exit permission are not settled. Use vehicle transfers until those are confirmed. Planning allowances below are editorial road-time estimates: Zayed Port–Louvre 30 minutes each way; port–Qasr Al Hosn 30–45 minutes; port–Grand Mosque 45 minutes; cross-city legs 30–45 minutes. They are not straight-line distances converted into driving times. The old 1.75 km Louvre figure is withdrawn from passenger planning: island/harbour geometry is not a road route. Use current traffic to lengthen or simplify the plan."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "From Zayed Port the choice is between a stop by the terminal at Marsa Mina and a drive to a museum or mosque. Look up the opening day before deciding which side of Abu Dhabi to visit.",
         "topThings": [
-          "Sheikh Zayed Grand Mosque, Abu Dhabi: allow two hours including arrival/security and a respectful visit. Follow the Centre’s dress and photography rules, and pre-check visitor access, particularly Friday/prayer periods. Taxi/tour; a 45-minute port transfer is an editorial allowance.",
-          "Louvre Abu Dhabi, Saadiyat Cultural District: allow 2–3 hours for galleries and architecture, reached by vehicle, not a presumed short waterfront walk.",
-          "Qasr Al Hosn, Sheikh Rashid Bin Saeed Al Maktoum Street: about 90 minutes for the fort/heritage complex. The venue publishes its own location and visiting timetable; prayer-day timing and current exhibitions should be checked.",
-          "Marsa Mina, beside the passenger terminal: 30–45 minutes of waterfront retail/refreshments, useful if arrival is delayed. Obtain the safe route from the assigned terminal, especially T2.",
-          "Corniche Beach, a defined meeting point at Al Sahil Gate 4 on Corniche Road: 60 minutes for a promenade break rather than assuming every beach section is free or equally accessible. DCT describes several sections; recheck swimming conditions."
+          "Marsa Mina at the cruise terminal",
+          "The dome and galleries of Louvre Abu Dhabi",
+          "Qasr Al Hosn fort in the city centre",
+          "The promenade beside the Corniche",
+          "Sheikh Zayed Grand Mosque during visitor hours"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "A Louvre pin that looks close across the water is not evidence of a walking connection. Book the return vehicle before starting a museum visit."
+        "shortCall": "Ask at the terminal for the public route to Marsa Mina from your berth. If it is open, stop by the waterfront for a drink and look back at the ship. If your terminal requires a shuttle, find the return stop before you leave the building.",
+        "standardCall": "Take a taxi to Saadiyat Island for Louvre Abu Dhabi. Start with the galleries and finish in the shade beneath the dome. Check the gallery closing time separately from the hours of the wider site. On Monday, when the museum normally closes, look at Qasr Al Hosn instead.",
+        "longerCall": "Choose a visitor slot at Sheikh Zayed Grand Mosque around prayer times. Check clothing requirements on board and agree with your driver where to meet after the visit. On the way back, make the Corniche a possible stop only if the drive has gone to plan.",
+        "practicalTip": "A Louvre pin that looks close across the water is not evidence of a walking connection. Book the return vehicle before starting a museum visit.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Louvre Abu Dhabi gallery hours and closing day",
+          "url": "https://www.louvreabudhabi.ae/en/visit/plan-your-visit/opening-times"
+        },
+        "standardCallSource": {
+          "label": "Sheikh Zayed Grand Mosque visitor etiquette",
+          "url": "https://www.szgmc.gov.ae/en/worshippers/en-w-mosque-manners"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -1458,10 +1467,15 @@
           "NEMO, Oosterdok 2: allow two hours for a family science visit. Its route page gives 15 minutes walking from Centraal and directs visitors to current journey planners. Check admission and access for the intended visit; rooftop availability is not assumed.",
           "Royal Palace, Dam Square: allow 60–90 minutes when open to visitors. It remains an official reception palace, with an opening calendar subject to change. Do not treat the building's presence on Dam as guaranteed interior access."
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Trams beat a long walk in rain. If your ship lists IJmuiden or another outlying berth, rebuild the day around transfers."
+        "shortCall": "From the Passenger Terminal Amsterdam exit, follow the IJ towards Centraal. Cross to the city side for Damrak and turn back at Dam Square. A long line outside the Royal Palace is a good reason to keep the visit outdoors.",
+        "standardCall": "For a rainy afternoon with children, make Oosterdok the destination. Pick the experiments at NEMO or the ships at the National Maritime Museum. Both are on the same side of the centre as the cruise terminal, so there is little reason to detour through Dam Square.",
+        "longerCall": "Work back from a reserved Rijksmuseum entry. From Centraal take metro 52 to Vijzelgracht, walk to Museumplein and spend the morning with the collection. After lunch, check the return tram before deciding whether to stroll along the canals or head straight to the station.",
+        "practicalTip": "Trams beat a long walk in rain. If your ship lists IJmuiden or another outlying berth, rebuild the day around transfers.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Terminal access and tram directions",
+          "url": "https://sea.cruiseportamsterdam.com/destinations/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -3047,7 +3061,7 @@
       "portName": "Barcelona",
       "country": "Spain",
       "portInfo": {
-        "description": "Barcelona is one of Europe’s busiest cruise homeports and a major Western Mediterranean turnaround city. Most large ships berth on Moll Adossat (Terminals A–E). The World Trade Center pier at Port Vell is the short walk, about 400 m in the port brochure. Shore days typically combine Gothic Quarter lanes, Gaudí landmarks, and the beachfront before returning via the Blue Port shuttle or taxi.",
+        "description": "Check the terminal name before you choose a Barcelona meeting point. A ship on Moll Adossat needs a bus or taxi leg that a passenger at World Trade Center Barcelona may be able to walk. For a turnaround, give your driver the terminal on your boarding pass. For a day ashore, find the return stop before heading into the Gothic Quarter.",
         "location": "Northeast Spain on the Mediterranean (Catalonia); cruise piers at Port Vell / Moll Adossat",
         "timezone": "CET (UTC+1) / CEST (UTC+2)",
         "language": "Spanish and Catalan; English widely used in tourist areas",
@@ -3110,18 +3124,27 @@
         "distanceAnswer": "Check the daily programme for your berth and allow extra time on turnaround or tender days."
       },
       "thingsToDo": {
-        "intro": "Barcelona rewards a focused plan: Adossat berths need a shuttle or taxi into town, while the World Trade Center pier is closer to Port Vell. Pick one district cluster rather than racing across the city.",
+        "intro": "The port lists Terminal MSC and WTCB as well as A, B, D and E. If you have an older map showing Terminal C, ask your line for a current assignment before setting out.",
         "topThings": [
-          "Barri Gòtic and the Cathedral — lanes around Carrer del Bisbe; about 1 km walk from the shuttle stop. 60–90 min.",
-          "La Boqueria market — on La Rambla; go before midday for full stalls. 30–45 min.",
-          "Museu Marítim (Drassanes Reials) — medieval royal shipyards right by the shuttle stop; good rainy-day option.",
-          "Sagrada Família — Gaudí's basilica in the Eixample, about 3.3 km north of the Columbus Monument (straight-line); book a timed slot on the official site. Allow 90 min inside.",
-          "Casa Batlló, Passeig de Gràcia — modernista façade and interior; 75 min."
+          "The medieval shipyards at Museu Marítim near Drassanes",
+          "Cathedral square and the narrow lanes of the Gothic Quarter",
+          "La Boqueria market on La Rambla, subject to opening days",
+          "Sagrada Família with a reserved entry time",
+          "Casa Batlló and the façades along Passeig de Gràcia"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Confirm Adossat vs World Trade Center before planning a walk. From Adossat, treat the Blue Port shuttle or a taxi as part of your schedule—not optional."
+        "shortCall": "From Moll Adossat, take the Cruise Bus or a taxi into town. Photograph the pickup point, then walk towards the Royal Shipyards at Drassanes. If the bus queue ate into the morning, visit the Maritime Museum and leave La Rambla for another day.",
+        "standardCall": "Start at the cathedral and take Carrer del Bisbe to Plaça de Sant Jaume. From there you can cut west to La Rambla or carry on towards Port Vell. Choose the waterfront if your return bus is already the next fixed point in the day.",
+        "longerCall": "For a timed Sagrada Família visit, put the basilica first and allow for the transfer out of the port before choosing an entry time. Afterwards take the metro back towards the old city. Stop for lunch there only once you know how you will reach your terminal.",
+        "practicalTip": "A taxi to the World Trade Center can leave you on the wrong side of the port for an Adossat sailing. Show the driver your ship name and terminal together.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Port transport and Cruise Bus",
+          "url": "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/services/transport-services"
+        },
+        "standardCallSource": {
+          "label": "Passenger terminal list",
+          "url": "https://www.portdebarcelona.cat/en/business-and-services/cruise-ships/information-passenger/passenger-terminals"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -6120,10 +6143,19 @@
           "Trevi Fountain — crowded but quick.",
           "Colosseum & Forum area — easiest via Ostiense (Metro B, Piramide) per Port Mobility guidance."
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Note your RCT terminal (Vespucci, Donato Bramante / Pier 12, Terminal 10, or 25 South). Use the free pier shuttle and keep passport/ID on you in Rome."
+        "shortCall": "Take the port shuttle to Largo della Pace and ask where the return queue forms for your ship. Walk towards Forte Michelangelo and the seafront. A coffee along the promenade leaves you free to head back when the next shuttle is due.",
+        "standardCall": "If you want a Rome day, check the sign on the pier bus. A ride to Largo della Pace leaves you a further journey to the railway station. Look for the dedicated station service and compare the next train with your intended return. Stay in town if only one train home would work.",
+        "longerCall": "For a Vatican visit, choose a train stopping at Roma San Pietro. Walk to St Peter’s Square and judge the basilica queue against your return train. If you have timed museum admission, make that your first commitment and keep the basilica optional.",
+        "practicalTip": "Write down which pier the ship uses. On the return journey your train arrival at Civitavecchia still leaves the station transfer, the port entrance and the ride to the berth.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Port shuttle routes and stops",
+          "url": "https://civitavecchia.portmobility.it/en/shuttles"
+        },
+        "standardCallSource": {
+          "label": "Getting to Civitavecchia station",
+          "url": "https://civitavecchia.portmobility.it/en/civitavecchia-train-station"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -6370,7 +6402,7 @@
         "distanceAnswer": "Approx. distances published for planning: Nordre Toldbod ~3 km, Langelinie ~4 km, Oceankaj ~8 km to city center"
       },
       "thingsToDo": {
-        "intro": "Terminal choice changes everything: Oceankaj is a transit ride; Langelinie and Nordre Toldbod sit closer to the classic waterfront.",
+        "intro": "An address helps more than a city map here. A walk from the gangway to the Little Mermaid makes sense at Langelinie. From Oceankaj, start with the connection to the metro.",
         "topThings": [
           "Rosenborg Castle, Øster Voldgade 4A: allow 90 minutes for a focused royal-collection visit. Check admission slots and accessibility before committing; a palace interior is not interchangeable with its surrounding garden.",
           "Langelinie promenade, Langeliniekaj 2: allow an hour for waterfront views. This outdoor route suits passengers already at Langelinie, but the permitted ship exit still depends on berth operations.",
@@ -6378,10 +6410,15 @@
           "Nyhavn, Nyhavn 1–71: allow 45 minutes for the canal frontage and a break. Boat tours have their own tickets and boarding points; a canal walk does not guarantee a cruise departure.",
           "Tivoli Gardens, Vesterbrogade 3: allow at least three hours when its calendar permits. Admission and ride access are separate planning questions. Check ride restrictions and special-needs guidance for your party."
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Check Oceankaj vs Langelinie vs Nordre Toldbod on final documents before you assume a walkable call."
+        "shortCall": "At Langelinie, walk along the promenade to the Little Mermaid, then decide whether to circle the ramparts at Kastellet. From Nordre Toldbod, approach the statue from the south and use the same waterfront path to get back.",
+        "standardCall": "At Oceankaj check whether bus 25 is running from Terminal 1. Change at Orientkaj to the M4 and get off at Kongens Nytorv for Nyhavn. Walk along the canal, stop for lunch and return via the same metro station. For a missed or suspended 25, look up bus 164 before leaving the quay.",
+        "longerCall": "Book Rosenborg for the first part of the day and take a break in the King’s Garden afterwards. Continue to Amalienborg for the square and harbour views. If the castle visit runs long, skip the palace walk and use the metro back towards your berth.",
+        "practicalTip": "Save the bus timetable for the return direction at Orientkaj. A train to the end of the M4 still leaves you a bus or taxi ride from your ship at Oceankaj.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Cruise terminal connections",
+          "url": "https://www.visitcopenhagen.com/copenhagen/planning/transportation/getting-to-and-from-the-cruise-terminals"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -6985,16 +7022,25 @@
       "thingsToDo": {
         "intro": "Cozumel has three main cruise piers. Your assigned pier (posted on the daily program) changes whether downtown is a walk or a taxi.",
         "topThings": [
-          "Chankanaab, Carretera Costera Sur km 9, Zona Hotelera Sur, Cozumel 77600: A reef/lagoon family-park day, reached by taxi or organised vehicle. Allow about 240 minutes (editorial estimate). Normally closed Sundays unless an opening is announced; water access depends on conditions.",
-          "Punta Sur Ecotourism Park, Laguna Colombia State Ecological Park, southern Cozumel: Lagoons, mangroves, coastal wildlife and maritime history. Allow about 360 minutes (editorial estimate). Normally closed Sundays; opening listed 09:00–16:00 and only selected lighthouse/museum areas remain available later.",
-          "San Gervasio, San Gervasio archaeological visitor centre, inland Cozumel: A Maya-history alternative with uneven outdoor walking. Allow about 120 minutes (editorial estimate).",
-          "Island Museum of Cozumel, Av. Rafael E. Melgar at Calle 6 Norte, San Miguel: Indoor interpretation of the island’s nature, origins and cultural identity. Allow about 60 minutes (editorial estimate). Closed Mondays under the schedule read 5 November 2026.",
-          "Punta Celarain Lighthouse and Navigation Museum, Lighthouse keeper’s house/lighthouse area inside Punta Sur, Cozumel: A focused maritime-history component of the Punta Sur outing, not an additional distant park. Allow about 60 minutes (editorial estimate). Lighthouse climbing requires a personal mobility assessment; do not count this again as a separate admission/transfer."
+          "San Miguel’s main square near the ferry pier",
+          "Island history at the Museo de la Isla de Cozumel",
+          "Gardens and beach at Chankanaab",
+          "Maya ruins inland at San Gervasio",
+          "Punta Sur lagoon and the Celarain lighthouse"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Puerta Maya and International Pier sit near each other south of town; Punta Langosta is the downtown pier. Tendering is uncommon and usually only when pier capacity or operations require it—follow ship instructions."
+        "shortCall": "From Punta Langosta, take the seafront into San Miguel for the main square and the Island Museum. If the museum is closed, pause for lunch facing the ferry traffic. At Puerta Maya or the International Pier, price the return taxi before you commit to the same walk.",
+        "standardCall": "For Chankanaab, compare the park’s opening day with your sailing date. Agree on a taxi pickup at the park entrance and check which water activities are running before paying for extras. The botanical walk gives your group a place to meet after the beach.",
+        "longerCall": "Punta Sur works best with a driver who will stay for the visit. Agree on the lagoon stop, the lighthouse area and the return to your specific pier before leaving. The lighthouse is inside the park, so allow time for the roads within the reserve as well as the drive south.",
+        "practicalTip": "Puerta Maya and International Pier sit near each other south of town; Punta Langosta is the downtown pier. Tendering is uncommon and usually only when pier capacity or operations require it—follow ship instructions.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Cozumel Parks guide by cruise pier",
+          "url": "https://cozumelparks.com/cozumel-cruise-port-guide"
+        },
+        "standardCallSource": {
+          "label": "Chankanaab park activities and opening days",
+          "url": "https://cozumelparks.com/chankanaab-park"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -7538,18 +7584,27 @@
         "distanceAnswer": "Official visitor guidance lists city shuttles, Karwa taxis, Doha Bus and a bus link from National Museum Metro; Souq Waqif/National Museum are the nearest Metro stations. A direct vehicle is simplest on short calls. Visit Qatar describes some nearby landmarks as walkable, but this file does not verify a continuous authorised route from every gangway. The museum-to-souq transfer allowances below are estimates; use a taxi if heat, limited mobility or terminal-exit rules make walking unsuitable. Hamad airport is about 20 minutes by taxi per the tourism board, before processing and flight-reporting requirements."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "If your ship uses the Grand Cruise Terminal at Old Doha Port, start with the Mina District. The Corniche museums and Souq Waqif make different second stops, depending on the day of the week and how much time you have.",
         "topThings": [
-          "Museum of Islamic Art, Corniche: two hours for galleries; taxi access and a stand are documented by the museum. Checked 5 November 2026: the site says closed Wednesdays and specifically 7 November 2026; recheck your date.",
-          "Souq Waqif, Doha: allow 90 minutes for lanes and a refreshment stop; name a particular entrance when arranging pickup rather than expecting a driver to find you inside.",
-          "National Museum of Qatar, Mathaf/Museum Park Streets roundabout entrance: two hours for Qatar’s story and architecture. Its visitor page currently lists Tuesday closure, Friday afternoon opening, last entry 45 minutes before closing and possible gallery enhancement closures.",
-          "Mina District, Old Doha Port: a 60-minute waterfront and pastel-building walk starting from terminal tourist information, after confirming the public exit. The official port page describes the district and terminal architecture.",
-          "MIA Park/Flag Plaza, on the Corniche at the Museum of Islamic Art: a one-hour open-air alternative rather than a second full museum. The museum describes park facilities and lists the park open 24 hours; actual closures/events can still alter access."
+          "Mina District cafés and pastel façades",
+          "The Corniche skyline from MIA Park",
+          "Museum of Islamic Art collections",
+          "The galleries of the National Museum of Qatar",
+          "Spices and restaurants at Souq Waqif"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Museum closing days differ: MIA’s Wednesday and NMoQ’s Tuesday matter more than trying to fit both into a single generic “museum day”. Check current notices before buying tickets."
+        "shortCall": "Ask the information desk for the way out to the colourful buildings of Mina. Walk the waterfront and pick a café facing the boats. Check where passengers re-enter the terminal before continuing towards the far end of the district.",
+        "standardCall": "For the Museum of Islamic Art, take a taxi to the museum entrance and look across the bay from the atrium. On Wednesdays the museum normally closes. Use the park and the Corniche for skyline views if the grounds are open and the heat allows.",
+        "longerCall": "Start at the National Museum of Qatar if galleries are open that day. Then go to Souq Waqif for a meal among the market lanes. Agree on a particular entrance for pickup and send your driver a pin before going inside.",
+        "practicalTip": "Save a photo of the Grand Cruise Terminal at Old Doha Port. Include the port name when you book your return ride so you avoid a detour to another waterfront district.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Visit Qatar guide to Doha Port and Mina",
+          "url": "https://visitqatar.com/intl-en/plan-your-trip/doha-port"
+        },
+        "standardCallSource": {
+          "label": "Museum of Islamic Art visiting hours and access",
+          "url": "https://mia.org.qa/en/visit/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -7829,18 +7884,27 @@
         "distanceAnswer": "Use a taxi or a line-arranged coach for the first and last leg. Harbour’s official launch description includes taxi stands; a shuttle, if offered, is sailing-specific. No port-gate pedestrian route is verified here. MSC estimates DXB–Mina Rashid at about 30 minutes, but traffic and processing are additional. Dubai Harbour requires its own airport quote. For sightseeing planning allow roughly 30 minutes Mina Rashid–Creek, 45 minutes Mina Rashid–Downtown, 30 minutes Harbour–Marina/Palm and 60 minutes Harbour–Downtown each way; these are editorial road-time allowances, not live traffic measurements. Increase them if the driver or line predicts congestion. No straight-line distance is presented as a road or walking route. RTA confirms named Creek abra stations and Marina marine stops, not a direct cruise-terminal boat connection."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "A passenger at Dubai Harbour starts by the Marina. A ship at Port Rashid is much closer to the Creek. Take a screenshot of the terminal name while you have a signal and plan around that end of town.",
         "topThings": [
-          "Creek abra crossing, specifically Bur Dubai Abra Station–Deira Old Souq Abra Station: RTA confirms the route. Allow 45 minutes including finding the jetty, waiting and crossing. Check assistance before choosing a low-sided traditional boat; it is not automatically wheelchair accessible.",
-          "Gold Souk, Deira: a market visit rather than a promised bargain; allow 60 minutes after the crossing, with walking time between the landing and market. Use Deira Old Souq Abra Station as an agreed pickup rendezvous, with the market walking leg kept inside the visit allowance.",
-          "Burj Khalifa observation decks, Downtown Dubai: allow two hours including ticket and lift queues, plus terminal transfers. Choose a timed slot with slack; a ticket does not secure a return taxi.",
-          "The View at The Palm, Palm Jumeirah: a more geographically coherent observation-deck choice from Harbour. Allow 90 minutes and use the venue’s entrance directions rather than a pin on the whole island.",
-          "Marina Walk marine-station waterfront, Dubai Marina: a defined starting point for a 60–90-minute promenade/refreshment break, convenient as a Harbour-area option. RTA lists Marina Walk and other Marina stops; do not assume a fixed boat departure without checking its timetable."
+          "Marina Walk by the water",
+          "The View at The Palm on Palm Jumeirah",
+          "Bur Dubai to Deira by abra",
+          "The Gold Souk lanes on the Deira bank",
+          "Downtown views from the Burj Khalifa"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Your driver needs “Port Rashid T2/T3” or “Dubai Harbour A/B”, plus the ship name. A map result for “Cruise Terminal” is not enough, especially while HBM’s entrance pin remains unresolved."
+        "shortCall": "From Dubai Harbour ask about the ride to Marina Walk and use the promenade for a coffee stop beside the boats. At Port Rashid, ask whether the Queen Elizabeth 2 is receiving visitors. Check entry arrangements before setting off across the port.",
+        "standardCall": "For a Creek outing from Port Rashid, ask for Bur Dubai Abra Station. Cross to Deira Old Souq, then walk to the Gold Souk. Decide ahead of time whether to meet your taxi on the Deira bank or take the abra back. Those are different pickups.",
+        "longerCall": "If the skyline is the priority, choose one observation deck. From Dubai Harbour, look at The View at The Palm before booking a ride downtown. For the Burj Khalifa, allow for the walk from the mall drop-off, the lifts in both directions and the taxi line outside.",
+        "practicalTip": "Give the driver the ship name and the exact terminal from your boarding pass. Check that the destination on the map is in the correct port before accepting a return ride.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Dubai Harbour and Dubai Marina",
+          "url": "https://www.visitdubai.com/en/places-to-visit/dubai-harbour"
+        },
+        "standardCallSource": {
+          "label": "Dubai tourism guide to Bur Dubai",
+          "url": "https://www.visitdubai.com/en/articles/things-to-do-in-bur-dubai"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -8030,16 +8094,25 @@
       "thingsToDo": {
         "intro": "Ships use Port Gruž, roughly 3 km from Pile Gate. Summer heat and wall queues define the day more than the attraction list.",
         "topThings": [
-          "City Walls — the full circuit takes about an hour, longer when crowded. Go first thing.",
-          "Stradun — the Old City's main street, for a coffee and people-watching.",
-          "Rector's Palace — palace with a museum inside. 60 min.",
-          "Dubrovnik Cathedral — central Old City.",
-          "Banje Beach — a few minutes' walk east of the Old City."
+          "Pile Gate and the Onofrio fountain",
+          "Stradun through the walled town",
+          "The Rector’s Palace museum",
+          "The breakwater and boats at the Old Port",
+          "Views across the rooftops from the walls"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "The coastal walk from Gruž is ~30–40 minutes with limited shade. In summer, bus/shuttle usually beats walking for both comfort and timing."
+        "shortCall": "For a ship at Gruž, look up a bus or shuttle to Pile. Notice which side of the road your return service uses. Walk through Pile Gate to the large Onofrio fountain and along Stradun. A crowded gate is a reason to leave the wall climb for another call.",
+        "standardCall": "Walk the length of Stradun in the cooler part of the morning. Near the end choose between the Rector’s Palace and the old harbour. Come back by the side streets if stairs suit your group, or use Stradun again for a gentler return to Pile.",
+        "longerCall": "If the walls are your priority, start there and ask staff about exits before climbing. Keep lunch near the old harbour flexible. If you prefer the beach at Banje, go there instead of doing the wall circuit and make time to cross the old town again for your bus at Pile.",
+        "practicalTip": "Gruž and the Old Port sit on different sides of Dubrovnik. If your tender lands inside the old harbour, use the tender sign for your return point. A bus to Gruž takes you away from it.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Libertas city bus timetable and map",
+          "url": "https://libertasdubrovnik.hr/en/timetable/1/city-timetable"
+        },
+        "standardCallSource": {
+          "label": "Dubrovnik tourist board on Pile",
+          "url": "https://tzdubrovnik.hr/lang/en/get/spomenici/5367/pile.html"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -9912,16 +9985,21 @@
       "thingsToDo": {
         "intro": "Genoa’s Stazioni Marittime berths put Porto Antico and the steep centro storico within walking range—comfortable shoes matter as much as the itinerary.",
         "topThings": [
-          "Via Garibaldi and the Palazzi dei Rolli, Renaissance palaces. 75 min.",
-          "Caruggi of the old town (editorial). 60 min.",
-          "Palazzo Ducale. 60 min.",
-          "Acquario di Genova. 2 h.",
-          "Porto Antico waterfront (editorial)."
+          "Galata maritime museum on the harbour",
+          "Sottoripa arcades near Piazza Caricamento",
+          "Black and white stonework of San Lorenzo Cathedral",
+          "Via Garibaldi and the Palazzi dei Rolli",
+          "The Aquarium in Porto Antico"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Confirm Ponte dei Mille vs Ponte Andrea Doria on your documents. Both sit by the passenger complex, but walking routes differ slightly."
+        "shortCall": "From Stazioni Marittime, head towards the Galata maritime museum and follow the harbour to Porto Antico. Turn around at the Aquarium to follow the waterfront back and avoid the hills behind the old town.",
+        "standardCall": "From Porto Antico, cross at Piazza Caricamento for the covered walk along Sottoripa. Look for focaccia before heading up towards San Lorenzo Cathedral. Keep the cathedral as a landmark for finding the downhill route back through the narrow caruggi.",
+        "longerCall": "Start with a palace on Via Garibaldi while you have time to explore the rooms. Continue to Piazza De Ferrari and Palazzo Ducale, then descend towards the old harbour. If the uphill streets are hard going, spend the second part of the day around the Aquarium instead.",
+        "practicalTip": "Confirm Ponte dei Mille vs Ponte Andrea Doria on your documents. Both sit by the passenger complex, but walking routes differ slightly.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Visit Genoa walk from the cruise terminal",
+          "url": "https://www.visitgenoa.it/en/node/8167"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -12714,18 +12792,23 @@
         "publicTransport": "Board T1 Kabataş–Bağcılar at Karaköy toward Bağcılar for Gülhane and Sultanahmet (Metro Istanbul). F2 Tünel links Karaköy and Beyoğlu for İstiklal-side exploring (İETT). Metro Istanbul publishes T1 operating hours as 06:00–00:00—treat that as the published schedule, not a guarantee; confirm same-day service before a late return. SeaDays does not publish fares—use current Istanbul transit payment rules."
       },
       "thingsToDo": {
-        "intro": "Pick one compact cluster and keep a generous return buffer—terminal security and multi-ship queues often beat the last museum minute.",
+        "intro": "Galataport opens onto the waterfront at Karaköy. From here you can keep to the north side of the Golden Horn or take the tram across the bridge to the historic peninsula. Check the berth first if the itinerary only says Istanbul.",
         "topThings": [
-          "Hagia Sophia. 60 min; dress code and prayer-time closures apply (editorial).",
-          "Sultan Ahmed (Blue) Mosque. 40 min.",
-          "Basilica Cistern. 45 min.",
-          "Topkapı Palace. 2 h.",
-          "Galata Tower. 45 min, plus a likely queue."
+          "The Karaköy ferry waterfront",
+          "Galata Tower and its uphill lanes",
+          "The Hippodrome and Blue Mosque courtyard",
+          "Topkapı Palace collections",
+          "Gülhane Park near the T1"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Common mistakes: assuming a fixed pier without checking the programme; planning Sultanahmet and distant Bosphorus suburbs on a short call; underestimating terminal security on multi-ship days; confusing Galataport with Ambarlı; visa guesswork instead of MFA cruise-entry rules; Friday prayer surprises at active mosques; missing ship time in the bazaar. Typically not a tender port unless announced."
+        "shortCall": "Find the passenger entrance on your way out of Galataport, then follow the waterfront towards Karaköy. Stop for tea by the ferries and watch the traffic on the Golden Horn. Leave the steep streets up to Galata Tower for a day with more time.",
+        "standardCall": "At Tophane, take the T1 towards Bağcılar and get off at Sultanahmet. Start in the Hippodrome and check the visitor hours at the Blue Mosque. If prayers interrupt access, use the time for the square and head back on the tram towards Kabataş.",
+        "longerCall": "Put Topkapı Palace first and decide at the exit whether you still want another interior. A walk through Gülhane Park brings you close to the tram. Save the Basilica Cistern for a day when its entry time fits before your ride to Tophane.",
+        "practicalTip": "Keep the ship’s passenger entrance pinned on your phone. On the way back from Tophane, allow for the walk through the terminal and security even after you can see your ship.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Galataport tram access at Tophane",
+          "url": "https://galataport.com/tr/ulasim/tramvay"
+        }
       },
       "researchImport": {
         "schema_version": 1,
@@ -18270,18 +18353,23 @@
         "distanceAnswer": "Often under 1–2 km to the historic center from central berths"
       },
       "thingsToDo": {
-        "intro": "Málaga is often a walkable Costa del Sol call from central berths near Muelle Uno. Granada is a separate full-day excursion—not a casual add-on.",
+        "intro": "The Levante cruise terminals sit out along the breakwater. Decide whether to spend your walking time reaching the centre or exploring it. Ask at the gangway where your ship’s transport leaves you and where to meet it again.",
         "topThings": [
-          "Port-city waterfront / Palmeral",
-          "Alcazaba + cathedral approaches",
-          "Picasso/museums — confirm hours same-day (partial gap)",
-          "Palmeral de las Sorpresas / port-city waterfront",
-          "Alcazaba and cathedral approaches"
+          "The shaded harbour promenade at Palmeral de las Sorpresas",
+          "Muelle Uno and the colourful cube of Centre Pompidou Málaga",
+          "The Roman Theatre viewed from Calle Alcazabilla",
+          "An uphill visit through the Alcazaba courtyards",
+          "Museo Picasso Málaga in the old centre"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Midday Alcazaba climbs are hot. If Granada is on your list, assume it consumes the day—do not also plan a full Málaga museum crawl."
+        "shortCall": "Head for the shaded Palmeral de las Sorpresas once you reach the city end of the harbour. Follow the waterfront to Muelle Uno for a drink and a view back towards the skyline. If you arrived by shuttle, return to its stop instead of following the breakwater towards your ship.",
+        "standardCall": "Walk towards the Roman Theatre at the foot of the Alcazaba. Tackle the fortress before lunch if you want the climb. For a gentler visit, stay at theatre level, then take Calle Alcazabilla towards the Picasso Museum and check the next entry time.",
+        "longerCall": "If you have a transfer to Granada, check the exact Alhambra entry time against the coach arrival and its return rendezvous. A ticket without a workable transfer is a reason to stay in Málaga. Combine the old town with a break at La Malagueta instead.",
+        "practicalTip": "Take a photo of your return stop and note which side of the road it is on. The lighthouse is a useful landmark, but it does not identify a boarding entrance.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Port of Málaga access map",
+          "url": "https://www.puertomalaga.com/en/access/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -18846,18 +18934,23 @@
         "publicTransport": "Tender to the ferry terminal on the market square when your ship anchors offshore. Fort Louis and Marina Fort Louis are uphill from the waterfront—allow extra walking time. Cross-border trips to Philipsburg need acceptable ID and generous time buffers; do not treat that as a default on a short call."
       },
       "thingsToDo": {
-        "intro": "A Marigot call is usually a compact French-side day: harbour front, shopping streets, and Fort Louis views—unless your ship sells a Dutch-side or island-wide excursion instead.",
+        "intro": "Marigot is on the French side of Saint Martin. Check your landing point before using the waterfront as a meeting place. Ships at Philipsburg need a road transfer across the island to get here.",
         "topThings": [
-          "Market square / waterfront — ~90–120 min.",
-          "Marigot shops / cafés opposite the terminal.",
-          "Island tours — coach; confirm French-side vs Dutch-side drop-offs.",
-          "Marigot market square / waterfront",
-          "Marigot waterfront and harbour promenade near the ferry terminal"
+          "Fruit and spice sellers at the waterfront market",
+          "Breakfast at a French bakery",
+          "Small shops in the streets beneath the fort",
+          "Marigot Bay from the ruins of Fort Louis",
+          "A lunch trip to Grand Case with a booked ride back"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Confirm your sailing's arrival details before booking independent transport. All-aboard time matters more than map distance on tender days."
+        "shortCall": "Start at the Marigot waterfront and find the market stalls. Ask which produce is local, stop at a bakery and take breakfast back to the harbour. Keep the tender landing in sight if you have an early return.",
+        "standardCall": "Climb to Fort Louis for the view across the bay before shopping in the streets below. The steps are easier without bags. If the climb looks too steep, split up at the foot of the hill and meet back at a named café on the waterfront.",
+        "longerCall": "Use Marigot as the anchor for a French-side outing. Arrange a driver to Grand Case for lunch with a return directly to your landing point. If the driver quotes a pickup in Philipsburg, sort that out before leaving the market.",
+        "practicalTip": "A ferry ticket office and a temporary ship tender pontoon can both be described as the dock. Save a photo of the ship’s return sign to show a driver.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Marigot market, harbour and Fort Louis",
+          "url": "https://www.visitstmaarten.com/areas/marigot/"
+        }
       },
       "researchImport": {
         "landing_slug": "marigot-st-maarten",
@@ -19015,7 +19108,7 @@
         "distanceAnswer": "MPCT is about 8 km from the Vieux-Port by road (commonly cited ~7–10 km depending on routing); Joliette berths are much closer (~1–2 km)"
       },
       "thingsToDo": {
-        "intro": "Large ships use MPCT far from the Vieux-Port; smaller ships may berth nearer Joliette. Your terminal choice decides whether the day feels walkable.",
+        "intro": "Check for MPCT or La Joliette on your arrival sheet. A passenger arriving at the northern cruise terminals has an industrial port transfer to plan before the waterfront walk even starts.",
         "topThings": [
           "Vieux-Port. 45 min.",
           "Le Panier, the old quarter above the port. 60 min.",
@@ -19023,10 +19116,15 @@
           "Notre-Dame de la Garde, the hilltop basilica. 75 min including the climb or bus.",
           "Cathédrale de la Major."
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Do not walk through the industrial port from MPCT. Use the port/city shuttle or a taxi toward Joliette / Vieux-Port."
+        "shortCall": "At MPCT, ask how to reach the port shuttle and check its last return. If the wait is long, take a taxi to La Major and follow the seafront to Mucem. From a Joliette berth you may already be near that stretch of waterfront.",
+        "standardCall": "Walk through Le Panier from the cathedral side and come down to the Vieux-Port near the town hall. Decide over lunch whether you have time for a Mucem exhibition. The return towards Joliette follows the water and avoids a second climb through the district.",
+        "longerCall": "Ride up to Notre-Dame de la Garde early and check the downhill service before going in. Back at the Vieux-Port, choose a harbour walk or lunch. A late boat trip to the islands adds a second departure timetable just when you need flexibility.",
+        "practicalTip": "A city bus that stops at Gate 4 does not take you to the gangway. Allow for the stretch inside MPCT and follow the pedestrian route designated by the port.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Marseille Tourism’s cruise port access guide",
+          "url": "https://www.marseille-tourisme.com/en/organize-your-stay/practical-information/arriving-in-marseille/access-to-marseille-cruise-port/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -21282,10 +21380,15 @@
           "Museo Archeologico Nazionale, with Pompeii's finds. 2 h.",
           "Pompeii archaeological park. 3 h on site."
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Circumvesuviana/trains toward Pompeii need station transfer time. Prefer official taxis and keep a wide return margin."
+        "shortCall": "At the central terminal, use Castel Nuovo as your first landmark. Cross towards Galleria Umberto I and walk to Piazza del Plebiscito. The square gives you a clear point to turn back for the ship, with the arcades as a shelter in rain.",
+        "standardCall": "For a Naples day, start with the archaeological museum and its finds from Pompeii. Walk back into the old centre for pizza along the streets around Spaccanapoli. If the museum takes the morning, take the direct route to the port after lunch.",
+        "longerCall": "Match your Pompeii ticket to the railway stop. For Porta Marina or Piazza Esedra, take the Circumvesuviana towards Sorrento to Pompei Villa dei Misteri. If your train goes to Pompei station instead, check the Pompei Link bus. Leave time for the journey to the Naples terminal after the train.",
+        "practicalTip": "Before buying a return ticket, point out your intended station on the rail map. The two Pompeii arrivals lead to different approaches to the excavations.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Archaeological park entrances and rail stops",
+          "url": "https://pompeiisites.org/en/visiting-info/how-to-get-there/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -21482,16 +21585,21 @@
       "thingsToDo": {
         "intro": "Downtown Nassau Cruise Port opens onto Bay Street. Beach time and Paradise Island/Atlantis compete for the same clock.",
         "topThings": [
-          "Queen’s Staircase, Queen’s Staircase, eastern downtown Nassau: A limestone-cut historic pedestrian link to the fort area. Allow about 45 minutes (editorial estimate). Steps and uphill approaches matter; vehicle access alternatives need checking.",
-          "Fort Fincastle, Fort Fincastle, Bennett’s Hill, Nassau: A compact fort/harbour-view stop paired with the staircase. Allow about 45 minutes (editorial estimate). Confirm interior admission; the hill is not a flat accessible walk.",
-          "Pompey Museum of Slavery and Emancipation, Vendue House, downtown Nassau waterfront: A serious cultural-history stop close to the port. Allow about 75 minutes (editorial estimate). Current museum hours/tickets must fit the visit.",
-          "National Art Gallery of The Bahamas, Villa Doyle, Nassau: Bahamian art rather than another duty-free shop. Allow about 90 minutes (editorial estimate). Check gallery schedule and the sloping approach.",
-          "Junkanoo Beach, Junkanoo Beach, west of downtown Nassau: A convenient urban waterfront break. Allow about 90 minutes (editorial estimate). Swimming is conditional on current sea quality, lifeguards and weather; do not assume beach services are included."
+          "Parliament Square on Bay Street",
+          "The limestone walls of the Queen’s Staircase",
+          "Fort Fincastle on Bennett’s Hill",
+          "Pompey Museum of Slavery and Emancipation in Vendue House",
+          "Bahamian art in the galleries of Villa Doyle"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Agree taxi rates before Paradise Island runs. Walking covers most downtown sights if heat allows."
+        "shortCall": "From the cruise port, head to Bay Street for the pink buildings around Parliament Square. Turn west for Vendue House and check the Pompey Museum hours. If it is closed, return by the waterfront for a short loop without the hill climb.",
+        "standardCall": "Make the Queen’s Staircase the first stop before the day heats up. Climb towards Fort Fincastle for a view over the harbour and try to spot your ship. If steps are difficult for anyone in your party, book a vehicle to the fort area and confirm the drop-off before you go.",
+        "longerCall": "Walk west through town to the National Art Gallery at Villa Doyle, checking its opening day first. Finish at Junkanoo Beach if the weather suits. This keeps the return on the downtown side of the Paradise Island bridges, handy when traffic builds up.",
+        "practicalTip": "Agree taxi rates before Paradise Island runs. Walking covers most downtown sights if heat allows.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Bahamas tourism board downtown walking tour",
+          "url": "https://www.bahamas.com/plan-your-trip/things-to-do/explore-nassau-walking-tour"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -23370,18 +23478,27 @@
         "distanceAnswer": "Rough planning ranges: EM 1–4 often about 4–5.5 km to La Seu / Old Town; EM 5–6 often about 6–7+ km depending on berth and routing"
       },
       "thingsToDo": {
-        "intro": "Ships use Estació Marítima terminals along Palma’s commercial waterfront. Poniente/Paraires (EM 1–4) are nearer the promenade route; Dique del Oeste (EM 5–6) sits farther out.",
+        "intro": "The cathedral is easy to spot across the bay. The distance from your gangway depends on the pier, especially if your ship is out on the Dique del Oeste.",
         "topThings": [
-          "La Seu cathedral. 60 min.",
-          "Palau de l'Almudaina. 45 min.",
-          "La Lonja and the old-town lanes. 60 min.",
-          "Castell de Bellver, a circular castle above the bay. 60 min.",
-          "Passeig Marítim promenade (editorial)."
+          "La Seu cathedral and the ramparts above Parc de la Mar",
+          "The courtyard of the Almudaina palace",
+          "The Gothic exchange at La Llotja",
+          "The circular courtyard and bay views at Bellver Castle",
+          "A waterside pause along Passeig Marítim"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Cruise shuttles toward the cathedral area are the default on busy days. Heat makes the long waterfront walk slower than guidebooks imply."
+        "shortCall": "Ask where the shuttle turns around and use that spot as the start of a waterfront loop. At Parc de la Mar, the cathedral rises above the reflecting pool. You can enjoy that view without joining an admission line or climbing into the old town.",
+        "standardCall": "Pair La Seu with the neighbouring Almudaina palace. Pick one interior if either has a long wait. For lunch, walk downhill towards La Llotja, then retrace the waterfront to your pickup point instead of threading back through the lanes.",
+        "longerCall": "Book a ride up to Bellver Castle first for a view across the bay. Arrange how you will get back down before you go inside. If your ride runs late, finish at the cathedral waterfront and drop the second admission.",
+        "practicalTip": "Save the name or number of your Estació Marítima. A pin for the ferry port can put you a long walk from the cruise entrance.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Visit Palma’s cathedral guide",
+          "url": "https://visitpalma.com/en/dir/the-cathedral-the-crown-jewels/"
+        },
+        "standardCallSource": {
+          "label": "Bellver Castle and its setting",
+          "url": "https://visitpalma.com/en/dir/bellver-castle-the-best-views-of-palma/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -24011,16 +24128,21 @@
       "thingsToDo": {
         "intro": "Piraeus is Athens’ cruise gate. The Acropolis area is roughly 10–13 km away—plan metro, taxi, or an organized tour, not a walk from the pier.",
         "topThings": [
-          "Ancient Agora + National Archaeological Museum (city): after the standard Acropolis/Museum core, add Agora (≈75 min) and/or the National Museum (≈90 min) only if the remaining time still leaves a 75 min terminal buffer after the inbound X80/taxi. Publish a personal minimum before leaving the ship.",
-          "Cape Sounion: transfer time/distance not verified from a primary operator. Do not attempt as an independent cruise-day plan until a dated coach/train timetable and return buffer are confirmed; use a ship excursion or skip.",
-          "Overnight: Acropolis late afternoon, Plaka dinner (editorial).",
-          "Acropolis — 2 h; timed tickets; go early.",
-          "Acropolis Museum — 90 min; air-conditioned refuge."
+          "Zea Marina for a meal in Piraeus",
+          "The Acropolis and its hillside paths",
+          "Sculptures in the Acropolis Museum",
+          "The lanes of Plaka below the hill",
+          "Syntagma Square on the seasonal X80 route"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Midday Acropolis climbs in summer are demanding. Go early, carry water, and watch for heat-related site measures."
+        "shortCall": "If the next Athens bus would leave you only a few minutes at the Acropolis, stay in Piraeus. Ask for the way to Pasalimani, the marina at Zea. Have lunch by the harbour and show the driver your cruise terminal letter for the trip back.",
+        "standardCall": "Check the X80 operating dates before buying an Acropolis ticket. The express runs seasonally, normally between May and October. When it is running, locate the Acropolis stop and the bus back to the cruise port before walking to the entrance. A missed departure can cost a large part of your visit.",
+        "longerCall": "Take an early entry to the Acropolis, then come down towards the museum for the sculptures and a lunch break. Keep the lanes of Plaka for the end of the visit. If you have to choose, give up the shopping walk to catch the earlier ride back to Piraeus.",
+        "practicalTip": "Midday Acropolis climbs in summer are demanding. Go early, carry water, and watch for heat-related site measures.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Athens transport authority X80 season and stops",
+          "url": "https://www.oasa.gr/en/visit-athens/x80-piraeus-acropolis-syntagma-express-bus-line/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -29466,18 +29588,23 @@
         "distanceAnswer": "Vertical ascent from Old Port to Fira; Oia is a further island transfer"
       },
       "thingsToDo": {
-        "intro": "Santorini is primarily a tender call to the Old Port (Skala) below Fira; some excursions use Athinios for coaches. Cable-car queues dominate the clock.",
+        "intro": "The tender ticket tells you where the day begins. Independent passengers often land below Fira at Skala. A coach tour may start at Athinios and finish in Fira, leaving you to find your own way down.",
         "topThings": [
-          "≥8.5 h ashore: standard plan (≈410 min) + Imerovigli rim walk (≈75 min, estimate) ≈485 min.",
-          "≥9.5 h ashore: standard plan + Nea Kameni boat trip from the Old Port (≈150 min, estimate) ≈560 min.",
-          "Fira caldera rim — the classic view, a few minutes from the cable car top.",
-          "Museum of Prehistoric Thera, Fira — Akrotiri finds; good heat refuge. ~60 min.",
-          "Fira–Imerovigli rim walk — ~2 km straight-line north (pins); 60–75 min return at an easy pace (estimate)."
+          "Views of the cliff from the tender pier at Skala",
+          "Fira’s caldera terraces",
+          "Akrotiri finds at the Museum of Prehistoric Thera",
+          "A stretch of the rim path towards Firostefani",
+          "Oia village with a confirmed return to Fira"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Budget tender + cable-car queues as real attractions that consume time. On multi-ship days, prioritize getting up to Fira early and leaving extra time to descend."
+        "shortCall": "At Skala, check the line for the cable car and ask when the final tender leaves the pier. If you go up, stay around the Fira rim for a caldera view and a drink. Look at the downhill queue before you choose a table.",
+        "standardCall": "Start in Fira at the Museum of Prehistoric Thera if it is open. Follow the cliff path north towards Firostefani and use the blue domes and terraces as photo stops. Turn back while there is still time to walk the same path and wait for the cable car.",
+        "longerCall": "For Oia, settle the trip home before you leave Fira. A coach that drops you back at the top still leaves two queues between you and the ship. If the first bus is full and the next would crowd the return trip, stay on the Fira side of the caldera.",
+        "practicalTip": "Ask the excursion desk for the exact drop-off and whether the descent ticket is included. A cable-car ticket covers a ride but does not reserve a place in line.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Skala landing and access to Fira",
+          "url": "https://www.santoriniport.com/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -31019,18 +31146,23 @@
         "distanceAnswer": "Western Docks terminals are close to city-center hotels; Eastern Docks are a short drive/taxi from central Southampton"
       },
       "thingsToDo": {
-        "intro": "Southampton is the UK’s main turnaround port. “Things to do” often means embarkation logistics, a short city errand, or a London pre/post stay—not a packed transit sightseeing day.",
+        "intro": "First separate a day in port from a change of passengers. If you are boarding in Southampton, your luggage and check-in slot decide how far you can go. On a transit call you can plan a walk through the walled town.",
         "topThings": [
-          "SeaCity Museum: allow 1.5–2.5 hours.",
-          "Old Town walls / waterfront: allow 60–90 minutes.",
-          "Organised New Forest or coastal tour: only with ship-timed return.",
-          "SeaCity Museum",
-          "Southampton Old Town walls / waterfront"
+          "God’s House Tower at the southern end of the walls",
+          "The Bargate and medieval High Street",
+          "Tudor House and Garden on St Michael’s Square",
+          "SeaCity Museum for local maritime history",
+          "Town Quay waterfront before a return to the docks"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Luggage + Dock Gate mistakes cost more time than the map implies. Match Gate 4 vs Gate 10 to your berth before ordering a taxi."
+        "shortCall": "From City Cruise Terminal, ask for the pedestrian exit towards Town Quay and God’s House Tower. Follow a stretch of the old walls and retrace your steps. At another berth, check the taxi pickup point before using the same walking route.",
+        "standardCall": "Start at SeaCity Museum for the story of Southampton’s Titanic crew. Walk south towards the Bargate and choose a lunch stop in the old town. Leave the walls for after lunch so that you can shorten the walk at either end.",
+        "longerCall": "With bags stored and several hours before a train, pair a visit to Tudor House and Garden with the lanes around St Michael’s Square. Follow the walls back towards the waterfront only if you have time to collect your bags and reach Southampton Central.",
+        "practicalTip": "Show your driver the terminal name and ship, especially after a day in the city. Southampton Central is the railway station and City Cruise Terminal is a berth. Both can appear in a search for the city centre.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Southampton cruise stopover walks",
+          "url": "https://www.visitsouthampton.co.uk/explore/itineraries/six-hour-cruise-stopover/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -31855,10 +31987,15 @@
           "ABBA The Museum / Djurgården cluster: only on longer calls with timed tickets.",
           "Södermalm viewpoints (Stadsgården berths): allow 45–60 minutes local walk when alongside there."
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "SL tickets cover buses/metro/trams. Do not assume every Stockholm berth is a Gamla Stan walk."
+        "shortCall": "If the ship is at Stadsgården and the waterfront exit is open, head towards Slussen. Cross into Gamla Stan for Stortorget and a coffee. Use Slussen as your way back to the quay, checking the signed pedestrian diversion if works are under way.",
+        "standardCall": "For a visit to the Vasa, go straight to Djurgården. Keep the museum ticket handy and check your route back from the island before going inside. With time left, walk by the water instead of queuing for a second timed attraction.",
+        "longerCall": "If the itinerary says Nynäshamn, treat the trip to Stockholm as an excursion in its own right. Confirm a return coach or train and the last connection to the ship. Use the time between journeys for the Old Town and Royal Palace area, keeping lunch within walking distance of the pickup.",
+        "practicalTip": "Save the spelling of your actual berth. A return route to Stadsgården is little help if the ship is on the other side of town at Frihamnen.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Ports serving Stockholm and Nynäshamn",
+          "url": "https://www.portsofstockholm.com/about-us/"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -34998,16 +35135,21 @@
       "thingsToDo": {
         "intro": "Vigo is one of Spain’s most walkable Atlantic cruise calls: the Trasatlánticos waterfront sits beside Casco Vello. Save long transfers for Cíes or Santiago only when time truly allows.",
         "topThings": [
-          "Casco Vello / waterfront",
-          "Cíes — permits gap",
-          "Casco Vello / waterfront approaches",
-          "Cíes Islands (Illas Atlánticas)",
-          "Castro hill viewpoints"
+          "The harbour gardens at Praza de Compostela",
+          "The García Barbón Theatre façade on Policarpo Sanz",
+          "O Sireno above Porta do Sol",
+          "Oyster stalls on Rúa da Pescadería",
+          "The ría seen from Monte do Castro"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Uphill lanes in Casco Vello take longer than the map suggests. Wear comfortable shoes and keep an eye on ship time even though the pier is close."
+        "shortCall": "Leave the Trasatlánticos waterfront for the stone lanes of Casco Vello. Walk up to Praza da Constitución, take a café table and come back via the oyster sellers on Rúa da Pescadería. For less climbing, keep to the lower lanes around the market.",
+        "standardCall": "Follow the gardens on Praza de Compostela, turn uphill on Colón and follow Policarpo Sanz past the García Barbón Theatre. Look for the figure of O Sireno at Porta do Sol. From here the old quarter gives you a downhill route towards the ship.",
+        "longerCall": "Climb to the fortress on Monte do Castro early for views over the ría and the islands. Come down into the centre for a late lunch. If the hill is shrouded in cloud, spend that time around the market and old town instead.",
+        "practicalTip": "Uphill lanes in Casco Vello take longer than the map suggests. Wear comfortable shoes and keep an eye on ship time even though the pier is close.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Vigo tourism walking route for cruise passengers",
+          "url": "https://www.turismodevigo.org/en/route-cruise-passengers"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -37625,34 +37767,40 @@
       "portName": "Beirut, Lebanon",
       "country": "Lebanon",
       "portInfo": {
-        "description": "Beirut rewards a tightly focused cultural day rather than an unsupported promise to cover Lebanon from a ship. Sursock offers art in Ashrafieh, AUB’s museum traces the region’s archaeology, and the National Museum provides another substantial collection. The Barakat Building’s civil-war history needs careful interpretation, not a glib photo-stop description. Those researched places do not establish that a cruise can currently discharge passengers safely. A viable day begins with a real call, approved port transport, a route-specific security decision and confirmed venue access. Keep northern/eastern city museum choices separate from districts under different warnings; this guide does not certify any route as safe based on a city label."
+        "description": "If Beirut appears on your itinerary, check the latest Lebanon travel advisory from your government and the sailing notice from your cruise line before making arrangements. The US State Department advises against travel to Lebanon. UK advice includes specific warnings for parts of Beirut. This guide recommends no independent shore route."
       },
       "thingsToDo": {
-        "intro": "Pick one neighbourhood or excursion scale and keep time for the gangway queue on the way back.",
+        "intro": "An advertised Beirut stop can change even after embarkation. Keep a copy of the itinerary, any change notice and your booking terms together so you can check what happens to each reservation.",
         "topThings": [
-          "Sursock Museum, Greek Orthodox Archbishopric Street, Ashrafieh: 90 minutes for art; its visit page confirms wheelchair-accessible galleries/facilities and Wednesday–Sunday opening.",
-          "National Museum of Beirut, Council of Europe location 33.879143, 35.515040 / VGH8+92: allow two hours; published institutional coordinates locate the museum, not a port or security-approved route. Confirm current admission.",
-          "AUB Archaeological Museum, Bliss Street campus: the museum recommends one hour and lists weekday seasonal hours; campus entry and holidays must be checked separately.",
-          "Beit Beirut / Barakat Building, Damascus Street at Independence Street, Sodeco: 45 minutes of historically informed exterior context only if the route is permitted and safe. The old official project site does not establish interior opening; do not promise a museum tour.",
-          "Saint Nicolas stairs / Gemmayzeh, starting at the top near Sursock and ending on Gouraud Street: a 45-minute heritage streetscape walk. The museum locates itself 40 metres left of the stair top; a stepped route is unsuitable for some mobility needs. Reconfirm local conditions; this is not an approved port-to-city walk."
+          "Check your government’s Lebanon advice for changes",
+          "Read the sailing notice for your ship and date",
+          "Find the cancellation terms for separately booked tours",
+          "Confirm the new arrival port before changing a transfer",
+          "Keep a written record of itinerary changes and expenses"
         ],
-        "shortCall": "Stay near the port area and keep a generous buffer before all-aboard.",
-        "standardCall": "Combine a central walk, one attraction, and lunch if times allow—start back well before all-aboard.",
-        "longerCall": "A second stop or coach outing is realistic only with confirmed transport and an eight-hour or longer window.",
-        "practicalTip": "Evidence of a lounge is not evidence of a sailing; evidence of a museum address is not evidence of a safe route. Resolve both before turning contingency research into a visitor recommendation."
+        "shortCall": "If the captain announces a delay outside Beirut, stay aboard and follow the instructions given on the ship. A shorter call does not resolve a travel warning. Ask guest services where to find written updates for your sailing.",
+        "standardCall": "If the Beirut call still appears on the daily programme, check the latest government advice before making any decision. The UK lists restrictions by area. An open museum or an available taxi tells you nothing about conditions on the roads from the port.",
+        "longerCall": "For a cancelled overnight or a change to the final port, ask the line to confirm the new arrival place and date in writing. Check onward flights and hotel cancellation deadlines against that notice. Save receipts and ask your insurer what documentation it needs before rebooking.",
+        "practicalTip": "A substitute port can change the entire transfer plan. Keep reservation numbers and the ship’s emergency contact available offline in case the itinerary changes while you are at sea.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "US State Department travel advisory for Lebanon",
+          "url": "https://travel.state.gov/en/international-travel/travel-advisories/lebanon.html"
+        },
+        "standardCallSource": {
+          "label": "UK government regional warnings for Beirut",
+          "url": "https://www.gov.uk/foreign-travel-advice/lebanon/regional-risks"
+        }
       },
       "gettingThere": {
-        "fromTerminal": "Port of Beirut passenger lounge (tariff terminology) — Port of Beirut, Beirut, Lebanon; public passenger gate not verified",
-        "transportation": [
-          "Walking",
-          "Taxi",
-          "Coach excursion"
-        ],
-        "distanceToCity": "The port contact page locates administration in Quarantaine; that is not proof of the passenger exit. No verified walking route or current cruise shuttle timetable is established. Use only ship-authorised transfers from the actual assigned berth/gate. The contingency plans reserve 45–60 minutes for each first/last port leg and 30–45 minutes for city transfers, all editorial allowances requiring the local driver and line to validate. They are not road times derived from a port centroid. Cancel/shorten sightseeing if controls, congestion, alerts or site opening invalidate the route.",
-        "distanceAnswer": "The port contact page locates administration in Quarantaine; that is not proof of the passenger exit. No verified walking route or current cruise shuttle timetable is established. Use only ship-authorised transfers from the actual assigned berth/gate. The contingency plans reserve 45–60 minutes for each first/last port leg and 30–45 minutes for city transfers, all editorial allowances requiring the local driver and line to validate. They are not road times derived from a port centroid. Cancel/shorten sightseeing if controls, congestion, alerts or site opening invalidate the route.",
-        "walkingTime": "",
-        "taxiInfo": "",
-        "publicTransport": "Confirm local transport options with the ship on your call date."
+        "fromTerminal": "If you are already aboard, ask guest services for the written plan for your sailing and the next update time. A berth assignment alone does not establish that passengers may leave the ship.",
+        "distanceToCity": "No independent route recommended. Check the current travel warning before making plans.",
+        "distanceAnswer": "A general city distance cannot establish which gate would be available or whether a transfer could operate.",
+        "publicTransport": "A taxi listing or an advertised excursion cannot confirm that a route is safe. If a changed arrival affects a flight at Beirut airport, contact the airline and the cruise line before changing your booking.",
+        "transportSource": {
+          "label": "UK travel warnings and updates for Lebanon",
+          "url": "https://www.gov.uk/foreign-travel-advice/lebanon"
+        }
       },
       "shorePlansFirst": true,
       "researchImport": {
@@ -37672,7 +37820,21 @@
         "stage65_next_25_release_prep": true,
         "stage65_next_25_bundle_hash": "7afa59d484ddb6df9cb8f20e69c0a9ca8044d6b2202b759fea45a5ca3ba013e1",
         "applied_at_utc": "2026-11-09T08:19:54.376Z"
-      }
+      },
+      "travelerQuestions": [
+        {
+          "q": "Does a Beirut listing mean my ship will call?",
+          "a": "Check the notice for your ship and departure date. A listing may remain online while the line is changing the itinerary. Keep a copy of the latest notice and confirm the next arrival port before booking onward travel."
+        },
+        {
+          "q": "What if a Beirut pickup is due before the next ship update?",
+          "a": "For example, if the car can be cancelled until noon and the line expects an update at 2 pm, ask the provider in writing whether it can extend the deadline. If it cannot, decide before noon under the terms you agreed. Check which local time the provider uses."
+        },
+        {
+          "q": "What do I need if the ship changes the final port?",
+          "a": "Get the revised port, estimated disembarkation time and transfer arrangements in writing. Keep the original reservation, the message changing the route, cancellation confirmations and any new receipts. Check the airline and insurance terms separately."
+        }
+      ]
     },
     "castaway-cay": {
       "appPortId": "castaway-cay",
@@ -44943,33 +45105,44 @@
       "gettingThere": {
         "fromTerminal": "Check the daily programme and Port of Oslo information for your berth. From Revierkaia you can usually walk toward Bjørvika or Akershus. From Filipstad, confirm the permitted pedestrian exit or shuttle before setting out.",
         "transportation": [
-          "Walking",
-          "Tram",
-          "Metro (T-bane)",
-          "Bus",
-          "Taxi",
-          "Seasonal public ferry"
+          "Walking from the permitted quay exit",
+          "Bus 30 to Bygdøy",
+          "Tram or metro for Frogner Park",
+          "Bygdøy museum ferry from City Hall Pier 3",
+          "Taxi to the assigned quay"
         ],
         "distanceToCity": "Central from Revierkaia; farther from Filipstad",
         "distanceAnswer": "Revierkaia is a central berth. Filipstad is west of Aker Brygge and needs a longer walk, shuttle or ride to reach Bjørvika.",
         "walkingTime": "",
         "taxiInfo": "Agree the exact quay name for the return journey and leave room for city traffic and port access restrictions.",
-        "publicTransport": "Ruter covers trams, buses, metro and local ferries. Check live routes, ticket rules and disruption notices on the day, especially for Frogner Park or Bygdøy."
+        "publicTransport": "Bus 30 and the museum ferry are separate ways to reach Bygdøy. Ordinary Ruter tickets do not cover the museum ferry. Check the operator’s timetable for your date and price the return journey before choosing.",
+        "transportSource": {
+          "label": "Visit Oslo museum ferry stops and tickets",
+          "url": "https://www.visitoslo.com/misc/bygd-yfergene-boat-to-the-museums"
+        }
       },
       "thingsToDo": {
         "intro": "Choose one side of the city first. The harbour sights sit close together in places, while Frogner Park and Bygdøy are separate outings that need their own travel time.",
         "topThings": [
-          "Oslo Opera House roof walk",
-          "MUNCH museum in Bjørvika",
+          "Opera House roof and the Bjørvika waterfront",
           "Akershus Fortress grounds",
+          "The polar ship at the Fram Museum on Bygdøy",
           "National Museum near Aker Brygge",
           "Vigeland sculptures in Frogner Park"
         ],
-        "shortCall": "Stay close to the water. From Revierkaia, pick either the Akershus grounds or the Opera House walk, then return the way you came. From Filipstad, Aker Brygge and the National Museum area may be the more practical target.",
-        "standardCall": "Link the Opera House with one museum. MUNCH is next door in Bjørvika; the National Museum is on the western side of the centre near City Hall. Picking one museum leaves time for Akershus or a meal without hurrying.",
+        "shortCall": "Read the quay name on the way out. At Revierkaia, head along the harbour to the Opera House and turn back at Bjørvika. If you came ashore at Filipstad, start with the Aker Brygge waterfront. Agree on the quay name before splitting up so everyone follows the same route home.",
+        "standardCall": "For the Fram Museum, compare bus 30 with the ferry from City Hall Pier 3. On the ferry, stay aboard past Dronningen for the second stop, Bygdøynes. Choose a return sailing first. From City Hall you still have to reach Revierkaia or Filipstad.",
         "longerCall": "Make Frogner Park a deliberate block early in the day, when your return margin is widest. Travel out by tram or metro, see the Vigeland installation, come back to the harbour and then add the Opera House or Akershus if time remains.",
-        "practicalTip": "Work backward from all-aboard, not sailing time. Set a turnaround alarm that covers the ride, the walk to your exact quay and an extra margin of about an hour after any outing beyond the centre.",
-        "showDurationEstimates": false
+        "practicalTip": "Suppose all aboard is 4 pm. If you allow 45 minutes for the return from the museum, including the walk from the waterfront to your ship, and keep another hour in reserve, start back by 2.15 pm. Move that time earlier if the next ferry, the bus connection or the quay shuttle takes longer.",
+        "showDurationEstimates": false,
+        "shortCallSource": {
+          "label": "Port of Oslo cruise quays",
+          "url": "https://www.oslohavn.no/en/menu/ferries/cruisedestination-oslo/"
+        },
+        "standardCallSource": {
+          "label": "Visit Oslo transport to Bygdøy",
+          "url": "https://www.visitoslo.com/attraction/bygd-y"
+        }
       },
       "shorePlansFirst": true,
       "appPortId": "oslo",

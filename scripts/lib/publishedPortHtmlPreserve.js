@@ -395,6 +395,10 @@ const reviewedPorts = new Map([
   }],
   ['https://seadays.app/ports/miami-fl-united-states/', {
     legacy: 'f829de7423e3623e33935192e6e87cfe7853db2ccf6b408b6930cb353099195b',
+    // #283 changed only the PortMiami article teaser in the generated
+    // reading block. Pin that complete input separately. The approved
+    // passenger page and both historical digests stay unchanged.
+    generatedAfter283: '0f371bc3f63217a0faaf5fa16a45830b3a4963ee122fe6ee732a3364951521f7',
     reviewed: '40594c1250e4014d9c070b003aa95767b7a2651bb76a10a759ce4fe42fb7061b',
   }],
   ['https://seadays.app/ports/port-canaveral-fl-united-states/', {
@@ -451,8 +455,10 @@ function retainReviewedPort(html, existing) {
       extractFirstMatch(html, DESTINATION_HERO_RE) !== extractFirstMatch(existing, DESTINATION_HERO_RE)) fail();
   const reviewed = editorialBlocks(existing, fail);
   const generated = editorialBlocks(html, fail);
+  const inputDigests = [record.legacy, record.reviewed];
+  if (record.generatedAfter283) inputDigests.push(record.generatedAfter283);
   if (editorialDigest(reviewed) !== record.reviewed ||
-      ![record.legacy, record.reviewed].includes(editorialDigest(generated))) fail();
+      !inputDigests.includes(editorialDigest(generated))) fail();
 
   // Restore only the approved sections. Leave shell, consent, heading,
   // photography, booking and current map positions under generator control.
@@ -521,11 +527,6 @@ function mergePublishedPortHtmlPreservation(generatedHtml, existingHtml, opts = 
   if (existingHeader) html = replaceFirstMatch(html, HEADER_SHELL_RE, existingHeader);
   const existingFooter = extractFirstMatch(existingHtml, FOOTER_SHELL_RE);
   if (existingFooter) html = replaceFirstMatch(html, FOOTER_SHELL_RE, existingFooter);
-  const existingMore = extractFirstMatch(existingHtml, MORE_READING_RE);
-  if (!opts.refreshRelatedReading && (existingMore || opts.bannerOnlyFaqPreserve)) {
-    html = replacePortRelatedReadingSection(html, existingMore);
-  }
-
   // Port pages retain header, reviews, and footer links without an extra contextual CTA.
   html = String(html)
     .replace(new RegExp(CONTEXTUAL_CTA_RE.source, 'gi'), '')
@@ -537,6 +538,18 @@ function mergePublishedPortHtmlPreservation(generatedHtml, existingHtml, opts = 
   }
   const restored = retainReviewedPort(html, existingHtml);
   if (restored !== null) return alignMainCloseIndentToExisting(restored, existingHtml);
+  // Validate reviewed pages against the complete generator input before
+  // substituting the stored reading block. Mixing the two invalidates both digests.
+  const existingMore = extractFirstMatch(existingHtml, MORE_READING_RE);
+  // Catalogue-only runs should not replace a reviewed teaser just because
+  // the article description changed. A new target, title or image still renders.
+  const withoutTeasers = section => section.replace(/<small>[^<]*<\/small>/g, '<small></small>');
+  const keepTeasers = opts.keepCatalogueTeasers && existingMore &&
+    withoutTeasers(existingMore) === withoutTeasers(extractFirstMatch(html, MORE_READING_RE) || '');
+  if (keepTeasers || (!opts.refreshRelatedReading && (existingMore || opts.bannerOnlyFaqPreserve))) {
+    html = replacePortRelatedReadingSection(html, existingMore);
+  }
+
   const bannerOnlyFaqPreserve = Boolean(opts.bannerOnlyFaqPreserve);
   html = mergePassengerEditorialBodyPreservation(html, existingHtml, opts.portGuide, opts);
   const existingTraveler = extractFirstMatch(existingHtml, TRAVELER_QUESTIONS_SECTION_RE);

@@ -64,6 +64,16 @@ function buildPreparedPortsIndexHtml(opts) {
   return buildPortsIndexHtml(buildPreparedPortsIndexHtmlOptions(opts));
 }
 
+function preserveCountryImageOrder(previous, generated) {
+  const pattern = /<script type="application\/json" id="portsDirectoryCountryImages">([^<]+)<\/script>/;
+  const before = previous.match(pattern);
+  const after = generated.match(pattern);
+  if (!before || !after || !require('node:util').isDeepStrictEqual(JSON.parse(before[1]), JSON.parse(after[1]))) {
+    return generated;
+  }
+  return generated.replace(pattern, () => before[0]);
+}
+
 function writePortsDirectoryIndexFromCatalogue({
   repoRoot,
   seoPorts,
@@ -90,7 +100,8 @@ function writePortsDirectoryIndexFromCatalogue({
     baseUrl,
     defaultFavicon,
   });
-  fs.writeFileSync(indexPath, transformHtml(html), 'utf8');
+  const previous = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8') : '';
+  fs.writeFileSync(indexPath, preserveCountryImageOrder(previous, transformHtml(html)), 'utf8');
   return indexPath;
 }
 

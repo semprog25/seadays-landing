@@ -1021,12 +1021,18 @@ function buildQuickFactsSection({ port, guide, terminals, isHomeport, gate }) {
       : '';
   const getting = filter(quickFactGettingSummary(guide) || firstSentence(guide?.gettingThere?.distanceToCity || '', 120));
   const passengers = honestFactValue(guide?.size?.publishedPassengers || '');
+  // The number describes the terminal cards below. An archived terminal
+  // or a transition notice is not another passenger entrance.
+  const active = filterActiveTerminalsForDisplay(terminals);
+  const covered = active.length && active.length !== terminals.length
+    ? active.length + ' covered in this guide'
+    : '';
   const rows = [
     ['Port type', isHomeport ? 'Home port' : 'Port call'],
     ['Country', port?.country || ''],
     ['Region', port?.region || ''],
-    ['Terminals', Array.isArray(terminals) && terminals.length ? String(terminals.length) : ''],
-    ['Berths', terminalBerthTotal(terminals)],
+    ['Terminals', covered || (active.length ? String(active.length) : '')],
+    ['Berths', terminalBerthTotal(active)],
     ['Cruise passengers', passengers],
     ['Getting to the city', getting],
     ['Currency', info.currency || ''],

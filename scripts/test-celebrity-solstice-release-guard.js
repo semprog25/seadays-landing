@@ -70,18 +70,30 @@ for (const changed of [
   assert.notEqual(changed, candidate);
   assert.throws(() => regenerateShipEditorial(changed, slug, override), /layout or identity/);
 }
-const sitemapBefore = execFileSync('git', ['show', `${SITEMAP_BASE_REF}:sitemap.xml`], { cwd: ROOT, encoding: 'utf8' });
-const urlsBefore = [...sitemapBefore.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-const sitemapAfter = read('sitemap.xml');
-const urlsAfter = [...sitemapAfter.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+// Keep testing the exact snapshot at #264. Later additions must never turn
+// this into a count-only check or replace any of the historical locations.
+const SOLSTICE_SCHEMA_REF = 'd0008c7764aa51af3fe7541f5b733499d64fabfc';
+const RECOVERY_BASE = '1730f70a91e82e7b5490265978720605def46c92';
+const locations = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const snapshot = ref => locations(execFileSync('git', ['show', ref + ':sitemap.xml'], {
+  cwd: ROOT, encoding: 'utf8',
+}));
+const urlsBefore = snapshot(SITEMAP_BASE_REF);
+const historical = snapshot(SOLSTICE_SCHEMA_REF);
 const restoredPort = 'https://seadays.app/ports/molde-norway/';
-assert.equal(urlsAfter.filter((u) => u === restoredPort).length, 1);
 const haugesund = 'https://seadays.app/ports/haugesund-norway/';
-assert.equal(urlsAfter.filter((u) => u === haugesund).length, 1);
-assert.deepEqual(urlsAfter, [...urlsBefore, URL, restoredPort, haugesund]);
-assert.equal(urlsAfter.filter((u) => u === URL).length, 1);
-for (const url of urlsBefore) {
-  assert.ok(urlsAfter.includes(url), `prior sitemap URL must survive: ${url}`);
+assert.strictEqual(urlsBefore.length, 177);
+assert.deepStrictEqual(historical, [...urlsBefore, URL, restoredPort, haugesund]);
+assert.strictEqual(new Set(historical).size, 180);
+
+const approved = snapshot(RECOVERY_BASE);
+const urlsAfter = locations(read('sitemap.xml'));
+assert.deepStrictEqual(approved.slice(0, historical.length), historical);
+assert.strictEqual(new Set(approved).size, 216);
+assert.strictEqual(approved.length, 216);
+assert.deepStrictEqual(urlsAfter, approved);
+for (const url of historical) {
+  assert.strictEqual(urlsAfter.filter(u => u === url).length, 1, url);
 }
 const INAUGURAL_SLUGS = [
   'carnival-festivale',

@@ -91,6 +91,87 @@ function isCompleteShipPhotographyRelease(changedFiles, repoRoot) {
     outputs.every((file) => fs.lstatSync(path.join(repoRoot, file), { throwIfNoEntry: false })?.isFile());
 }
 
+// #294 is a single, fully generated publication. Only this push from the
+// reviewed main may use it. The daily CMS build still runs independently.
+const RECOVERY_BASE = '1730f70a91e82e7b5490265978720605def46c92';
+const RECOVERY_MANIFEST_SHA256 = 'd662ca33fba62660bd9cdcde1258799cbb9dd6a1be59367aa2cb2b409befa564';
+const RECOVERY_TEST = 'scripts/test-organic-recovery-review.js';
+const GUARD_SOURCE = 'scripts/lib/ciGenerationReleaseGuard.js';
+
+function coordinatedRelease(files, repoRoot) {
+  const { execFileSync } = require('node:child_process');
+  const { createHash } = require('node:crypto');
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const reject = why => ({ action: 'reject', reason: 'Coordinated recovery: ' + why });
+  const git = (...args) => execFileSync('git', args, {
+    cwd: repoRoot, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024,
+  });
+  const exact = (a, b) =>
+    a.length === b.length && new Set(a).size === a.length && a.every(f => b.includes(f));
+  const before = process.env.GITHUB_EVENT_BEFORE;
+  const head = process.env.GITHUB_SHA;
+  if (before !== RECOVERY_BASE || !/^[0-9a-f]{40}$/.test(head || '')) return reject('wrong base or head');
+
+  try {
+    const read = file => fs.readFileSync(path.join(repoRoot, file));
+    const manifest = read(DEFAULT_GUARD_REL);
+    // Pin the entire document, including the original profiles, the seven
+    // source decisions and every reviewed path. Editing both a file and
+    // its manifest entry must still fail.
+    if (digest(manifest) !== RECOVERY_MANIFEST_SHA256) return reject('manifest changed');
+    const release = JSON.parse(manifest).organicRecoveryRelease;
+    if (release.base !== before) return reject('stale base');
+    const expected = [DEFAULT_GUARD_REL, GUARD_SOURCE, ...Object.keys(release.sha256)];
+    if (!exact(files, expected)) return reject('unexpected or missing paths');
+    if (git('rev-parse', 'HEAD').toString().trim() !== head) return reject('checkout is not the event head');
+    git('merge-base', '--is-ancestor', before, head);
+    const changed = git('diff', '--name-only', '--no-renames', '-z', before, head, '--')
+      .toString().split('\0').slice(0, -1);
+    if (!exact(changed, expected)) return reject('committed paths differ');
+    if (git('status', '--porcelain', '--untracked-files=normal').length) return reject('unclean checkout');
+
+    const entries = git('ls-tree', '-z', head, '--', ...expected).toString().split('\0').slice(0, -1);
+    if (entries.length !== expected.length || entries.some(e => !e.startsWith('100644 blob '))) {
+      return reject('unexpected file type or mode');
+    }
+    const { stripBookableSection, assertViatorParamsUnchanged } = require('../assert-ports-regen-banner-only-diff');
+    for (const file of expected) {
+      if (!fs.lstatSync(path.join(repoRoot, file)).isFile()) return reject('not a regular file: ' + file);
+      const content = read(file);
+      if (!content.equals(git('show', head + ':' + file))) return reject('checkout differs: ' + file);
+      if (file === DEFAULT_GUARD_REL) continue;
+      if (file === GUARD_SOURCE) {
+        // Break the hash cycle by normalizing only the manifest pin, which
+        // was checked above. Every other byte of this file is covered.
+        const offset = content.indexOf(RECOVERY_MANIFEST_SHA256);
+        if (offset < 0 || offset !== content.lastIndexOf(RECOVERY_MANIFEST_SHA256)) {
+          return reject('missing or duplicated manifest pin');
+        }
+        const template = Buffer.from(content);
+        template.fill('0', offset, offset + RECOVERY_MANIFEST_SHA256.length);
+        if (digest(template) !== release.guardTemplateSha256) {
+          return reject('guard source changed');
+        }
+        continue;
+      }
+      if (digest(content) !== release.sha256[file]) return reject('content changed: ' + file);
+      if (file.startsWith('ports/')) {
+        const previous = git('show', before + ':' + file).toString();
+        const current = content.toString();
+        const a = stripBookableSection(previous);
+        const b = stripBookableSection(current);
+        if (!a.ok || !b.ok || !a.hadSection || !b.hadSection || a.section !== b.section) {
+          return reject('bookable section changed: ' + file);
+        }
+        assertViatorParamsUnchanged(previous, current, file);
+      }
+    }
+    return { action: 'suppress', reason: 'release-guard:organic-recovery-294:exact-content-match' };
+  } catch (err) {
+    return reject('verification failed: ' + err.message);
+  }
+}
+
 /**
  * Push-only release guard. Matches configured exact releases and complete
  * committed ship photography output before ordinary generation classification.
@@ -102,6 +183,27 @@ function evaluatePushReleaseGuard(changedFiles, { repoRoot = process.cwd() } = {
   }
 
   const normalized = (Array.isArray(changedFiles) ? changedFiles : []).map(normalizePath).filter(Boolean);
+  // Check a partial or tampered coordinated release before any legacy
+  // path-only profile can match. Unrelated changes use the existing gates.
+  const touchesManifest = normalized.includes(DEFAULT_GUARD_REL);
+  const touchesGenerator = normalized.includes('scripts/generateBlogs.js');
+  if ((normalized.includes(RECOVERY_TEST) && (touchesManifest || touchesGenerator)) ||
+      (touchesManifest && touchesGenerator && normalized.includes('data/audit-holdback.json'))) {
+    return coordinatedRelease(changedFiles, repoRoot);
+  }
+  // The CLI reports an empty list for a missing or unreadable push range.
+  // Never treat that fallback as proof of this release. Limit the check to
+  // a commit installing this manifest, leaving ordinary empty pushes alone.
+  if (!normalized.length && process.env.GITHUB_EVENT_NAME === 'push' &&
+      loaded && fs.existsSync(path.join(repoRoot, RECOVERY_TEST))) {
+    const { execFileSync } = require('node:child_process');
+    const paths = execFileSync('git', ['diff', '--name-only', 'HEAD^1', 'HEAD', '--', DEFAULT_GUARD_REL, RECOVERY_TEST], {
+      cwd: repoRoot, encoding: 'utf8',
+    });
+    if (paths.trim().split('\n').length === 2) {
+      return { action: 'reject', reason: 'Coordinated recovery: missing push range' };
+    }
+  }
   if (!normalized.length) return null;
 
   if (loaded && samePathSet(normalized, loaded.exactPaths)) {
