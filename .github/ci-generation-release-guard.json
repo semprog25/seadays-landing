@@ -40,5 +40,86 @@
     "scripts/test-celebrity-solstice-release-guard.js": "c5e20e8d73a51c4cf118f8f9f2014a4f897d18fd2961c4046f5567e357282f57",
     "scripts/test-ci-generation-release-guard.js": "480827f064d9a802feedbf14ce0816f4259857baa87faabbd3d931cc80e0aee8",
     "ships/celebrity-solstice/index.html": "f9eb3e7b881a88a42a8a0bf32c6112a7b22c26576aac2f1dfab353a36ee338b4"
+  },
+  "organicRecoveryReview": {
+    "reviewOnly": true,
+    "base": "1730f70a91e82e7b5490265978720605def46c92",
+    "sources": {
+      "273": {
+        "head": "9c0d25f878d5b5d6d60d38910b3710af9453bca2",
+        "patchSha256": "cc76a2cae45f842db6e1233992b0f6ae248f75dddde8c0c4c07f4694bcb9a99f"
+      },
+      "274": {
+        "head": "f5e15c60cf14b0cedac2e03e3d81cb4b10d7a9f0",
+        "patchSha256": "e3d3371d5c9a0ca1b7be3131744137c1c2a71ab01e1bad7cc3771b49a816cc74"
+      },
+      "275": {
+        "head": "a9a8e8c4caa745353664229fb4ee024d06b13a40",
+        "patchSha256": "1fcc447495377e90a8c1a135741ab0dd0a30641501f849ef22396e397fe5050a"
+      },
+      "276": {
+        "head": "76555f1c5e2f48aa5160a360f8df47a688e01268",
+        "patchSha256": "e1959ec3223aa68d886395f9c9b5c23528f346ebceba8c99c5f3765efd69e6fc"
+      },
+      "277": {
+        "head": "cdccf014c77ed57e711e0eae59702720907bde30",
+        "patchSha256": "92fac912b9e26fb3f8cbf6605a2a71cf506b3af6c030932f3956a883bcc1fe9d"
+      },
+      "278": {
+        "head": "e54ea54ae825d6573c2e39991a80c25da0e78835",
+        "patchSha256": "8ee480c0069ce4a0fa526c5c254d7b7aeef0f4d365cfe2ca96a3710e15a02644"
+      },
+      "279": {
+        "head": "031dd5dfbbfa846438c22d9f1e7c153346a892f5",
+        "patchSha256": "50877a121df8ff9a7618d8cbb431572ed73ff74e60363f554e5c79fd1880dbd4"
+      }
+    },
+    "sha256": {
+      "blog/7-days-of-pure-fun-why-a-mediterranean-cruise-is-the-ultimate-feel-good-trip/index.html": "5d0b6974c4969ffa95b1d7d313eca54e9852d91876b00025e281cef5f5effa80",
+      "blog/aida-cruises-secrets-10-things-regular-guests-know-but-newcomers-dont/index.html": "0334618b04b2fe4fc82447d341db1565add2ceacf9752be43703449665f53d2a",
+      "blog/alaska-cruise-planning-2026-inside-passage-routes-excursions-and-packing/index.html": "3fcecc1792756b53fd59f8d9e0f7590b783d9f531c609aaaf3421656e8ac7aaa",
+      "blog/best-cruise-lines-for-families-ranked-royal-caribbean-vs-disney-vs-msc-vs-aida/index.html": "eb1cb1d34eb829d66924915cdd660dd7360fdd584c70fea60b75104937e77173",
+      "blog/best-cruises-for-families-the-ultimate-guide-for-infants-kids-and-teens/index.html": "cbaf54705f6c35a06825b3e234e4f11b93c1bc903070e34a1acddd57c5efc4fb",
+      "blog/do-cruise-ships-ever-run-out-of-food/index.html": "36e6590c8f547b25cf733958937b6b76929ee00bd4f4642efee35a6753a97e57",
+      "blog/how-to-keep-track-of-all-your-cruises-without-forgetting-the-details/index.html": "c5105033ce8ef66b0a91e25f6da1422a088bc35574f396fdc31257b39e65f148",
+      "blog/the-best-cruise-ship-cabins-and-which-ones-to-avoid/index.html": "4f9a3651d2133a60f13e39b3e636f01b5cbd9978b08f2244a33a058f5c1be7eb",
+      "blog/what-is-a-sea-day-on-a-cruise/index.html": "0fecaafdc1abad5df3dd9844d753a4e90c9efec627593efe3672a3cfd1ab8ae2",
+      "data/audit-holdback.json": "9b526866de8f96a9d020b840f0089f71a368206858511c116d15364414daaf11",
+      "data/blog-body-overrides/meta.json": "6218d68ca9ca7f5f1e11b988eb90d68efc0deee760ba266cf50a01e931e9b1c2",
+      "data/public-port-guides.json": "b82a4b1002f19ef6cd20352923dc5db40d4ce2ad1d29b0893559eedff7ab02a1",
+      "data/public-port-terminals.json": "16968d4a4b7a0cb4c5b305d08a23dc83a20c57c313664a460fc6092357dfb978",
+      "ports/abu-dhabi-united-arab-emirates/index.html": "f8bab9482931b7aff5afcbebcb68be996d03cbe665f94597b5d476ad98f251e3",
+      "ports/amsterdam-netherlands/index.html": "3ac5713fc12e27c8ed3ab5d82941493d040ee3d5a8873c2a773789be802a289a",
+      "ports/athens-piraeus-greece/index.html": "723aecef4bebb1f94e0367f0b1ab391d6a87e9bb9394bb5a91b15cbe8b0e2c51",
+      "ports/barcelona-spain/index.html": "1a5a0e15fe751aeeac32f558828df2bd050b347e141094c8b8b9908d572bde00",
+      "ports/beirut-lebanon/index.html": "5ca4986f8ee413066865a3ba07e18704a7ab9be8781d65fa1095a56dd499b6c8",
+      "ports/copenhagen-denmark/index.html": "cb7459aa60a9c8072939665f7100ce31e7d766579b905d1e5b3021a62188a693",
+      "ports/cozumel-mexico/index.html": "2678fe7813d47cbb327dce5496ecd1ee52d147d243dcfadb17adf6ebc536f94d",
+      "ports/doha-qatar/index.html": "cd5c4daa2879b86c2b139b26aa39dfeb31fc512e82b10f83e56a44e7ed6c94a3",
+      "ports/dubai-united-arab-emirates/index.html": "6bf2db177fe342e3b3b004e3ce0a7a70ec7d9b4810153d084112c4ea1a245df4",
+      "ports/dubrovnik-croatia/index.html": "18d9c54ae8dd2ada830bdb83ff14f319c6c1a93a5273388d4dda51916d30256f",
+      "ports/genoa-italy/index.html": "8ee6a4632b1fcc253fb0317e50d6dea73cff70fe7fedb354aafdf28f474bbae0",
+      "ports/istanbul-turkey/index.html": "e52395a45b1302cb2d5209b7fe87c7aaae532937ab94d06cbea0c840084b2f63",
+      "ports/malaga-spain/index.html": "f8c4d16e8bb4e15bf73388383dc725f7fbcb5fb3c5e5a72d782ec8055a434ccd",
+      "ports/marigot-st-maarten/index.html": "4ce904239513502cf59d937c2b85072a6bee38a886b87fba6d8570779f49eb14",
+      "ports/marseille-provence-france/index.html": "8f81dffb4cb59ee937b44fd1864f4cb869141b8f0b0e647e20619f8e7e0540cf",
+      "ports/naples-italy/index.html": "2667b19ece86a4c6bcb1865a18f4957f5d8694b0c70cc1db79bdea10c2b31c1e",
+      "ports/nassau-bahamas/index.html": "11e2cf5a46f2b0b9c2225071f63bca29e4f6c4c75096c969b363914b957d5eb2",
+      "ports/oslo-norway/index.html": "18a74c5118d8a3d787927746e122c1f8669ff47d325d9948b346435cef04bdba",
+      "ports/palma-de-mallorca-spain/index.html": "4fa023a578927ad1feb32952b28959c8103c248958b7364ce0111235754590c2",
+      "ports/rome-civitavecchia-italy/index.html": "7d7b258c460d5a277cf78b659b4b599529c557cf363780eea6eff990d49bd826",
+      "ports/santorini-greece/index.html": "f41984657dc117a1bffbd7174fe1b1bc0756abbe1b01f0e1b08d17a3ba7fb0e9",
+      "ports/southampton-united-kingdom/index.html": "fe534ea609fc913a0413d7cfaa75b05b84d6d5d38a88a62db17cb96535a4843f",
+      "ports/stockholm-sweden/index.html": "d41cfee37d1609138aed3d214d01bdb272907f53c6b4afae1a07a20a059348d8",
+      "ports/vigo-spain/index.html": "6b3e5f601ca29180c38f298e4cbf8d9fbe4e0b3aadd2e1c2f95818604da98034",
+      "scripts/generateBlogs.js": "25feed13f92d78d76e1833786af99b82f737bf78752d16ec1a9415d602e95789",
+      "scripts/lib/portGuideSections.js": "b4866284ef8dde48fd0c00242b78559b7c207ceabdb6db12181e1d805ae6f8f9",
+      "scripts/lib/portsDirectoryFeaturedGuides.js": "5b8cd22b9dd7a7c8d3d2341e13161ae4e10c503e540ed8b53390a97d63c02913",
+      "scripts/lib/preparePortsDirectoryIndexWrite.js": "08beea19d4bb82bb1668f76c544b3f72bc6167d01291848c920d94fb8cfdb573",
+      "scripts/lib/publishedPortHtmlPreserve.js": "00b19f0098b3ffb94139a95af485890f664f3a01f97d8d69252b2a9fe44fbc78",
+      "scripts/regenerate-ship-editorial.js": "71c525a82779a698675a3e11508fd5be0d1e7a29a6e8d0be2cc8e9385f6b66b4",
+      "scripts/rewrite-download-ctas.js": "bc62e5b0896b237b749e66d349d13f93018cddb258213e1ed9ca9b978d06bd3f",
+      "scripts/test-organic-recovery-review.js": "5e717768cef50816da8a25fc7bd6ff609dc6d2271fd4b242d605314de2afa16d"
+    }
   }
 }

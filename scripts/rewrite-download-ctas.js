@@ -11,6 +11,8 @@ const fs = require('fs');
 const path = require('path');
 const { downloadPagePath, stripRedundantCampaignParamsInHtml } = require('./lib/storeLinks');
 const { isPortSplitSlug } = require('./lib/portSeoRedirects');
+const { ships: editorialShips } = require('./lib/tierAHeldEditorialContent');
+const shipLifecycle = require('./lib/shipLifecycle.json');
 
 const ROOT = path.join(__dirname, '..');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -120,6 +122,13 @@ function rewriteHtml(html, rel) {
   }
   const block = contextualBlock(rel, quoted);
   const portSlugMatch = /^ports\/([^/]+)\/index\.html$/.exec(rel);
+  const ship = /^ships\/([^/]+)\/index\.html$/.exec(rel)?.[1];
+  // These editorial layouts own their action placement. Lifecycle pages can
+  // already have a voyage action, and a reviewed guide may omit one entirely.
+  // Keep adapting existing download links without appending a generic section.
+  if (ship && (Object.hasOwn(editorialShips, ship) || Object.hasOwn(shipLifecycle, ship))) {
+    return stripRedundantCampaignParamsInHtml(next);
+  }
   const skipContextualCta = portSlugMatch && isPortSplitSlug(portSlugMatch[1]);
   if (!skipContextualCta && /^(ships|ports)\/[^/]+\/index\.html$/.test(rel)) {
     if (block) next = insertDetailCtaInsideMain(next, block);
