@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const https = require('https');
+const { fetchWebsiteArticles } = require('./lib/websiteArticles');
 
 const ROOT = process.env.SEADAYS_LANDING_ROOT
   ? path.resolve(process.env.SEADAYS_LANDING_ROOT)
@@ -163,17 +164,6 @@ function authorConflictNote(authorId) {
   return '';
 }
 
-async function fetchPublicFeed(key) {
-  const articles = [];
-  for (let offset = 0; offset < 500; offset += 100) {
-    const page = await getJson(`${EDGE_BASE}?limit=100&offset=${offset}&forWebsite=1`, key);
-    const batch = Array.isArray(page.articles) ? page.articles : [];
-    articles.push(...batch);
-    if (batch.length < 100) break;
-  }
-  return articles;
-}
-
 async function fetchArticleById(key, articleId) {
   const payload = await getJson(`${EDGE_BASE}/${encodeURIComponent(articleId)}`, key);
   return payload && payload.article ? payload.article : null;
@@ -238,14 +228,18 @@ async function main() {
 
   let feed = [];
   try {
-    feed = await fetchPublicFeed(key);
+    feed = await fetchWebsiteArticles(query => getJson(EDGE_BASE + query, key));
   } catch (err) {
     refusePartialOverwrite(`public feed fetch failed: ${err.message}`, expectedCount);
     console.error(`STOP: Public feed fetch failed (${err.message})`);
     process.exit(1);
   }
 
-  const bySlug = new Map(feed.filter((a) => a && a.slug).map((a) => [a.slug, a]));
+  // Match the generator's first (newest) record for duplicate slugs.
+  const bySlug = new Map();
+  for (const article of feed) {
+    if (article.slug && !bySlug.has(article.slug)) bySlug.set(article.slug, article);
+  }
   const manifestRows = [];
   const idToSlugs = new Map();
 
