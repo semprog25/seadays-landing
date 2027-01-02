@@ -2,111 +2,49 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<!-- SeaDays analytics: GA4 G-WSQDQ33QZD + Consent Mode v2 -->
-<meta name="google-adsense-account" content="ca-pub-3084834499411817">
-<meta name="apple-itunes-app" content="app-id=6759758357">
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  analytics_storage: 'denied',
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  wait_for_update: 500
-});
-</script>
-<script>
-(function(){
-  if (window.__SEADAYS_GOOGLE_CMP_INTEGRATION__ !== true) return;
-  window.__SEADAYS_GOOGLE_CMP_HEAD_BOOTSTRAP__ = true;
-  window.googlefc = window.googlefc || {};
-  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-  window.googlefc.callbackQueue.push({
-    CONSENT_MODE_DATA_READY: function () {
-      window.__SEADAYS_GOOGLE_CMP_CONSENT_MODE_READY__ = true;
-      if (typeof window.seadaysOnGoogleCmpReady === 'function') window.seadaysOnGoogleCmpReady();
-    }
-  });
-  window.adsbygoogle = window.adsbygoogle || [];
-  window.adsbygoogle.pauseAdRequests = 1;
-  if (!document.getElementById('seadays-google-cmp-bridge')) {
-    var bridge = document.createElement('script');
-    bridge.id = 'seadays-google-cmp-bridge';
-    bridge.src = '/assets/js/seadays-google-cmp.js';
-    bridge.async = false;
-    document.head.appendChild(bridge);
-  }
-  if (document.getElementById('seadays-adsense-script')) return;
-  var s = document.createElement('script');
-  s.id = 'seadays-adsense-script';
-  s.async = true;
-  s.crossOrigin = 'anonymous';
-  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent('ca-pub-3084834499411817');
-  document.head.appendChild(s);
-})();
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WSQDQ33QZD"></script>
-<script>
-gtag('js', new Date());
-gtag('config', 'G-WSQDQ33QZD');
-window.__SEADAYS_GA_READY__ = true;
-</script>
-<script src="/assets/js/seadays-analytics.js" defer></script>
-<script src="/assets/js/seadays-download.js" defer></script>
-
-
-
+    <meta name="apple-itunes-app" content="app-id=6759758357">
+    <meta name="referrer" content="no-referrer">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index,follow">
-    <meta name="description" content="How to delete your SeaDays account and associated data in the app or by contacting privacy@seadays.app.">
+    <meta name="description" content="Request deletion of your SeaDays account and associated data by email, even if you are signed out. Learn what to do if you already tried in the app.">
     <link rel="canonical" href="https://seadays.app/delete-account.html">
-    <title>Delete Your SeaDays Account - SeaDays</title>
+    <title>Request account deletion | SeaDays</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
             background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             color: white;
             margin: 0;
-            padding: 40px 20px;
             min-height: 100vh;
         }
-        .container { max-width: 800px; margin: 0 auto; }
-        h1 { color: #FF0033; margin-bottom: 10px; font-size: clamp(1.75rem, 5vw, 2.25rem); }
-        h2 { color: white; margin-top: 36px; font-size: 1.25rem; }
-        p, li { line-height: 1.75; color: #a0a0a0; margin-bottom: 14px; }
-        ul, ol { margin-left: 1.25rem; }
-        a { color: #FF0033; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .last-updated { color: #666; font-size: 14px; margin-bottom: 28px; }
-        .info-box {
-            background: rgba(255, 0, 51, 0.1);
-            border-left: 4px solid #FF0033;
-            padding: 20px;
-            margin: 24px 0;
-            border-radius: 5px;
-        }
-        .steps li { margin-bottom: 10px; }
-        .action-button {
-            background: #FF0033;
-            color: white;
-            padding: 12px 28px;
-            border-radius: 25px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-block;
-            margin: 8px 12px 8px 0;
-        }
-        .action-button:hover { box-shadow: 0 4px 15px rgba(255, 0, 51, 0.45); }
+        main { width: min(800px, calc(100% - 40px)); margin: 0 auto; padding: clamp(24px, 5vw, 56px) 0; overflow-wrap: anywhere; }
+        h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.15; }
+        h2 { margin: 1.75rem 0 .5rem; font-size: 1.25rem; }
+        main p { line-height: 1.55; color: #dedede; margin: .5rem 0; }
+        main a { color: var(--seadays-editorial-link, #79d8ff); text-underline-offset: .18em; }
+        .info-box { background: rgba(255, 0, 51, .1); border-left: 4px solid #ff335c; padding: 14px 18px; margin: 20px 0; border-radius: 5px; }
+        .info-box p:first-child { margin-top: 0; color: white; }
+        .info-box p:last-child { margin-bottom: 0; }
+        .contacts { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+        .contacts a { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; box-sizing: border-box; max-width: 100%; color: white; font-weight: 600; text-decoration: none; background: #c9002c; border-radius: 28px; }
+        .contacts a:hover { text-decoration: underline; background: #b60029; }
+        .contacts svg { flex: none; }
+        .last-updated { font-size: .9rem; color: #bcbcbc; margin-top: 2rem; }
+        a:focus-visible { outline: 3px solid #9ae4ff; outline-offset: 4px; }
+        .skip { position: absolute; left: 12px; top: -100vh; padding: 12px; background: #151515; color: white; z-index: 101; }
+        .skip:focus { top: 10px; }
+        @media (max-width: 520px) { .contacts a { width: 100%; padding: 0 12px; } }
+        @media (max-width: 760px), (max-height: 600px) { body > header.header.site-header { position: static; } }
+        @media (min-width: 761px) and (min-height: 601px) { html { scroll-padding-top: 130px; } }
     </style>
   <link rel="stylesheet" href="/assets/css/site-shell.css">
-  <style id="site-shell-page-pad">.content-layer > .container, .content-layer > main, body > .container { padding-top: 88px; }</style>
 </head>
 <body>
+    <a class="skip" href="#request">Skip to account deletion instructions</a>
 <!-- seadays-site-shell:header -->
         <header class="header site-header">
             <nav class="header-nav" aria-label="Main navigation">
@@ -120,60 +58,42 @@ window.__SEADAYS_GA_READY__ = true;
         </header>
         <!-- seadays-site-shell:header-end seadays-site-shell -->
 
-        
-
-    <div class="container">
-        <h1>Delete your SeaDays account</h1>
-        <p class="last-updated">Last updated: September 19, 2026</p>
-
-        <p>SeaDays lets you permanently delete your account and the personal data tied to it. This page explains how to do that in the mobile app and how to reach us if you cannot sign in.</p>
-
+    <main id="request" tabindex="-1">
+        <h1>Request SeaDays account deletion</h1>
         <div class="info-box">
-            <p style="margin:0;color:#e0e0e0;"><strong>Important:</strong> Account deletion is permanent. You will not be able to recover your profile, cruises, points, achievements, notes, or other app data after deletion completes.</p>
+            <p>If you see “Delete Permanently” in the app, choose <strong>Keep account</strong> instead.</p>
+            <p><strong>Already tried?</strong> Please don’t retry. Email us to check what happened. A message or a sign-out alone can’t confirm what was deleted.</p>
         </div>
 
-        <h2>Delete in the SeaDays app (recommended)</h2>
-        <p>You must be signed in. For your security, SeaDays may ask you to verify your identity again before deletion.</p>
-        <ol class="steps">
-            <li>Open SeaDays and go to the <strong>Profile</strong> tab.</li>
-            <li>Open <strong>Settings</strong> (gear icon).</li>
-            <li>Open the <strong>Account</strong> section.</li>
-            <li>Tap <strong>Delete account</strong>.</li>
-            <li>Read the warnings, then confirm on the final screen with <strong>Delete Permanently</strong>.</li>
-        </ol>
-        <p>When deletion succeeds, you are signed out and your account is removed from our systems.</p>
+        <h2>Request deletion by email</h2>
+        <p>You can do this while signed out. Email either address and ask us to delete your SeaDays account and associated data.</p>
+        <div class="contacts">
+            <a href="mailto:privacy@seadays.app?subject=SeaDays%20account%20deletion" aria-label="Email privacy@seadays.app about account deletion">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                <span>privacy@seadays.app</span>
+            </a>
+            <a href="mailto:info@semprog.de?subject=SeaDays%20account%20deletion" aria-label="Email info@semprog.de about account deletion">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                <span>info@semprog.de</span>
+            </a>
+        </div>
+        <p>Opening an email link or seeing the app’s review message doesn’t submit a request. You need to send the email. If no email app opens, copy either address into your email service.</p>
+        <p>Use your account email if possible. If you’ve lost access, tell us how to reach you. Never email passwords, verification codes or identity documents.</p>
 
-        <h2>What is deleted</h2>
-        <p>Deleting your account removes data associated with your user ID, including for example:</p>
-        <ul>
-            <li>Profile, username, and preferences</li>
-            <li>Cruise plans, bookings you saved, packing lists, notes, and expenses</li>
-            <li>Points, XP, achievements, and referral data linked to your account</li>
-            <li>Your Supabase authentication account and related database records that are tied to your user ID with delete-on-account rules</li>
-        </ul>
-        <p>Community content you posted may be removed or anonymized as part of account cleanup, depending on how it is stored.</p>
+        <h2>What happens next?</h2>
+        <p>We need to verify that the account is yours and confirm what you want deleted. An acknowledgment means we received your request. It does not confirm deletion. Once complete, deletion is permanent.</p>
+        <p>Under the GDPR, we must respond without undue delay and within one month of receiving your request. Our response must explain what action we’ve taken.</p>
+        <p>We may extend this period by up to two further months only if necessary, considering the complexity and number of requests. We must notify you of any extension within the original month and explain the delay. These response deadlines do not guarantee a completion date.</p>
+        <p>Your request covers your sign-in, profile, preferences, cruise plans, notes, health entries, expenses, points, referrals, uploads and community activity. Your contributions may be removed or anonymized. Other people’s contributions may remain.</p>
+        <p>Limited records may need to be kept for legal, accounting, security or fraud prevention purposes. Backups and copies held by service providers may take longer to clear. You can ask what applies to your request and for how long. See our <a href="/privacy.html">Privacy Policy</a>.</p>
 
-        <h2>Data we may retain</h2>
-        <p>We may keep limited information only where required by law or for legitimate business needs, such as:</p>
-        <ul>
-            <li>Records needed for tax, accounting, fraud prevention, or legal claims</li>
-            <li>Server or security logs retained for a limited period for operations and abuse prevention</li>
-        </ul>
-        <p>When retention applies, data is kept no longer than necessary for those purposes. See our <a href="/privacy.html">Privacy Policy</a> for more detail.</p>
+        <h2>Manage your subscription separately</h2>
+        <p>Subscriptions can continue to renew. To stop renewal, use <a href="https://play.google.com/store/account/subscriptions" rel="noreferrer">Google Play</a> or <a href="https://apps.apple.com/account/subscriptions" rel="noreferrer">Apple Subscriptions</a>. You can request deletion independently.</p>
 
-        <h2>Cannot access the app?</h2>
-        <p>Email us from the address on your account (or explain why you cannot) and we will verify ownership before processing a deletion request.</p>
-        <p>
-            <a class="action-button" href="mailto:privacy@seadays.app?subject=SeaDays%20account%20deletion%20request">Email privacy@seadays.app</a>
-            <a class="action-button" href="mailto:info@semprog.de?subject=SeaDays%20account%20deletion%20request">Email info@semprog.de</a>
-        </p>
-        <p>We aim to respond within <strong>30 days</strong> (up to 60 days for complex requests, with notice).</p>
-
-        <h2>Manage data without deleting your account</h2>
-        <p>If you only want a copy of your data or to change specific information, see <a href="/manage-app-data.html">Manage your app data</a>.</p>
-
-        <p style="margin-top:40px;"><a href="/">← Back to Home</a> · <a href="/privacy.html">Privacy Policy</a></p>
-    </div>
+        <h2>Keep your account and manage your data</h2>
+        <p>To request a copy, correct information or remove only certain data, see <a href="/manage-app-data.html">Manage your app data</a>. Specify which data you mean and that you want to keep your account.</p>
+        <p class="last-updated">Updated <time datetime="2026-12-16">16 December 2026</time> · <a href="/">Back to SeaDays</a></p>
+    </main>
 <!-- seadays-site-shell:footer -->
         <footer>
             <div class="container">
