@@ -300,3 +300,75 @@ test('the standalone Prestige guide survives catalogue discovery, app overlap an
   assert.equal(directoryShips([{ slug }], tmp).length, 0);
   assert.ok(!buildSitemapXml(tmp, { seoShips: generated }).xml.includes('/ships/' + slug + '/'));
 });
+
+const { fetchWebsiteArticles, isWebsiteArticle } = require('./lib/websiteArticles');
+const { assertDirectoryCoverage, directoryArticles } = require('./lib/blogDirectory');
+
+test('website pagination counts IDs across page boundaries and follows the actual batch size', async () => {
+  const rows = Array.from({ length: 119 }, (_, id) => ({
+    id: 'post-' + id, slug: 'post-' + (id % 115), isDraft: false, showOnWebsite: true,
+  }));
+  const requests = [];
+  const fetched = await fetchWebsiteArticles(async query => {
+    requests.push(query);
+    const start = Number(new URLSearchParams(query).get('offset'));
+    const articles = rows.slice(start, start + 100);
+    return { success: true, total: rows.length, articles, hasMore: start + articles.length < rows.length };
+  });
+  assert.deepEqual(requests, ['?limit=100&offset=0&forWebsite=1', '?limit=100&offset=100&forWebsite=1']);
+  assert.deepEqual(fetched, rows);
+});
+
+test('missing visibility, hidden rows, draft rows and inconsistent pages cannot publish a partial feed', async () => {
+  const article = { id: 'published', isDraft: false, showOnWebsite: true };
+  const page = { success: true, total: 1, hasMore: false, articles: [article] };
+  for (const change of [{ isDraft: true }, { showOnWebsite: false }, { isDraft: undefined }, { showOnWebsite: undefined }]) {
+    const row = { ...article, ...change };
+    assert.equal(isWebsiteArticle(row), false);
+    await assert.rejects(fetchWebsiteArticles(async () => ({ ...page, articles: [row] })), /Non-public/);
+  }
+  for (const change of [{ success: false }, { total: 2 }, { hasMore: true }, { articles: null }]) {
+    await assert.rejects(fetchWebsiteArticles(async () => ({ ...page, ...change })), /Portside/);
+  }
+  const first = { ...page, total: 2, hasMore: true };
+  for (const next of [page, { ...first, articles: [] }, { ...first, hasMore: false }]) {
+    await assert.rejects(fetchWebsiteArticles(async query => query.includes('offset=0') ? first : next), /Portside/);
+  }
+});
+
+test('only reviewed, listed, self-canonical website editions supplement public feed cards', () => {
+  const slug = 'the-future-of-cruising-ai-smart-ships-floating-cities';
+  const original = read('blog/' + slug + '/index.html');
+  const xml = read('sitemap.xml');
+  const reviewed = new Map([[slug, { original }], ['unreviewed', { original }]]);
+  const [article] = directoryArticles([], reviewed, xml);
+  assert.equal(article.slug, slug);
+  assert.deepEqual(directoryArticles([article], reviewed, xml), [article]);
+  assert.deepEqual(directoryArticles([], reviewed, ''), []);
+  assert.deepEqual(directoryArticles([], new Map(), xml), []);
+  for (const tag of ['<meta name="robots" content="noindex">', '<meta http-equiv="refresh" content="0">']) {
+    assert.deepEqual(directoryArticles([], new Map([[slug, { original: tag + original }]]), xml), []);
+  }
+});
+
+test('the searchable grid covers the sitemap once per article, independently of featured cards', () => {
+  const html = read('blog/index.html');
+  const xml = read('sitemap.xml');
+  assertDirectoryCoverage(html, xml);
+  const missing = html.replace(/(id="blogGrid">\s*<a )href=/, '$1data-old=');
+  assert.notEqual(missing, html);
+  assert.throws(() => assertDirectoryCoverage(missing, xml), /directory and sitemap/);
+});
+
+test('the solo guide retains both store links with the raster badges accepted by the image validator', () => {
+  const slug = 'solo-cruising-in-2026-safety-cabins-dining-and-making-friends-at-sea';
+  for (const [file, count] of [['data/blog-body-overrides/' + slug + '.html', 1], ['blog/' + slug + '/index.html', 2]]) {
+    const html = read(file);
+    for (const badge of ['app-store', 'google-play']) {
+      const url = '/assets/img/badges/' + badge + '.png';
+      assert.ok(fs.existsSync(path.join(root, url)));
+      assert.equal(html.split('src="' + url + '"').length - 1, count);
+    }
+    assert.doesNotMatch(html, /<img[^>]+src="[^"]+\.svg"/i);
+  }
+});
