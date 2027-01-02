@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 
-// Read-only acceptance checks for the coordinated review. This is not a
-// generation exemption. The production classifier still owns push decisions.
+// Read-only checks on the complete coordinated release, including the
+// production classifier. Requires a clean checkout and full base history.
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const fs = require('node:fs');
@@ -21,26 +21,86 @@ const { resolveGenerationPlan } = require('./lib/ciClassifyGeneration');
 const guard = '.github/ci-generation-release-guard.json';
 const read = file => fs.readFileSync(file, 'utf8');
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-const { organicRecoveryReview: candidate, ...profiles } = JSON.parse(read(guard));
+const guardSource = 'scripts/lib/ciGenerationReleaseGuard.js';
+const { organicRecoveryRelease: candidate, ...profiles } = JSON.parse(read(guard));
 const base = file => git('show', candidate.base + ':' + file);
 const included = Object.keys(candidate.sha256);
 const digest = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
 test('only the exact review candidate, with every earlier manifest entry intact', () => {
-  assert.equal(candidate.reviewOnly, true);
+  const pin = digest(guard);
+  const parts = read(guardSource).split(pin);
+  assert.equal(parts.length, 2);
+  assert.equal(createHash('sha256').update(parts.join('0'.repeat(64))).digest('hex'), candidate.guardTemplateSha256);
+  assert.deepEqual(Object.keys(candidate.sources), ['273', '274', '275', '276', '277', '278', '279']);
   assert.equal(candidate.base, '1730f70a91e82e7b5490265978720605def46c92');
   assert.deepEqual(profiles, JSON.parse(base(guard)));
   const files = git('diff', '--name-only', '--no-renames', candidate.base).trim().split('\n');
-  assert.deepEqual(files.sort(), [guard, ...included].sort());
+  assert.deepEqual(files.sort(), [guard, guardSource, ...included].sort());
   for (const file of included) {
     assert.ok(fs.lstatSync(file).isFile(), file);
     assert.equal(digest(file), candidate.sha256[file], file);
   }
-  assert.equal(evaluatePushReleaseGuard(files), null, 'reviewing the change must not enable an automatic bypass');
+  assert.equal(included.length, 47);
   const scheduled = resolveGenerationPlan({ eventName: 'schedule', changedFiles: files });
   assert.equal(scheduled.skip, false);
   assert.equal(scheduled.channel, 'blogs');
   assert.equal(scheduled.allowOrphanCleanup, false);
+});
+
+test('the actual production push command accepts the exact checkout and keeps scheduled generation active', () => {
+  const sha = git('rev-parse', 'HEAD').trim();
+  const run = (event, before, head) => {
+    const env = { ...process.env, GITHUB_EVENT_NAME: event, GITHUB_EVENT_BEFORE: before, GITHUB_SHA: head };
+    for (const key of ['GITHUB_EVENT_PATH', 'GITHUB_OUTPUT', 'GENERATION_CHANNEL', 'ALLOW_ORPHAN_CLEANUP']) delete env[key];
+    return execFileSync(process.execPath, ['scripts/ci-classify-generation.js'], {
+      env, encoding: 'utf8', stdio: 'pipe',
+    });
+  };
+  const push = run('push', candidate.base, sha);
+  assert.match(push, /event=push files=49 channel=skip/);
+  assert.match(push, /^skip=true$/m);
+  assert.match(push, /^allow_orphan_cleanup=false$/m);
+  const schedule = run('schedule', '', sha);
+  assert.match(schedule, /^channel=blogs$/m);
+  assert.match(schedule, /^skip=false$/m);
+  assert.match(schedule, /^allow_orphan_cleanup=false$/m);
+  assert.throws(() => run('push', git('rev-parse', candidate.base + '^').trim(), sha), /wrong base or head/);
+  for (const invalid of ['', '0'.repeat(40), sha]) {
+    assert.throws(() => run('push', invalid, sha), /Coordinated recovery/);
+  }
+  assert.throws(() => run('push', candidate.base, 'f'.repeat(40)), /Coordinated recovery/);
+});
+
+test('reject partial, expanded, redirected or stale pushes before legacy path selection', () => {
+  const before = process.env.GITHUB_EVENT_BEFORE;
+  const head = process.env.GITHUB_SHA;
+  const files = [guard, guardSource, ...included];
+  try {
+    process.env.GITHUB_EVENT_BEFORE = candidate.base;
+    process.env.GITHUB_SHA = git('rev-parse', 'HEAD').trim();
+    assert.deepEqual(evaluatePushReleaseGuard(files), {
+      action: 'suppress', reason: 'release-guard:organic-recovery-294:exact-content-match',
+    });
+    for (const file of files) {
+      assert.equal(evaluatePushReleaseGuard(files.filter(x => x !== file)).action, 'reject', file);
+    }
+    for (const extra of ['index.html', 'sitemap.xml', 'scripts/lib/viatorAffiliate.js', 'data/public-port-guides.json']) {
+      assert.throws(() => resolveGenerationPlan({ changedFiles: [...files, extra] }), /unexpected or missing paths/);
+    }
+    assert.equal(evaluatePushReleaseGuard(files.map(f => f === guard ? './' + f : f)).action, 'reject');
+    process.env.GITHUB_SHA = candidate.base;
+    assert.throws(() => resolveGenerationPlan({ changedFiles: files }), /checkout is not the event head/);
+    // Outside this single release the ordinary Viator mixed-path rejection is still required.
+    assert.throws(() => resolveGenerationPlan({
+      changedFiles: ['scripts/lib/portGuideSections.js', 'index.html'],
+    }), /Viator banner-only push includes unexpected paths/);
+  } finally {
+    if (before === undefined) delete process.env.GITHUB_EVENT_BEFORE;
+    else process.env.GITHUB_EVENT_BEFORE = before;
+    if (head === undefined) delete process.env.GITHUB_SHA;
+    else process.env.GITHUB_SHA = head;
+  }
 });
 
 test('each of the 24 port guides passes with the other 686 catalogue pages present', () => {

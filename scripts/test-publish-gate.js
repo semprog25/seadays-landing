@@ -27,6 +27,65 @@ function robots(html) {
   return m ? m[1].toLowerCase() : '';
 }
 
+function assertTerminalFixtures(pages) {
+  const { execFileSync } = require('node:child_process');
+  const { parse } = require('node-html-parser');
+  // First rendered Phase 1 cards after the fixture was introduced. The
+  // original test commit itself still had the older, card-less layout.
+  const original = slug => execFileSync('git', [
+    'show', '8c2616e7b6779eb92fd8ee685aa94d25d0be04ab:ports/' + slug + '/index.html',
+  ], { cwd: root, encoding: 'utf8' });
+  const historicalCard = (html, name) => {
+    const cards = parse(html).querySelectorAll('details.pg-terminal-card')
+      .filter(card => card.querySelector('summary')?.text.trim() === name);
+    assert.strictEqual(cards.length, 1, name);
+    return cards[0].text;
+  };
+  const oldBarcelona = original('barcelona-spain');
+  assert.ok(historicalCard(oldBarcelona, 'World Trade Center (WTC) Cruise Pier').includes('0.4 km from city center'));
+  assert.ok(oldBarcelona.includes('Terminal E'));
+  assert.ok(!oldBarcelona.includes('4.5 km'));
+  const oldCanaveral = original('port-canaveral-fl-united-states');
+  assert.ok(historicalCard(oldCanaveral, 'Port Canaveral Cruise Terminal 1 Primary').includes('9050 Discovery Rd'));
+  assert.ok(oldCanaveral.includes('Cruise Terminal 2'));
+  assert.ok(!/e\.g\. Disney/i.test(oldCanaveral));
+
+  // #294 retains four displayed terminals. Include the photo card (B)
+  // and exclude the documents accordion, which also uses pg-terminal-card.
+  const source = require('../data/public-port-terminals.json').byPortId.barcelona;
+  assert.deepStrictEqual(source.map(t => [t.slug, t.terminal_status, t.distance_to_city_center_km]), [
+    ['adossat-terminal-a', 'active', 2],
+    ['adossat-terminal-b', 'active', 2],
+    ['adossat-terminal-c', 'closed', 2.5],
+    ['adossat-terminal-d', 'active', 2.5],
+    ['world-trade-center-pier', 'transitioning', 0.4],
+    ['adossat-terminal-e', 'active', 3],
+  ]);
+  const barcelona = pages.find(p => p.slug === 'barcelona-spain').html;
+  const cards = parse(barcelona).querySelectorAll('.pg-terminal-card')
+    .filter(card => card.querySelector('.pg-terminal-card-title'));
+  const active = source.filter(t => t.terminal_status === 'active');
+  assert.deepStrictEqual(cards.map(card => card.querySelector('.pg-terminal-card-title').text.trim()),
+    active.map(t => t.name));
+  assert.ok(barcelona.includes('<dt>Terminals</dt><dd>4 covered in this guide</dd>'));
+  for (const [i, card] of cards.entries()) {
+    assert.ok(card.text.includes('About ' + active[i].distance_to_city_center_km + ' km from the center.'), active[i].slug);
+  }
+  assert.ok(cards[2].text.includes('2.5 km from city center'));
+  assert.ok(cards[3].text.includes('Terminal E') && cards[3].text.includes('3 km from city center'));
+  assert.ok(!/0\.4 km from city center|4\.5 km/.test(barcelona));
+
+  // The source-checked Canaveral edition spells out Road and assigns
+  // Christopher Columbus Drive to CT2. Test addresses on their own cards.
+  const canaveral = pages.find(p => p.slug === 'port-canaveral-fl-united-states').html;
+  const current = parse(canaveral).querySelectorAll('details.pg-terminal-card');
+  const address = n => current.filter(c => c.querySelector('summary')?.text.trim() === 'Port Canaveral Cruise Terminal ' + n)
+    .map(c => c.querySelector('.pg-terminal-card-desc')?.text.trim());
+  assert.deepStrictEqual(address(1), ['9050 Discovery Road, Cape Canaveral.']);
+  assert.deepStrictEqual(address(2), ['180 Christopher Columbus Drive, Cape Canaveral. Confirm Terminal 2 on your boarding pass.']);
+  assert.ok(!/e\.g\. Disney/i.test(canaveral));
+}
+
 function main() {
   assertHistoricalPolicyPublicationGate(root);
 
@@ -82,18 +141,7 @@ function main() {
   if (/<details class="pg-terminal-card"/.test(rostock.html) || /http-equiv=["']refresh/i.test(rostock.html)) {
     assert.ok(/warnemunde-berlin-germany/.test(rostock.html));
   }
-  const barcelona = pages.find((p) => p.slug === 'barcelona-spain');
-  if (barcelona.html.includes('<details class="pg-terminal-card"')) {
-    assert.ok(barcelona.html.includes('0.4 km from city center'));
-    assert.ok(barcelona.html.includes('Terminal E'));
-    assert.ok(!barcelona.html.includes('4.5 km'));
-  }
-  const canaveral = pages.find((p) => p.slug === 'port-canaveral-fl-united-states');
-  if (canaveral.html.includes('<details class="pg-terminal-card"')) {
-    assert.ok(canaveral.html.includes('Cruise Terminal 2'));
-    assert.ok(canaveral.html.includes('9050 Discovery Rd'));
-    assert.ok(!/e\.g\. Disney/i.test(canaveral.html));
-  }
+  assertTerminalFixtures(pages);
   const vigo = pages.find((p) => p.slug === 'vigo-spain');
   if (vigo.html.includes('<details class="pg-terminal-card"')) {
     assert.ok(!vigo.html.includes('Atlantic Vigo'));

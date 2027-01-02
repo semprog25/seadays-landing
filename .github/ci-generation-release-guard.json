@@ -41,8 +41,7 @@
     "scripts/test-ci-generation-release-guard.js": "480827f064d9a802feedbf14ce0816f4259857baa87faabbd3d931cc80e0aee8",
     "ships/celebrity-solstice/index.html": "f9eb3e7b881a88a42a8a0bf32c6112a7b22c26576aac2f1dfab353a36ee338b4"
   },
-  "organicRecoveryReview": {
-    "reviewOnly": true,
+  "organicRecoveryRelease": {
     "base": "1730f70a91e82e7b5490265978720605def46c92",
     "sources": {
       "273": {
@@ -119,7 +118,10 @@
       "scripts/lib/publishedPortHtmlPreserve.js": "00b19f0098b3ffb94139a95af485890f664f3a01f97d8d69252b2a9fe44fbc78",
       "scripts/regenerate-ship-editorial.js": "71c525a82779a698675a3e11508fd5be0d1e7a29a6e8d0be2cc8e9385f6b66b4",
       "scripts/rewrite-download-ctas.js": "bc62e5b0896b237b749e66d349d13f93018cddb258213e1ed9ca9b978d06bd3f",
-      "scripts/test-organic-recovery-review.js": "5e717768cef50816da8a25fc7bd6ff609dc6d2271fd4b242d605314de2afa16d"
-    }
+      "scripts/test-celebrity-solstice-release-guard.js": "b2ea1e44371604e11fbd7e576f8c5aba596edd1dd31e76f5d29dd9e58bccbc18",
+      "scripts/test-organic-recovery-review.js": "c0f3c259805d798f92b6c7672fd2d44f4297046d4422ae2cd740aee3009e5700",
+      "scripts/test-publish-gate.js": "d152100e09649e3aad43b21668d3b1dea38baf86dd45f655e11eed641f2c073d"
+    },
+    "guardTemplateSha256": "fec0533f3783e74582b602382a66f3abbb2144b4639b0b34a716f8f6e0131565"
   }
 }
